@@ -1,0 +1,57 @@
+#include "Button.h"
+
+Button::Button(sf::Vector2f position, sf::Vector2f dimensions, std::string text, sf::Font* font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor)
+{
+	this->shape.setPosition(position);
+	this->shape.setSize(dimensions);
+
+	this->font = font;
+	this->text.setFont(*this->font);
+	this->text.setString(text);
+	this->text.setFillColor(sf::Color::White);
+	this->text.setCharacterSize(14);
+
+	this->baseColor = baseColor;
+	this->hoverColor = hoverColor;
+	this->activeColor = activeColor;
+
+	this->shape.setFillColor(this->baseColor);
+	
+	// Center text according to shape size
+	this->text.setOrigin(
+		this->text.getGlobalBounds().width / 2.f + this->text.getLocalBounds().left,
+		this->text.getGlobalBounds().height / 2.f + this->text.getLocalBounds().top
+	);
+	this->text.setPosition(
+		this->shape.getPosition().x + (this->shape.getGlobalBounds().width / 2.f),
+		this->shape.getPosition().y + (this->shape.getGlobalBounds().height / 2.f)
+	);
+}
+
+Button::~Button()
+{
+}
+
+void Button::update(const sf::Vector2f mousePosView)
+{
+	if (this->shape.getGlobalBounds().contains(mousePosView))
+	{
+		this->shape.setFillColor(this->hoverColor);
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+		{
+			this->shape.setFillColor(this->activeColor);
+			this->pressed();
+		}
+	}
+}
+
+void Button::render(sf::RenderTarget* target)
+{
+	target->draw(this->shape);
+	target->draw(this->text);
+}
+
+void Button::pressed()
+{
+	
+}

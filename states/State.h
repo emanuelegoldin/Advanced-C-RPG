@@ -1,0 +1,31 @@
+#ifndef STATE_H
+#define STATE_H
+
+#include "Entity.h"
+
+class State
+{
+private:
+
+protected:
+	sf::RenderWindow* window;
+	bool isPaused = false;
+
+	sf::Vector2i mousePosScreen;
+	sf::Vector2i mousePosWindow;
+	sf::Vector2f mousePosView;
+
+public:
+	State(sf::RenderWindow* window);
+	virtual ~State();
+
+	virtual void pause() = 0;
+	virtual void resume() = 0;
+	virtual void update(const float& dTime) = 0;
+	virtual void render(sf::RenderTarget* target = nullptr) = 0;
+	virtual void handleEvent(const sf::Event& event, const float& dTime) = 0;
+
+	virtual void updateMousePositions();
+};
+
+#endif
