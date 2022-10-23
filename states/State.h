@@ -1,7 +1,8 @@
 #ifndef STATE_H
 #define STATE_H
 
-#include "Entity.h"
+// SFML includes
+#include <SFML/Graphics.hpp>
 
 class State
 {

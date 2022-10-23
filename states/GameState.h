@@ -2,6 +2,7 @@
 #define GAMESTATE_H
 
 #include "Player.h"
+#include "State.h"
 
 class GameState :
     public State
