@@ -23,8 +23,8 @@ void Game::initWindow()
 
 void Game::initStates()
 {
-    // this->stateStack.push(std::make_unique<GameState>(this->window.get()));
-    this->stateStack.push(std::make_unique<MainMenuState>(this->window.get()));
+    // this->stateStack.push(std::make_unique<GameState>(*this->window));
+    this->stateStack.push(std::make_unique<MainMenuState>(*this->window));
 }
 
 Game::Game()

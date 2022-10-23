@@ -1,9 +1,7 @@
 #include "State.h"
 
-State::State(sf::RenderWindow* window)
+State::State(sf::RenderWindow& window) : window(window), isPaused(false)
 {
-	this->window = window;
-	this->isPaused = false;
 }
 
 State::~State()
@@ -13,6 +11,6 @@ State::~State()
 void State::updateMousePositions()
 {
 	this->mousePosScreen = sf::Mouse::getPosition();
-	this->mousePosWindow = sf::Mouse::getPosition(*this->window);
-	this->mousePosView = this->window->mapPixelToCoords(sf::Mouse::getPosition(*this->window));
+	this->mousePosWindow = sf::Mouse::getPosition(this->window);
+	this->mousePosView = this->window.mapPixelToCoords(sf::Mouse::getPosition(this->window));
 }

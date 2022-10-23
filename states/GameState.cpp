@@ -1,9 +1,9 @@
 #include "GameState.h"
 
-GameState::GameState(sf::RenderWindow* window)
+GameState::GameState(sf::RenderWindow& window)
 	: State(window)
 {
-	window->setKeyRepeatEnabled(false);
+	window.setKeyRepeatEnabled(false);
 }
 
 GameState::~GameState()

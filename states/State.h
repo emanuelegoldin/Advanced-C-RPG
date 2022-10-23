@@ -9,7 +9,7 @@ class State
 private:
 
 protected:
-	sf::RenderWindow* window;
+	sf::RenderWindow& window;
 	bool isPaused = false;
 
 	sf::Vector2i mousePosScreen;
@@ -17,7 +17,7 @@ protected:
 	sf::Vector2f mousePosView;
 
 public:
-	State(sf::RenderWindow* window);
+	State(sf::RenderWindow& window);
 	virtual ~State();
 
 	virtual void pause() = 0;

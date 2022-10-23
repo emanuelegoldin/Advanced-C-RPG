@@ -1,7 +1,7 @@
 #include "MainMenuState.h"
 
 
-MainMenuState::MainMenuState(sf::RenderWindow* window)
+MainMenuState::MainMenuState(sf::RenderWindow& window)
 	: State(window),
 	  font(MAIN_MENU_STATE_FONT),
 	  startButton(sf::Vector2f(100.f, 100.f), sf::Vector2f(150.f, 50.f), "New Game",
@@ -9,8 +9,8 @@ MainMenuState::MainMenuState(sf::RenderWindow* window)
 		sf::Color(20, 20, 20, 200))
 {
 	this->isPaused = false;
-	window->setKeyRepeatEnabled(false);
-	this->background.setSize(sf::Vector2f(window->getSize()));
+	window.setKeyRepeatEnabled(false);
+	this->background.setSize(sf::Vector2f(window.getSize()));
 	this->background.setFillColor(sf::Color::Magenta);
 }
 
