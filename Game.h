@@ -1,6 +1,8 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include <memory>
+
 #include "MainMenuState.h"
 
 class Game
@@ -8,13 +10,13 @@ class Game
 
 private:
 
-	sf::RenderWindow* window;
+	std::unique_ptr<sf::RenderWindow> window;
 	sf::Event sfmlEvent;
 
 	sf::Clock dTimeClock;
 	float dTime;
 
-	std::stack<State*> stateStack;
+	std::stack<std::unique_ptr<State>> stateStack;
 
 	void initWindow();
 	void initStates();

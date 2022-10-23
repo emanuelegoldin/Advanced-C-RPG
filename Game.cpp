@@ -16,15 +16,15 @@ void Game::initWindow()
         file_stream.close();
     }
 
-    this->window = new sf::RenderWindow(window_bounds, "RPG Test");
+    this->window = std::make_unique<sf::RenderWindow>(window_bounds, "RPG Test");
     this->window->setFramerateLimit(framrate_limit);
     this->window->setVerticalSyncEnabled(v_sync_enabled);
 }
 
 void Game::initStates()
 {
-    //this->stateStack.push(new GameState(this->window));
-    this->stateStack.push(new MainMenuState(this->window));
+    // this->stateStack.push(std::make_unique<GameState>(this->window.get()));
+    this->stateStack.push(std::make_unique<MainMenuState>(this->window.get()));
 }
 
 Game::Game()
@@ -35,13 +35,6 @@ Game::Game()
 
 Game::~Game()
 {
-	delete this->window;
-
-    while (!this->stateStack.empty())
-    {
-        delete this->stateStack.top();
-        this->stateStack.pop();
-    }
 }
 
 // Main game loop
@@ -98,9 +91,8 @@ void Game::render()
 
     if (!this->stateStack.empty())
     {
-        this->stateStack.top()->render(this->window);
+        this->stateStack.top()->render(this->window.get());
     }
 
     this->window->display();
 }
-
