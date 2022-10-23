@@ -1,24 +1,13 @@
 #include "MainMenuState.h"
 
-void MainMenuState::initFonts()
-{
-	if (!this->font.loadFromFile("fonts/alagard.ttf"))
-	{
-		throw("ERROR::MAINMENUSTATE::COULD NOT LOAD FONT");
-	}
-}
 
 MainMenuState::MainMenuState(sf::RenderWindow* window)
-	: State(window)
+	: State(window),
+	  font(MAIN_MENU_STATE_FONT),
+	  startButton(sf::Vector2f(100.f, 100.f), sf::Vector2f(150.f, 50.f), "New Game",
+		this->font, sf::Color(70, 70, 70, 200), sf::Color(150, 150, 150, 255),
+		sf::Color(20, 20, 20, 200))
 {
-	this->initFonts();
-
-	this->startButton = new Button(sf::Vector2f(100.f, 100.f), sf::Vector2f(150.f, 50.f),
-		"New Game",
-		&this->font,
-		sf::Color(70, 70, 70, 200),
-		sf::Color(150, 150, 150, 255),
-		sf::Color(20, 20, 20, 200));
 	this->isPaused = false;
 	window->setKeyRepeatEnabled(false);
 	this->background.setSize(sf::Vector2f(window->getSize()));
@@ -27,7 +16,6 @@ MainMenuState::MainMenuState(sf::RenderWindow* window)
 
 MainMenuState::~MainMenuState()
 {
-	delete this->startButton;
 }
 
 void MainMenuState::pause()
@@ -47,14 +35,14 @@ void MainMenuState::resume()
 void MainMenuState::update(const float& dTime)
 {
 	this->updateMousePositions();
-	this->startButton->update(this->mousePosView);
+	startButton.update(this->mousePosView);
 
 }
 
 void MainMenuState::render(sf::RenderTarget* target)
 {
 	target->draw(this->background);
-	this->startButton->render(target);
+	startButton.render(target);
 }
 
 void MainMenuState::handleEvent(const sf::Event& event, const float& dTime)
