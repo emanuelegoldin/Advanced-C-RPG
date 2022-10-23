@@ -17,12 +17,16 @@ file(COPY config DESTINATION .)
 file(COPY fonts DESTINATION .)
 file(COPY assets DESTINATION .)
 
+# add definition in order to locate resources using an absolute path
+add_compile_definitions(RESOURCE_PATH_PREFIX="${CMAKE_BINARY_DIR}")
+
 # define where build artefacts are stored
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-# components
+# components (Note: order is important)
+add_subdirectory(src/utils)
 add_subdirectory(src/states)
 add_subdirectory(src/gui)
 add_subdirectory(src/entities)
