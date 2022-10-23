@@ -1,12 +1,15 @@
 #include "Game.h"
 
+#include "ResourcePath.h"
+
 void Game::initWindow()
 {
     sf::VideoMode window_bounds(800, 600);
     unsigned int framrate_limit = 120;
     bool v_sync_enabled = false;
 
-    std::ifstream file_stream("config/window.ini");
+    const ResourcePath window_config_path("config/window.ini");
+    std::ifstream file_stream(window_config_path.path());
     if (file_stream.is_open())
     {
         file_stream >> window_bounds.width;

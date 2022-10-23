@@ -2,11 +2,15 @@
 
 #include <stdexcept>
 
+#include "ResourcePath.h"
+
 Font::Font(const std::filesystem::path& path)
 {
-    if (!this->font_.loadFromFile(path.string()))
+    const ResourcePath font_path(path);
+    if (!this->font_.loadFromFile(font_path.path().string()))
 	{
-		throw std::invalid_argument("Unable to load font from '" + path.string() + "'");
+		throw std::invalid_argument("Unable to load font from '" +
+                                    font_path.path().string() + "'");
 	}
 }
 
