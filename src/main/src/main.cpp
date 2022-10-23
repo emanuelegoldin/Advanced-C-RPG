@@ -8,18 +8,18 @@ int main()
 
     return 0;
 
-    //sf::RenderWindow window(sf::VideoMode(400, 400), "SFML works!");
-    //sf::Sprite player;
-    //sf::Texture playerTexture;
-    //if (!playerTexture.loadFromFile("../assets/characters/player.png", sf::IntRect(0,0,40,40))) {
+    // sf::RenderWindow window(sf::VideoMode(400, 400), "SFML works!");
+    // sf::Sprite player;
+    // sf::Texture playerTexture;
+    // if (!playerTexture.loadFromFile("../assets/characters/player.png", sf::IntRect(0,0,40,40))) {
     //    return 1;
-    //}
-    //player.setTexture(playerTexture);
+    // }
+    // player.setTexture(playerTexture);
 
-    //bool orientationRight = true;
+    // bool orientationRight = true;
 
-    //while (window.isOpen())
-    //{
+    // while (window.isOpen())
+    // {
     //    sf::Event event;
     //    while (window.pollEvent(event))
     //    {
@@ -64,7 +64,7 @@ int main()
     //            player.move(0.f, 0.1f);
     //        }
     //    }
-    //}
+    // }
 
-    //return 0;
+    // return 0;
 }

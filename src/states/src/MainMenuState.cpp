@@ -34,9 +34,9 @@ void MainMenuState::resume()
 
 void MainMenuState::update(const float& dTime)
 {
+	(void)dTime;
 	this->updateMousePositions();
 	startButton.update(this->mousePosView);
-
 }
 
 void MainMenuState::render(sf::RenderTarget& target)
@@ -47,6 +47,7 @@ void MainMenuState::render(sf::RenderTarget& target)
 
 void MainMenuState::handleEvent(const sf::Event& event, const float& dTime)
 {
+	(void)dTime;
 	if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
 	{
 		if (!this->isPaused)

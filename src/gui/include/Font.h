@@ -7,7 +7,7 @@
 
 class Font {
   public:
-    Font(const std::filesystem::path& path);
+    explicit Font(const std::filesystem::path& path);
 
     sf::Font& font();
     const sf::Font& font() const;

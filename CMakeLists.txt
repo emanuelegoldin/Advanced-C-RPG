@@ -12,17 +12,18 @@ target_compile_options(compile_flags INTERFACE -Wall -Wextra -Werror -Wpedantic 
 # sfml
 find_package(SFML 2.5 COMPONENTS graphics audio window system REQUIRED)
 
-# components
-add_subdirectory(states)
-add_subdirectory(gui)
-add_subdirectory(entities)
-
-# compile main application
-add_executable(rpg main.cpp Game.cpp Game.h)
-target_include_directories(rpg PRIVATE states/ gui/ entities/)
-target_link_libraries(rpg INTERFACE compile_flags PUBLIC libstates libgui libentities PRIVATE sfml-graphics sfml-window sfml-system sfml-audio)
-
 # copy assets to build directory
 file(COPY config DESTINATION .)
 file(COPY fonts DESTINATION .)
 file(COPY assets DESTINATION .)
+
+# define where build artefacts are stored
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+
+# components
+add_subdirectory(src/states)
+add_subdirectory(src/gui)
+add_subdirectory(src/entities)
+add_subdirectory(src/main)
