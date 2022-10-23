@@ -26,7 +26,7 @@ public:
 	~Button();
 
 	void update(const sf::Vector2f mousePosView);
-	void render(sf::RenderTarget* target);
+	void render(sf::RenderTarget& target);
 	virtual void pressed();
 };
 

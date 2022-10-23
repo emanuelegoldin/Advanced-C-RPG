@@ -16,7 +16,7 @@ public:
     ~Player();
 
     void update(const float& dTime);
-    void render(sf::RenderTarget* target);
+    void render(sf::RenderTarget& target);
     void move(const float x, const float y, const float& dTime);
 };
 

@@ -39,9 +39,9 @@ void MainMenuState::update(const float& dTime)
 
 }
 
-void MainMenuState::render(sf::RenderTarget* target)
+void MainMenuState::render(sf::RenderTarget& target)
 {
-	target->draw(this->background);
+	target.draw(this->background);
 	startButton.render(target);
 }
 

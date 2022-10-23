@@ -18,9 +18,9 @@ void Player::update(const float& dTime)
 {
 }
 
-void Player::render(sf::RenderTarget* target)
+void Player::render(sf::RenderTarget& target)
 {
-	target->draw(this->sprite);
+	target.draw(this->sprite);
 }
 
 void Player::move(const float x, const float y, const float& dTime)

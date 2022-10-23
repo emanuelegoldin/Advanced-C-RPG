@@ -91,7 +91,7 @@ void Game::render()
 
     if (!this->stateStack.empty())
     {
-        this->stateStack.top()->render(this->window.get());
+        this->stateStack.top()->render(*this->window);
     }
 
     this->window->display();

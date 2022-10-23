@@ -28,7 +28,7 @@ void GameState::update(const float& dTime)
 	this->player.update(dTime);
 }
 
-void GameState::render(sf::RenderTarget* target)
+void GameState::render(sf::RenderTarget& target)
 {
 	this->player.render(target);
 }

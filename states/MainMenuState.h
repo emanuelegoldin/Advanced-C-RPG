@@ -22,7 +22,7 @@ public:
     void pause();
     void resume();
     void update(const float& dTime);
-    void render(sf::RenderTarget* target = nullptr);
+    void render(sf::RenderTarget& target);
     void handleEvent(const sf::Event& event, const float& dTime);
 
 public:

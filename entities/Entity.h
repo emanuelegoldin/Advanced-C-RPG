@@ -24,7 +24,7 @@ public:
 	virtual ~Entity();
 
 	virtual void update(const float& dTime) = 0;
-	virtual void render(sf::RenderTarget* target) = 0;
+	virtual void render(sf::RenderTarget& target) = 0;
 	virtual void move(const float x, const float y, const float& dTime) = 0;
 };
 

@@ -23,7 +23,7 @@ public:
 	virtual void pause() = 0;
 	virtual void resume() = 0;
 	virtual void update(const float& dTime) = 0;
-	virtual void render(sf::RenderTarget* target = nullptr) = 0;
+	virtual void render(sf::RenderTarget& target) = 0;
 	virtual void handleEvent(const sf::Event& event, const float& dTime) = 0;
 
 	virtual void updateMousePositions();
