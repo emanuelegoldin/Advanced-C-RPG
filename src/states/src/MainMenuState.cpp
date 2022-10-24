@@ -4,14 +4,14 @@
 MainMenuState::MainMenuState(sf::RenderWindow& window)
 	: State(window),
 	  font(MAIN_MENU_STATE_FONT),
-	  startButton(sf::Vector2f(100.f, 100.f), sf::Vector2f(150.f, 50.f), "New Game",
+	  startButton(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game",
 		this->font, sf::Color(70, 70, 70, 200), sf::Color(150, 150, 150, 255),
 		sf::Color(20, 20, 20, 200))
 {
 	this->isPaused = false;
 	window.setKeyRepeatEnabled(false);
 	this->background.setSize(sf::Vector2f(window.getSize()));
-	this->background.setFillColor(sf::Color::Magenta);
+	this->background.setFillColor(sf::Color::White);
 }
 
 MainMenuState::~MainMenuState()
@@ -28,7 +28,7 @@ void MainMenuState::pause()
 void MainMenuState::resume()
 {
 	this->isPaused = false;
-	this->background.setFillColor(sf::Color::Magenta);
+	this->background.setFillColor(sf::Color::White);
 	std::cout << "MainMenuState resumed!" << std::endl;
 }
 

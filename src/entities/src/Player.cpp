@@ -19,7 +19,7 @@ Player::~Player()
 
 void Player::update(const float& dTime)
 {
-	(void)dTime;
+    this->updateMovement(dTime);
 }
 
 void Player::render(sf::RenderTarget& target)
@@ -30,4 +30,36 @@ void Player::render(sf::RenderTarget& target)
 void Player::move(const float x, const float y, const float& dTime)
 {
 	this->sprite.move(x * this->movementSpeed * dTime, y * this->movementSpeed * dTime);
+}
+
+void Player::updateMovement(const float& dTime)
+{
+    if (this->moveLeft)
+    {
+        if (this->orientationIsRight)
+        {
+            this->sprite.setOrigin({ this->sprite.getLocalBounds().width, 0 });
+            this->sprite.scale({ -1, 1 });
+            this->orientationIsRight = false;
+        }
+        this->move(-1.f, 0.f, dTime);
+    }
+    if (this->moveRight)
+    {
+        if (!this->orientationIsRight)
+        {
+            this->sprite.setOrigin({ 0, 0 });
+            this->sprite.scale({ -1, 1 });
+            this->orientationIsRight = true;
+        }
+        this->move(1.f, 0.f, dTime);
+    }
+    if (this->moveUp)
+    {
+        this->move(0.f, -1.f, dTime);
+    }
+    if (this->moveDown)
+    {
+        this->move(0.f, 1.f, dTime);
+    }
 }

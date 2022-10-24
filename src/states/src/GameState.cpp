@@ -35,32 +35,52 @@ void GameState::render(sf::RenderTarget& target)
 
 void GameState::handleEvent(const sf::Event& event, const float& dTime)
 {
-	if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
+	(void)dTime;
+	if (event.type == sf::Event::KeyPressed)
 	{
-		if (!this->isPaused)
+		if (event.key.code == sf::Keyboard::Escape)
 		{
-			this->pause();
+			if (!this->isPaused) {
+				this->pause();
+			} else {
+				this->resume();
+			}
 		}
-		else
+		else if (event.key.code == sf::Keyboard::A)
 		{
-			this->resume();
+			this->player.moveLeft = true;
+		}
+		else if (event.key.code == sf::Keyboard::D)
+		{
+			this->player.moveRight = true;
+		}
+		else if (event.key.code == sf::Keyboard::W)
+		{
+			this->player.moveUp = true;
+		}
+		else if (event.key.code == sf::Keyboard::S)
+		{
+			this->player.moveDown = true;
 		}
 	}
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+	if (event.type == sf::Event::KeyReleased)
 	{
-		this->player.move(-1.f, 0.f, dTime);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
-	{
-		this->player.move(1.f, 0.f, dTime);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::W))
-	{
-		this->player.move(0.f, -1.f, dTime);
-	}
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
-	{
-		this->player.move(0.f, 1.f, dTime);
+		if (event.key.code == sf::Keyboard::A)
+		{
+			this->player.moveLeft = false;
+		}
+		else if (event.key.code == sf::Keyboard::D)
+		{
+			this->player.moveRight = false;
+		}
+		else if (event.key.code == sf::Keyboard::W)
+		{
+			this->player.moveUp = false;
+		}
+		else if (event.key.code == sf::Keyboard::S)
+		{
+			this->player.moveDown = false;
+		}
 	}
 }
