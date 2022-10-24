@@ -1,12 +1,11 @@
 #include "Button.h"
 
-Button::Button(sf::Vector2f position, sf::Vector2f dimensions, std::string text, sf::Font* font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor)
+Button::Button(sf::Vector2f position, sf::Vector2f dimensions, std::string text, const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor)
 {
 	this->shape.setPosition(position);
 	this->shape.setSize(dimensions);
 
-	this->font = font;
-	this->text.setFont(*this->font);
+	this->text.setFont(font.font());
 	this->text.setString(text);
 	this->text.setFillColor(sf::Color::White);
 	this->text.setCharacterSize(14);
@@ -45,10 +44,10 @@ void Button::update(const sf::Vector2f mousePosView)
 	}
 }
 
-void Button::render(sf::RenderTarget* target)
+void Button::render(sf::RenderTarget& target)
 {
-	target->draw(this->shape);
-	target->draw(this->text);
+	target.draw(this->shape);
+	target.draw(this->text);
 }
 
 void Button::pressed()

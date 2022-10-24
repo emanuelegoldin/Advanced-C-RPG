@@ -1,12 +1,15 @@
 #include "Game.h"
 
+#include "ResourcePath.h"
+
 void Game::initWindow()
 {
     sf::VideoMode window_bounds(800, 600);
     unsigned int framrate_limit = 120;
     bool v_sync_enabled = false;
 
-    std::ifstream file_stream("config/window.ini");
+    const ResourcePath window_config_path("config/window.ini");
+    std::ifstream file_stream(window_config_path.path());
     if (file_stream.is_open())
     {
         file_stream >> window_bounds.width;
@@ -16,15 +19,15 @@ void Game::initWindow()
         file_stream.close();
     }
 
-    this->window = new sf::RenderWindow(window_bounds, "RPG Test");
+    this->window = std::make_unique<sf::RenderWindow>(window_bounds, "RPG Test");
     this->window->setFramerateLimit(framrate_limit);
     this->window->setVerticalSyncEnabled(v_sync_enabled);
 }
 
 void Game::initStates()
 {
-    //this->stateStack.push(new GameState(this->window));
-    this->stateStack.push(new MainMenuState(this->window));
+    //this->stateStack.push(std::make_unique<GameState>(*this->window));
+    this->stateStack.push(std::make_unique<MainMenuState>(*this->window));
 }
 
 Game::Game()
@@ -35,13 +38,6 @@ Game::Game()
 
 Game::~Game()
 {
-	delete this->window;
-
-    while (!this->stateStack.empty())
-    {
-        delete this->stateStack.top();
-        this->stateStack.pop();
-    }
 }
 
 // Main game loop
@@ -98,9 +94,8 @@ void Game::render()
 
     if (!this->stateStack.empty())
     {
-        this->stateStack.top()->render(this->window);
+        this->stateStack.top()->render(*this->window);
     }
 
     this->window->display();
 }
-

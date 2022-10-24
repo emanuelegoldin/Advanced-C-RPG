@@ -10,22 +10,23 @@
 #include <SFML/System.hpp>
 #include <SFML/Audio.hpp>
 
+#include "Font.h"
+
 class Button
 {
 private:
 	sf::RectangleShape shape;
-	sf::Font* font;
 	sf::Text text;
 	sf::Color baseColor;
 	sf::Color hoverColor;
 	sf::Color activeColor;
 
 public:
-	Button(sf::Vector2f position, sf::Vector2f dimensions, std::string text, sf::Font* font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor);
+	Button(sf::Vector2f position, sf::Vector2f dimensions, std::string text, const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor);
 	~Button();
 
 	void update(const sf::Vector2f mousePosView);
-	void render(sf::RenderTarget* target);
+	void render(sf::RenderTarget& target);
 	virtual void pressed();
 };
 
