@@ -11,6 +11,7 @@ build-linux:
   script:
     - apk update 
     - apk add make cmake g++
+    - ls -a
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
