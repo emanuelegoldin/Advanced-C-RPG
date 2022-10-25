@@ -1,12 +1,12 @@
 default:
-  image: ubuntu:latest
+  image: ubuntu:16.4
 
 stages:
   - build
   - test
 
 build-linux:
-  image: ubuntu:latest
+  image: ubuntu:16.4
   stage: build
   script:
     - apt-get update 
