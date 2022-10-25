@@ -1,21 +1,16 @@
 default:
-  image: ubuntu:16.04
+  image: ubuntu:18.04
 
 stages:
   - build
   - test
 
 build-linux:
-  image: ubuntu:16.04
+  image: ubuntu:18.04
   stage: build
   script:
     - apt-get update 
     - apt-get install -y wget make g++ libsfml-dev
-    - wget https://github.com/Kitware/CMake/releases/download/v3.25.0-rc2/cmake-3.25.0-rc2-linux-x86_64.sh
-    - mv ./cmake-3.25.0-rc2-linux-x86_64.sh /opt/
-    - chmod +x /opt/cmake-3.25.0-rc2-linux-x86_64.sh
-    - bash /opt/cmake-3.25.0-rc2-linux-x86_64.sh
-    - ln -s /opt/cmake-3.25.0-rc2-linux-x86_64/bin/* /usr/local/bin
     - cmake --version
     - find / | grep SFML
     - cmake -B build -S .
