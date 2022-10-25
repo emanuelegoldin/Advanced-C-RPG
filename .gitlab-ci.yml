@@ -11,8 +11,8 @@ build-linux:
   script:
     - apk update 
     - apk add make cmake g++ sfml
-    - ls /usr/lib/
-    - ls /usr/lib64/
+    - ls /usr/local/
+    - ls /usr/
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
