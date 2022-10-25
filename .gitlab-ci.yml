@@ -1,0 +1,17 @@
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - cmake -B build -S .
+    - cmake --build build --target rpg
+  artifacts:
+    paths:
+      - build/rpg
+
+test:
+  stage: test
+  script:
+    - echo "Testing..."
