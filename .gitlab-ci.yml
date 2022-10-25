@@ -1,19 +1,17 @@
 default:
-  image: alpine:latest
+  image: ubuntu:latest
 
 stages:
   - build
   - test
 
 build-linux:
-  image: alpine:3.13
+  image: ubuntu:latest
   stage: build
   script:
-    - apk update 
-    - apk add make cmake g++ sfml
-    - ls -a ~/
-    - ls -a /usr/share/SFML
-    - find / | grep cmake
+    - apt-get update 
+    - apt-get install -y make cmake g++ sfml
+    - find / | grep SFML
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
