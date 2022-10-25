@@ -9,8 +9,8 @@ build-linux:
   image: ubuntu:20.04
   stage: build
   script:
-    - apt-get upgrade 
-    - apt-get install -y make cmake g++ libsfml-dev
+    - apt-get update 
+    - apt-get install -y wget make cmake g++ libsfml-dev
     - gcc --version
     - cmake --version
     - cmake -B build -S .
