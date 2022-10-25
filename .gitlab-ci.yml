@@ -13,7 +13,7 @@ build-linux:
     - apk add make cmake g++ sfml
     - ls -a ~/
     - ls -a /usr/local/
-    - find / | grep sfml
+    - find / | grep SFML
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
