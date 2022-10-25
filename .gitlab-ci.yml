@@ -10,7 +10,7 @@ build-linux:
   stage: build
   script:
     - apt-get upgrade 
-    - apt-get install make cmake g++ sfml
+    - apt-get install make cmake g++ libsfml-dev
     - gcc --version
     - cmake --version
     - cmake -B build -S .
