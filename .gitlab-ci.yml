@@ -1,18 +1,16 @@
 default:
-  image: ubuntu
+  image: alpine:latest
 
 stages:
   - build
   - test
 
 build-linux:
-  image: 
-    name: ubuntu
-    entrypoint: [ '/bin/sh', '-c' ]
+  image: alpine:latest
   stage: build
   script:
-    - apt-get update 
-    - apt-get install -y --no-install-recommends make cmake g++
+    - apk update 
+    - apk add make cmake g++
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
