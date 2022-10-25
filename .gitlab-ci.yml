@@ -10,7 +10,7 @@ build-linux:
   stage: build
   script:
     - apt-get update 
-    - apt-get install -y make cmake g++ sfml
+    - apt-get install -y make cmake g++ libsfml-dev
     - find / | grep SFML
     - cmake -B build -S .
     - cmake --build build --target rpg
