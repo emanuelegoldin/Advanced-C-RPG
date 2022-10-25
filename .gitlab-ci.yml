@@ -10,8 +10,7 @@ build-linux:
   stage: build
   script:
     - apk update 
-    - apk add make cmake g++
-    - ls -a
+    - apk add make cmake g++ sfml
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
