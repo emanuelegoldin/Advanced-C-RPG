@@ -1,5 +1,5 @@
 default:
-  image: kitware/cmake
+  image: ruby
 
 stages:
   - build
