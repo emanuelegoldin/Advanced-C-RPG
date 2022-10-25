@@ -1,16 +1,16 @@
 default:
-  image: ubuntu:18.04
+  image: ubuntu:20.04
 
 stages:
   - build
   - test
 
 build-linux:
-  image: ubuntu:18.04
+  image: ubuntu:20.04
   stage: build
   script:
     - apt-get update 
-    - apt-get install -y wget make g++ libsfml-dev
+    - apt-get install -y wget make cmake g++ libsfml-dev
     - cmake --version
     - find / | grep SFML
     - cmake -B build -S .
