@@ -11,8 +11,8 @@ build-linux:
   script:
     - apk update 
     - apk add make cmake g++ sfml
-    - ls /usr/local/
-    - ls /usr/local/vcpkg/ports/sfml/SFML
+    - ls -a ~/
+    - ls -a /usr/local/
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
