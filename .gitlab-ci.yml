@@ -1,5 +1,7 @@
 default:
-  image: archlinux:latest
+  image: 
+    name: archlinux:latest
+    entrypoint: [ '/bin/sh', '-c' ]
 
 stages:
   - build
