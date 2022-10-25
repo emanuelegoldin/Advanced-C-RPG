@@ -6,7 +6,7 @@ stages:
   - test
 
 build-linux:
-  image: alpine:latest
+  image: alpine:3.13
   stage: build
   script:
     - apk update 
