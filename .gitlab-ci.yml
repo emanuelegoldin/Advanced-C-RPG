@@ -6,8 +6,9 @@ stages:
   - test
 
 build-linux:
-  image: ubuntu
-  entrypoint: [ '/bin/sh', '-c' ]
+  image: 
+    name: ubuntu
+    entrypoint: [ '/bin/sh', '-c' ]
   stage: build
   script:
     - apt-get update 
