@@ -1,5 +1,7 @@
 default:
-  image: ubuntu:22.04
+  image: 
+    name: ubuntu:22.04
+    entrypoint: [ '/bin/sh', '-c' ]
 
 stages:
   - build
