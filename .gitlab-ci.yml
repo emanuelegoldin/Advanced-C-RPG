@@ -1,18 +1,21 @@
 default:
-  image: ruby
+  image: alpine
 
 stages:
   - build
   - test
 
-build:
+build-linux:
+  image: alpine
   stage: build
   script:
+    - apt-get update 
+    - apt-get install -y --no-install-recommends make cmake g++
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
     paths:
-      - build/rpg
+      - build/rpg/linux
 
 test:
   stage: test
