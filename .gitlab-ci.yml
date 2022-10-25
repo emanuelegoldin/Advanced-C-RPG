@@ -9,8 +9,8 @@ build-linux:
   image: ubuntu:20.04
   stage: build
   script:
-    - pacman -Syu 
-    - pacman -S make cmake g++ sfml
+    - apt-get upgrade 
+    - apt-get install make cmake g++ sfml
     - gcc --version
     - cmake --version
     - cmake -B build -S .
