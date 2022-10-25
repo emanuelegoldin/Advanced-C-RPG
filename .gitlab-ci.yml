@@ -1,12 +1,12 @@
 default:
-  image: ubuntu:20.04
+  image: ubuntu:22.04
 
 stages:
   - build
   - test
 
 build-linux:
-  image: ubuntu:20.04
+  image: ubuntu:22.04
   stage: build
   script:
     - apt-get update 
