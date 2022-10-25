@@ -1,20 +1,16 @@
 default:
-  image: 
-    name: ubuntu:22.04
-    entrypoint: [ '/bin/sh', '-c' ]
+  image: ubuntu:20.04
 
 stages:
   - build
   - test
 
 build-linux:
-  image: 
-    name: ubuntu:22.04
-    entrypoint: [ '/bin/sh', '-c' ]
+  image: archlinux:latest
   stage: build
   script:
-    - apt-get update 
-    - apt-get install -y wget make cmake g++ libsfml-dev
+    - pacman -Syu 
+    - pacman -S make cmake g++ sfml
     - cmake --version
     - cmake -B build -S .
     - cmake --build build --target rpg
