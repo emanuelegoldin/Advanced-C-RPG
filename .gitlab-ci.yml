@@ -1,18 +1,17 @@
 default:
-  image: 
-    name: archlinux:latest
-    entrypoint: [ '/bin/sh', '-c' ]
+  image: ubuntu:20.04
 
 stages:
   - build
   - test
 
 build-linux:
-  image: archlinux:latest
+  image: ubuntu:20.04
   stage: build
   script:
     - pacman -Syu 
     - pacman -S make cmake g++ sfml
+    - gcc --version
     - cmake --version
     - cmake -B build -S .
     - cmake --build build --target rpg
