@@ -1,12 +1,12 @@
 default:
-  image: alpine
+  image: ubuntu
 
 stages:
   - build
   - test
 
 build-linux:
-  image: alpine
+  image: ubuntu
   stage: build
   script:
     - apt-get update 
