@@ -8,7 +8,9 @@ stages:
   - test
 
 build-linux:
-  image: ubuntu:22.04
+  image: 
+    name: ubuntu:22.04
+    entrypoint: [ '/bin/sh', '-c' ]
   stage: build
   script:
     - apt-get update 
