@@ -1,0 +1,28 @@
+default:
+  image: ubuntu:20.04
+
+stages:
+  - build
+  - test
+
+build-ubuntu:
+  image: ubuntu:20.04
+  stage: build
+  script:
+    - apt-get update 
+    - apt install -y wget make cmake libsfml-dev software-properties-common
+    - add-apt-repository --update -y ppa:ubuntu-toolchain-r/test
+    - apt-get update -y
+    - apt install -y --fix-broken gcc-11 g++-11
+    - ln /usr/bin/g++-11 /usr/bin/g++
+    - cmake -B build -S .
+    - cmake --build build --target rpg
+  artifacts:
+    name: "$CI_JOB_NAME-$CI_COMMIT_REF_SLUG"
+    paths:
+      - build/
+
+test:
+  stage: test
+  script:
+    - echo "Testing..."
