@@ -5,7 +5,7 @@ stages:
   - build
   - test
 
-build-linux:
+build-ubuntu:
   image: ubuntu:20.04
   stage: build
   script:
@@ -15,8 +15,6 @@ build-linux:
     - apt-get update -y
     - apt install -y --fix-broken gcc-11 g++-11
     - ln /usr/bin/g++-11 /usr/bin/g++
-    - g++ --version
-    - cmake --version
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
