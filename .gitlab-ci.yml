@@ -18,8 +18,9 @@ build-ubuntu:
     - cmake -B build -S .
     - cmake --build build --target rpg
   artifacts:
+    name: "$CI_JOB_NAME-$CI_COMMIT_REF_SLUG"
     paths:
-      - build/rpg
+      - build/
 
 test:
   stage: test
