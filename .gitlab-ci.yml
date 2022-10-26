@@ -21,7 +21,7 @@ build-linux:
     - cmake --build build --target rpg
   artifacts:
     paths:
-      - build/rpg/linux
+      - build/rpg
 
 test:
   stage: test
