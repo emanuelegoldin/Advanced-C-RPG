@@ -84,3 +84,7 @@ void GameState::handleEvent(const sf::Event& event, const float& dTime)
 		}
 	}
 }
+
+const Player& GameState::getPlayer() const {
+	return player;
+}
