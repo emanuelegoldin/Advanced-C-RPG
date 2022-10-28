@@ -15,7 +15,7 @@
 
 class Entity
 {
-private:
+protected:
 	sf::Sprite sprite;
 	float movementSpeed;
 
@@ -26,6 +26,13 @@ public:
 	virtual void update(const float& dTime) = 0;
 	virtual void render(sf::RenderTarget& target) = 0;
 	virtual void move(const float x, const float y, const float& dTime) = 0;
+
+	const float& getMovementSpeed() const;
+	float& getMovementSpeed();
+
+	const sf::Sprite& getSprite() const;
+	float rotation() const;
+	const sf::Vector2f& position() const;
 };
 
 #endif
