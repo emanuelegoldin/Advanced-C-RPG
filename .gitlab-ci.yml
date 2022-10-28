@@ -9,8 +9,8 @@ build-ubuntu:
   image: ubuntu:20.04
   stage: build
   script:
-    - apt-get update 
-    - apt install -y wget make cmake libsfml-dev software-properties-common
+    - apt-get update -yq
+    - apt install -y wget make cmake libsfml-dev software-properties-common git
     - add-apt-repository --update -y ppa:ubuntu-toolchain-r/test
     - apt-get update -y
     - apt install -y --fix-broken gcc-11 g++-11
