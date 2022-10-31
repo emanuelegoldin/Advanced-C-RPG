@@ -16,7 +16,7 @@ private:
     Button startButton;
 
 public:
-    MainMenuState(sf::RenderWindow& window);
+    MainMenuState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack);
     ~MainMenuState();
 
     void pause();

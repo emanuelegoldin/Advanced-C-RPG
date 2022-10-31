@@ -3,6 +3,8 @@
 
 // SFML includes
 #include <SFML/Graphics.hpp>
+#include <stack>
+#include <memory>
 
 class State
 {
@@ -10,6 +12,7 @@ private:
 
 protected:
 	sf::RenderWindow& window;
+    std::stack<std::unique_ptr<State>>& stateStack;
 	bool isPaused = false;
 
 	sf::Vector2i mousePosScreen;
@@ -17,7 +20,7 @@ protected:
 	sf::Vector2f mousePosView;
 
 public:
-	State(sf::RenderWindow& window);
+	State(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack);
 	virtual ~State();
 
 	virtual void pause() = 0;
