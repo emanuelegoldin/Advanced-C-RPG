@@ -1,9 +1,9 @@
 #include "CombatState.h"
 
-CombatState::CombatState(sf::RenderWindow& window)
-    :   State(window),
+CombatState::CombatState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack)
+    :   State(window, stateStack),
         background(sf::Vector2f{window.getSize()}),
-        combatMenu(window)
+        combatMenu(window, stateStack)
     {
         this->background.setFillColor(sf::Color::Cyan);
 

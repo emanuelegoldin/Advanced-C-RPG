@@ -13,7 +13,7 @@ class CombatMenuState:
         Font font;
         Selection menuItems;
     public:
-        CombatMenuState(sf::RenderWindow& window);
+        CombatMenuState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack);
         virtual ~CombatMenuState();
 
         void pause(){};

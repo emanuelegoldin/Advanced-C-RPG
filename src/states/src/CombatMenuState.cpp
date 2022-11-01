@@ -1,7 +1,7 @@
 #include "CombatMenuState.h"
 
-CombatMenuState::CombatMenuState(sf::RenderWindow& window) 
-    : State(window),
+CombatMenuState::CombatMenuState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack) 
+    : State(window, stateStack),
     font(BATTLE_MENU_STATE_FONT),
     menuItems({"Fight", "Run"},
         {window.getSize().x * 0.9f, window.getSize().y * 0.25f},

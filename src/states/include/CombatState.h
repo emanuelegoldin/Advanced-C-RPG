@@ -18,7 +18,7 @@ class CombatState:
         bool battleIsStarted;
         bool battleEnded;
     public:
-        CombatState(sf::RenderWindow& window);
+        CombatState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack);
         virtual ~CombatState();
 
         void pause(){};
