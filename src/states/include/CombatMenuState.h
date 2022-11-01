@@ -16,8 +16,8 @@ class CombatMenuState:
         CombatMenuState(sf::RenderWindow& window);
         virtual ~CombatMenuState();
 
-        void pause();
-	    void resume();
+        void pause(){};
+	    void resume(){};
 	    void update(const float& dTime);
 	    void render(sf::RenderTarget& target);
 	    void handleEvent(const sf::Event& event, const float& dTime);
