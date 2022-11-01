@@ -11,6 +11,7 @@ target_compile_options(compile_flags INTERFACE -Wall -Wextra -Werror -Wpedantic 
 
 # sfml
 find_package(SFML 2.5 COMPONENTS graphics audio window system REQUIRED)
+find_package(RapidJSON REQUIRED)
 
 # copy assets to build directory
 file(COPY config DESTINATION .)
@@ -27,6 +28,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 # components (Note: order is important)
 add_subdirectory(src/utils)
+add_subdirectory(src/map)
 add_subdirectory(src/states)
 add_subdirectory(src/gui)
 add_subdirectory(src/entities)

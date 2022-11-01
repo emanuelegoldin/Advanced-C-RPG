@@ -3,12 +3,24 @@
 
 #include "Player.h"
 #include "State.h"
+#include "Map.h"
+#include "TileSet.h"
+#include "TileMap.h"
 
 class GameState :
     public State
 {
 private:
     Player player;
+    sf::Texture background;
+    std::vector<TileSet> tileSets;
+    std::vector<TileSetMap> tileSetMaps;
+    std::vector<TileMap> tileMapRender;
+    std::vector<Layer> layers;
+
+    TileSet findTileSet(Layer& layer);
+
+    static std::string readFile(const std::string& filename);
 
 public:
     GameState(sf::RenderWindow& window);

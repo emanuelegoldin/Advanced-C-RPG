@@ -1,9 +1,55 @@
 #include "GameState.h"
+#include "ResourcePath.h"
 
-GameState::GameState(sf::RenderWindow& window)
-	: State(window)
-{
-	window.setKeyRepeatEnabled(false);
+GameState::GameState(sf::RenderWindow &window)
+        : State(window) {
+    window.setKeyRepeatEnabled(false);
+
+    /* Initialize map */
+
+    // Parse map from map file
+    const ResourcePath mapPath("assets/maps/TestMap.json");
+    std::string mapStr = readFile(mapPath.path().string());
+    Map map(mapStr);
+
+    // Parse tileSets from map
+    tileSetMaps = map.getTileSetMap();
+    for (auto & tileSetMap : tileSetMaps) {
+        const ResourcePath tileSetMapPath("assets/tilesets/" + tileSetMap.getSource());
+        TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.path().string()));
+        tileSets.push_back(tileSet);
+    }
+
+    // Get tiles/background from map
+    layers = map.getLayers();
+    for (auto & layer : layers) {
+        if (layer.getType() == "tilelayer") {
+            tileMapRender.emplace_back();
+            tileMapRender.back().load(findTileSet(layer), layer);
+        }
+        else if(layer.getType() == "imagelayer"){
+            background.loadFromFile(layer.getImage());
+        }
+    }
+}
+
+std::string GameState::readFile(const std::string& filename) {
+    std::ifstream in(filename);
+    std::string contents((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    return contents;
+}
+
+TileSet GameState::findTileSet(Layer& layer) {
+    for (auto d : layer.getData()) {
+        if (d != 0) {
+            for (auto& t : tileSets) {
+                if (d >= t.getFirstGid()) {
+                    return t;
+                }
+            }
+        }
+    }
+    return {};
 }
 
 GameState::~GameState()
