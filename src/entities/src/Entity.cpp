@@ -8,3 +8,11 @@ Entity::Entity()
 Entity::~Entity()
 {
 }
+
+void Entity::scaleSprite(sf::Vector2f scale){
+	this->sprite.scale(scale);
+}
+
+void Entity::setSpritePosition(sf::Vector2f position){
+	this->sprite.setPosition(position);
+}

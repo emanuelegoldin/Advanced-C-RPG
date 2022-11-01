@@ -8,7 +8,6 @@ class Player :
 {
 private:
     sf::Texture texture;
-    sf::Sprite sprite;
     float movementSpeed;
     bool orientationIsRight = true;
 

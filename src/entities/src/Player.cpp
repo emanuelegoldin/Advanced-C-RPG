@@ -8,7 +8,7 @@ Player::Player()
 	this->movementSpeed = 100.f;
 
 	const ResourcePath asset_path("assets/characters/player.png");
-	if (this->texture.loadFromFile(asset_path.path().string(), sf::IntRect(0, 0, 40, 40))) {
+	if (this->texture.loadFromFile(asset_path.path().string(), sf::IntRect(0, 0, 40, 50))) {
 		this->sprite.setTexture(this->texture);
 	}
 }

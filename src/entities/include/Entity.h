@@ -16,9 +16,9 @@
 class Entity
 {
 private:
-	sf::Sprite sprite;
 	float movementSpeed;
-
+protected:
+	sf::Sprite sprite;
 public:
 	Entity();
 	virtual ~Entity();
@@ -26,6 +26,8 @@ public:
 	virtual void update(const float& dTime) = 0;
 	virtual void render(sf::RenderTarget& target) = 0;
 	virtual void move(const float x, const float y, const float& dTime) = 0;
+	virtual void scaleSprite(sf::Vector2f scale);
+	virtual void setSpritePosition(sf::Vector2f position);
 };
 
 #endif
