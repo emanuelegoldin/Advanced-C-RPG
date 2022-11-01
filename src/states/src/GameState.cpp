@@ -76,6 +76,9 @@ void GameState::update(const float& dTime)
 
 void GameState::render(sf::RenderTarget& target)
 {
+    for (size_t i = tileMapRender.size(); i > 0; i--) {
+        target.draw(tileMapRender[i - 1]);
+    }
 	this->player.render(target);
 }
 
