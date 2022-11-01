@@ -7,9 +7,9 @@ CombatState::CombatState(sf::RenderWindow& window)
     {
         this->background.setFillColor(sf::Color::Cyan);
 
-        this->enemy.scaleSprite({3.f,3.f});
+        this->enemy.scaleSprite({-3.f,3.f});
         this->enemy.setSpritePosition({
-            this->background.getGlobalBounds().width * 0.75f,
+            this->background.getGlobalBounds().width * 0.85f,
             this->background.getGlobalBounds().height * 0.1f
         });
 
