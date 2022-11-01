@@ -17,29 +17,29 @@ void CombatMenuState::updateMousePositions(){}
 
 void CombatMenuState::update(const float& dTime){
     (void)dTime;
+    this->menuItems.update();
 }
 void CombatMenuState::render(sf::RenderTarget& target){
     this->menuItems.render(target);
 }
 void CombatMenuState::handleEvent(const sf::Event& event, const float& dTime){
     (void)dTime;
+    std::cout << "Handling event from CombatMenuState." << std::endl;
     if (event.type == sf::Event::KeyPressed)
 	{
 	    if (event.key.code == sf::Keyboard::A)
 		{
-            this->moveCursorLeft();
+            std::cout << "Key pressed: A" << std::endl;
+            this->menuItems.moveCursorLeft();
 		}
 		else if (event.key.code == sf::Keyboard::D)
 		{
-            this->moveCursorRight();
+            std::cout << "Key pressed: D" << std::endl;
+            this->menuItems.moveCursorRight();
 		}
+        else if (event.key.code == sf::Keyboard::Enter)
+        {
+            // Execute selected item callback
+        }
 	}
-}
-
-void CombatMenuState::moveCursorLeft(){
-    this->menuItems.update(sf::Vector2f{-1.0,0.0}, -1);
-}
-
-void CombatMenuState::moveCursorRight(){
-    this->menuItems.update(sf::Vector2f{1.0,0.0}, 1);
 }

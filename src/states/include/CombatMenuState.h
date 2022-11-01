@@ -4,6 +4,7 @@
 #include "State.h"
 #include "Selection.h"
 #include "Font.h"
+#include <iostream>
 
 class CombatMenuState:
     public State
@@ -21,8 +22,6 @@ class CombatMenuState:
 	    void render(sf::RenderTarget& target);
 	    void handleEvent(const sf::Event& event, const float& dTime);
 	    void updateMousePositions();
-        void moveCursorLeft();
-        void moveCursorRight();
 
         static inline constexpr const char* BATTLE_MENU_STATE_FONT = "fonts/alagard.ttf";
 };
