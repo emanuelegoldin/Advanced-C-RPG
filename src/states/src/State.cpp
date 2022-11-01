@@ -1,6 +1,6 @@
 #include "State.h"
 
-State::State(sf::RenderWindow& window) : window(window), isPaused(false)
+State::State(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack) : window(window), stateStack(stateStack), isPaused(false)
 {
 }
 
