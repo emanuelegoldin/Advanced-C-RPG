@@ -1,5 +1,5 @@
-#ifndef RPG_MAP_H
-#define RPG_MAP_H
+#ifndef MAP_H
+#define MAP_H
 
 #include "Layer.h"
 #include "TileSetMap.h"

@@ -1,5 +1,5 @@
-#ifndef RPG_TILEMAP_H
-#define RPG_TILEMAP_H
+#ifndef TILEMAP_H
+#define TILEMAP_H
 
 #include "SFML/Graphics.hpp"
 
@@ -13,7 +13,7 @@
 class TileMap : public sf::Drawable, public sf::Transformable {
 public:
     bool load(TileSet tileset, Layer layer) {
-        const ResourcePath tileSetSourcePath("assets/tilesets/sources/" + tileset.getImage());
+        const ResourcePath tileSetSourcePath("assets/tilesets/" + tileset.getImage());
         texture.loadFromFile(tileSetSourcePath.path().string());
 
         vertice.setPrimitiveType(sf::Quads);

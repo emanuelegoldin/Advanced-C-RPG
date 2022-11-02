@@ -1,5 +1,5 @@
-#ifndef RPG_LAYER_H
-#define RPG_LAYER_H
+#ifndef LAYER_H
+#define LAYER_H
 
 #include "rapidjson/document.h"
 

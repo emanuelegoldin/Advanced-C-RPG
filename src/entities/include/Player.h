@@ -24,6 +24,7 @@ public:
     void update(const float& dTime);
     void render(sf::RenderTarget& target);
     void move(const float x, const float y, const float& dTime);
+    void setPosition(const float x, const float y);
     void updateMovement(const float& dTime);
 };
 

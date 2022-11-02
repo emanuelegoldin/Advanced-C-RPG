@@ -4,9 +4,11 @@
 GameState::GameState(sf::RenderWindow &window)
         : State(window) {
     window.setKeyRepeatEnabled(false);
+    this->player.setPosition(32.f, 64.f);
+    initMap();
+}
 
-    /* Initialize map */
-
+void GameState::initMap() {
     // Parse map from map file
     const ResourcePath mapPath("assets/maps/TestMap.json");
     std::string mapStr = readFile(mapPath.path().string());

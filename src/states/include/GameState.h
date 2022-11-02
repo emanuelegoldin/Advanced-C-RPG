@@ -19,6 +19,7 @@ private:
     std::vector<Layer> layers;
 
     TileSet findTileSet(Layer& layer);
+    void initMap();
 
     static std::string readFile(const std::string& filename);
 

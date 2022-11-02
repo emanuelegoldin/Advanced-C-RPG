@@ -1,5 +1,5 @@
-#ifndef RPG_TILESETMAP_H
-#define RPG_TILESETMAP_H
+#ifndef TILESETMAP_H
+#define TILESETMAP_H
 
 #include "rapidjson/document.h"
 
