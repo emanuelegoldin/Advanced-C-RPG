@@ -18,22 +18,23 @@
 class Entity
 {
 private:
-	sf::Sprite sprite;
-	float movementSpeed;
+    float movementSpeed;
 
+protected:
+    sf::Sprite sprite;
     Hitbox* hitbox;
+    sf::Texture texture;
 
 public:
 	Entity();
 	virtual ~Entity();
 
-    // Getters
-    Hitbox *getHitbox() const;
-
     // Component functions
-    void createHitbox(sf::Sprite& sprite, float offsetX, float offsetY, float width, float height);
+    void createHitbox(sf::Sprite& spriteRef, float offsetX, float offsetY, float width, float height);
 
     // Functions
+    virtual const sf::Vector2f& getPosition() const;
+
 	virtual void update(const float& dTime) = 0;
 	virtual void render(sf::RenderTarget& target) = 0;
 	virtual void move(const float x, const float y, const float& dTime) = 0;

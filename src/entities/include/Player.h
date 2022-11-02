@@ -7,8 +7,6 @@ class Player :
     public Entity
 {
 private:
-    sf::Texture texture;
-    sf::Sprite sprite;
     float movementSpeed;
     bool orientationIsRight = true;
 

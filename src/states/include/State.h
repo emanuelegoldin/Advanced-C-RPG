@@ -26,7 +26,7 @@ public:
 	virtual void render(sf::RenderTarget& target) = 0;
 	virtual void handleEvent(const sf::Event& event, const float& dTime) = 0;
 
-	virtual void updateMousePositions();
+	virtual void updateMousePositions(sf::View* view);
 };
 
 #endif

@@ -4,8 +4,21 @@
 GameState::GameState(sf::RenderWindow &window)
         : State(window) {
     window.setKeyRepeatEnabled(false);
+
+    this->initView();
+    this->initMap();
     this->player.setPosition(32.f, 64.f);
-    initMap();
+}
+
+GameState::~GameState()
+{
+
+}
+
+void GameState::initView() {
+    this->view.setSize(sf::Vector2f(800, 600));
+    this->view.setCenter(sf::Vector2f(400, 300));
+    this->view.zoom(0.5f);
 }
 
 void GameState::initMap() {
@@ -54,10 +67,6 @@ TileSet GameState::findTileSet(Layer& layer) {
     return {};
 }
 
-GameState::~GameState()
-{
-}
-
 void GameState::pause()
 {
 	this->isPaused = true;
@@ -72,16 +81,23 @@ void GameState::resume()
 
 void GameState::update(const float& dTime)
 {
-	this->updateMousePositions();
-	this->player.update(dTime);
+	this->updateMousePositions(&this->view);
+	this->updateView();
+    this->player.update(dTime);
+}
+
+void GameState::updateView() {
+    this->view.setCenter(this->player.getPosition());
 }
 
 void GameState::render(sf::RenderTarget& target)
 {
+    target.setView(this->view);
     for (size_t i = tileMapRender.size(); i > 0; i--) {
         target.draw(tileMapRender[i - 1]);
     }
 	this->player.render(target);
+    target.setView(this->window.getDefaultView());
 }
 
 void GameState::handleEvent(const sf::Event& event, const float& dTime)

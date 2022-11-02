@@ -11,6 +11,10 @@ class GameState :
     public State
 {
 private:
+    sf::View view;
+    sf::RenderTexture renderTexture;
+    sf::Sprite renderSprite;
+
     Player player;
     sf::Texture background;
     std::vector<TileSet> tileSets;
@@ -18,8 +22,10 @@ private:
     std::vector<TileMap> tileMapRender;
     std::vector<Layer> layers;
 
-    TileSet findTileSet(Layer& layer);
+    // Functions
+    void initView();
     void initMap();
+    TileSet findTileSet(Layer& layer);
 
     static std::string readFile(const std::string& filename);
 
@@ -30,6 +36,7 @@ public:
     void pause();
     void resume();
     void update(const float& dTime);
+    void updateView();
     void render(sf::RenderTarget& target);
     void handleEvent(const sf::Event& event, const float& dTime);
 };

@@ -22,14 +22,14 @@ Player::~Player()
 void Player::update(const float& dTime)
 {
     this->updateMovement(dTime);
-    this->getHitbox()->update();
+    this->hitbox->update();
 }
 
 void Player::render(sf::RenderTarget& target)
 {
 	target.draw(this->sprite);
-    if (this->getHitbox()) {
-        this->getHitbox()->render(target);
+    if (this->hitbox) {
+        this->hitbox->render(target);
     }
 }
 
