@@ -2,9 +2,10 @@
 #include "ResourcePath.h"
 
 GameState::GameState(sf::RenderWindow &window)
-        : State(window) {
+        : State(window), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
+    this->initDeferredRender();
     this->initView();
     this->initMap();
     this->player.setPosition(32.f, 64.f);
@@ -15,9 +16,16 @@ GameState::~GameState()
 
 }
 
+void GameState::initDeferredRender() {
+    this->renderTexture.create(this->windowSize.x, this->windowSize.y);
+
+    this->renderSprite.setTexture(this->renderTexture.getTexture());
+    this->renderSprite.setTextureRect(sf::IntRect(0, 0, this->windowSize.x, this->windowSize.y));
+}
+
 void GameState::initView() {
-    this->view.setSize(sf::Vector2f(800, 600));
-    this->view.setCenter(sf::Vector2f(400, 300));
+    this->view.setSize(sf::Vector2f(this->windowSize.x, this->windowSize.y));
+    this->view.setCenter(sf::Vector2f(this->windowSize.x / 2, this->windowSize.y / 2));
     this->view.zoom(0.5f);
 }
 
@@ -86,18 +94,20 @@ void GameState::update(const float& dTime)
     this->player.update(dTime);
 }
 
-void GameState::updateView() {
-    this->view.setCenter(this->player.getPosition());
-}
-
 void GameState::render(sf::RenderTarget& target)
 {
-    target.setView(this->view);
+    // Draw everything to renderTexture
+    this->renderTexture.clear();
+    this->renderTexture.setView(this->view);
     for (size_t i = tileMapRender.size(); i > 0; i--) {
-        target.draw(tileMapRender[i - 1]);
+        this->renderTexture.draw(tileMapRender[i - 1]);
     }
-	this->player.render(target);
-    target.setView(this->window.getDefaultView());
+	this->player.render(this->renderTexture);
+    this->renderTexture.setView(this->window.getDefaultView());
+
+    // Draw renderTexture on target
+    this->renderTexture.display();
+    target.draw(this->renderSprite);
 }
 
 void GameState::handleEvent(const sf::Event& event, const float& dTime)
@@ -150,4 +160,11 @@ void GameState::handleEvent(const sf::Event& event, const float& dTime)
 			this->player.moveDown = false;
 		}
 	}
+}
+
+void GameState::updateView() {
+    this->view.setCenter(this->player.getPosition());
+
+    this->viewGridPosition.x = static_cast<int>(this->view.getCenter().x) / 16;
+    this->viewGridPosition.y = static_cast<int>(this->view.getCenter().y) / 16;
 }

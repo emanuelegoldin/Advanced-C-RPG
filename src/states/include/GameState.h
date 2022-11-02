@@ -11,6 +11,9 @@ class GameState :
     public State
 {
 private:
+    sf::Vector2u windowSize;
+    sf::Vector2i viewGridPosition;
+
     sf::View view;
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
@@ -23,6 +26,7 @@ private:
     std::vector<Layer> layers;
 
     // Functions
+    void initDeferredRender();
     void initView();
     void initMap();
     TileSet findTileSet(Layer& layer);
@@ -33,12 +37,14 @@ public:
     GameState(sf::RenderWindow& window);
     virtual ~GameState();
 
-    void pause();
-    void resume();
-    void update(const float& dTime);
+    // Functions
+    void pause() override;
+    void resume() override;
+    void update(const float& dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void handleEvent(const sf::Event& event, const float& dTime) override;
+
     void updateView();
-    void render(sf::RenderTarget& target);
-    void handleEvent(const sf::Event& event, const float& dTime);
 };
 
 #endif
