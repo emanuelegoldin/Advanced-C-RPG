@@ -8,6 +8,10 @@ State::~State()
 {
 }
 
+bool State::paused() const {
+	return isPaused;
+}
+
 void State::updateMousePositions()
 {
 	this->mousePosScreen = sf::Mouse::getPosition();

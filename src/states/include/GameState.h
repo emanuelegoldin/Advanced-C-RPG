@@ -19,6 +19,8 @@ public:
     void update(const float& dTime);
     void render(sf::RenderTarget& target);
     void handleEvent(const sf::Event& event, const float& dTime);
+
+    const Player& getPlayer() const;
 };
 
 #endif
