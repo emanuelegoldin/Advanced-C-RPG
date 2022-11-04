@@ -15,6 +15,16 @@ Include(FetchContent)
 find_package(SFML 2.5 COMPONENTS graphics audio window system REQUIRED)
 find_package(RapidJSON REQUIRED)
 
+# tomlplusplus
+message(STATUS "Fetching tomlplusplus")
+include(FetchContent)
+FetchContent_Declare(
+    tomlplusplus
+    GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
+    GIT_TAG        v3.2.0
+)
+FetchContent_MakeAvailable(tomlplusplus)
+
 # catch2
 message(STATUS "Fetching Catch2")
 FetchContent_Declare(
