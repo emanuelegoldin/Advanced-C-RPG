@@ -33,7 +33,7 @@ private:
     int width;
 
 public:
-    Map(std::string map);
+    Map(const std::string& mapContent);
     ~Map();
 
     // Getters

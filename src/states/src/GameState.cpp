@@ -32,8 +32,8 @@ void GameState::initView() {
 void GameState::initMap() {
     // Parse map from map file
     const ResourcePath mapPath("assets/maps/TestMap.json");
-    std::string mapStr = readFile(mapPath.path().string());
-    Map map(mapStr);
+    std::string mapContent = readFile(mapPath.path().string());
+    Map map(mapContent);
 
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
@@ -63,11 +63,11 @@ std::string GameState::readFile(const std::string& filename) {
 }
 
 TileSet GameState::findTileSet(Layer& layer) {
-    for (auto d : layer.getData()) {
-        if (d != 0) {
-            for (auto& t : tileSets) {
-                if (d >= t.getFirstGid()) {
-                    return t;
+    for (auto tileId : layer.getData()) {
+        if (tileId != 0) {
+            for (auto& tileSet : tileSets) {
+                if (tileId >= tileSet.getFirstGid()) {
+                    return tileSet;
                 }
             }
         }
