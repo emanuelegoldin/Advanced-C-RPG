@@ -17,10 +17,8 @@
 
 class Entity
 {
-private:
-    float movementSpeed;
-
 protected:
+    float movementSpeed;
     sf::Sprite sprite;
     Hitbox* hitbox;
     sf::Texture texture;
@@ -34,6 +32,11 @@ public:
 
     // Functions
     virtual const sf::Vector2f& getPosition() const;
+    const float& getMovementSpeed() const;
+    float& getMovementSpeed();
+    const sf::Sprite& getSprite() const;
+    float rotation() const;
+    const sf::Vector2f& position() const;
 
 	virtual void update(const float& dTime) = 0;
 	virtual void render(sf::RenderTarget& target) = 0;

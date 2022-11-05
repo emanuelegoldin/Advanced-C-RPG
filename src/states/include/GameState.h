@@ -38,12 +38,13 @@ public:
     virtual ~GameState();
 
     // Functions
+    const Player& getPlayer() const;
+
     void pause() override;
     void resume() override;
     void update(const float& dTime) override;
     void render(sf::RenderTarget& target) override;
     void handleEvent(const sf::Event& event, const float& dTime) override;
-
     void updateView();
 };
 

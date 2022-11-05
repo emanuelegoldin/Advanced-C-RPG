@@ -10,7 +10,6 @@ class MainMenuState :
     public State
 {
 private:
-    bool isPaused = false;
     sf::RectangleShape background;
     Font font;
     Button startButton;

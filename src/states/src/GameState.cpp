@@ -168,3 +168,7 @@ void GameState::updateView() {
     this->viewGridPosition.x = static_cast<int>(this->view.getCenter().x) / 16;
     this->viewGridPosition.y = static_cast<int>(this->view.getCenter().y) / 16;
 }
+
+const Player& GameState::getPlayer() const {
+	return player;
+}
