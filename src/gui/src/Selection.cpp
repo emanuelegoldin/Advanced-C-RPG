@@ -1,7 +1,8 @@
 #include "Selection.h"
 
-Selection::Selection(std::vector<std::string> items, sf::Vector2f dimensions, sf::Vector2f position, const Font& font)
-    :   background(dimensions),
+Selection::Selection(std::vector<SelectionItem> items, sf::Vector2f dimensions, sf::Vector2f position, const Font& font)
+    :   items(items),
+        background(dimensions),
         origin(position)
 {
     this->background.setPosition(origin);
@@ -14,23 +15,23 @@ Selection::Selection(std::vector<std::string> items, sf::Vector2f dimensions, sf
 
     for (auto &&item : items)
     {
-        sf::Text selectionItem = {};
-        selectionItem.setFont(font.font());
-        selectionItem.setCharacterSize(30);
-        selectionItem.setFillColor(sf::Color::Black);
-        selectionItem.setOutlineColor(sf::Color::Red);
-        selectionItem.setOutlineThickness(5);
-        selectionItem.setString(item);
-        this->items.push_back(selectionItem);
+        sf::Text label = {};
+        label.setFont(font.font());
+        label.setCharacterSize(30);
+        label.setFillColor(sf::Color::White);
+        label.setOutlineColor(sf::Color::Black);
+        label.setOutlineThickness(5);
+        label.setString(item.getText());
+        this->labels.push_back(label);
     }
 
     auto numberOfItems = this->items.size();
     auto offset = (this->background.getGlobalBounds().width / numberOfItems);
     auto padding = this->background.getGlobalBounds().width / 3.f;
     auto index = 0;
-    for (auto &&item : this->items){
-        item.setPosition({origin.x + padding + offset * index - item.getGlobalBounds().width / 2.f,
-             origin.y + this->background.getGlobalBounds().height / 2.f - item.getGlobalBounds().height / 2.f});
+    for (auto &&label : this->labels){
+        label.setPosition({origin.x + padding + offset * index - label.getGlobalBounds().width / 2.f,
+             origin.y + this->background.getGlobalBounds().height / 2.f - label.getGlobalBounds().height / 2.f});
         index++;
     }
     
@@ -47,8 +48,8 @@ void Selection::update(){
 void Selection::render(sf::RenderTarget& target){
     target.draw(this->background);
     target.draw(this->cursor);
-    for (auto item : this->items)
-        target.draw(item);
+    for (auto label : this->labels)
+        target.draw(label);
 }
 
 void Selection::moveCursorLeft(){
@@ -57,4 +58,8 @@ void Selection::moveCursorLeft(){
 
 void Selection::moveCursorRight(){
     this->curSelection = this->curSelection < static_cast<int>(this->items.size() - 1) ? this->curSelection + 1 : this->curSelection;
+}
+
+void Selection::onSelect(){
+    this->items.at(this->curSelection).onSelect();
 }
