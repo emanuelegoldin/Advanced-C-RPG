@@ -1,5 +1,4 @@
-#ifndef RESOURCE_LOADER_H
-#define RESOURCE_LOADER_H
+#pragma once
 
 #include <filesystem>
 #include <string>
@@ -18,5 +17,3 @@ class ResourcePath {
   private:
     std::filesystem::path path_;
 };
-
-#endif

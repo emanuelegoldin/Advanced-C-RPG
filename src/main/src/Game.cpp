@@ -1,25 +1,11 @@
 #include "Game.h"
 
-#include "ResourcePath.h"
-
 void Game::initWindow() {
-    sf::VideoMode window_bounds(800, 600);
-    unsigned int framrate_limit = 120;
-    bool v_sync_enabled = false;
-
-    const ResourcePath window_config_path("config/window.ini");
-    std::ifstream file_stream(window_config_path.path());
-    if (file_stream.is_open()) {
-        file_stream >> window_bounds.width;
-        file_stream >> window_bounds.height;
-        file_stream >> framrate_limit;
-        file_stream >> v_sync_enabled;
-        file_stream.close();
-    }
-
-    this->window = std::make_unique<sf::RenderWindow>(window_bounds, "RPG Test");
-    this->window->setFramerateLimit(framrate_limit);
-    this->window->setVerticalSyncEnabled(v_sync_enabled);
+    const GameWindowConfig& config = config_.windowConfig();
+    sf::VideoMode window_bounds(config.width, config.height);
+    this->window = std::make_unique<sf::RenderWindow>(window_bounds, config.title);
+    this->window->setFramerateLimit(config.frame_rate_limit);
+    this->window->setVerticalSyncEnabled(config.v_sync_enabled);
 }
 
 void Game::initStates() {
@@ -31,7 +17,7 @@ void Game::initStates() {
     // *this->statesVector));
 }
 
-Game::Game() {
+Game::Game(const std::string& config_file) : config_(config_file) {
     this->initWindow();
     this->initStates();
 }

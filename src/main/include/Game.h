@@ -5,6 +5,7 @@
 
 #include "CombatMenuState.h"
 #include "CombatState.h"
+#include "GameConfig.h"
 #include "GameState.h"
 
 class Game {
@@ -12,6 +13,7 @@ class Game {
   private:
     Player player;
 
+    GameConfig config_;
     std::unique_ptr<sf::RenderWindow> window;
     sf::Event sfmlEvent;
 
@@ -24,7 +26,7 @@ class Game {
     void initStates();
 
   public:
-    Game();
+    Game(const std::string& config_file);
     ~Game();
 
     void run();
