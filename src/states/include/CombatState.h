@@ -1,12 +1,9 @@
 #ifndef COMBATSTATE_H
 #define COMBATSTATE_H
 
-#include <SFML/Graphics.hpp>
 #include "Player.h"
 #include "Slime.h"
 #include "State.h"
-#include "CombatMenuState.h"
-
 class CombatState:
     public State
 {
@@ -14,11 +11,10 @@ class CombatState:
         sf::RectangleShape background;
         Slime enemy;
         Player player;
-        CombatMenuState combatMenu; 
-        bool battleIsStarted;
-        bool battleEnded;
     public:
-        CombatState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack);
+        enum class Status {INIT, SELECT_ACTION, END};
+        Status status = Status::INIT;
+        CombatState(sf::RenderWindow& window, statesVectorRef statesVector);
         virtual ~CombatState();
 
         void pause(){};

@@ -5,6 +5,7 @@
 #include "Selection.h"
 #include "Font.h"
 #include <iostream>
+#include <memory>
 
 class CombatMenuState:
     public State
@@ -13,7 +14,7 @@ class CombatMenuState:
         Font font;
         Selection menuItems;
     public:
-        CombatMenuState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack);
+        CombatMenuState(sf::RenderWindow& window, statesVectorRef statesVector);
         virtual ~CombatMenuState();
 
         void pause(){};

@@ -5,14 +5,14 @@
 #include <SFML/Graphics.hpp>
 #include <stack>
 #include <memory>
-
 class State
 {
 private:
 
 protected:
+	using statesVectorRef = std::vector<std::unique_ptr<State>>&;
 	sf::RenderWindow& window;
-    std::stack<std::unique_ptr<State>>& stateStack;
+    statesVectorRef statesVector;
 	bool isPaused = false;
 
 	sf::Vector2i mousePosScreen;
@@ -20,7 +20,7 @@ protected:
 	sf::Vector2f mousePosView;
 
 public:
-	State(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack);
+	State(sf::RenderWindow& window, statesVectorRef statesVector);
 	virtual ~State();
 
 	virtual void pause() = 0;

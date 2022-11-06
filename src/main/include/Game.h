@@ -3,7 +3,9 @@
 
 #include <memory>
 
-#include "MainMenuState.h"
+#include "CombatState.h"
+#include "GameState.h"
+#include "CombatMenuState.h"
 
 class Game
 {
@@ -16,7 +18,7 @@ private:
 	sf::Clock dTimeClock;
 	float dTime;
 
-	std::unique_ptr<std::stack<std::unique_ptr<State>>> stateStack;
+	std::unique_ptr<std::vector<std::unique_ptr<State>>> statesVector;
 
 	void initWindow();
 	void initStates();

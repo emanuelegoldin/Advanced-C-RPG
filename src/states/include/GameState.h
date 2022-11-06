@@ -11,7 +11,7 @@ private:
     Player player;
 
 public:
-    GameState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack);
+    GameState(sf::RenderWindow& window, statesVectorRef statesVector);
     virtual ~GameState();
 
     void pause();

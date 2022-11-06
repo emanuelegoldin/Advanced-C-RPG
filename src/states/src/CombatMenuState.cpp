@@ -1,12 +1,31 @@
 #include "CombatMenuState.h"
+#include "DialogState.h"
 
-CombatMenuState::CombatMenuState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack) 
-    : State(window, stateStack),
+CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesVectorRef statesVector) 
+    : State(window, statesVector),
     font(BATTLE_MENU_STATE_FONT),
-    menuItems({"Fight", "Run"},
+    menuItems({
+        {
+            {"Fight", [&]() mutable{
+
+            }},
+            {"Run", [&]() mutable {
+                statesVector.pop_back();
+                statesVector.pop_back();
+
+                /* statesVector.push_back(std::make_unique<DialogState>(
+                    this->window, 
+                    this->statesVector,
+                    "You f****** coward...",
+                    [&]() mutable {
+                        statesVector.pop_back();
+                    })); */
+            }}
+        },
         {window.getSize().x * 0.9f, window.getSize().y * 0.25f},
         {window.getSize().x * 0.05f,window.getSize().y * 0.75f},
-        this->font)
+        this->font
+        })
 {
     window.setKeyRepeatEnabled(false);
 }
@@ -35,7 +54,7 @@ void CombatMenuState::handleEvent(const sf::Event& event, const float& dTime){
 		}
         else if (event.key.code == sf::Keyboard::Enter)
         {
-            // Execute selected item callback
+            this->menuItems.onSelect();
         }
 	}
 }

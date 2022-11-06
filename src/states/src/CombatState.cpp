@@ -1,9 +1,11 @@
 #include "CombatState.h"
+#include "CombatMenuState.h"
 
-CombatState::CombatState(sf::RenderWindow& window, std::stack<std::unique_ptr<State>>& stateStack)
-    :   State(window, stateStack),
-        background(sf::Vector2f{window.getSize()}),
-        combatMenu(window, stateStack)
+using enum CombatState::Status;
+
+CombatState::CombatState(sf::RenderWindow& window, statesVectorRef statesVector)
+    :   State(window, statesVector),
+        background(sf::Vector2f{window.getSize()})
     {
         this->background.setFillColor(sf::Color::Cyan);
 
@@ -23,14 +25,19 @@ CombatState::CombatState(sf::RenderWindow& window, std::stack<std::unique_ptr<St
 CombatState::~CombatState(){}
 
 void CombatState::update(const float& dTime){
-    this->combatMenu.update(dTime);
+    (void)dTime;
+    if (this->status == Status::INIT){
+        this->statesVector.emplace_back(std::make_unique<CombatMenuState>(this->window, this->statesVector));
+        this->status = Status::SELECT_ACTION;
+    }
 }
 void CombatState::render(sf::RenderTarget& target){
     target.draw(this->background);
     this->enemy.render(target);
     this->player.render(target);
-    this->combatMenu.render(target);
 }
 void CombatState::handleEvent(const sf::Event& event, const float& dTime){
-    this->combatMenu.handleEvent(event, dTime);
+    (void)event;
+    (void)dTime;
 }
+

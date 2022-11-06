@@ -26,9 +26,10 @@ void Game::initWindow()
 
 void Game::initStates()
 {
-    this->stateStack = std::make_unique<std::stack<std::unique_ptr<State>>>();
-    //this->stateStack.push(std::make_unique<GameState>(*this->window, *this->stateStack));
-    this->stateStack->push(std::make_unique<MainMenuState>(*this->window, *this->stateStack));
+    this->statesVector = std::make_unique<std::vector<std::unique_ptr<State>>>();
+    this->statesVector->emplace_back(std::make_unique<GameState>(*this->window, *this->statesVector));
+    this->statesVector->emplace_back(std::make_unique<CombatState>(*this->window, *this->statesVector));
+    //this->statesVector->push_back(std::make_unique<CombatMenuState>(*this->window, *this->statesVector));
 }
 
 Game::Game()
@@ -56,9 +57,9 @@ void Game::update()
 {
     this->updateSFMLEvents();
 
-    if (!this->stateStack->empty())
+    if (!this->statesVector->empty())
     {
-        this->stateStack->top()->update(this->dTime);
+        this->statesVector->back()->update(this->dTime);
     }
 }
 
@@ -74,9 +75,9 @@ void Game::updateSFMLEvents()
         }
         else
         {
-            if (!this->stateStack->empty())
+            if (!this->statesVector->empty())
             {
-                this->stateStack->top()->handleEvent(this->sfmlEvent, this->dTime);
+                this->statesVector->back()->handleEvent(this->sfmlEvent, this->dTime);
             }
         }
     }
@@ -93,9 +94,11 @@ void Game::render()
 {
     this->window->clear();
 
-    if (!this->stateStack->empty())
+    if (!this->statesVector->empty())
     {
-        this->stateStack->top()->render(*this->window);
+        for (auto&& state : *this->statesVector){
+            state->render(*this->window);
+        }
     }
 
     this->window->display();
