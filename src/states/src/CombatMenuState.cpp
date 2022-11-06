@@ -10,16 +10,17 @@ CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesVectorRef state
 
             }},
             {"Run", [&]() mutable {
-                statesVector.pop_back();
-                statesVector.pop_back();
-
-                /* statesVector.push_back(std::make_unique<DialogState>(
-                    this->window, 
-                    this->statesVector,
+                statesVector.push_back(std::make_unique<DialogState>(
+                    window, 
+                    statesVector,
                     "You f****** coward...",
                     [&]() mutable {
+                        // Run dialog is on top of Overworld, BattleState, BattleMenu
+                        // hence, to go back to overworld we need to call pop_back three times.
                         statesVector.pop_back();
-                    })); */
+                        statesVector.pop_back();
+                        statesVector.pop_back();
+                    }));
             }}
         },
         {window.getSize().x * 0.9f, window.getSize().y * 0.25f},

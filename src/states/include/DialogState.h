@@ -12,7 +12,6 @@ class DialogState :
         Font font;
         DialogBox dialog;
         std::function<void()> callback;
-        static inline constexpr const char* DIALOG_FONT = "fonts/alagard.ttf";
     public:
         DialogState(sf::RenderWindow& window, statesVectorRef statesVector, std::string text, std::function<void()> callback);
         virtual ~DialogState();
@@ -23,6 +22,8 @@ class DialogState :
 	    void render(sf::RenderTarget& target);
 	    void handleEvent(const sf::Event& event, const float& dTime);
 	    void updateMousePositions(){};
+        
+        static inline constexpr const char* DIALOG_FONT = "fonts/alagard.ttf";
 };
 
 #endif

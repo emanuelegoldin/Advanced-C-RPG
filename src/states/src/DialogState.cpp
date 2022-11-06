@@ -5,8 +5,8 @@ DialogState::DialogState(sf::RenderWindow& window, statesVectorRef statesVector,
         font(DIALOG_FONT),
         dialog({
             text,
-            {static_cast<float>(window.getSize().x), window.getSize().y * 0.1f},
-            {0.f, window.getSize().y * 0.9f},
+            {window.getSize().x * 0.9f, window.getSize().y * 0.25f},
+            {window.getSize().x * 0.05f,window.getSize().y * 0.75f},
             this->font
         }),
         callback(callback)
