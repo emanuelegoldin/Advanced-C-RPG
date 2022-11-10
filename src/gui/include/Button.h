@@ -11,8 +11,10 @@
 #include <SFML/Audio.hpp>
 
 #include "Font.h"
+#include "UiComponent.h"
 
-class Button
+class Button :
+    public UiComponent
 {
 private:
 	sf::RectangleShape shape;
@@ -25,7 +27,7 @@ public:
 	Button(sf::Vector2f position, sf::Vector2f dimensions, std::string text, const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor);
 	~Button();
 
-	void update(const sf::Vector2f mousePosView);
+	void update(sf::Vector2f mousePosView);
 	void render(sf::RenderTarget& target);
 	virtual void pressed();
 };

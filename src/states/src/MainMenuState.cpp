@@ -36,13 +36,20 @@ void MainMenuState::update(const float& dTime)
 {
 	(void)dTime;
 	updateMousePositions(std::nullopt);
-	startButton.update(this->mousePosView);
+    for (auto & ui_component : this->ui_components)
+    {
+        ui_component.second->update(this->mousePosView);
+    }
 }
 
 void MainMenuState::render(sf::RenderTarget& target)
 {
 	target.draw(this->background);
-	startButton.render(target);
+    this->ui_components["start_button"] = &startButton;
+    for (auto & ui_component : this->ui_components)
+    {
+        ui_component.second->render(target);
+    }
 }
 
 void MainMenuState::handleEvent(const sf::Event& event, const float& dTime)

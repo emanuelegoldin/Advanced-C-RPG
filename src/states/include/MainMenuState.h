@@ -13,6 +13,7 @@ class MainMenuState :
 private:
     sf::RectangleShape background;
     Font font;
+    std::map<std::string, UiComponent*> ui_components;
     Button startButton;
 
 public:
