@@ -5,7 +5,7 @@
 void Game::initWindow()
 {
     sf::VideoMode window_bounds(800, 600);
-    unsigned int framrate_limit = 120;
+    unsigned int frame_rate_limit = 120;
     bool v_sync_enabled = false;
 
     const ResourcePath window_config_path("config/window.ini");
@@ -14,22 +14,22 @@ void Game::initWindow()
     {
         file_stream >> window_bounds.width;
         file_stream >> window_bounds.height;
-        file_stream >> framrate_limit;
+        file_stream >> frame_rate_limit;
         file_stream >> v_sync_enabled;
         file_stream.close();
     }
 
     this->window = std::make_unique<sf::RenderWindow>(window_bounds, "RPG Test");
-    this->window->setFramerateLimit(framrate_limit);
+    this->window->setFramerateLimit(frame_rate_limit);
     this->window->setVerticalSyncEnabled(v_sync_enabled);
 }
 
 void Game::initStates()
 {
-    this->statesStack = std::make_unique<std::stack<std::unique_ptr<State>>>();
-    this->statesStack->push(std::make_unique<GameState>(*this->window, *this->statesStack));
-    this->statesStack->push(std::make_unique<CombatState>(*this->window, *this->statesStack, this->player, Slime()));
-    //this->statesVector->push_back(std::make_unique<CombatMenuState>(*this->window, *this->statesVector));
+    this->stateStack.push(std::make_unique<MainMenuState>(*this->window, this->stateStack));
+    this->stateStack.push(std::make_unique<GameState>(*this->window, this->statesStack));
+    this->stateStack.push(std::make_unique<CombatState>(*this->window, this->statesStack, this->player, Slime()));
+    
 }
 
 Game::Game()
@@ -57,9 +57,9 @@ void Game::update()
 {
     this->updateSFMLEvents();
 
-    if (!this->statesStack->empty())
+    if (!this->stateStack.empty())
     {
-        this->statesStack->top()->update(this->dTime);
+        this->stateStack.top()->update(this->dTime);
     }
 }
 
@@ -75,9 +75,9 @@ void Game::updateSFMLEvents()
         }
         else
         {
-            if (!this->statesStack->empty())
+            if (!this->stateStack.empty())
             {
-                this->statesStack->top()->handleEvent(this->sfmlEvent, this->dTime);
+                this->stateStack.top()->handleEvent(this->sfmlEvent, this->dTime);
             }
         }
     }
@@ -94,9 +94,9 @@ void Game::render()
 {
     this->window->clear();
 
-    if (!this->statesStack->empty())
+    if (!this->stateStack.empty())
     {
-        this->statesStack->top()->render(*this->window);
+        this->stateStack.top()->render(*this->window);
     }
 
     this->window->display();
