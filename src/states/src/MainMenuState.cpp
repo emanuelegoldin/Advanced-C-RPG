@@ -3,14 +3,12 @@
 
 MainMenuState::MainMenuState(sf::RenderWindow& window)
 	: State(window),
-	  font(MAIN_MENU_STATE_FONT),
-	  startButton(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game",
-		this->font, sf::Color(70, 70, 70, 200), sf::Color(150, 150, 150, 255),
-		sf::Color(20, 20, 20, 200))
+	  font(MAIN_MENU_STATE_FONT)
 {
 	window.setKeyRepeatEnabled(false);
 	this->background.setSize(sf::Vector2f(window.getSize()));
 	this->background.setFillColor(sf::Color::White);
+    this->initButtons();
 }
 
 MainMenuState::~MainMenuState()
@@ -35,17 +33,14 @@ void MainMenuState::resume()
 void MainMenuState::update(const float& dTime)
 {
 	(void)dTime;
-	updateMousePositions(std::nullopt);
-    for (auto & ui_component : this->ui_components)
-    {
-        ui_component.second->update(this->mousePosView);
-    }
+	this->updateMousePositions(std::nullopt);
+    this->updateButtonStates();
+    this->handleButtonPress();
 }
 
 void MainMenuState::render(sf::RenderTarget& target)
 {
 	target.draw(this->background);
-    this->ui_components["start_button"] = &startButton;
     for (auto & ui_component : this->ui_components)
     {
         ui_component.second->render(target);
@@ -66,4 +61,33 @@ void MainMenuState::handleEvent(const sf::Event& event, const float& dTime)
 			this->resume();
 		}
 	}
+}
+
+void MainMenuState::initButtons(){
+    auto baseBtnColor = sf::Color(70, 70, 70, 200);
+    auto hoverBtnColor = sf::Color(150, 150, 150, 255);
+    auto activeBtnColor = sf::Color(20, 20, 20, 200);
+    auto startButton = new Button(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game",
+                                  this->font, baseBtnColor, hoverBtnColor,activeBtnColor);
+    auto quitButton = new Button(sf::Vector2f(400.f, 200.f), sf::Vector2f(150.f, 50.f), "Quit",
+                               this->font, baseBtnColor, hoverBtnColor,activeBtnColor);
+    this->ui_components["START_BUTTON"] = startButton;
+    this->ui_components["QUIT_BUTTON"] = quitButton;
+}
+
+void MainMenuState::updateButtonStates()
+{
+    for (auto & ui_component : this->ui_components)
+    {
+        ui_component.second->update(this->mousePosView);
+    }
+}
+
+void MainMenuState::handleButtonPress()
+{
+    Button* quitButton = ((Button*) ui_components["QUIT_BUTTON"]);
+    if (quitButton->isPressed())
+    {
+        std::cout << "QUIT" << std::endl;
+    }
 }

@@ -1,6 +1,6 @@
 #include "Button.h"
 
-Button::Button(sf::Vector2f position, sf::Vector2f dimensions, std::string text, const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor)
+Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string& text, const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor)
     : UiComponent()
 {
 	this->shape.setPosition(position);
@@ -36,13 +36,26 @@ void Button::update(const sf::Vector2f mousePosView)
 {
 	if (this->shape.getGlobalBounds().contains(mousePosView))
 	{
-		this->shape.setFillColor(this->hoverColor);
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
 		{
-			this->shape.setFillColor(this->activeColor);
-			this->pressed();
-		}
-	}
+			this->state = ACTIVE;
+		} else {
+            this->state = HOVER;
+        }
+	} else {
+        this->state = DEFAULT;
+    }
+    switch (this->state) {
+        case DEFAULT:
+            this->shape.setFillColor(this->baseColor);
+            break;
+        case HOVER:
+            this->shape.setFillColor(this->hoverColor);
+            break;
+        case ACTIVE:
+            this->shape.setFillColor(this->activeColor);
+            break;
+    }
 }
 
 void Button::render(sf::RenderTarget& target)
@@ -51,7 +64,7 @@ void Button::render(sf::RenderTarget& target)
 	target.draw(this->text);
 }
 
-void Button::pressed()
+bool Button::isPressed()
 {
-	
+	return this->state == ACTIVE;
 }
