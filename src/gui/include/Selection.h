@@ -13,8 +13,8 @@ class Selection{
         int columns = 0;
         int capacity = 0;
         int size = 0;
-        float MAX_ITEM_WIDTH = 0.0;
-        float MAX_ITEM_HEIGHT = 0.0;
+        float CELL_WIDTH = 0.0;
+        float CELL_HEIGHT = 0.0;
 
     public:
         // Here size represent the window size
@@ -26,16 +26,16 @@ class Selection{
                 columns(columns),
                 capacity(rows * columns),
                 // Scale MAX_WIDTH and MAX_HEIGHT
-                MAX_ITEM_WIDTH(size.x * 0.9f / columns),
-                MAX_ITEM_HEIGHT(size.y * 0.25f / rows)
+                CELL_WIDTH(size.x * 0.9f / columns),
+                CELL_HEIGHT(size.y * 0.25f / rows)
                 {
                     this->background.setFillColor(sf::Color::Green);
                     this->background.move(size.x * 0.05f, size.y * 0.75f);
 
                     this->cursor.rotate(90.f);
                     this->cursor.setPosition(
-                        this->background.getPosition().x + this->MAX_ITEM_WIDTH * .15f,
-                        this->background.getPosition().y + this->MAX_ITEM_HEIGHT * .5f - this->cursor.getGlobalBounds().height * .5f
+                        this->background.getPosition().x + this->CELL_WIDTH * .15f,
+                        this->background.getPosition().y + this->CELL_HEIGHT * .5f - this->cursor.getGlobalBounds().height * .5f
                     );
                 };
 
@@ -63,8 +63,8 @@ class Selection{
             sf::FloatRect r = this->items.back().getGlobalBounds();
             this->items.back().setPosition(this->background.getPosition());
             this->items.back().move(
-                this->MAX_ITEM_WIDTH * (0.5f + (this->size - 1) % this->columns) - r.width / 2.f,
-                this->MAX_ITEM_HEIGHT * (0.5f + (this->size - 1) / this->columns) - r.height / 2.f
+                this->CELL_WIDTH * (0.5f + (this->size - 1) % this->columns) - r.width / 2.f,
+                this->CELL_HEIGHT * (0.5f + (this->size - 1) / this->columns) - r.height / 2.f
             );
         }
         
@@ -72,14 +72,14 @@ class Selection{
 
         void moveCursorLeft(){
             this->cursor.move(
-                -this->MAX_ITEM_WIDTH,
+                -this->CELL_WIDTH,
                 0.f
             );
         };
 
         void moveCursorRight(){
             this->cursor.move(
-                this->MAX_ITEM_WIDTH,
+                this->CELL_WIDTH,
                 0.f
             );
         };
@@ -87,14 +87,14 @@ class Selection{
         void moveCursorUp(){
             this->cursor.move(
                 0.f,
-                -this->MAX_ITEM_HEIGHT
+                -this->CELL_HEIGHT
             );
         };
 
         void moveCursorDown(){
             this->cursor.move(
                 0.f,
-                this->MAX_ITEM_HEIGHT
+                this->CELL_HEIGHT
             );
         };
 };
