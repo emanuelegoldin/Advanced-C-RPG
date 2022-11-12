@@ -19,13 +19,12 @@ private:
 
 public:
     Hitbox(sf::Sprite& sprite, float offsetX, float offsetY, float width, float height);
-    virtual ~Hitbox();
 
     // Functions
-    bool checkIntersect(const sf::FloatRect& rectF);
+    bool checkIntersect(const sf::FloatRect &rectF);
 
     void update();
-    void render(sf::RenderTarget& target);
+    void render(sf::RenderTarget &target);
 };
 
 #endif

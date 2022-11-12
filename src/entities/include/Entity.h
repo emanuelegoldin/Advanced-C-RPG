@@ -20,27 +20,25 @@ class Entity
 protected:
     float movementSpeed;
     sf::Sprite sprite;
-    Hitbox* hitbox;
+    std::unique_ptr<Hitbox> hitbox;
     sf::Texture texture;
 
 public:
 	Entity();
-	virtual ~Entity();
 
     // Component functions
-    void createHitbox(sf::Sprite& spriteRef, float offsetX, float offsetY, float width, float height);
+    void createHitbox(sf::Sprite &spriteRef, float offsetX, float offsetY, float width, float height);
 
     // Functions
-    virtual const sf::Vector2f& getPosition() const;
-    const float& getMovementSpeed() const;
-    float& getMovementSpeed();
-    const sf::Sprite& getSprite() const;
+    virtual const sf::Vector2f &getPosition() const;
+    const float &getMovementSpeed() const;
+    float &getMovementSpeed();
+    const sf::Sprite &getSprite() const;
     float rotation() const;
-    const sf::Vector2f& position() const;
 
-	virtual void update(const float& dTime) = 0;
-	virtual void render(sf::RenderTarget& target) = 0;
-	virtual void move(const float x, const float y, const float& dTime) = 0;
+    virtual void update(const float &dTime) = 0;
+    virtual void render(sf::RenderTarget &target) = 0;
+    virtual void move(const float &x, const float &y, const float &dTime) = 0;
 };
 
 #endif

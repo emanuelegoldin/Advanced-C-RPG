@@ -20,21 +20,20 @@ private:
     int y;
 
 public:
-    Layer(){};
-    Layer(rapidjson::Value& value);
-    ~Layer();
+    Layer() = default;
+    Layer(const rapidjson::Value& value);
 
-    std::vector<int> getData() { return data; }
-    int getHeight() { return height; }
-    int getId() { return id; }
-    std::string getImage() { return image; }
-    std::string getName() { return name; }
-    int getOpacity() { return opacity; }
-    std::string getType() { return type; }
-    bool isVisible() { return visible; }
-    int getWidth() { return width; }
-    int getX() { return x; }
-    int getY() { return y; }
+    const std::vector<int> &getData() const { return data; }
+    int getHeight() const { return height; }
+    int getId() const { return id; }
+    const std::string &getImage() const { return image; }
+    const std::string &getName() const { return name; }
+    int getOpacity() const { return opacity; }
+    const std::string &getType() const { return type; }
+    bool isVisible() const { return visible; }
+    int getWidth() const { return width; }
+    int getX() const { return x; }
+    int getY() const { return y; }
 };
 
 #endif

@@ -11,15 +11,13 @@ private:
     std::string source;
 
 public:
-    TileSetMap(rapidjson::Value& value) {
+    TileSetMap(const rapidjson::Value& value) {
         firstgid = value["firstgid"].GetInt();
         source = value["source"].GetString();
     }
 
-    ~TileSetMap() {}
-
     int getFirstGId() { return firstgid; }
-    std::string getSource() { return source; }
+    const std::string &getSource() { return source; }
 };
 
 #endif

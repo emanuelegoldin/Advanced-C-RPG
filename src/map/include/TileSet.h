@@ -7,7 +7,7 @@
 
 class TileSet {
 private:
-    int firstgid;
+    int firstGid;
     int columns;
     std::string image;
     int imageHeight;
@@ -15,31 +15,30 @@ private:
     int margin;
     std::string name;
     int spacing;
-    int tilecount;
-    std::string tiledversion;
-    int tileheight;
-    int tilewidth;
+    int tileCount;
+    std::string tiledVersion;
+    int tileHeight;
+    int tileWidth;
     std::string type;
     float version;
 
 public:
-    TileSet() {}
-    TileSet(int firstgid, std::string tileset);
-    ~TileSet();
+    TileSet() = default;
+    TileSet(int firstGid, const std::string &tileSet);
 
-    int getFirstGid() { return firstgid; }
-    int getColumns() { return columns; }
-    std::string getImage() { return image; }
-    int getImageHeight() { return imageHeight; }
-    int getImageWidth() { return imageWidth; }
-    int getMargin() { return margin; }
-    std::string getName() { return name; }
-    int getSpacing() { return spacing; }
-    int getTileCount(){ return tilecount; }
-    std::string getTiledVersion() { return tiledversion; }
-    int getTileHeight() { return tileheight; }
-    int getTileWidth() { return tilewidth; }
-    std::string getType() { return type; }
+    int getFirstGid() const { return firstGid; }
+    int getColumns() const { return columns; }
+    const std::string &getImage() const { return image; }
+    int getImageHeight() const { return imageHeight; }
+    int getImageWidth() const { return imageWidth; }
+    int getMargin() const { return margin; }
+    const std::string &getName() const { return name; }
+    int getSpacing() const { return spacing; }
+    int getTileCount()const { return tileCount; }
+    const std::string &getTiledVersion() const { return tiledVersion; }
+    int getTileHeight() const { return tileHeight; }
+    int getTileWidth() const { return tileWidth; }
+    const std::string &getType() const { return type; }
 
 };
 #endif

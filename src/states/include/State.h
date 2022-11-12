@@ -1,6 +1,8 @@
 #ifndef STATE_H
 #define STATE_H
 
+#include <optional>
+
 // SFML includes
 #include <SFML/Graphics.hpp>
 
@@ -28,7 +30,7 @@ public:
 
 	bool paused() const;
 
-	virtual void updateMousePositions(sf::View* view);
+	virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);
 };
 
 #endif

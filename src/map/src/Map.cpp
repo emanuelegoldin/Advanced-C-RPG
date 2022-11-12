@@ -1,6 +1,6 @@
 #include "Map.h"
 
-Map::Map(std::string map) {
+Map::Map(const std::string& map) {
 
     rapidjson::Document mapDoc;
     mapDoc.Parse(map.c_str());
@@ -37,10 +37,6 @@ Map::Map(std::string map) {
     width = mapDoc["width"].GetInt();
 }
 
-Map::~Map() {
-
-}
-
-void Map::render(sf::RenderTarget &target) {
+void Map::render() {
 
 }

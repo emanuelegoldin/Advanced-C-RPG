@@ -1,6 +1,8 @@
 #ifndef GAMESTATE_H
 #define GAMESTATE_H
 
+#include <optional>
+
 #include "Player.h"
 #include "State.h"
 #include "Map.h"
@@ -29,7 +31,7 @@ private:
     void initDeferredRender();
     void initView();
     void initMap();
-    TileSet findTileSet(Layer& layer);
+    const TileSet &findTileSet(Layer& layer);
 
     static std::string readFile(const std::string& filename);
 

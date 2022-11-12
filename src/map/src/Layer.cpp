@@ -1,35 +1,23 @@
 #include "../include/Layer.h"
 
-Layer::Layer(rapidjson::Value& value) {
-    if (value.HasMember("data")) {
+Layer::Layer(const rapidjson::Value& value) {
+    id = value["id"].GetInt();
+    type = value["type"].GetString();
+    if (type == "tilelayer") {
         for (auto& a: value["data"].GetArray()) {
             data.push_back(a.GetInt());
         }
-    }
-
-    if (value.HasMember("height")) {
         height = value["height"].GetInt();
-    }
-
-    id = value["id"].GetInt();
-
-    if (value.HasMember("image")) {
+        width = value["width"].GetInt();
+    } else if (type == "imagelayer") {
         image = value["image"].GetString();
+    } else {
+        throw std::invalid_argument("The type of layer " + std::to_string(id) + " is invalid");
     }
 
     name = value["name"].GetString();
     opacity = value["opacity"].GetInt();
-    type = value["type"].GetString();
     visible = value["visible"].GetBool();
-
-    if (value.HasMember("width")) {
-        width = value["width"].GetInt();
-    }
-
     x = value["x"].GetInt();
     y = value["y"].GetInt();
-}
-
-Layer::~Layer() {
-
 }

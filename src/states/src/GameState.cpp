@@ -37,7 +37,7 @@ void GameState::initMap() {
 
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
-    for (auto & tileSetMap : tileSetMaps) {
+    for (auto &tileSetMap: tileSetMaps) {
         const ResourcePath tileSetMapPath("assets/tilesets/" + tileSetMap.getSource());
         TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.path().string()));
         tileSets.push_back(tileSet);
@@ -45,12 +45,11 @@ void GameState::initMap() {
 
     // Get tiles/background from map
     layers = map.getLayers();
-    for (auto & layer : layers) {
+    for (auto &layer: layers) {
         if (layer.getType() == "tilelayer") {
             tileMapRender.emplace_back();
             tileMapRender.back().load(findTileSet(layer), layer);
-        }
-        else if(layer.getType() == "imagelayer"){
+        } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         }
     }
@@ -62,7 +61,7 @@ std::string GameState::readFile(const std::string& filename) {
     return contents;
 }
 
-TileSet GameState::findTileSet(Layer& layer) {
+const TileSet &GameState::findTileSet(Layer& layer) {
     for (auto tileId : layer.getData()) {
         if (tileId != 0) {
             for (auto& tileSet : tileSets) {
@@ -72,7 +71,7 @@ TileSet GameState::findTileSet(Layer& layer) {
             }
         }
     }
-    return {};
+    throw std::invalid_argument("The given layer does not have a corresponding tile set");
 }
 
 void GameState::pause()
@@ -89,7 +88,7 @@ void GameState::resume()
 
 void GameState::update(const float& dTime)
 {
-	this->updateMousePositions(&this->view);
+	this->updateMousePositions(std::optional<std::reference_wrapper<sf::View>> { view });
 	this->updateView();
     this->player.update(dTime);
 }

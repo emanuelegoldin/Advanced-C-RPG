@@ -34,26 +34,25 @@ private:
 
 public:
     Map(const std::string& mapContent);
-    ~Map();
 
     // Getters
     int getHeight() { return height; }
     bool isInfinite() { return infinite; }
-    std::vector<Layer> getLayers(){ return layers; }
+    const std::vector<Layer> &getLayers(){ return layers; }
     int getNextLayerId() { return nextlayerid; }
     int getNextObjectId() { return nextobjectid; }
-    std::string getOrientation() { return orientation; }
-    std::string getRenderOrder() { return renderorder; }
-    std::string getTiledVersion(){ return tiledversion; }
+    const std::string &getOrientation() { return orientation; }
+    const std::string &getRenderOrder() { return renderorder; }
+    const std::string &getTiledVersion(){ return tiledversion; }
     int getTileHeight() { return tileheight; }
-    std::vector<TileSetMap> getTileSetMap() { return tilesets; }
+    const std::vector<TileSetMap> &getTileSetMap() { return tilesets; }
     int getTileWidth() { return tilewidth; }
-    std::string getType() { return type; }
+    const std::string &getType() { return type; }
     float getVersion() { return version; }
     int getWidth() { return width; }
 
     // Functions
-    void render(sf::RenderTarget& target);
+    void render();
 };
 
 #endif

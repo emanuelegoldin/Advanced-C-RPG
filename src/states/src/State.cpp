@@ -12,16 +12,16 @@ bool State::paused() const {
 	return isPaused;
 }
 
-void State::updateMousePositions(sf::View* view)
+void State::updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional)
 {
-	this->mousePosScreen = sf::Mouse::getPosition();
-	this->mousePosWindow = sf::Mouse::getPosition(this->window);
+	mousePosScreen = sf::Mouse::getPosition();
+	mousePosWindow = sf::Mouse::getPosition(window);
 
-    if (view) {
-        this->window.setView(*view);
+    if (viewOptional.has_value()) {
+        window.setView(viewOptional.value());
     }
 
-	this->mousePosView = this->window.mapPixelToCoords(sf::Mouse::getPosition(this->window));
+	mousePosView = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
-    this->window.setView(this->window.getDefaultView());
+    window.setView(window.getDefaultView());
 }

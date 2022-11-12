@@ -16,11 +16,11 @@ TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     REQUIRE_FALSE(player.moveRight);
 
     REQUIRE(player.getSprite().getTexture() != nullptr);
-    REQUIRE(player.position() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
     REQUIRE(player.rotation() == 0);
 }
 
-TEST_CASE("Player: Move changes position", "[Player]") {
+TEST_CASE("Player: Move changes getPosition", "[Player]") {
     Player player;
 
     const sf::Vector2f start_position(0.0f, 0.0f);
@@ -33,31 +33,31 @@ TEST_CASE("Player: Move changes position", "[Player]") {
     REQUIRE(player.getSprite().getPosition() == expected_position);
 }
 
-TEST_CASE("Player: updateMovement changes the position", "[Player]") {
+TEST_CASE("Player: updateMovement changes the getPosition", "[Player]") {
     Player player;
     player.getMovementSpeed() = 1.0f;
 
     const sf::Vector2f start_position(0.0f, 0.0f);
-    REQUIRE(player.position() == start_position);
+    REQUIRE(player.getPosition() == start_position);
 
     player.moveUp = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == sf::Vector2f{0.0f, -1.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, -1.0f});
     player.moveUp = false;
 
     player.moveDown = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
     player.moveDown = false;
 
     player.moveLeft = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == sf::Vector2f{-1.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{-1.0f, 0.0f});
     player.moveLeft = false;
 
     player.moveRight = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
     player.moveRight = false;
 }
 
@@ -66,16 +66,16 @@ TEST_CASE("Player: Movement in opposite directions", "[Player]") {
     player.getMovementSpeed() = 1.0f;
 
     const sf::Vector2f start_position(0.0f, 0.0f);
-    REQUIRE(player.position() == start_position);
+    REQUIRE(player.getPosition() == start_position);
 
     player.moveUp = player.moveDown = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == start_position);
+    REQUIRE(player.getPosition() == start_position);
     player.moveUp = player.moveDown = false;
 
     player.moveLeft = player.moveRight = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == start_position);
+    REQUIRE(player.getPosition() == start_position);
     player.moveLeft = player.moveRight = false;
 }
 
@@ -84,25 +84,25 @@ TEST_CASE("Player: Movement in diagonal directions", "[Player]") {
     player.getMovementSpeed() = 1.0f;
 
     const sf::Vector2f start_position(0.0f, 0.0f);
-    REQUIRE(player.position() == start_position);
+    REQUIRE(player.getPosition() == start_position);
 
     player.moveUp = player.moveRight = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == sf::Vector2f{1.0f, -1.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{1.0f, -1.0f});
     player.moveUp = player.moveRight = false;
 
     player.moveDown = player.moveLeft = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == start_position);
+    REQUIRE(player.getPosition() == start_position);
     player.moveDown = player.moveLeft = false;
 
     player.moveDown = player.moveRight = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == sf::Vector2f{1.0f, 1.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{1.0f, 1.0f});
     player.moveDown = player.moveRight = false;
 
     player.moveUp = player.moveLeft = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.position() == start_position);
+    REQUIRE(player.getPosition() == start_position);
     player.moveUp = player.moveLeft = false;
 }
