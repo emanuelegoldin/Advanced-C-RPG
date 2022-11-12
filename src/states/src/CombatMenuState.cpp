@@ -58,15 +58,17 @@ void CombatMenuState::handleEvent(const sf::Event& event, const float& dTime){
 	{
 	    if (event.key.code == sf::Keyboard::A)
 		{
-            if (this->currentSelectedItem > 0)
+            if (this->currentSelectedItem > 0){
                 this->currentSelectedItem--;
-            //this->menuItems.moveCursorLeft();
+                this->menuItems.moveCursorLeft();
+            }
 		}
 		else if (event.key.code == sf::Keyboard::D)
 		{
-            if (this->currentSelectedItem < this->menuItems.getSize() - 1)
+            if (this->currentSelectedItem < this->menuItems.getSize() - 1){
                 this->currentSelectedItem++;
-            //this->menuItems.moveCursorRight();
+                this->menuItems.moveCursorRight();
+            }
 		}
         else if (event.key.code == sf::Keyboard::Enter)
         {

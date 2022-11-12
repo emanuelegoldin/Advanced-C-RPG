@@ -7,6 +7,7 @@ template<class T>
 class Selection{
     private:
         sf::RectangleShape background{0.0, 0.0};
+        sf::CircleShape cursor;
         std::vector<T> items;
         int rows = 0;
         int columns = 0;
@@ -19,15 +20,23 @@ class Selection{
         // Here size represent the window size
         Selection(sf::Vector2f size, int rows, int columns)
                 // Scale background
-            :   background({size.x * 0.9f, size.y * 0.25f}),
+            :   background({size.x * .9f, size.y * .25f}),
+                cursor((size.y / rows)*.25f*.25f, 3),
                 rows(rows),
                 columns(columns),
                 capacity(rows * columns),
                 // Scale MAX_WIDTH and MAX_HEIGHT
                 MAX_ITEM_WIDTH(size.x * 0.9f / columns),
-                MAX_ITEM_HEIGHT(size.y * 0.25f / rows){
+                MAX_ITEM_HEIGHT(size.y * 0.25f / rows)
+                {
                     this->background.setFillColor(sf::Color::Green);
-                    this-> background.move(size.x * 0.05f, size.y * 0.75f);
+                    this->background.move(size.x * 0.05f, size.y * 0.75f);
+
+                    this->cursor.rotate(90.f);
+                    this->cursor.setPosition(
+                        this->background.getPosition().x + this->MAX_ITEM_WIDTH * .15f,
+                        this->background.getPosition().y + this->MAX_ITEM_HEIGHT * .5f - this->cursor.getGlobalBounds().height * .5f
+                    );
                 };
 
         ~Selection(){};
@@ -37,25 +46,57 @@ class Selection{
             for (auto&& item : this->items){
                 target.draw(item);
             }
+            target.draw(this->cursor);
         };
 
         void addItem(T& item){
             if (this->size < this->capacity){
                 this->size++;
-                // Place item
-                sf::FloatRect r = item.getGlobalBounds();
-                item.setPosition(this->background.getPosition());
-                item.move(
-                    this->MAX_ITEM_WIDTH * (0.5f + (this->size - 1) % this->columns) - r.width / 2.f,
-                    this->MAX_ITEM_HEIGHT * (0.5f + (this->size - 1) / this->columns) - r.height / 2.f
-                );
                 this->items.push_back(std::move(item));
+                this->placeItem();
             } else {
                 throw std::length_error("Object is full.");
             };
         };
+
+        void placeItem(){
+            sf::FloatRect r = this->items.back().getGlobalBounds();
+            this->items.back().setPosition(this->background.getPosition());
+            this->items.back().move(
+                this->MAX_ITEM_WIDTH * (0.5f + (this->size - 1) % this->columns) - r.width / 2.f,
+                this->MAX_ITEM_HEIGHT * (0.5f + (this->size - 1) / this->columns) - r.height / 2.f
+            );
+        }
         
         int getSize(){return this->size;};
+
+        void moveCursorLeft(){
+            this->cursor.move(
+                -this->MAX_ITEM_WIDTH,
+                0.f
+            );
+        };
+
+        void moveCursorRight(){
+            this->cursor.move(
+                this->MAX_ITEM_WIDTH,
+                0.f
+            );
+        };
+
+        void moveCursorUp(){
+            this->cursor.move(
+                0.f,
+                -this->MAX_ITEM_HEIGHT
+            );
+        };
+
+        void moveCursorDown(){
+            this->cursor.move(
+                0.f,
+                this->MAX_ITEM_HEIGHT
+            );
+        };
 };
 
 #endif
