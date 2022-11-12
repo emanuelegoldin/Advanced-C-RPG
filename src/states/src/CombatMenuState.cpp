@@ -4,7 +4,12 @@
 CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesVectorRef statesVector) 
     : State(window, statesVector),
     font(BATTLE_MENU_STATE_FONT),
-    menuItems({
+    menuItems(
+        static_cast<sf::Vector2f>(window.getSize()),
+        1,
+        2
+    )
+    /* menuItems({
         {
             {"Fight", [&]() mutable{
 
@@ -26,9 +31,14 @@ CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesVectorRef state
         {window.getSize().x * 0.9f, window.getSize().y * 0.25f},
         {window.getSize().x * 0.05f,window.getSize().y * 0.75f},
         this->font
-        })
+        }) */
 {
     window.setKeyRepeatEnabled(false);
+    sf::Text fight = {"Fight", this->font.font()};
+    sf::Text run = {"Run", this->font.font()};
+    fight.setFillColor(sf::Color::Black);
+    this->menuItems.addItem(fight);
+    this->menuItems.addItem(run);
 }
 
 CombatMenuState::~CombatMenuState(){}
@@ -36,7 +46,7 @@ void CombatMenuState::updateMousePositions(){}
 
 void CombatMenuState::update(const float& dTime){
     (void)dTime;
-    this->menuItems.update();
+    //this->menuItems.update();
 }
 void CombatMenuState::render(sf::RenderTarget& target){
     this->menuItems.render(target);
@@ -47,15 +57,15 @@ void CombatMenuState::handleEvent(const sf::Event& event, const float& dTime){
 	{
 	    if (event.key.code == sf::Keyboard::A)
 		{
-            this->menuItems.moveCursorLeft();
+            //this->menuItems.moveCursorLeft();
 		}
 		else if (event.key.code == sf::Keyboard::D)
 		{
-            this->menuItems.moveCursorRight();
+            //this->menuItems.moveCursorRight();
 		}
         else if (event.key.code == sf::Keyboard::Enter)
         {
-            this->menuItems.onSelect();
+            //this->menuItems.onSelect();
         }
 	}
 }

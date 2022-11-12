@@ -3,6 +3,7 @@
 
 #include "State.h"
 #include "Selection.h"
+#include "SelectionItem.h"
 #include "Font.h"
 #include <iostream>
 #include <memory>
@@ -12,7 +13,7 @@ class CombatMenuState:
 {
     private:
         Font font;
-        Selection menuItems;
+        Selection<sf::Text> menuItems;
     public:
         CombatMenuState(sf::RenderWindow& window, statesVectorRef statesVector);
         virtual ~CombatMenuState();
