@@ -1,7 +1,7 @@
 #include "GameState.h"
 
-GameState::GameState(sf::RenderWindow& window, statesVectorRef statesVector)
-	: State(window, statesVector)
+GameState::GameState(sf::RenderWindow& window, statesStackRef statesStack)
+	: State(window, statesStack)
 {
 	window.setKeyRepeatEnabled(false);
 }

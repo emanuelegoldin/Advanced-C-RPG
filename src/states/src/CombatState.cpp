@@ -3,8 +3,8 @@
 
 using enum CombatState::Status;
 
-CombatState::CombatState(sf::RenderWindow& window, statesVectorRef statesVector)
-    :   State(window, statesVector),
+CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack)
+    :   State(window, statesStack),
         background(sf::Vector2f{window.getSize()})
     {
         this->background.setFillColor(sf::Color::Cyan);
@@ -27,7 +27,7 @@ CombatState::~CombatState(){}
 void CombatState::update(const float& dTime){
     (void)dTime;
     if (this->status == Status::INIT){
-        this->statesVector.emplace_back(std::make_unique<CombatMenuState>(this->window, this->statesVector));
+        this->statesStack.push(std::make_unique<CombatMenuState>(this->window, this->statesStack));
         this->status = Status::SELECT_ACTION;
     }
 }

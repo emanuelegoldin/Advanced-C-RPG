@@ -15,7 +15,7 @@ class CombatMenuState:
         Font font;
         Selection<sf::Text> menuItems;
     public:
-        CombatMenuState(sf::RenderWindow& window, statesVectorRef statesVector);
+        CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack);
         virtual ~CombatMenuState();
 
         void pause(){};

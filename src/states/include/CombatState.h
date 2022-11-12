@@ -14,7 +14,7 @@ class CombatState:
     public:
         enum class Status {INIT, SELECT_ACTION, END};
         Status status = Status::INIT;
-        CombatState(sf::RenderWindow& window, statesVectorRef statesVector);
+        CombatState(sf::RenderWindow& window, statesStackRef statesStack);
         virtual ~CombatState();
 
         void pause(){};

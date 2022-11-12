@@ -1,7 +1,7 @@
 #include "DialogState.h"
 
-DialogState::DialogState(sf::RenderWindow& window, statesVectorRef statesVector, std::string text, std::function<void()> callback)
-    :   State(window, statesVector),
+DialogState::DialogState(sf::RenderWindow& window, statesStackRef statesStack, std::string text, std::function<void()> callback)
+    :   State(window, statesStack),
         font(DIALOG_FONT),
         dialog({
             text,

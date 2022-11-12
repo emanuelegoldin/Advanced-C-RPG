@@ -18,7 +18,7 @@ private:
 	sf::Clock dTimeClock;
 	float dTime;
 
-	std::unique_ptr<std::vector<std::unique_ptr<State>>> statesVector;
+	std::unique_ptr<std::stack<std::unique_ptr<State>>> statesStack;
 
 	void initWindow();
 	void initStates();

@@ -1,8 +1,8 @@
 #include "CombatMenuState.h"
 #include "DialogState.h"
 
-CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesVectorRef statesVector) 
-    : State(window, statesVector),
+CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack) 
+    : State(window, statesStack),
     font(BATTLE_MENU_STATE_FONT),
     menuItems(
         static_cast<sf::Vector2f>(window.getSize()),

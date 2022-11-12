@@ -13,7 +13,7 @@ class DialogState :
         DialogBox dialog;
         std::function<void()> callback;
     public:
-        DialogState(sf::RenderWindow& window, statesVectorRef statesVector, std::string text, std::function<void()> callback);
+        DialogState(sf::RenderWindow& window, statesStackRef statesStack, std::string text, std::function<void()> callback);
         virtual ~DialogState();
 
         void pause(){};

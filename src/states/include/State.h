@@ -10,9 +10,9 @@ class State
 private:
 
 protected:
-	using statesVectorRef = std::vector<std::unique_ptr<State>>&;
+	using statesStackRef = std::stack<std::unique_ptr<State>>&;
 	sf::RenderWindow& window;
-    statesVectorRef statesVector;
+    statesStackRef statesStack;
 	bool isPaused = false;
 
 	sf::Vector2i mousePosScreen;
@@ -20,7 +20,7 @@ protected:
 	sf::Vector2f mousePosView;
 
 public:
-	State(sf::RenderWindow& window, statesVectorRef statesVector);
+	State(sf::RenderWindow& window, statesStackRef statesStack);
 	virtual ~State();
 
 	virtual void pause() = 0;
