@@ -54,6 +54,8 @@ class Selection{
                 throw std::length_error("Object is full.");
             };
         };
+        
+        int getSize(){return this->size;};
 };
 
 #endif

@@ -1,7 +1,34 @@
 #include "CombatMenuState.h"
 #include "DialogState.h"
 
-CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack) 
+void CombatMenuState::initMenu(){
+    sf::Text fight = {"Fight", this->font.font()};
+    sf::Text run = {"Run", this->font.font()};
+    fight.setFillColor(sf::Color::Black);
+    this->menuItems.addItem(fight);
+    this->menuItems.addItem(run);
+}
+
+void CombatMenuState::initCallbacksVector(std::vector<std::unique_ptr<State>>& renderingVector){
+    this->callbacks.push_back([]{
+        std::cout<<"YOU FIGHTED BACK!"<<std::endl;
+    });
+    this->callbacks.push_back({
+        [&s = this->statesStack, &v = renderingVector, &w = this->window]() mutable {
+                v.push_back(std::make_unique<DialogState>(
+                    w,
+                    s,
+                    "You f****** coward...",
+                    [&s = s]() mutable {
+                        // Run dialog is on top of Overworld, BattleState, BattleMenu
+                        // hence, to go back to overworld we need to call pop_back three times.
+                        s.pop();
+                    }));
+            }
+    });
+}
+
+CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, std::vector<std::unique_ptr<State>>& renderingVector) 
     : State(window, statesStack),
     font(BATTLE_MENU_STATE_FONT),
     menuItems(
@@ -9,36 +36,10 @@ CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef states
         1,
         2
     )
-    /* menuItems({
-        {
-            {"Fight", [&]() mutable{
-
-            }},
-            {"Run", [&s = statesVector, &w = window]() mutable {
-                s.push_back(std::make_unique<DialogState>(
-                    w, 
-                    s,
-                    "You f****** coward...",
-                    [&s = s]() mutable {
-                        // Run dialog is on top of Overworld, BattleState, BattleMenu
-                        // hence, to go back to overworld we need to call pop_back three times.
-                        s.pop_back();
-                        s.pop_back();
-                        s.pop_back();
-                    }));
-            }}
-        },
-        {window.getSize().x * 0.9f, window.getSize().y * 0.25f},
-        {window.getSize().x * 0.05f,window.getSize().y * 0.75f},
-        this->font
-        }) */
 {
     window.setKeyRepeatEnabled(false);
-    sf::Text fight = {"Fight", this->font.font()};
-    sf::Text run = {"Run", this->font.font()};
-    fight.setFillColor(sf::Color::Black);
-    this->menuItems.addItem(fight);
-    this->menuItems.addItem(run);
+    this->initMenu();
+    this->initCallbacksVector(renderingVector);
 }
 
 CombatMenuState::~CombatMenuState(){}
@@ -57,15 +58,19 @@ void CombatMenuState::handleEvent(const sf::Event& event, const float& dTime){
 	{
 	    if (event.key.code == sf::Keyboard::A)
 		{
+            if (this->currentSelectedItem > 0)
+                this->currentSelectedItem--;
             //this->menuItems.moveCursorLeft();
 		}
 		else if (event.key.code == sf::Keyboard::D)
 		{
+            if (this->currentSelectedItem < this->menuItems.getSize() - 1)
+                this->currentSelectedItem++;
             //this->menuItems.moveCursorRight();
 		}
         else if (event.key.code == sf::Keyboard::Enter)
         {
-            //this->menuItems.onSelect();
+            std::invoke(this->callbacks.at(this->currentSelectedItem));
         }
 	}
 }

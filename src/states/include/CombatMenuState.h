@@ -14,8 +14,13 @@ class CombatMenuState:
     private:
         Font font;
         Selection<sf::Text> menuItems;
+        int currentSelectedItem = 0;
+        std::vector<std::function<void()>> callbacks;
+
+        void initCallbacksVector(std::vector<std::unique_ptr<State>>& renderingVector);
+        void initMenu();
     public:
-        CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack);
+        CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, std::vector<std::unique_ptr<State>>& renderingVector);
         virtual ~CombatMenuState();
 
         void pause(){};
