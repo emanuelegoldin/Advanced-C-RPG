@@ -8,6 +8,7 @@ class Selection{
     private:
         sf::RectangleShape background{0.0, 0.0};
         sf::CircleShape cursor;
+        std::pair<int,int> cursorPosition = {0, 0};
         std::vector<T> items;
         int rows = 0;
         int columns = 0;
@@ -71,32 +72,48 @@ class Selection{
         int getSize(){return this->size;};
 
         void moveCursorLeft(){
-            this->cursor.move(
-                -this->CELL_WIDTH,
-                0.f
-            );
+            if (this->cursorPosition.second > 0){
+                this->cursor.move(
+                    -this->CELL_WIDTH,
+                    0.f
+                );
+                this->cursorPosition.second--;
+            }
         };
 
         void moveCursorRight(){
-            this->cursor.move(
-                this->CELL_WIDTH,
-                0.f
-            );
+            if (this->cursorPosition.second < this->columns - 1){
+                this->cursor.move(
+                    this->CELL_WIDTH,
+                    0.f
+                );
+                this->cursorPosition.second++;
+            }
         };
 
         void moveCursorUp(){
-            this->cursor.move(
-                0.f,
-                -this->CELL_HEIGHT
-            );
+            if (this->cursorPosition.first > 0){
+                this->cursor.move(
+                    0.f,
+                    -this->CELL_HEIGHT
+                );
+                this->cursorPosition.first--;
+            }
         };
 
         void moveCursorDown(){
-            this->cursor.move(
-                0.f,
-                this->CELL_HEIGHT
-            );
+            if (this->cursorPosition.first < this->rows - 1){
+                this->cursor.move(
+                    0.f,
+                    this->CELL_HEIGHT
+                );
+                this->cursorPosition.first++;
+            }
         };
+
+        int getCurrentSelectedItem(){
+            return this->cursorPosition.second + (this->columns * this->cursorPosition.first);
+        }
 };
 
 #endif

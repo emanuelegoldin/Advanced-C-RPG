@@ -30,21 +30,35 @@ CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack, P
 
 CombatState::~CombatState(){}
 
-void CombatState::update([[maybe_unused]]const float& dTime){
+void CombatState::update(const float& dTime){
     if (this->status == Status::INIT){
-        this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->statesStack, this->renderingVector, this->enemyHp));
+        this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->statesStack, this->renderingVector, this->enemyHp, this->status));
         this->status = Status::SELECT_ACTION;
     }
+
+    if (this->status == Status::EXIT_COMBAT){
+        // Update player status, inventory, etc. here
+        this->statesStack.pop();
+        return;
+    }
+
     if (this->enemyHp <= 0){
-        this->status = Status::END;
+        this->status = Status::WIN;
         this->renderingVector.push_back(std::make_unique<DialogState>(
                     this->window,
                     this->statesStack,
                     "You defeated the enemy!",
-                    [&s = this->statesStack]() mutable {
-                        s.pop();
+                    [&status = this->status]() mutable {
+                        status = Status::EXIT_COMBAT;
                     }));
     }
+    // Update baclground and element to render (if there are any)
+    this->player.update(dTime);
+    this->enemy.update(dTime);
+    if (!this->renderingVector.empty())
+        for (auto&& elem : this->renderingVector){
+            elem->update(dTime);
+        }
 }
 void CombatState::render(sf::RenderTarget& target){
     this->renderBackgroundElements(target);

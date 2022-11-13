@@ -17,7 +17,7 @@ class CombatState:
         void initBackgroundElements();
         void renderBackgroundElements(sf::RenderTarget& target);
     public:
-        enum class Status {INIT, SELECT_ACTION, END};
+        enum class Status {INIT, SELECT_ACTION, WIN, LOSE, EXIT_COMBAT};
         Status status = Status::INIT;
         CombatState(sf::RenderWindow& window, statesStackRef statesStack, Player& player, Slime&& enemy);
         virtual ~CombatState();

@@ -6,33 +6,33 @@ void CombatMenuState::initMenu(){
     this->menuItems.addItem({"Run", this->font.font()});
 }
 
-void CombatMenuState::initCallbacksVector(std::vector<std::unique_ptr<State>>& renderingVector, battleStatusRef battleStatus){
+void CombatMenuState::initCallbacksVector(rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus){
     this->callbacks.push_back({
-        [&bs = battleStatus, &s = this->statesStack, &v = renderingVector, &w = this->window]() mutable{
-            bs--;
+        [&hp = hp, &s = this->statesStack, &v = renderingVector, &w = this->window]() mutable{
+            hp--;
             v.push_back(std::make_unique<DialogState>(
                     w,
                     s,
-                    "The enemy still has "+std::to_string(bs)+" hp",
+                    "The enemy still has "+std::to_string(hp)+" hp",
                     [&v = v]() mutable {
                         v.pop_back();
                     }));
         }
     });
     this->callbacks.push_back({
-        [&s = this->statesStack, &v = renderingVector, &w = this->window]() mutable {
+        [&status = battleStatus, &s = this->statesStack, &v = renderingVector, &w = this->window]() mutable {
                 v.push_back(std::make_unique<DialogState>(
                     w,
                     s,
                     "You f****** coward...",
-                    [&s = s]() mutable {
-                        s.pop();
+                    [&status = status]() mutable {
+                        status = CombatState::Status::EXIT_COMBAT;
                     }));
             }
     });
 }
 
-CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, std::vector<std::unique_ptr<State>>& renderingVector, battleStatusRef battleStatus) 
+CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus) 
     : State(window, statesStack),
     font(BATTLE_MENU_STATE_FONT),
     menuItems(
@@ -43,7 +43,7 @@ CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef states
 {
     window.setKeyRepeatEnabled(false);
     this->initMenu();
-    this->initCallbacksVector(renderingVector, battleStatus);
+    this->initCallbacksVector(renderingVector, hp, battleStatus);
 }
 
 CombatMenuState::~CombatMenuState(){}
@@ -59,21 +59,15 @@ void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]]const 
 	{
 	    if (event.key.code == sf::Keyboard::A)
 		{
-            if (this->currentSelectedItem > 0){
-                this->currentSelectedItem--;
-                this->menuItems.moveCursorLeft();
-            }
+            this->menuItems.moveCursorLeft();
 		}
 		else if (event.key.code == sf::Keyboard::D)
 		{
-            if (this->currentSelectedItem < this->menuItems.getSize() - 1){
-                this->currentSelectedItem++;
-                this->menuItems.moveCursorRight();
-            }
+            this->menuItems.moveCursorRight();
 		}
         else if (event.key.code == sf::Keyboard::Enter)
         {
-            std::invoke(this->callbacks.at(this->currentSelectedItem));
+            std::invoke(this->callbacks.at(this->menuItems.getCurrentSelectedItem()));
         }
 	}
 }

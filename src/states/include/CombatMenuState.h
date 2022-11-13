@@ -3,11 +3,14 @@
 
 #include "State.h"
 #include "Selection.h"
+#include "CombatState.h"
 #include "Font.h"
 #include <iostream>
 #include <memory>
 
-using battleStatusRef = int&;
+using rendVecRef = std::vector<std::unique_ptr<State>>&;
+using battleStatusRef = CombatState::Status&;
+using hpRef = int&;
 class CombatMenuState:
     public State
 {
@@ -17,10 +20,10 @@ class CombatMenuState:
         int currentSelectedItem = 0;
         std::vector<std::function<void()>> callbacks;
 
-        void initCallbacksVector(std::vector<std::unique_ptr<State>>& renderingVector, battleStatusRef battleStatus);
+        void initCallbacksVector(rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
         void initMenu();
     public:
-        CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, std::vector<std::unique_ptr<State>>& renderingVector, battleStatusRef battleStatus);
+        CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
         virtual ~CombatMenuState();
 
         void pause(){};
