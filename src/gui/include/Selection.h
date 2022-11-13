@@ -49,7 +49,7 @@ class Selection{
             target.draw(this->cursor);
         };
 
-        void addItem(T& item){
+        void addItem(T&& item){
             if (this->size < this->capacity){
                 this->size++;
                 this->items.push_back(std::move(item));
