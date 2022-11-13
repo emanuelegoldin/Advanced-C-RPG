@@ -3,7 +3,6 @@
 
 #include "State.h"
 #include "Selection.h"
-#include "SelectionItem.h"
 #include "Font.h"
 #include <iostream>
 #include <memory>
