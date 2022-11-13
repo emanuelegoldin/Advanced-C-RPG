@@ -12,6 +12,7 @@ class CombatState:
         sf::RectangleShape background;
         Slime enemy;
         Player player;
+        int enemyHp = 3;
 
         void initBackgroundElements();
         void renderBackgroundElements(sf::RenderTarget& target);

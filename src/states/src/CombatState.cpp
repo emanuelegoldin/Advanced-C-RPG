@@ -1,5 +1,6 @@
 #include "CombatState.h"
 #include "CombatMenuState.h"
+#include "DialogState.h"
 
 using enum CombatState::Status;
 
@@ -30,8 +31,18 @@ CombatState::~CombatState(){}
 void CombatState::update(const float& dTime){
     (void)dTime;
     if (this->status == Status::INIT){
-        this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->statesStack, this->renderingVector));
+        this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->statesStack, this->renderingVector, this->enemyHp));
         this->status = Status::SELECT_ACTION;
+    }
+    if (this->enemyHp <= 0){
+        this->status = Status::END;
+        this->renderingVector.push_back(std::make_unique<DialogState>(
+                    this->window,
+                    this->statesStack,
+                    "You defeated the enemy!",
+                    [&s = this->statesStack]() mutable {
+                        s.pop();
+                    }));
     }
 }
 void CombatState::render(sf::RenderTarget& target){

@@ -9,9 +9,20 @@ void CombatMenuState::initMenu(){
     this->menuItems.addItem(run);
 }
 
-void CombatMenuState::initCallbacksVector(std::vector<std::unique_ptr<State>>& renderingVector){
-    this->callbacks.push_back([]{
-        std::cout<<"YOU FIGHTED BACK!"<<std::endl;
+void CombatMenuState::initCallbacksVector(std::vector<std::unique_ptr<State>>& renderingVector, battleStatusRef battleStatus){
+    this->callbacks.push_back({
+        [&bs = battleStatus, &s = this->statesStack, &v = renderingVector, &w = this->window]() mutable{
+            bs--;
+            v.push_back(std::make_unique<DialogState>(
+                    w,
+                    s,
+                    "The enemy still has "+std::to_string(bs)+" hp",
+                    [&v = v]() mutable {
+                        // Run dialog is on top of Overworld, BattleState, BattleMenu
+                        // hence, to go back to overworld we need to call pop_back three times.
+                        v.pop_back();
+                    }));
+        }
     });
     this->callbacks.push_back({
         [&s = this->statesStack, &v = renderingVector, &w = this->window]() mutable {
@@ -28,7 +39,7 @@ void CombatMenuState::initCallbacksVector(std::vector<std::unique_ptr<State>>& r
     });
 }
 
-CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, std::vector<std::unique_ptr<State>>& renderingVector) 
+CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, std::vector<std::unique_ptr<State>>& renderingVector, battleStatusRef battleStatus) 
     : State(window, statesStack),
     font(BATTLE_MENU_STATE_FONT),
     menuItems(
@@ -39,7 +50,7 @@ CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef states
 {
     window.setKeyRepeatEnabled(false);
     this->initMenu();
-    this->initCallbacksVector(renderingVector);
+    this->initCallbacksVector(renderingVector, battleStatus);
 }
 
 CombatMenuState::~CombatMenuState(){}
