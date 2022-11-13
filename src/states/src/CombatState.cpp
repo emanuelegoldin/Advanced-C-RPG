@@ -28,8 +28,7 @@ CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack)
 
 CombatState::~CombatState(){}
 
-void CombatState::update(const float& dTime){
-    (void)dTime;
+void CombatState::update([[maybe_unused]]const float& dTime){
     if (this->status == Status::INIT){
         this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->statesStack, this->renderingVector, this->enemyHp));
         this->status = Status::SELECT_ACTION;
@@ -48,7 +47,6 @@ void CombatState::update(const float& dTime){
 void CombatState::render(sf::RenderTarget& target){
     this->renderBackgroundElements(target);
 
-    // Render other states if they exist (e.g. combat menu, dialog)
     if(!this->renderingVector.empty()){
         for (auto&& elem : this->renderingVector){
             elem->render(target);

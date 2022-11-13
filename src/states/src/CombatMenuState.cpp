@@ -18,8 +18,6 @@ void CombatMenuState::initCallbacksVector(std::vector<std::unique_ptr<State>>& r
                     s,
                     "The enemy still has "+std::to_string(bs)+" hp",
                     [&v = v]() mutable {
-                        // Run dialog is on top of Overworld, BattleState, BattleMenu
-                        // hence, to go back to overworld we need to call pop_back three times.
                         v.pop_back();
                     }));
         }
@@ -31,8 +29,6 @@ void CombatMenuState::initCallbacksVector(std::vector<std::unique_ptr<State>>& r
                     s,
                     "You f****** coward...",
                     [&s = s]() mutable {
-                        // Run dialog is on top of Overworld, BattleState, BattleMenu
-                        // hence, to go back to overworld we need to call pop_back three times.
                         s.pop();
                     }));
             }
@@ -56,15 +52,12 @@ CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef states
 CombatMenuState::~CombatMenuState(){}
 void CombatMenuState::updateMousePositions(){}
 
-void CombatMenuState::update(const float& dTime){
-    (void)dTime;
-    //this->menuItems.update();
-}
+void CombatMenuState::update([[maybe_unused]]const float& dTime){}
+
 void CombatMenuState::render(sf::RenderTarget& target){
     this->menuItems.render(target);
 }
-void CombatMenuState::handleEvent(const sf::Event& event, const float& dTime){
-    (void)dTime;
+void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]]const float& dTime){
     if (event.type == sf::Event::KeyPressed)
 	{
 	    if (event.key.code == sf::Keyboard::A)

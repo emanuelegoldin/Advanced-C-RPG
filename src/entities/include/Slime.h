@@ -15,12 +15,8 @@ public:
 
     void update(const float& dTime);
     void render(sf::RenderTarget& target);
-    void move(const float x, const float y, const float& dTime){
-        (void)x;
-        (void)y;
-        (void)dTime;
-    };
-    void updateMovement(const float& dTime){(void)dTime;};
+    void move([[maybe_unused]]const float x, [[maybe_unused]]const float y, [[maybe_unused]]const float& dTime){};
+    void updateMovement([[maybe_unused]]const float& dTime){};
 };
 
 #endif

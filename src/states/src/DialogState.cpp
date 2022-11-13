@@ -14,16 +14,13 @@ DialogState::DialogState(sf::RenderWindow& window, statesStackRef statesStack, s
 
 DialogState::~DialogState(){}
 
-void DialogState::update(const float& dTime){
-    (void)dTime;
-}
+void DialogState::update([[maybe_unused]]const float& dTime){}
 
 void DialogState::render(sf::RenderTarget &target){
     this->dialog.render(target);
 }
 
-void DialogState::handleEvent(const sf::Event& event, const float& dTime){
-    (void)dTime;
+void DialogState::handleEvent(const sf::Event& event, [[maybe_unused]]const float& dTime){
     if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Enter){
         std::invoke(this->callback);
     }

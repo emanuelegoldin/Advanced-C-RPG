@@ -11,8 +11,7 @@ Slime::Slime()
 
 Slime::~Slime(){}
 
-void Slime::update(const float& dTime){
-    (void)dTime;
+void Slime::update([[maybe_unused]]const float& dTime){
 }
 
 void Slime::render(sf::RenderTarget& target){
