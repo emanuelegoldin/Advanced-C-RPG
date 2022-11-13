@@ -2,11 +2,8 @@
 #include "DialogState.h"
 
 void CombatMenuState::initMenu(){
-    sf::Text fight = {"Fight", this->font.font()};
-    sf::Text run = {"Run", this->font.font()};
-    fight.setFillColor(sf::Color::Black);
-    this->menuItems.addItem(fight);
-    this->menuItems.addItem(run);
+    this->menuItems.addItem({"Fight", this->font.font()});
+    this->menuItems.addItem({"Run", this->font.font()});
 }
 
 void CombatMenuState::initCallbacksVector(std::vector<std::unique_ptr<State>>& renderingVector, battleStatusRef battleStatus){

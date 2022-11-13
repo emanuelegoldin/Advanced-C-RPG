@@ -28,7 +28,7 @@ void Game::initStates()
 {
     this->statesStack = std::make_unique<std::stack<std::unique_ptr<State>>>();
     this->statesStack->push(std::make_unique<GameState>(*this->window, *this->statesStack));
-    this->statesStack->push(std::make_unique<CombatState>(*this->window, *this->statesStack));
+    this->statesStack->push(std::make_unique<CombatState>(*this->window, *this->statesStack, this->player, Slime()));
     //this->statesVector->push_back(std::make_unique<CombatMenuState>(*this->window, *this->statesVector));
 }
 

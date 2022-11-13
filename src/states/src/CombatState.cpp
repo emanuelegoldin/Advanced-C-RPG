@@ -19,9 +19,11 @@ void CombatState::initBackgroundElements(){
     });
 }
 
-CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack)
+CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack, Player& player, Slime&& enemy)
     :   State(window, statesStack),
-        background(sf::Vector2f{window.getSize()})
+        background(sf::Vector2f{window.getSize()}),
+        player(player),
+        enemy(enemy)
     {
         this->initBackgroundElements();
     }

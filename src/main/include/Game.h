@@ -11,6 +11,7 @@ class Game
 {
 
 private:
+	Player player;
 
 	std::unique_ptr<sf::RenderWindow> window;
 	sf::Event sfmlEvent;

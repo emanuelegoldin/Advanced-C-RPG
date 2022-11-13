@@ -8,10 +8,10 @@ class CombatState:
     public State
 {
     private:
-        std::vector<std::unique_ptr<State>> renderingVector = {};
         sf::RectangleShape background;
+        Player& player;
         Slime enemy;
-        Player player;
+        std::vector<std::unique_ptr<State>> renderingVector = {};
         int enemyHp = 3;
 
         void initBackgroundElements();
@@ -19,7 +19,7 @@ class CombatState:
     public:
         enum class Status {INIT, SELECT_ACTION, END};
         Status status = Status::INIT;
-        CombatState(sf::RenderWindow& window, statesStackRef statesStack);
+        CombatState(sf::RenderWindow& window, statesStackRef statesStack, Player& player, Slime&& enemy);
         virtual ~CombatState();
 
         void pause(){};
