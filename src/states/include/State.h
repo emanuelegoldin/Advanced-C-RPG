@@ -21,7 +21,6 @@ protected:
 
 public:
 	State(sf::RenderWindow& window, statesStackRef statesStack);
-	State(sf::RenderWindow& window);
 	virtual ~State();
 
 	virtual void pause() = 0;
