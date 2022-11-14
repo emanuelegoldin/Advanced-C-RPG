@@ -38,23 +38,15 @@ void Button::update(const sf::Vector2f mousePosView)
 	{
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
 		{
-			this->state = ACTIVE;
+			this->state = ButtonState::Active;
+            this->shape.setFillColor(this->activeColor);
 		} else {
-            this->state = HOVER;
+            this->state = ButtonState::Hover;
+            this->shape.setFillColor(this->hoverColor);
         }
 	} else {
-        this->state = DEFAULT;
-    }
-    switch (this->state) {
-        case DEFAULT:
-            this->shape.setFillColor(this->baseColor);
-            break;
-        case HOVER:
-            this->shape.setFillColor(this->hoverColor);
-            break;
-        case ACTIVE:
-            this->shape.setFillColor(this->activeColor);
-            break;
+        this->state = ButtonState::Default;
+        this->shape.setFillColor(this->baseColor);
     }
 }
 
@@ -64,7 +56,7 @@ void Button::render(sf::RenderTarget& target)
 	target.draw(this->text);
 }
 
-bool Button::isPressed()
+bool Button::isActive()
 {
-	return this->state == ACTIVE;
+	return this->state == ButtonState::Active;
 }

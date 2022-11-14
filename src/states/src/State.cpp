@@ -41,3 +41,7 @@ std::unique_ptr<State> State::getNextState()
 {
     return std::move(this->nextState);
 }
+
+bool State::wantsToQuit() {
+    return this->quit;
+}

@@ -38,7 +38,6 @@ public:
     virtual StateStatus getStatus();
     virtual std::unique_ptr<State> getNextState();
 	virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);
-
     virtual bool paused() const;
 };
 

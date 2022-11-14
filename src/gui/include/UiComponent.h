@@ -15,6 +15,7 @@
 class UiComponent
 {
 private:
+    std::map<std::string, std::unique_ptr<UiComponent>> children;
 
 public:
 	UiComponent();
@@ -22,6 +23,8 @@ public:
 
 	virtual void update(sf::Vector2f mousePosView) = 0;
 	virtual void render(sf::RenderTarget& target) = 0;
+    virtual void renderSelfAndChildren(sf::RenderTarget& target);
+    virtual bool isActive() = 0;
 };
 
 #endif

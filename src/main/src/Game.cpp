@@ -67,6 +67,8 @@ void Game::update()
             default: break;
         }
         this->stateStack.top()->update(this->dTime);
+    } else {
+        this->window->close();
     }
 }
 

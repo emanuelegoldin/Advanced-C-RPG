@@ -17,8 +17,8 @@ class Button :
     public UiComponent
 {
 private:
-    enum ButtonState { DEFAULT, HOVER, ACTIVE };
-    ButtonState state = DEFAULT;
+    enum class ButtonState { Default, Hover, Active };
+    ButtonState state = ButtonState::Default;
 	sf::RectangleShape shape;
 	sf::Text text;
 	sf::Color baseColor;
@@ -27,11 +27,11 @@ private:
 
 public:
 	Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string& text, const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor);
-	~Button();
+	virtual ~Button();
 
-	void update(sf::Vector2f mousePosView);
-	void render(sf::RenderTarget& target);
-	bool isPressed();
+	void update(sf::Vector2f mousePosView) override;
+	void render(sf::RenderTarget& target) override;
+	bool isActive() override;
 };
 
 #endif
