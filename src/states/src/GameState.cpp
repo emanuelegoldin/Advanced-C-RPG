@@ -1,13 +1,77 @@
 #include "GameState.h"
+#include "ResourcePath.h"
 
-GameState::GameState(sf::RenderWindow& window)
-	: State(window)
-{
-	window.setKeyRepeatEnabled(false);
+GameState::GameState(sf::RenderWindow &window)
+        : State(window), windowSize(window.getSize()) {
+    window.setKeyRepeatEnabled(false);
+
+    this->initDeferredRender();
+    this->initView();
+    this->initMap();
+    this->player.setPosition(32.f, 64.f);
 }
 
 GameState::~GameState()
 {
+
+}
+
+void GameState::initDeferredRender() {
+    this->renderTexture.create(this->windowSize.x, this->windowSize.y);
+
+    this->renderSprite.setTexture(this->renderTexture.getTexture());
+    this->renderSprite.setTextureRect(sf::IntRect(0, 0, this->windowSize.x, this->windowSize.y));
+}
+
+void GameState::initView() {
+    this->view.setSize(sf::Vector2f(this->windowSize.x, this->windowSize.y));
+    this->view.setCenter(sf::Vector2f(this->windowSize.x / 2, this->windowSize.y / 2));
+    this->view.zoom(0.5f);
+}
+
+void GameState::initMap() {
+    // Parse map from map file
+    const ResourcePath mapPath("assets/maps/TestMap.json");
+    std::string mapContent = readFile(mapPath.path().string());
+    Map map(mapContent);
+
+    // Parse tileSets from map
+    tileSetMaps = map.getTileSetMap();
+    for (auto &tileSetMap: tileSetMaps) {
+        const ResourcePath tileSetMapPath("assets/tilesets/" + tileSetMap.getSource());
+        TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.path().string()));
+        tileSets.push_back(tileSet);
+    }
+
+    // Get tiles/background from map
+    layers = map.getLayers();
+    for (auto &layer: layers) {
+        if (layer.getType() == "tilelayer") {
+            tileMapRender.emplace_back();
+            tileMapRender.back().load(findTileSet(layer), layer);
+        } else if (layer.getType() == "imagelayer") {
+            background.loadFromFile(layer.getImage());
+        }
+    }
+}
+
+std::string GameState::readFile(const std::string& filename) {
+    std::ifstream in(filename);
+    std::string contents((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    return contents;
+}
+
+const TileSet &GameState::findTileSet(Layer& layer) {
+    for (auto tileId : layer.getData()) {
+        if (tileId != 0) {
+            for (auto& tileSet : tileSets) {
+                if (tileId >= tileSet.getFirstGid()) {
+                    return tileSet;
+                }
+            }
+        }
+    }
+    throw std::invalid_argument("The given layer does not have a corresponding tile set");
 }
 
 void GameState::pause()
@@ -24,13 +88,25 @@ void GameState::resume()
 
 void GameState::update(const float& dTime)
 {
-	this->updateMousePositions();
-	this->player.update(dTime);
+	this->updateMousePositions(std::optional<std::reference_wrapper<sf::View>> { view });
+	this->updateView();
+    this->player.update(dTime);
 }
 
 void GameState::render(sf::RenderTarget& target)
 {
-	this->player.render(target);
+    // Draw everything to renderTexture
+    this->renderTexture.clear();
+    this->renderTexture.setView(this->view);
+    for (size_t i = tileMapRender.size(); i > 0; i--) {
+        this->renderTexture.draw(tileMapRender[i - 1]);
+    }
+	this->player.render(this->renderTexture);
+    this->renderTexture.setView(this->window.getDefaultView());
+
+    // Draw renderTexture on target
+    this->renderTexture.display();
+    target.draw(this->renderSprite);
 }
 
 void GameState::handleEvent(const sf::Event& event, const float& dTime)
@@ -83,6 +159,13 @@ void GameState::handleEvent(const sf::Event& event, const float& dTime)
 			this->player.moveDown = false;
 		}
 	}
+}
+
+void GameState::updateView() {
+    this->view.setCenter(this->player.getPosition());
+
+    this->viewGridPosition.x = static_cast<int>(this->view.getCenter().x) / 16;
+    this->viewGridPosition.y = static_cast<int>(this->view.getCenter().y) / 16;
 }
 
 const Player& GameState::getPlayer() const {

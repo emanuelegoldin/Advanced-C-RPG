@@ -1,8 +1,9 @@
 #ifndef MAINMENUSTATE_H
 #define MAINMENUSTATE_H
 
-#include "GameState.h"
+#include <optional>
 
+#include "GameState.h"
 #include "Button.h"
 #include "Font.h"
 

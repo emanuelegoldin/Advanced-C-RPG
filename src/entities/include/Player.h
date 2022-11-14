@@ -7,22 +7,21 @@ class Player :
     public Entity
 {
 private:
-    sf::Texture texture;
     bool orientationIsRight = true;
 
 public:
     Player();
-    ~Player();
 
     bool moveRight = false;
     bool moveLeft = false;
     bool moveUp = false;
     bool moveDown = false;
 
-    void update(const float& dTime);
-    void render(sf::RenderTarget& target);
-    void move(const float x, const float y, const float& dTime);
-    void updateMovement(const float& dTime);
+    void update(const float &dTime) override;
+    void render(sf::RenderTarget &target) override;
+    void move(const float &x, const float &y, const float &dTime) override;
+    void setPosition(const float &x, const float &y);
+    void updateMovement(const float &dTime);
 };
 
 #endif

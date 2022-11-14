@@ -13,6 +13,7 @@ Include(FetchContent)
 
 # sfml
 find_package(SFML 2.5 COMPONENTS graphics audio window system REQUIRED)
+find_package(RapidJSON REQUIRED)
 
 # catch2
 message(STATUS "Fetching Catch2")
@@ -44,6 +45,7 @@ set(CMAKE_TEST_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/test)
 
 # components (Note: order is important)
 add_subdirectory(src/utils)
+add_subdirectory(src/map)
 add_subdirectory(src/gui)
 add_subdirectory(src/entities)
 add_subdirectory(src/states)

@@ -1,29 +1,31 @@
 #include "Entity.h"
 
-Entity::Entity()
-{
+#include <memory>
+
+Entity::Entity() {
+    hitbox = nullptr;
 }
 
-Entity::~Entity()
-{
+void Entity::createHitbox(sf::Sprite &spriteRef, float offsetX, float offsetY, float width, float height) {
+    hitbox = std::make_unique<Hitbox>(spriteRef, offsetX, offsetY, width, height);
 }
 
-const float& Entity::getMovementSpeed() const {
+const sf::Vector2f &Entity::getPosition() const {
+    return sprite.getPosition();
+}
+
+const float &Entity::getMovementSpeed() const {
     return movementSpeed;
 }
 
-float& Entity::getMovementSpeed() {
+float &Entity::getMovementSpeed() {
     return movementSpeed;
 }
 
-const sf::Sprite& Entity::getSprite() const {
+const sf::Sprite &Entity::getSprite() const {
     return sprite;
 }
 
 float Entity::rotation() const {
     return sprite.getRotation();
-}
-
-const sf::Vector2f& Entity::position() const {
-    return sprite.getPosition();
 }

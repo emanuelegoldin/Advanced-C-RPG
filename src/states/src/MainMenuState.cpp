@@ -35,7 +35,7 @@ void MainMenuState::resume()
 void MainMenuState::update(const float& dTime)
 {
 	(void)dTime;
-	this->updateMousePositions();
+	updateMousePositions(std::nullopt);
 	startButton.update(this->mousePosView);
 }
 
