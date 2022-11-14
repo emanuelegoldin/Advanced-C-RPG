@@ -24,13 +24,13 @@ TEST_CASE("Player: Move changes getPosition", "[Player]") {
     Player player;
 
     const sf::Vector2f start_position(0.0f, 0.0f);
-    REQUIRE(player.getSprite().getPosition() == start_position);
+    REQUIRE(player.getPosition() == start_position);
 
     player.move(1.0f, -1.0f, 10.0f);
 
     const sf::Vector2f expected_position(1.0f * player.getMovementSpeed() * 10.0f,
                                          -1.0f * player.getMovementSpeed() * 10.0f);
-    REQUIRE(player.getSprite().getPosition() == expected_position);
+    REQUIRE(player.getPosition() == expected_position);
 }
 
 TEST_CASE("Player: updateMovement changes the getPosition", "[Player]") {

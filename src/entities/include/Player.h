@@ -7,7 +7,6 @@ class Player :
     public Entity
 {
 private:
-    float movementSpeed;
     bool orientationIsRight = true;
 
 public:
