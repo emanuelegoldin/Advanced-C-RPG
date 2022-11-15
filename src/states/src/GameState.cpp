@@ -1,8 +1,8 @@
 #include "GameState.h"
 #include "ResourcePath.h"
 
-GameState::GameState(sf::RenderWindow &window)
-        : State(window), windowSize(window.getSize()) {
+GameState::GameState(sf::RenderWindow &window, statesStackRef statesStack)
+        : State(window, statesStack), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
     this->initDeferredRender();

@@ -16,7 +16,7 @@ private:
     Button startButton;
 
 public:
-    MainMenuState(sf::RenderWindow& window);
+    MainMenuState(sf::RenderWindow& window, statesStackRef statesStack);
     ~MainMenuState();
 
     void pause();

@@ -3,12 +3,15 @@
 
 #include <memory>
 
-#include "MainMenuState.h"
+#include "CombatState.h"
+#include "GameState.h"
+#include "CombatMenuState.h"
 
 class Game
 {
 
 private:
+	Player player;
 
 	std::unique_ptr<sf::RenderWindow> window;
 	sf::Event sfmlEvent;
@@ -16,7 +19,7 @@ private:
 	sf::Clock dTimeClock;
 	float dTime;
 
-	std::stack<std::unique_ptr<State>> stateStack;
+	std::unique_ptr<std::stack<std::unique_ptr<State>>> statesStack;
 
 	void initWindow();
 	void initStates();

@@ -14,7 +14,8 @@
 
 TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
     sf::RenderWindow dummy{};
-    GameState state(dummy);
+    std::stack<std::unique_ptr<State>> dummyStack{};
+    GameState state(dummy, dummyStack);
 
     REQUIRE_FALSE(state.paused());
     
@@ -33,7 +34,8 @@ TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
 
 TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
     sf::RenderWindow dummy{};
-    GameState state{dummy};
+    std::stack<std::unique_ptr<State>> dummyStack{};
+    GameState state{dummy, dummyStack};
 
     const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
 
@@ -48,7 +50,8 @@ TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
 
 TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     sf::RenderWindow dummy{};
-    GameState state{dummy};
+    std::stack<std::unique_ptr<State>> dummyStack{};
+    GameState state{dummy, dummyStack};
 
     const sf::Event w_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::W);
     const sf::Event a_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::A);

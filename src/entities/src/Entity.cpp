@@ -29,3 +29,11 @@ const sf::Sprite &Entity::getSprite() const {
 float Entity::rotation() const {
     return sprite.getRotation();
 }
+
+void Entity::scaleSprite(sf::Vector2f scale){
+	this->sprite.scale(scale);
+}
+
+void Entity::setSpritePosition(sf::Vector2f position){
+	this->sprite.setPosition(position);
+}
