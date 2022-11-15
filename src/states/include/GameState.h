@@ -2,8 +2,10 @@
 #define GAMESTATE_H
 
 #include <optional>
+#include <map>
 
 #include "Player.h"
+#include "Hitbox.h"
 #include "State.h"
 #include "Map.h"
 #include "TileSet.h"
@@ -26,14 +28,15 @@ private:
     std::vector<TileSetMap> tileSetMaps;
     std::vector<TileMap> tileMapRender;
     std::vector<Layer> layers;
+    std::map<int, Hitbox> tileHitboxes;
 
     // Functions
     void initDeferredRender();
     void initView();
     void initMap();
-    const TileSet &findTileSet(Layer& layer);
-
-    static std::string readFile(const std::string& filename);
+    const TileSet &findTileSet(Layer &layer);
+    void parseTileHitboxes(const std::string &tileSetJson);
+    std::string readFile(const std::string& filename);
 
 public:
     GameState(sf::RenderWindow& window);
@@ -44,9 +47,9 @@ public:
 
     void pause() override;
     void resume() override;
-    void update(const float& dTime) override;
-    void render(sf::RenderTarget& target) override;
-    void handleEvent(const sf::Event& event, const float& dTime) override;
+    void update(const float &dTime) override;
+    void render(sf::RenderTarget &target) override;
+    void handleEvent(const sf::Event &event, const float& dTime) override;
     void updateView();
 };
 

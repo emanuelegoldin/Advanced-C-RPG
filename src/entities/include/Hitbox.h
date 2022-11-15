@@ -12,18 +12,17 @@
 
 class Hitbox {
 private:
-    sf::Sprite& sprite;
     sf::RectangleShape hitbox;
     float offsetX;
     float offsetY;
 
 public:
-    Hitbox(sf::Sprite& sprite, float offsetX, float offsetY, float width, float height);
+    Hitbox(const float &x, const float &y, float offsetX, float offsetY, float width, float height);
 
     // Functions
     bool checkIntersect(const sf::FloatRect &rectF);
 
-    void update();
+    void update(const float &x, const float &y);
     void render(sf::RenderTarget &target);
 };
 

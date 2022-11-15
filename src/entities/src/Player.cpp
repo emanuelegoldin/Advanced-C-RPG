@@ -6,7 +6,7 @@ Player::Player()
         : Entity() {
     movementSpeed = 100.f;
 
-    createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
+    createHitbox(sprite.getPosition().x, sprite.getPosition().y, 0.f, 0.f, 15.f, 21.f);
 
     const ResourcePath asset_path("assets/characters/player.png");
     if (texture.loadFromFile(asset_path.path().string(), sf::IntRect(17, 22, 15, 21))) {
@@ -16,7 +16,7 @@ Player::Player()
 
 void Player::update(const float &dTime) {
     updateMovement(dTime);
-    hitbox->update();
+    hitbox->update(sprite.getPosition().x, sprite.getPosition().y);
 }
 
 void Player::render(sf::RenderTarget &target) {

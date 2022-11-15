@@ -27,7 +27,7 @@ public:
 	Entity();
 
     // Component functions
-    void createHitbox(sf::Sprite &spriteRef, float offsetX, float offsetY, float width, float height);
+    void createHitbox(const float &x, const float &y, float offsetX, float offsetY, float width, float height);
 
     // Functions
     virtual const sf::Vector2f &getPosition() const;

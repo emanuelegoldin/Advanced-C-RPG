@@ -5,28 +5,27 @@ GameState::GameState(sf::RenderWindow &window)
         : State(window), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
-    this->initDeferredRender();
-    this->initView();
-    this->initMap();
-    this->player.setPosition(32.f, 64.f);
+    initDeferredRender();
+    initView();
+    initMap();
+    player.setPosition(32.f, 64.f);
 }
 
-GameState::~GameState()
-{
+GameState::~GameState() {
 
 }
 
 void GameState::initDeferredRender() {
-    this->renderTexture.create(this->windowSize.x, this->windowSize.y);
+    renderTexture.create(windowSize.x, windowSize.y);
 
-    this->renderSprite.setTexture(this->renderTexture.getTexture());
-    this->renderSprite.setTextureRect(sf::IntRect(0, 0, this->windowSize.x, this->windowSize.y));
+    renderSprite.setTexture(renderTexture.getTexture());
+    renderSprite.setTextureRect(sf::IntRect(0, 0, windowSize.x, windowSize.y));
 }
 
 void GameState::initView() {
-    this->view.setSize(sf::Vector2f(this->windowSize.x, this->windowSize.y));
-    this->view.setCenter(sf::Vector2f(this->windowSize.x / 2, this->windowSize.y / 2));
-    this->view.zoom(0.5f);
+    view.setSize(sf::Vector2f(windowSize.x, windowSize.y));
+    view.setCenter(sf::Vector2f(windowSize.x / 2, windowSize.y / 2));
+    view.zoom(0.5f);
 }
 
 void GameState::initMap() {
@@ -39,8 +38,10 @@ void GameState::initMap() {
     tileSetMaps = map.getTileSetMap();
     for (auto &tileSetMap: tileSetMaps) {
         const ResourcePath tileSetMapPath("assets/tilesets/" + tileSetMap.getSource());
-        TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.path().string()));
+        const std::string &tileSetJson = readFile(tileSetMapPath.path().string());
+        TileSet tileSet(tileSetMap.getFirstGId(), tileSetJson);
         tileSets.push_back(tileSet);
+        parseTileHitboxes(tileSetJson);
     }
 
     // Get tiles/background from map
@@ -55,16 +56,10 @@ void GameState::initMap() {
     }
 }
 
-std::string GameState::readFile(const std::string& filename) {
-    std::ifstream in(filename);
-    std::string contents((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-    return contents;
-}
-
-const TileSet &GameState::findTileSet(Layer& layer) {
-    for (auto tileId : layer.getData()) {
+const TileSet &GameState::findTileSet(Layer &layer) {
+    for (auto tileId: layer.getData()) {
         if (tileId != 0) {
-            for (auto& tileSet : tileSets) {
+            for (auto &tileSet: tileSets) {
                 if (tileId >= tileSet.getFirstGid()) {
                     return tileSet;
                 }
@@ -74,100 +69,99 @@ const TileSet &GameState::findTileSet(Layer& layer) {
     throw std::invalid_argument("The given layer does not have a corresponding tile set");
 }
 
-void GameState::pause()
-{
-	this->isPaused = true;
-	std::cout << "GameState paused!" << std::endl;
-}
+void GameState::parseTileHitboxes(const std::string &tileSetJson) {
+    rapidjson::Document tileSetDoc;
+    tileSetDoc.Parse(tileSetJson.c_str());
 
-void GameState::resume()
-{
-	this->isPaused = false;
-	std::cout << "GameState resumed!" << std::endl;
-}
-
-void GameState::update(const float& dTime)
-{
-	this->updateMousePositions(std::optional<std::reference_wrapper<sf::View>> { view });
-	this->updateView();
-    this->player.update(dTime);
-}
-
-void GameState::render(sf::RenderTarget& target)
-{
-    // Draw everything to renderTexture
-    this->renderTexture.clear();
-    this->renderTexture.setView(this->view);
-    for (size_t i = tileMapRender.size(); i > 0; i--) {
-        this->renderTexture.draw(tileMapRender[i - 1]);
+    rapidjson::Value::Array tilesArray = tileSetDoc["tiles"].GetArray();
+    for (size_t i = 0; i < tilesArray.Capacity(); i++) {
+        rapidjson::Value::Array hitboxArray = tilesArray[i]["objectgroup"]["objects"].GetArray();
+        tileHitboxes.insert({
+                                    tilesArray[i]["id"].GetInt() + 1,
+                                    Hitbox(0, 0,
+                                           hitboxArray[0]["x"].GetFloat(), hitboxArray[0]["y"].GetFloat(),
+                                           hitboxArray[0]["width"].GetFloat(), hitboxArray[0]["height"].GetFloat())
+                            });
     }
-	this->player.render(this->renderTexture);
-    this->renderTexture.setView(this->window.getDefaultView());
+}
+
+std::string GameState::readFile(const std::string &filename) {
+    std::ifstream in(filename);
+    std::string contents((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    return contents;
+}
+
+void GameState::pause() {
+    isPaused = true;
+    std::cout << "GameState paused!" << std::endl;
+}
+
+void GameState::resume() {
+    isPaused = false;
+    std::cout << "GameState resumed!" << std::endl;
+}
+
+void GameState::update(const float &dTime) {
+    updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{view});
+    updateView();
+    player.update(dTime);
+}
+
+void GameState::render(sf::RenderTarget &target) {
+    // Draw everything to renderTexture
+    renderTexture.clear();
+    renderTexture.setView(view);
+    for (size_t i = tileMapRender.size(); i > 0; i--) {
+        renderTexture.draw(tileMapRender[i - 1]);
+    }
+    player.render(renderTexture);
+    renderTexture.setView(window.getDefaultView());
 
     // Draw renderTexture on target
-    this->renderTexture.display();
-    target.draw(this->renderSprite);
+    renderTexture.display();
+    target.draw(renderSprite);
 }
 
-void GameState::handleEvent(const sf::Event& event, const float& dTime)
-{
-	(void)dTime;
-	if (event.type == sf::Event::KeyPressed)
-	{
-		if (event.key.code == sf::Keyboard::Escape)
-		{
-			if (!this->isPaused) {
-				this->pause();
-			} else {
-				this->resume();
-			}
-		}
-		else if (event.key.code == sf::Keyboard::A)
-		{
-			this->player.moveLeft = true;
-		}
-		else if (event.key.code == sf::Keyboard::D)
-		{
-			this->player.moveRight = true;
-		}
-		else if (event.key.code == sf::Keyboard::W)
-		{
-			this->player.moveUp = true;
-		}
-		else if (event.key.code == sf::Keyboard::S)
-		{
-			this->player.moveDown = true;
-		}
-	}
+void GameState::handleEvent(const sf::Event &event, const float &dTime) {
+    (void) dTime;
+    if (event.type == sf::Event::KeyPressed) {
+        if (event.key.code == sf::Keyboard::Escape) {
+            if (!isPaused) {
+                pause();
+            } else {
+                resume();
+            }
+        } else if (event.key.code == sf::Keyboard::A) {
+            player.moveLeft = true;
+        } else if (event.key.code == sf::Keyboard::D) {
+            player.moveRight = true;
+        } else if (event.key.code == sf::Keyboard::W) {
+            player.moveUp = true;
+        } else if (event.key.code == sf::Keyboard::S) {
+            player.moveDown = true;
+        }
+    }
 
-	if (event.type == sf::Event::KeyReleased)
-	{
-		if (event.key.code == sf::Keyboard::A)
-		{
-			this->player.moveLeft = false;
-		}
-		else if (event.key.code == sf::Keyboard::D)
-		{
-			this->player.moveRight = false;
-		}
-		else if (event.key.code == sf::Keyboard::W)
-		{
-			this->player.moveUp = false;
-		}
-		else if (event.key.code == sf::Keyboard::S)
-		{
-			this->player.moveDown = false;
-		}
-	}
+    if (event.type == sf::Event::KeyReleased) {
+        if (event.key.code == sf::Keyboard::A) {
+            player.moveLeft = false;
+        } else if (event.key.code == sf::Keyboard::D) {
+            player.moveRight = false;
+        } else if (event.key.code == sf::Keyboard::W) {
+            player.moveUp = false;
+        } else if (event.key.code == sf::Keyboard::S) {
+            player.moveDown = false;
+        }
+    }
 }
 
 void GameState::updateView() {
-    this->view.setCenter(this->player.getPosition());
+    view.setCenter(player.getPosition());
 
-    this->viewGridPosition.x = static_cast<int>(this->view.getCenter().x) / 16;
-    this->viewGridPosition.y = static_cast<int>(this->view.getCenter().y) / 16;
+    viewGridPosition.x = static_cast<int>(view.getCenter().x) / 16;
+    viewGridPosition.y = static_cast<int>(view.getCenter().y) / 16;
 }
 
-const Player& GameState::getPlayer() const {
-	return player;
+const Player &GameState::getPlayer() const {
+    return player;
 }
