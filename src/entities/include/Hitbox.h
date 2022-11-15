@@ -17,12 +17,13 @@ private:
     float offsetY;
 
 public:
+    Hitbox() = default;
     Hitbox(const float &x, const float &y, float offsetX, float offsetY, float width, float height);
 
     // Functions
     bool checkIntersect(const sf::FloatRect &rectF);
 
-    void update(const float &x, const float &y);
+    void setPosition(const float &x, const float &y);
     void render(sf::RenderTarget &target);
 };
 

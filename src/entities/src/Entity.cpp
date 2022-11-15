@@ -14,6 +14,11 @@ const sf::Vector2f &Entity::getPosition() const {
     return sprite.getPosition();
 }
 
+sf::Vector2u Entity::getGridPosition(const int &gridSize) const {
+    return {static_cast<unsigned>((sprite.getPosition().x + sprite.getLocalBounds().width / 2) / gridSize),
+            static_cast<unsigned>((sprite.getPosition().y + sprite.getLocalBounds().height / 2) / gridSize)};
+}
+
 const float &Entity::getMovementSpeed() const {
     return movementSpeed;
 }

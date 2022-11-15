@@ -16,7 +16,7 @@ Player::Player()
 
 void Player::update(const float &dTime) {
     updateMovement(dTime);
-    hitbox->update(sprite.getPosition().x, sprite.getPosition().y);
+    hitbox->setPosition(sprite.getPosition().x, sprite.getPosition().y);
 }
 
 void Player::render(sf::RenderTarget &target) {

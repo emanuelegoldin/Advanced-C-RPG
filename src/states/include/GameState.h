@@ -15,6 +15,8 @@ class GameState :
     public State
 {
 private:
+    int gridSize;
+    bool debugEnabled;
     sf::Vector2u windowSize;
     sf::Vector2i viewGridPosition;
 
@@ -36,11 +38,14 @@ private:
     void initMap();
     const TileSet &findTileSet(Layer &layer);
     void parseTileHitboxes(const std::string &tileSetJson);
-    std::string readFile(const std::string& filename);
+    void renderTileHitboxes();
+
+    static std::string readFile(const std::string& filename);
+    static unsigned calculateVectorIndex(const unsigned &x, const unsigned &y, const int &width);
 
 public:
     GameState(sf::RenderWindow& window);
-    virtual ~GameState();
+    virtual ~GameState() = default;
 
     // Functions
     const Player& getPlayer() const;

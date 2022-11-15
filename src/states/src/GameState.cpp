@@ -5,14 +5,12 @@ GameState::GameState(sf::RenderWindow &window)
         : State(window), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
+    debugEnabled = false;
+
     initDeferredRender();
     initView();
     initMap();
     player.setPosition(32.f, 64.f);
-}
-
-GameState::~GameState() {
-
 }
 
 void GameState::initDeferredRender() {
@@ -33,6 +31,8 @@ void GameState::initMap() {
     const ResourcePath mapPath("assets/maps/TestMap.json");
     std::string mapContent = readFile(mapPath.path().string());
     Map map(mapContent);
+
+    gridSize = map.getTileWidth();
 
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
@@ -91,6 +91,10 @@ std::string GameState::readFile(const std::string &filename) {
     return contents;
 }
 
+unsigned GameState::calculateVectorIndex(const unsigned &x, const unsigned &y, const int &width) {
+    return x + y * width;
+}
+
 void GameState::pause() {
     isPaused = true;
     std::cout << "GameState paused!" << std::endl;
@@ -114,12 +118,42 @@ void GameState::render(sf::RenderTarget &target) {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
         renderTexture.draw(tileMapRender[i - 1]);
     }
+
+    if (debugEnabled) {
+        renderTileHitboxes();
+    }
+
     player.render(renderTexture);
     renderTexture.setView(window.getDefaultView());
 
     // Draw renderTexture on target
     renderTexture.display();
     target.draw(renderSprite);
+}
+
+void GameState::renderTileHitboxes() {
+    auto gridPosition = player.getGridPosition(gridSize);
+    std::vector<sf::Vector2i> hitboxFilter = {
+            {-1, -1},
+            {0,  -1},
+            {1,  -1},
+            {-1, 0},
+            {0,  0},
+            {1,  0},
+            {-1, 1},
+            {0,  1},
+            {1,  1}
+    };
+    for (const auto &layer: layers) {
+        for (auto filter: hitboxFilter) {
+            int tileIndex = layer.getData()[calculateVectorIndex(
+                    gridPosition.x + filter.x, gridPosition.y + filter.y, layer.getWidth()
+            )];
+            Hitbox hitbox = tileHitboxes[tileIndex];
+            hitbox.setPosition((gridPosition.x + filter.x) * gridSize, (gridPosition.y + filter.y) * gridSize);
+            hitbox.render(renderTexture);
+        }
+    }
 }
 
 void GameState::handleEvent(const sf::Event &event, const float &dTime) {
@@ -131,6 +165,8 @@ void GameState::handleEvent(const sf::Event &event, const float &dTime) {
             } else {
                 resume();
             }
+        } else if (event.key.code == sf::Keyboard::F1) {
+            debugEnabled = !debugEnabled;
         } else if (event.key.code == sf::Keyboard::A) {
             player.moveLeft = true;
         } else if (event.key.code == sf::Keyboard::D) {

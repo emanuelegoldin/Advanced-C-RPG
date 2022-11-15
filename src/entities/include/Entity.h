@@ -31,6 +31,7 @@ public:
 
     // Functions
     virtual const sf::Vector2f &getPosition() const;
+    virtual sf::Vector2u getGridPosition(const int &gridSize) const;
     const float &getMovementSpeed() const;
     float &getMovementSpeed();
     const sf::Sprite &getSprite() const;

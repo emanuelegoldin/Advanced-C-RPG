@@ -9,7 +9,7 @@ Hitbox::Hitbox(const float &x, const float &y, float offsetX, float offsetY, flo
     hitbox.setOutlineColor(sf::Color::Red);
 }
 
-void Hitbox::update(const float &x, const float &y) {
+void Hitbox::setPosition(const float &x, const float &y) {
     hitbox.setPosition(x + offsetX, y + offsetY);
 }
 
