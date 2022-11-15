@@ -31,28 +31,38 @@ CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack, P
 CombatState::~CombatState(){}
 
 void CombatState::update(const float& dTime){
-    if (this->status == Status::INIT){
-        this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->statesStack, this->renderingVector, this->enemyHp, this->status));
-        this->status = Status::SELECT_ACTION;
-    }
-
-    if (this->status == Status::EXIT_COMBAT){
+    // Terminate the combat
+    // TODO: move pop operation to Game.cpp
+    if (this->status == EXIT_COMBAT){
         // Update player status, inventory, etc. here
         this->statesStack.pop();
         return;
     }
 
+    // Create the menu when initialize.
+    if (this->status == INIT){
+        this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->statesStack, this->renderingVector, this->enemyHp, this->status));
+        this->status = IDLE;
+    }
+
+    if (this->status == POP_BACK){
+        this->renderingVector.pop_back();
+        this->status = IDLE;
+    }
+
+    // Check if the battle is over.
     if (this->enemyHp <= 0){
-        this->status = Status::WIN;
+        this->status = WIN;
         this->renderingVector.push_back(std::make_unique<DialogState>(
                     this->window,
                     this->statesStack,
                     "You defeated the enemy!",
                     [&status = this->status]() mutable {
-                        status = Status::EXIT_COMBAT;
+                        status = EXIT_COMBAT;
                     }));
     }
-    // Update baclground and element to render (if there are any)
+
+    // Default: update background and element to render (if there are any).
     this->player.update(dTime);
     this->enemy.update(dTime);
     if (!this->renderingVector.empty())

@@ -1,6 +1,8 @@
 #include "CombatMenuState.h"
 #include "DialogState.h"
 
+using enum CombatState::Status;
+
 void CombatMenuState::initMenu(){
     this->menuItems.addItem({"Fight", this->font.font()});
     this->menuItems.addItem({"Run", this->font.font()});
@@ -8,14 +10,20 @@ void CombatMenuState::initMenu(){
 
 void CombatMenuState::initCallbacksVector(rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus){
     this->callbacks.push_back({
-        [&hp = hp, &s = this->statesStack, &v = renderingVector, &w = this->window]() mutable{
+        [
+            &hp = hp,
+            &status = battleStatus,
+            &s = this->statesStack,
+            &v = renderingVector,
+            &w = this->window
+        ]() mutable{
             hp--;
             v.push_back(std::make_unique<DialogState>(
                     w,
                     s,
                     "The enemy still has "+std::to_string(hp)+" hp",
-                    [&v = v]() mutable {
-                        v.pop_back();
+                    [&status = status]() mutable {
+                        status = POP_BACK;
                     }));
         }
     });
@@ -26,7 +34,7 @@ void CombatMenuState::initCallbacksVector(rendVecRef renderingVector, hpRef hp, 
                     s,
                     "You f****** coward...",
                     [&status = status]() mutable {
-                        status = CombatState::Status::EXIT_COMBAT;
+                        status = EXIT_COMBAT;
                     }));
             }
     });
