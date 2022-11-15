@@ -1,6 +1,8 @@
 #ifndef STATE_H
 #define STATE_H
 
+#include <optional>
+
 // SFML includes
 #include <SFML/Graphics.hpp>
 #include <stack>
@@ -29,7 +31,9 @@ public:
 	virtual void render(sf::RenderTarget& target) = 0;
 	virtual void handleEvent(const sf::Event& event, const float& dTime) = 0;
 
-	virtual void updateMousePositions();
+	bool paused() const;
+
+	virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);
 };
 
 #endif

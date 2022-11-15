@@ -9,8 +9,25 @@ target_compile_options(compile_flags INTERFACE -Wall -Wextra -Werror -Wpedantic 
     $<$<CONFIG:DEBUG>:-g>
 )
 
+Include(FetchContent)
+
 # sfml
 find_package(SFML 2.5 COMPONENTS graphics audio window system REQUIRED)
+find_package(RapidJSON REQUIRED)
+
+# catch2
+message(STATUS "Fetching Catch2")
+FetchContent_Declare(
+  Catch2
+  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+  GIT_TAG        v3.1.0
+)
+FetchContent_MakeAvailable(Catch2)
+
+list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
+include(CTest)
+include(Catch)
+# enable_testing()
 
 # copy assets to build directory
 file(COPY config DESTINATION .)
@@ -24,10 +41,12 @@ add_compile_definitions(RESOURCE_PATH_PREFIX="${CMAKE_BINARY_DIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(CMAKE_TEST_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/test)
 
 # components (Note: order is important)
 add_subdirectory(src/utils)
-add_subdirectory(src/states)
+add_subdirectory(src/map)
 add_subdirectory(src/gui)
 add_subdirectory(src/entities)
+add_subdirectory(src/states)
 add_subdirectory(src/main)

@@ -23,7 +23,7 @@ CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack, P
     :   State(window, statesStack),
         background(sf::Vector2f{window.getSize()}),
         player(player),
-        enemy(enemy)
+        enemy(std::move(enemy))
     {
         this->initBackgroundElements();
     }

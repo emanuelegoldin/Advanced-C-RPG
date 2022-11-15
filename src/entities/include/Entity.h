@@ -7,6 +7,8 @@
 #include <sstream>
 #include <stack>
 
+#include "Hitbox.h"
+
 // SFML includes
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
@@ -15,17 +17,28 @@
 
 class Entity
 {
-private:
-	float movementSpeed;
 protected:
-	sf::Sprite sprite;
+    float movementSpeed;
+    sf::Sprite sprite;
+    std::unique_ptr<Hitbox> hitbox;
+    sf::Texture texture;
+
 public:
 	Entity();
-	virtual ~Entity();
 
-	virtual void update(const float& dTime) = 0;
-	virtual void render(sf::RenderTarget& target) = 0;
-	virtual void move(const float x, const float y, const float& dTime) = 0;
+    // Component functions
+    void createHitbox(sf::Sprite &spriteRef, float offsetX, float offsetY, float width, float height);
+
+    // Functions
+    virtual const sf::Vector2f &getPosition() const;
+    const float &getMovementSpeed() const;
+    float &getMovementSpeed();
+    const sf::Sprite &getSprite() const;
+    float rotation() const;
+
+    virtual void update(const float &dTime) = 0;
+    virtual void render(sf::RenderTarget &target) = 0;
+    virtual void move(const float &x, const float &y, const float &dTime) = 0;
 	virtual void scaleSprite(sf::Vector2f scale);
 	virtual void setSpritePosition(sf::Vector2f position);
 };

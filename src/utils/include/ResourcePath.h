@@ -12,10 +12,11 @@ class ResourcePath {
         std::filesystem::path& path();
         const std::filesystem::path& path() const;
 
+    public:
+        static const std::filesystem::path default_resource_prefix;
+
     private:
         std::filesystem::path path_;
-
-        static const std::filesystem::path default_resource_prefix;
 };
 
 #endif

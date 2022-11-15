@@ -1,8 +1,9 @@
 #ifndef MAINMENUSTATE_H
 #define MAINMENUSTATE_H
 
-#include "GameState.h"
+#include <optional>
 
+#include "GameState.h"
 #include "Button.h"
 #include "Font.h"
 
@@ -10,7 +11,6 @@ class MainMenuState :
     public State
 {
 private:
-    bool isPaused = false;
     sf::RectangleShape background;
     Font font;
     Button startButton;
