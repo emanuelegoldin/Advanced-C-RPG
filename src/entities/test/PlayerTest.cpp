@@ -6,17 +6,16 @@
 
 #include <Player.h>
 
-
 TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     Player player;
-    
+
     REQUIRE_FALSE(player.moveDown);
     REQUIRE_FALSE(player.moveUp);
     REQUIRE_FALSE(player.moveLeft);
     REQUIRE_FALSE(player.moveRight);
 
     REQUIRE(player.getSprite().getTexture() != nullptr);
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     REQUIRE(player.rotation() == 0);
 }
 
@@ -42,22 +41,22 @@ TEST_CASE("Player: updateMovement changes the getPosition", "[Player]") {
 
     player.moveUp = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, -1.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, -1.0f });
     player.moveUp = false;
 
     player.moveDown = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     player.moveDown = false;
 
     player.moveLeft = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.getPosition() == sf::Vector2f{-1.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ -1.0f, 0.0f });
     player.moveLeft = false;
 
     player.moveRight = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     player.moveRight = false;
 }
 
@@ -88,7 +87,7 @@ TEST_CASE("Player: Movement in diagonal directions", "[Player]") {
 
     player.moveUp = player.moveRight = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.getPosition() == sf::Vector2f{1.0f, -1.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 1.0f, -1.0f });
     player.moveUp = player.moveRight = false;
 
     player.moveDown = player.moveLeft = true;
@@ -98,7 +97,7 @@ TEST_CASE("Player: Movement in diagonal directions", "[Player]") {
 
     player.moveDown = player.moveRight = true;
     player.updateMovement(1.0f);
-    REQUIRE(player.getPosition() == sf::Vector2f{1.0f, 1.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 1.0f, 1.0f });
     player.moveDown = player.moveRight = false;
 
     player.moveUp = player.moveLeft = true;

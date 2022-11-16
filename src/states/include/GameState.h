@@ -3,16 +3,15 @@
 
 #include <optional>
 
+#include "Map.h"
 #include "Player.h"
 #include "State.h"
-#include "Map.h"
-#include "TileSet.h"
 #include "TileMap.h"
+#include "TileSet.h"
 
-class GameState :
-    public State
-{
-private:
+
+class GameState : public State {
+  private:
     sf::Vector2u windowSize;
     sf::Vector2i viewGridPosition;
 
@@ -31,11 +30,11 @@ private:
     void initDeferredRender();
     void initView();
     void initMap();
-    const TileSet &findTileSet(Layer& layer);
+    const TileSet& findTileSet(Layer& layer);
 
     static std::string readFile(const std::string& filename);
 
-public:
+  public:
     GameState(sf::RenderWindow& window, statesStackRef statesStack);
     virtual ~GameState();
 

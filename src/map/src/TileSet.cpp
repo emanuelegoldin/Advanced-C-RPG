@@ -1,7 +1,6 @@
 #include "TileSet.h"
 
-
-TileSet::TileSet(int firstGid, const std::string &tileSet) {
+TileSet::TileSet(int firstGid, const std::string& tileSet) {
     this->firstGid = firstGid;
     rapidjson::Document tileSetDoc;
     tileSetDoc.Parse(tileSet.c_str());

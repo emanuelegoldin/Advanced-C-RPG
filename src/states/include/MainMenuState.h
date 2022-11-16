@@ -3,19 +3,18 @@
 
 #include <optional>
 
-#include "GameState.h"
 #include "Button.h"
 #include "Font.h"
+#include "GameState.h"
 
-class MainMenuState :
-    public State
-{
-private:
+
+class MainMenuState : public State {
+  private:
     sf::RectangleShape background;
     Font font;
     Button startButton;
 
-public:
+  public:
     MainMenuState(sf::RenderWindow& window, statesStackRef statesStack);
     ~MainMenuState();
 
@@ -25,7 +24,7 @@ public:
     void render(sf::RenderTarget& target);
     void handleEvent(const sf::Event& event, const float& dTime);
 
-public:
+  public:
     static inline constexpr const char* MAIN_MENU_STATE_FONT = "fonts/alagard.ttf";
 };
 

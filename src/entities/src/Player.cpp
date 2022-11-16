@@ -2,8 +2,7 @@
 
 #include "ResourcePath.h"
 
-Player::Player()
-        : Entity() {
+Player::Player() : Entity() {
     movementSpeed = 100.f;
 
     createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
@@ -14,39 +13,39 @@ Player::Player()
     }
 }
 
-void Player::update(const float &dTime) {
+void Player::update(const float& dTime) {
     updateMovement(dTime);
     hitbox->update();
 }
 
-void Player::render(sf::RenderTarget &target) {
+void Player::render(sf::RenderTarget& target) {
     target.draw(sprite);
     if (hitbox) {
         hitbox->render(target);
     }
 }
 
-void Player::move(const float &x, const float &y, const float &dTime) {
+void Player::move(const float& x, const float& y, const float& dTime) {
     sprite.move(x * movementSpeed * dTime, y * movementSpeed * dTime);
 }
 
-void Player::setPosition(const float &x, const float &y) {
+void Player::setPosition(const float& x, const float& y) {
     sprite.setPosition(x, y);
 }
 
-void Player::updateMovement(const float &dTime) {
+void Player::updateMovement(const float& dTime) {
     if (moveLeft) {
         if (orientationIsRight) {
-            sprite.setOrigin({sprite.getLocalBounds().width, 0});
-            sprite.scale({-1, 1});
+            sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
+            sprite.scale({ -1, 1 });
             orientationIsRight = false;
         }
         move(-1.f, 0.f, dTime);
     }
     if (moveRight) {
         if (!orientationIsRight) {
-            sprite.setOrigin({0, 0});
-            sprite.scale({-1, 1});
+            sprite.setOrigin({ 0, 0 });
+            sprite.scale({ -1, 1 });
             orientationIsRight = true;
         }
         move(1.f, 0.f, dTime);

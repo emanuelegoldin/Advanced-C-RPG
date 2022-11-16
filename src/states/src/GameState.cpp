@@ -1,8 +1,8 @@
 #include "GameState.h"
 #include "ResourcePath.h"
 
-GameState::GameState(sf::RenderWindow &window, statesStackRef statesStack)
-        : State(window, statesStack), windowSize(window.getSize()) {
+GameState::GameState(sf::RenderWindow& window, statesStackRef statesStack)
+    : State(window, statesStack), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
     this->initDeferredRender();
@@ -11,10 +11,7 @@ GameState::GameState(sf::RenderWindow &window, statesStackRef statesStack)
     this->player.setPosition(32.f, 64.f);
 }
 
-GameState::~GameState()
-{
-
-}
+GameState::~GameState() {}
 
 void GameState::initDeferredRender() {
     this->renderTexture.create(this->windowSize.x, this->windowSize.y);
@@ -37,7 +34,7 @@ void GameState::initMap() {
 
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
-    for (auto &tileSetMap: tileSetMaps) {
+    for (auto& tileSetMap : tileSetMaps) {
         const ResourcePath tileSetMapPath("assets/tilesets/" + tileSetMap.getSource());
         TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.path().string()));
         tileSets.push_back(tileSet);
@@ -45,7 +42,7 @@ void GameState::initMap() {
 
     // Get tiles/background from map
     layers = map.getLayers();
-    for (auto &layer: layers) {
+    for (auto& layer : layers) {
         if (layer.getType() == "tilelayer") {
             tileMapRender.emplace_back();
             tileMapRender.back().load(findTileSet(layer), layer);
@@ -61,7 +58,7 @@ std::string GameState::readFile(const std::string& filename) {
     return contents;
 }
 
-const TileSet &GameState::findTileSet(Layer& layer) {
+const TileSet& GameState::findTileSet(Layer& layer) {
     for (auto tileId : layer.getData()) {
         if (tileId != 0) {
             for (auto& tileSet : tileSets) {
@@ -74,34 +71,30 @@ const TileSet &GameState::findTileSet(Layer& layer) {
     throw std::invalid_argument("The given layer does not have a corresponding tile set");
 }
 
-void GameState::pause()
-{
-	this->isPaused = true;
-	std::cout << "GameState paused!" << std::endl;
+void GameState::pause() {
+    this->isPaused = true;
+    std::cout << "GameState paused!" << std::endl;
 }
 
-void GameState::resume()
-{
-	this->isPaused = false;
-	std::cout << "GameState resumed!" << std::endl;
+void GameState::resume() {
+    this->isPaused = false;
+    std::cout << "GameState resumed!" << std::endl;
 }
 
-void GameState::update(const float& dTime)
-{
-	this->updateMousePositions(std::optional<std::reference_wrapper<sf::View>> { view });
-	this->updateView();
+void GameState::update(const float& dTime) {
+    this->updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{ view });
+    this->updateView();
     this->player.update(dTime);
 }
 
-void GameState::render(sf::RenderTarget& target)
-{
+void GameState::render(sf::RenderTarget& target) {
     // Draw everything to renderTexture
     this->renderTexture.clear();
     this->renderTexture.setView(this->view);
     for (size_t i = tileMapRender.size(); i > 0; i--) {
         this->renderTexture.draw(tileMapRender[i - 1]);
     }
-	this->player.render(this->renderTexture);
+    this->player.render(this->renderTexture);
     this->renderTexture.setView(this->window.getDefaultView());
 
     // Draw renderTexture on target
@@ -109,56 +102,37 @@ void GameState::render(sf::RenderTarget& target)
     target.draw(this->renderSprite);
 }
 
-void GameState::handleEvent(const sf::Event& event, const float& dTime)
-{
-	(void)dTime;
-	if (event.type == sf::Event::KeyPressed)
-	{
-		if (event.key.code == sf::Keyboard::Escape)
-		{
-			if (!this->isPaused) {
-				this->pause();
-			} else {
-				this->resume();
-			}
-		}
-		else if (event.key.code == sf::Keyboard::A)
-		{
-			this->player.moveLeft = true;
-		}
-		else if (event.key.code == sf::Keyboard::D)
-		{
-			this->player.moveRight = true;
-		}
-		else if (event.key.code == sf::Keyboard::W)
-		{
-			this->player.moveUp = true;
-		}
-		else if (event.key.code == sf::Keyboard::S)
-		{
-			this->player.moveDown = true;
-		}
-	}
+void GameState::handleEvent(const sf::Event& event, const float& dTime) {
+    (void)dTime;
+    if (event.type == sf::Event::KeyPressed) {
+        if (event.key.code == sf::Keyboard::Escape) {
+            if (!this->isPaused) {
+                this->pause();
+            } else {
+                this->resume();
+            }
+        } else if (event.key.code == sf::Keyboard::A) {
+            this->player.moveLeft = true;
+        } else if (event.key.code == sf::Keyboard::D) {
+            this->player.moveRight = true;
+        } else if (event.key.code == sf::Keyboard::W) {
+            this->player.moveUp = true;
+        } else if (event.key.code == sf::Keyboard::S) {
+            this->player.moveDown = true;
+        }
+    }
 
-	if (event.type == sf::Event::KeyReleased)
-	{
-		if (event.key.code == sf::Keyboard::A)
-		{
-			this->player.moveLeft = false;
-		}
-		else if (event.key.code == sf::Keyboard::D)
-		{
-			this->player.moveRight = false;
-		}
-		else if (event.key.code == sf::Keyboard::W)
-		{
-			this->player.moveUp = false;
-		}
-		else if (event.key.code == sf::Keyboard::S)
-		{
-			this->player.moveDown = false;
-		}
-	}
+    if (event.type == sf::Event::KeyReleased) {
+        if (event.key.code == sf::Keyboard::A) {
+            this->player.moveLeft = false;
+        } else if (event.key.code == sf::Keyboard::D) {
+            this->player.moveRight = false;
+        } else if (event.key.code == sf::Keyboard::W) {
+            this->player.moveUp = false;
+        } else if (event.key.code == sf::Keyboard::S) {
+            this->player.moveDown = false;
+        }
+    }
 }
 
 void GameState::updateView() {
@@ -169,5 +143,5 @@ void GameState::updateView() {
 }
 
 const Player& GameState::getPlayer() const {
-	return player;
+    return player;
 }

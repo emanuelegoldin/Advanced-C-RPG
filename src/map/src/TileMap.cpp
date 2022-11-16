@@ -3,7 +3,7 @@
 
 #include <cmath>
 
-bool TileMap::load(const TileSet &tileSet, const Layer &layer) {
+bool TileMap::load(const TileSet& tileSet, const Layer& layer) {
     const ResourcePath tileSetSourcePath("assets/tilesets/" + tileSet.getImage());
     texture.loadFromFile(tileSetSourcePath.path().string());
 
@@ -23,7 +23,7 @@ bool TileMap::load(const TileSet &tileSet, const Layer &layer) {
             size_t yPos = floor(i / layer.getWidth());
             size_t xPos = i % layer.getWidth();
 
-            sf::Vertex *quad = &vertices[i * 4];
+            sf::Vertex* quad = &vertices[i * 4];
 
             auto xPos1 = static_cast<float>(xPos * tileSet.getTileWidth());
             auto xPos2 = static_cast<float>((xPos + 1) * tileSet.getTileWidth());
@@ -51,9 +51,8 @@ bool TileMap::load(const TileSet &tileSet, const Layer &layer) {
     return true;
 }
 
-void TileMap::draw(sf::RenderTarget &target, sf::RenderStates states) const {
+void TileMap::draw(sf::RenderTarget& target, sf::RenderStates states) const {
     states.transform *= getTransform();
     states.texture = &texture;
     target.draw(vertices, states);
 }
-

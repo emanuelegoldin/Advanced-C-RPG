@@ -3,13 +3,11 @@
 
 #include "Entity.h"
 
-class Player :
-    public Entity
-{
-private:
+class Player : public Entity {
+  private:
     bool orientationIsRight = true;
 
-public:
+  public:
     Player();
 
     bool moveRight = false;
@@ -17,11 +15,11 @@ public:
     bool moveUp = false;
     bool moveDown = false;
 
-    void update(const float &dTime) override;
-    void render(sf::RenderTarget &target) override;
-    void move(const float &x, const float &y, const float &dTime) override;
-    void setPosition(const float &x, const float &y);
-    void updateMovement(const float &dTime);
+    void update(const float& dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void move(const float& x, const float& y, const float& dTime) override;
+    void setPosition(const float& x, const float& y);
+    void updateMovement(const float& dTime);
 };
 
 #endif
