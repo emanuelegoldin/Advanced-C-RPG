@@ -3,12 +3,12 @@
 
 #include <optional>
 
+#include "Config.h"
 #include "Map.h"
 #include "Player.h"
 #include "State.h"
 #include "TileMap.h"
 #include "TileSet.h"
-
 
 class GameState : public State {
   private:
@@ -35,7 +35,8 @@ class GameState : public State {
     static std::string readFile(const std::string& filename);
 
   public:
-    GameState(sf::RenderWindow& window, statesStackRef statesStack);
+    GameState(sf::RenderWindow& window, statesStackRef statesStack,
+              const config::GameConfig& config);
     virtual ~GameState();
 
     // Functions

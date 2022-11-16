@@ -1,7 +1,9 @@
 #include "Game.h"
 
+#include <filesystem>
+
 void Game::initWindow() {
-    const GameWindowConfig& config = config_.windowConfig();
+    const config::GameWindowConfig& config = config_.windowConfig();
     sf::VideoMode window_bounds(config.width, config.height);
     this->window = std::make_unique<sf::RenderWindow>(window_bounds, config.title);
     this->window->setFramerateLimit(config.frame_rate_limit);
@@ -10,14 +12,15 @@ void Game::initWindow() {
 
 void Game::initStates() {
     this->statesStack = std::make_unique<std::stack<std::unique_ptr<State>>>();
-    this->statesStack->push(std::make_unique<GameState>(*this->window, *this->statesStack));
     this->statesStack->push(
-        std::make_unique<CombatState>(*this->window, *this->statesStack, this->player, Slime()));
+        std::make_unique<GameState>(*this->window, *this->statesStack, config_));
+    this->statesStack->push(std::make_unique<CombatState>(*this->window, *this->statesStack,
+                                                          config_, this->player, Slime()));
     // this->statesVector->push_back(std::make_unique<CombatMenuState>(*this->window,
     // *this->statesVector));
 }
 
-Game::Game(const std::string& config_file) : config_(config_file) {
+Game::Game(const std::string& config_file) : config_(std::filesystem::path{ config_file }) {
     this->initWindow();
     this->initStates();
 }

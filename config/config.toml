@@ -8,3 +8,4 @@ title="RPG"
 [config]
 state_config_dir="config/states/"
 entity_config_dir="config/entities/"
+map_config_dir="config/maps/"

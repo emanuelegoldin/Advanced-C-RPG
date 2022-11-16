@@ -1,3 +1,3 @@
 add_library(libmap OBJECT src/Map.cpp src/Layer.cpp src/TileMap.cpp src/TileSet.cpp)
-target_link_libraries(libmap INTERFACE compile_flags PUBLIC libutils)
+target_link_libraries(libmap INTERFACE compile_flags PUBLIC libconfig)
 target_include_directories(libmap PUBLIC include/)

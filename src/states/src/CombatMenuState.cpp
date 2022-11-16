@@ -11,22 +11,25 @@ void CombatMenuState::initMenu() {
 void CombatMenuState::initCallbacksVector(rendVecRef renderingVector, hpRef hp,
                                           battleStatusRef battleStatus) {
     this->callbacks.push_back({ [&hp = hp, &status = battleStatus, &s = this->statesStack,
-                                 &v = renderingVector, &w = this->window]() mutable {
+                                 &v = renderingVector, &w = this->window, &c = config]() mutable {
         hp--;
-        v.push_back(
-            std::make_unique<DialogState>(w, s, "The enemy still has " + std::to_string(hp) + " hp",
-                                          [&status = status]() mutable { status = POP_BACK; }));
+        v.push_back(std::make_unique<DialogState>(
+            w, s, c, "The enemy still has " + std::to_string(hp) + " hp",
+            [&status = status]() mutable { status = POP_BACK; }));
     } });
     this->callbacks.push_back({ [&status = battleStatus, &s = this->statesStack,
-                                 &v = renderingVector, &w = this->window]() mutable {
-        v.push_back(std::make_unique<DialogState>(
-            w, s, "You f****** coward...", [&status = status]() mutable { status = EXIT_COMBAT; }));
+                                 &v = renderingVector, &w = this->window, &c = config]() mutable {
+        v.push_back(
+            std::make_unique<DialogState>(w, s, c, "You f****** coward...",
+                                          [&status = status]() mutable { status = EXIT_COMBAT; }));
     } });
 }
 
 CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack,
-                                 rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus)
-    : State(window, statesStack), font(BATTLE_MENU_STATE_FONT),
+                                 const config::GameConfig& config, rendVecRef renderingVector,
+                                 hpRef hp, battleStatusRef battleStatus)
+    : State(window, statesStack, config),
+      font(config.stateConfig("combat_menu").value<std::string>({ "font" })),
       menuItems(static_cast<sf::Vector2f>(window.getSize()), 1, 2) {
     window.setKeyRepeatEnabled(false);
     this->initMenu();

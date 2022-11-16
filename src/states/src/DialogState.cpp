@@ -1,8 +1,10 @@
 #include "DialogState.h"
 
 DialogState::DialogState(sf::RenderWindow& window, statesStackRef statesStack,
-                         const std::string& text, std::function<void()> callback)
-    : State(window, statesStack), font(DIALOG_FONT),
+                         const config::GameConfig& config, const std::string& text,
+                         std::function<void()> callback)
+    : State(window, statesStack, config),
+      font(config.stateConfig("dialog").value<std::string>({ "font" })),
       dialog({ text,
                { window.getSize().x * 0.9f, window.getSize().y * 0.25f },
                { window.getSize().x * 0.05f, window.getSize().y * 0.75f },

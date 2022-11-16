@@ -38,8 +38,6 @@ list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 include(CTest)
 include(Catch)
 
-# enable_testing()
-
 # copy assets to build directory
 file(COPY config DESTINATION .)
 file(COPY fonts DESTINATION .)

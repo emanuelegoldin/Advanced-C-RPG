@@ -12,7 +12,8 @@ class DialogState : public State {
     std::function<void()> callback;
 
   public:
-    DialogState(sf::RenderWindow& window, statesStackRef statesStack, const std::string& text,
+    DialogState(sf::RenderWindow& window, statesStackRef statesStack,
+                const config::GameConfig& config, const std::string& text,
                 std::function<void()> callback);
     virtual ~DialogState();
 
@@ -22,8 +23,6 @@ class DialogState : public State {
     void render(sf::RenderTarget& target);
     void handleEvent(const sf::Event& event, const float& dTime);
     void updateMousePositions(){};
-
-    static inline constexpr const char* DIALOG_FONT = "fonts/alagard.ttf";
 };
 
 #endif

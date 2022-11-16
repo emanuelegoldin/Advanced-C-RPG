@@ -15,10 +15,10 @@ void CombatState::initBackgroundElements() {
                                      this->background.getGlobalBounds().height * 0.33f });
 }
 
-CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack, Player& player,
-                         Slime&& enemy)
-    : State(window, statesStack), background(sf::Vector2f{ window.getSize() }), player(player),
-      enemy(std::move(enemy)) {
+CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack,
+                         const config::GameConfig& config, Player& player, Slime&& enemy)
+    : State(window, statesStack, config), background(sf::Vector2f{ window.getSize() }),
+      player(player), enemy(std::move(enemy)) {
     this->initBackgroundElements();
 }
 
@@ -35,8 +35,9 @@ void CombatState::update(const float& dTime) {
 
     // Create the menu when initialize.
     if (this->status == INIT) {
-        this->renderingVector.push_back(std::make_unique<CombatMenuState>(
-            this->window, this->statesStack, this->renderingVector, this->enemyHp, this->status));
+        this->renderingVector.push_back(
+            std::make_unique<CombatMenuState>(this->window, this->statesStack, config,
+                                              this->renderingVector, this->enemyHp, this->status));
         this->status = IDLE;
     }
 
@@ -49,7 +50,7 @@ void CombatState::update(const float& dTime) {
     if (this->enemyHp <= 0) {
         this->status = WIN;
         this->renderingVector.push_back(std::make_unique<DialogState>(
-            this->window, this->statesStack, "You defeated the enemy!",
+            this->window, this->statesStack, config, "You defeated the enemy!",
             [&status = this->status]() mutable { status = EXIT_COMBAT; }));
     }
 

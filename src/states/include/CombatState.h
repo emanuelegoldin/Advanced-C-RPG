@@ -18,8 +18,8 @@ class CombatState : public State {
   public:
     enum class Status { EXIT_COMBAT, IDLE, INIT, LOSE, POP_BACK, WIN };
     Status status = Status::INIT;
-    CombatState(sf::RenderWindow& window, statesStackRef statesStack, Player& player,
-                Slime&& enemy);
+    CombatState(sf::RenderWindow& window, statesStackRef statesStack,
+                const config::GameConfig& config, Player& player, Slime&& enemy);
     virtual ~CombatState();
 
     void pause(){};

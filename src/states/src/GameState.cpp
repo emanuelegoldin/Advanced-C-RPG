@@ -1,8 +1,9 @@
 #include "GameState.h"
 #include "ResourcePath.h"
 
-GameState::GameState(sf::RenderWindow& window, statesStackRef statesStack)
-    : State(window, statesStack), windowSize(window.getSize()) {
+GameState::GameState(sf::RenderWindow& window, statesStackRef statesStack,
+                     const config::GameConfig& config)
+    : State(window, statesStack, config), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
     this->initDeferredRender();
@@ -28,14 +29,17 @@ void GameState::initView() {
 
 void GameState::initMap() {
     // Parse map from map file
-    const ResourcePath mapPath("assets/maps/TestMap.json");
+    std::string target_map{ config.stateConfig("game").value<std::string>({ "map" }) };
+    const auto& map_config = config.mapConfig(target_map);
+
+    const ResourcePath mapPath(map_config.value<std::string>({ "map" }));
     std::string mapContent = readFile(mapPath.path().string());
     Map map(mapContent);
 
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
     for (auto& tileSetMap : tileSetMaps) {
-        const ResourcePath tileSetMapPath("assets/tilesets/" + tileSetMap.getSource());
+        const ResourcePath tileSetMapPath(map_config.value<std::string>({ "tileset" }));
         TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.path().string()));
         tileSets.push_back(tileSet);
     }

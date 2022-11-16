@@ -23,7 +23,8 @@ class CombatMenuState : public State {
 
   public:
     CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack,
-                    rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
+                    const config::GameConfig& config, rendVecRef renderingVector, hpRef hp,
+                    battleStatusRef battleStatus);
     virtual ~CombatMenuState();
 
     void pause(){};
@@ -32,8 +33,6 @@ class CombatMenuState : public State {
     void render(sf::RenderTarget& target);
     void handleEvent(const sf::Event& event, const float& dTime);
     void updateMousePositions();
-
-    static inline constexpr const char* BATTLE_MENU_STATE_FONT = "fonts/alagard.ttf";
 };
 
 #endif

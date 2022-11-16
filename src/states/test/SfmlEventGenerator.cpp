@@ -1,4 +1,4 @@
-#include "SfmlEventGenerator.hpp"
+#include "SfmlEventGenerator.h"
 
 sf::Event EventGenerator::generateKeyEvent(sf::Keyboard::Key key, KeyEventType type) {
     sf::Event event;

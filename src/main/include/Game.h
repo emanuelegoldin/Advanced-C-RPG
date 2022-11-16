@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include <memory>
+#include <stack>
 
 #include "CombatMenuState.h"
 #include "CombatState.h"
@@ -13,7 +14,7 @@ class Game {
   private:
     Player player;
 
-    GameConfig config_;
+    config::GameConfig config_;
     std::unique_ptr<sf::RenderWindow> window;
     sf::Event sfmlEvent;
 

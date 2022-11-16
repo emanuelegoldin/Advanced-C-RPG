@@ -1,4 +1,4 @@
-add_library(libconfig OBJECT src/ResourcePath.cpp)
+add_library(libconfig OBJECT src/ResourcePath.cpp src/GameConfig.cpp)
 target_link_libraries(libconfig INTERFACE compile_flags PUBLIC tomlplusplus::tomlplusplus)
 target_include_directories(libconfig PUBLIC include/)
 
