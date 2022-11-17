@@ -24,8 +24,7 @@ class CombatState : public State {
     void performAction(Action action);
 
   public:
-    CombatState(sf::RenderWindow& window, const config::GameConfig& config, Player& player,
-                Slime&& enemy);
+    CombatState(const StateConfig& config, Player& player, Slime&& enemy);
     virtual ~CombatState();
 
     void pause() override{};

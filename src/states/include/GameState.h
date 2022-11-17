@@ -35,7 +35,7 @@ class GameState : public State {
     static std::string readFile(const std::string& filename);
 
   public:
-    GameState(sf::RenderWindow& window, const config::GameConfig& config);
+    GameState(const StateConfig& config);
     virtual ~GameState();
 
     // Functions

@@ -17,7 +17,8 @@ TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
     sf::RenderWindow dummy{};
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
-    GameState state(dummy, config);
+    const StateConfig state_config{ .window = dummy, .config = config };
+    GameState state(state_config);
 
     REQUIRE_FALSE(state.paused());
 
@@ -38,7 +39,8 @@ TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
     sf::RenderWindow dummy{};
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
-    GameState state(dummy, config);
+    const StateConfig state_config{ .window = dummy, .config = config };
+    GameState state(state_config);
 
     const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
 
@@ -55,7 +57,8 @@ TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     sf::RenderWindow dummy{};
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
-    GameState state(dummy, config);
+    const StateConfig state_config{ .window = dummy, .config = config };
+    GameState state(state_config);
 
     const sf::Event w_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::W);
     const sf::Event a_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::A);

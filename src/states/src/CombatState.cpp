@@ -13,9 +13,8 @@ void CombatState::initBackgroundElements() {
                                      this->background.getGlobalBounds().height * 0.33f });
 }
 
-CombatState::CombatState(sf::RenderWindow& window, const config::GameConfig& config, Player& player,
-                         Slime&& enemy)
-    : State(window, config), background(sf::Vector2f{ window.getSize() }), player(player),
+CombatState::CombatState(const StateConfig& config, Player& player, Slime&& enemy)
+    : State(config), background(sf::Vector2f{ window().getSize() }), player(player),
       enemy(std::move(enemy)) {
     this->initBackgroundElements();
 }
@@ -25,7 +24,7 @@ CombatState::~CombatState() {}
 void CombatState::update(const float& dTime) {
     // Create the menu when initialize.
     if (initial_loop_) {
-        renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, config));
+        renderingVector.push_back(std::make_unique<CombatMenuState>(state_config));
         initial_loop_ = false;
     }
 
@@ -86,15 +85,15 @@ void CombatState::performAction(Action action) {
     if (action == Action::FIGHT) {
         if (--enemyHp <= 0) {
             renderingVector.emplace_back(
-                std::make_unique<DialogState>(window, config, "You defeated the enemy!"));
+                std::make_unique<DialogState>(state_config, "You defeated the enemy!"));
             combat_finished_ = true;
         } else {
             renderingVector.emplace_back(std::make_unique<DialogState>(
-                window, config, "The enemy still has " + std::to_string(enemyHp) + " hp"));
+                state_config, "The enemy still has " + std::to_string(enemyHp) + " hp"));
         }
     } else if (action == Action::RUN) {
         renderingVector.emplace_back(
-            std::make_unique<DialogState>(window, config, "You f****** coward..."));
+            std::make_unique<DialogState>(state_config, "You f****** coward..."));
         combat_finished_ = true;
     }
 }

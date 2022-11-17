@@ -11,11 +11,15 @@
 #include "GameConfig.h"
 #include "StateStatus.h"
 
+struct StateConfig {
+    sf::RenderWindow& window;
+    const config::GameConfig& config;
+};
+
 class State {
   private:
   protected:
-    sf::RenderWindow& window;
-    const config::GameConfig& config;
+    StateConfig state_config;
     bool isPaused = false;
 
     sf::Vector2i mousePosScreen;
@@ -23,7 +27,7 @@ class State {
     sf::Vector2f mousePosView;
 
   public:
-    State(sf::RenderWindow& window, const config::GameConfig& config);
+    State(const StateConfig& config);
     virtual ~State();
 
     virtual void pause() = 0;
@@ -35,6 +39,7 @@ class State {
     virtual StateStatus status() const = 0;
     virtual std::unique_ptr<State> nextState() const = 0;
 
+    sf::RenderWindow& window();
     bool paused() const;
 
     virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);

@@ -13,8 +13,7 @@ class DialogState : public State {
     bool should_exit_;
 
   public:
-    DialogState(sf::RenderWindow& window, const config::GameConfig& config,
-                const std::string& text);
+    DialogState(const StateConfig& config, const std::string& text);
     virtual ~DialogState();
 
     void pause() override{};

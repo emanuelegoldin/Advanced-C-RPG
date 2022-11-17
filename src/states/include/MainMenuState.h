@@ -17,7 +17,7 @@ class MainMenuState : public State {
     bool start_game_;
 
   public:
-    MainMenuState(sf::RenderWindow& window, const config::GameConfig& config);
+    MainMenuState(const StateConfig& config);
     ~MainMenuState();
 
     void pause() override;

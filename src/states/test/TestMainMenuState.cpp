@@ -18,7 +18,8 @@ TEST_CASE("MainMenuState: Pause/Resume game", "[MainMenuState]") {
     sf::RenderWindow dummy{};
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
-    MainMenuState state(dummy, config);
+    const StateConfig state_config{ .window = dummy, .config = config };
+    MainMenuState state(state_config);
 
     REQUIRE_FALSE(state.paused());
 
@@ -39,7 +40,8 @@ TEST_CASE("MainMenuState: Pause/Resume via ESC", "[MainMenuState]") {
     sf::RenderWindow dummy{};
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
-    MainMenuState state(dummy, config);
+    const StateConfig state_config{ .window = dummy, .config = config };
+    MainMenuState state(state_config);
 
     const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
 

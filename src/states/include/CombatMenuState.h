@@ -17,7 +17,7 @@ class CombatMenuState : public State {
     void initMenu();
 
   public:
-    CombatMenuState(sf::RenderWindow& window, const config::GameConfig& config);
+    CombatMenuState(const StateConfig& config);
     virtual ~CombatMenuState();
 
     void pause() override{};

@@ -1,9 +1,8 @@
 #include "GameState.h"
 #include "ResourcePath.h"
 
-GameState::GameState(sf::RenderWindow& window, const config::GameConfig& config)
-    : State(window, config), windowSize(window.getSize()) {
-    window.setKeyRepeatEnabled(false);
+GameState::GameState(const StateConfig& config) : State(config), windowSize(window().getSize()) {
+    window().setKeyRepeatEnabled(false);
 
     this->initDeferredRender();
     this->initView();
@@ -28,8 +27,8 @@ void GameState::initView() {
 
 void GameState::initMap() {
     // Parse map from map file
-    std::string target_map{ config.stateConfig("game").value<std::string>({ "map" }) };
-    const auto& map_config = config.mapConfig(target_map);
+    std::string target_map{ state_config.config.stateConfig("game").value<std::string>({ "map" }) };
+    const auto& map_config = state_config.config.mapConfig(target_map);
 
     const ResourcePath mapPath(map_config.value<std::string>({ "map" }));
     std::string mapContent = readFile(mapPath.path().string());
@@ -98,7 +97,7 @@ void GameState::render(sf::RenderTarget& target) {
         this->renderTexture.draw(tileMapRender[i - 1]);
     }
     this->player.render(this->renderTexture);
-    this->renderTexture.setView(this->window.getDefaultView());
+    this->renderTexture.setView(window().getDefaultView());
 
     // Draw renderTexture on target
     this->renderTexture.display();

@@ -6,10 +6,10 @@ void CombatMenuState::initMenu() {
     this->menuItems.addItem({ "Run", this->font.font() });
 }
 
-CombatMenuState::CombatMenuState(sf::RenderWindow& window, const config::GameConfig& config)
-    : State(window, config), font(config.stateConfig("combat_menu").value<std::string>({ "font" })),
-      menuItems(static_cast<sf::Vector2f>(window.getSize()), 1, 2) {
-    window.setKeyRepeatEnabled(false);
+CombatMenuState::CombatMenuState(const StateConfig& config)
+    : State(config), font(config.config.stateConfig("combat_menu").value<std::string>({ "font" })),
+      menuItems(static_cast<sf::Vector2f>(window().getSize()), 1, 2) {
+    window().setKeyRepeatEnabled(false);
     this->initMenu();
 }
 

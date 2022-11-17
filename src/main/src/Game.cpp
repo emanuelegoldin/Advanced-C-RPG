@@ -13,14 +13,14 @@ void Game::initWindow() {
 }
 
 void Game::initStates() {
-    statesStack.push(std::make_unique<GameState>(*this->window, config_));
-    statesStack.push(std::make_unique<CombatState>(*this->window, config_, this->player, Slime()));
+    statesStack.push(std::make_unique<GameState>(StateConfig{ *this->window, config_ }));
+    statesStack.push(std::make_unique<CombatState>(StateConfig{ *this->window, config_ },
+                                                   this->player, Slime()));
     // this->statesVector->push_back(std::make_unique<CombatMenuState>(*this->window,
     // *this->statesVector));
 }
 
-Game::Game(const std::string& config_file)
-    : config_(std::filesystem::path{ config_file }), loader_(config_.rootPath()) {
+Game::Game(const std::string& config_file) : config_(std::filesystem::path{ config_file }) {
     this->initWindow();
     this->initStates();
 }
