@@ -2,6 +2,8 @@
 
 #include <filesystem>
 
+#include "StateStatus.h"
+
 void Game::initWindow() {
     const config::GameWindowConfig& config = config_.windowConfig();
     sf::VideoMode window_bounds(config.width, config.height);
@@ -11,11 +13,8 @@ void Game::initWindow() {
 }
 
 void Game::initStates() {
-    this->statesStack = std::make_unique<std::stack<std::unique_ptr<State>>>();
-    this->statesStack->push(
-        std::make_unique<GameState>(*this->window, *this->statesStack, config_));
-    this->statesStack->push(std::make_unique<CombatState>(*this->window, *this->statesStack,
-                                                          config_, this->player, Slime()));
+    statesStack.push(std::make_unique<GameState>(*this->window, config_));
+    statesStack.push(std::make_unique<CombatState>(*this->window, config_, this->player, Slime()));
     // this->statesVector->push_back(std::make_unique<CombatMenuState>(*this->window,
     // *this->statesVector));
 }
@@ -33,14 +32,16 @@ void Game::run() {
         this->updateDTime();
         this->update();
         this->render();
+
+        updateStateStack();
     }
 }
 
 void Game::update() {
     this->updateSFMLEvents();
 
-    if (!this->statesStack->empty()) {
-        this->statesStack->top()->update(this->dTime);
+    if (!statesStack.empty()) {
+        statesStack.top()->update(this->dTime);
     }
 }
 
@@ -50,8 +51,8 @@ void Game::updateSFMLEvents() {
         if (this->sfmlEvent.type == sf::Event::Closed) {
             this->window->close();
         } else {
-            if (!this->statesStack->empty()) {
-                this->statesStack->top()->handleEvent(this->sfmlEvent, this->dTime);
+            if (!statesStack.empty()) {
+                statesStack.top()->handleEvent(this->sfmlEvent, this->dTime);
             }
         }
     }
@@ -65,9 +66,25 @@ void Game::updateDTime() {
 void Game::render() {
     this->window->clear();
 
-    if (!this->statesStack->empty()) {
-        this->statesStack->top()->render(*this->window);
+    if (!statesStack.empty()) {
+        statesStack.top()->render(*this->window);
     }
 
     this->window->display();
+}
+
+void Game::updateStateStack() {
+    const auto& current_state = statesStack.top();
+    switch (current_state->status()) {
+        case StateStatus::POP: statesStack.pop(); break;
+        case StateStatus::PUSH: statesStack.push(current_state->nextState()); break;
+        case StateStatus::POP_AND_PUSH: {
+            std::unique_ptr<State> next_state = current_state->nextState();
+            statesStack.pop();
+            statesStack.push(std::move(next_state));
+            break;
+        }
+        case StateStatus::RUNNING:
+        default: break;
+    }
 }

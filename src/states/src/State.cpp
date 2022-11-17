@@ -1,8 +1,7 @@
 #include "State.h"
 
-State::State(sf::RenderWindow& window, statesStackRef statesVector,
-             const config::GameConfig& config)
-    : window(window), statesStack(statesVector), config(config), isPaused(false) {}
+State::State(sf::RenderWindow& window, const config::GameConfig& config)
+    : window(window), config(config), isPaused(false) {}
 
 State::~State() {}
 

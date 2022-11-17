@@ -21,10 +21,11 @@ class Game {
     sf::Clock dTimeClock;
     float dTime;
 
-    std::unique_ptr<std::stack<std::unique_ptr<State>>> statesStack;
+    std::stack<std::unique_ptr<State>> statesStack;
 
     void initWindow();
     void initStates();
+    void updateStateStack();
 
   public:
     Game(const std::string& config_file);

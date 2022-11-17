@@ -1,43 +1,24 @@
 #include "CombatMenuState.h"
 #include "DialogState.h"
 
-using enum CombatState::Status;
-
 void CombatMenuState::initMenu() {
     this->menuItems.addItem({ "Fight", this->font.font() });
     this->menuItems.addItem({ "Run", this->font.font() });
 }
 
-void CombatMenuState::initCallbacksVector(rendVecRef renderingVector, hpRef hp,
-                                          battleStatusRef battleStatus) {
-    this->callbacks.push_back({ [&hp = hp, &status = battleStatus, &s = this->statesStack,
-                                 &v = renderingVector, &w = this->window, &c = config]() mutable {
-        hp--;
-        v.push_back(std::make_unique<DialogState>(
-            w, s, c, "The enemy still has " + std::to_string(hp) + " hp",
-            [&status = status]() mutable { status = POP_BACK; }));
-    } });
-    this->callbacks.push_back({ [&status = battleStatus, &s = this->statesStack,
-                                 &v = renderingVector, &w = this->window, &c = config]() mutable {
-        v.push_back(
-            std::make_unique<DialogState>(w, s, c, "You f****** coward...",
-                                          [&status = status]() mutable { status = EXIT_COMBAT; }));
-    } });
-}
-
-CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack,
-                                 const config::GameConfig& config, rendVecRef renderingVector,
-                                 hpRef hp, battleStatusRef battleStatus)
-    : State(window, statesStack, config),
-      font(config.stateConfig("combat_menu").value<std::string>({ "font" })),
+CombatMenuState::CombatMenuState(sf::RenderWindow& window, const config::GameConfig& config)
+    : State(window, config), font(config.stateConfig("combat_menu").value<std::string>({ "font" })),
       menuItems(static_cast<sf::Vector2f>(window.getSize()), 1, 2) {
     window.setKeyRepeatEnabled(false);
     this->initMenu();
-    this->initCallbacksVector(renderingVector, hp, battleStatus);
 }
 
 CombatMenuState::~CombatMenuState() {}
 void CombatMenuState::updateMousePositions() {}
+
+CombatState::Action CombatMenuState::getAction() const {
+    return action_;
+}
 
 void CombatMenuState::update([[maybe_unused]] const float& dTime) {}
 
@@ -45,13 +26,23 @@ void CombatMenuState::render(sf::RenderTarget& target) {
     this->menuItems.render(target);
 }
 void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] const float& dTime) {
+    action_ = CombatState::Action::NONE;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::A) {
             this->menuItems.moveCursorLeft();
         } else if (event.key.code == sf::Keyboard::D) {
             this->menuItems.moveCursorRight();
         } else if (event.key.code == sf::Keyboard::Enter) {
-            std::invoke(this->callbacks.at(this->menuItems.getCurrentSelectedItem()));
+            action_ = (menuItems.getCurrentSelectedItem() == 0) ? CombatState::Action::FIGHT
+                                                                : CombatState::Action::RUN;
         }
     }
+}
+
+StateStatus CombatMenuState::status() const {
+    return StateStatus::RUNNING;
+}
+
+std::unique_ptr<State> CombatMenuState::nextState() const {
+    return std::unique_ptr<State>();
 }

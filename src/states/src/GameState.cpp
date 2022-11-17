@@ -1,9 +1,8 @@
 #include "GameState.h"
 #include "ResourcePath.h"
 
-GameState::GameState(sf::RenderWindow& window, statesStackRef statesStack,
-                     const config::GameConfig& config)
-    : State(window, statesStack, config), windowSize(window.getSize()) {
+GameState::GameState(sf::RenderWindow& window, const config::GameConfig& config)
+    : State(window, config), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
     this->initDeferredRender();
@@ -144,6 +143,14 @@ void GameState::updateView() {
 
     this->viewGridPosition.x = static_cast<int>(this->view.getCenter().x) / 16;
     this->viewGridPosition.y = static_cast<int>(this->view.getCenter().y) / 16;
+}
+
+StateStatus GameState::status() const {
+    return StateStatus::RUNNING;
+}
+
+std::unique_ptr<State> GameState::nextState() const {
+    return std::unique_ptr<State>();
 }
 
 const Player& GameState::getPlayer() const {

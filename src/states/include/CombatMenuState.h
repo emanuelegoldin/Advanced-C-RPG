@@ -8,31 +8,29 @@
 #include <iostream>
 #include <memory>
 
-using rendVecRef = std::vector<std::unique_ptr<State>>&;
-using battleStatusRef = CombatState::Status&;
-using hpRef = int&;
 class CombatMenuState : public State {
   private:
     Font font;
     Selection<sf::Text> menuItems;
-    int currentSelectedItem = 0;
-    std::vector<std::function<void()>> callbacks;
+    CombatState::Action action_;
 
-    void initCallbacksVector(rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
     void initMenu();
 
   public:
-    CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack,
-                    const config::GameConfig& config, rendVecRef renderingVector, hpRef hp,
-                    battleStatusRef battleStatus);
+    CombatMenuState(sf::RenderWindow& window, const config::GameConfig& config);
     virtual ~CombatMenuState();
 
-    void pause(){};
-    void resume(){};
-    void update(const float& dTime);
-    void render(sf::RenderTarget& target);
-    void handleEvent(const sf::Event& event, const float& dTime);
+    void pause() override{};
+    void resume() override{};
+    void update(const float& dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void handleEvent(const sf::Event& event, const float& dTime) override;
     void updateMousePositions();
+
+    CombatState::Action getAction() const;
+
+    StateStatus status() const override;
+    std::unique_ptr<State> nextState() const override;
 };
 
 #endif

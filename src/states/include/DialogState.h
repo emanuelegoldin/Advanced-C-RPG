@@ -9,20 +9,23 @@ class DialogState : public State {
   private:
     Font font;
     DialogBox dialog;
-    std::function<void()> callback;
+
+    bool should_exit_;
 
   public:
-    DialogState(sf::RenderWindow& window, statesStackRef statesStack,
-                const config::GameConfig& config, const std::string& text,
-                std::function<void()> callback);
+    DialogState(sf::RenderWindow& window, const config::GameConfig& config,
+                const std::string& text);
     virtual ~DialogState();
 
-    void pause(){};
-    void resume(){};
-    void update(const float& dTime);
-    void render(sf::RenderTarget& target);
-    void handleEvent(const sf::Event& event, const float& dTime);
+    void pause() override{};
+    void resume() override{};
+    void update(const float& dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void handleEvent(const sf::Event& event, const float& dTime) override;
     void updateMousePositions(){};
+
+    StateStatus status() const override;
+    std::unique_ptr<State> nextState() const override;
 };
 
 #endif

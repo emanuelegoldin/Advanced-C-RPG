@@ -9,14 +9,12 @@
 #include <stack>
 
 #include "GameConfig.h"
+#include "StateStatus.h"
 
 class State {
   private:
   protected:
-    using statesStackRef = std::stack<std::unique_ptr<State>>&;
-
     sf::RenderWindow& window;
-    statesStackRef statesStack;
     const config::GameConfig& config;
     bool isPaused = false;
 
@@ -25,7 +23,7 @@ class State {
     sf::Vector2f mousePosView;
 
   public:
-    State(sf::RenderWindow& window, statesStackRef statesStack, const config::GameConfig& config);
+    State(sf::RenderWindow& window, const config::GameConfig& config);
     virtual ~State();
 
     virtual void pause() = 0;
@@ -33,6 +31,9 @@ class State {
     virtual void update(const float& dTime) = 0;
     virtual void render(sf::RenderTarget& target) = 0;
     virtual void handleEvent(const sf::Event& event, const float& dTime) = 0;
+
+    virtual StateStatus status() const = 0;
+    virtual std::unique_ptr<State> nextState() const = 0;
 
     bool paused() const;
 
