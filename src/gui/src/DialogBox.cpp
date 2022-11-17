@@ -1,13 +1,14 @@
 #include "DialogBox.h"
 
-DialogBox::DialogBox(std::string text, sf::Vector2f size, sf::Vector2f position, const Font& font)
-    : background(size), font(font) {
+DialogBox::DialogBox(const std::string& text, sf::Vector2f size, sf::Vector2f position,
+                     const sf::Font& font)
+    : background(size) {
     this->background.setPosition(position);
     this->background.setFillColor(sf::Color::White);
     this->background.setOutlineColor(sf::Color::Black);
     this->background.setOutlineThickness(5);
 
-    this->text.setFont(this->font.font());
+    this->text.setFont(font);
     this->text.setString(text);
     this->text.setCharacterSize(24);
     this->text.setFillColor(sf::Color::White);

@@ -4,14 +4,12 @@
 #include <optional>
 
 #include "Button.h"
-#include "Font.h"
 #include "GameState.h"
 #include "State.h"
 
 class MainMenuState : public State {
   private:
     sf::RectangleShape background;
-    Font font;
     Button startButton;
 
     bool start_game_;

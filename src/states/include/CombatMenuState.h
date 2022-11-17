@@ -2,7 +2,6 @@
 #define COMBATMENUSTATE_H
 
 #include "CombatState.h"
-#include "Font.h"
 #include "Selection.h"
 #include "State.h"
 #include <iostream>
@@ -10,7 +9,6 @@
 
 class CombatMenuState : public State {
   private:
-    Font font;
     Selection<sf::Text> menuItems;
     CombatState::Action action_;
 

@@ -2,8 +2,8 @@
 
 MainMenuState::MainMenuState(const StateConfig& config)
     : State(config),
-      font(config.config.stateConfig("main_menu").value<std::string_view>({ "font" })),
-      startButton(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game", this->font,
+      startButton(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game",
+                  config.loader.getFont(config.config.stateConfig("main_menu"), { "font" }),
                   sf::Color(70, 70, 70, 200), sf::Color(150, 150, 150, 255),
                   sf::Color(20, 20, 20, 200)),
       start_game_(false) {

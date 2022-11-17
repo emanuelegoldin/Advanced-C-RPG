@@ -9,11 +9,13 @@
 #include <stack>
 
 #include "GameConfig.h"
+#include "ResourceLoader.h"
 #include "StateStatus.h"
 
 struct StateConfig {
     sf::RenderWindow& window;
     const config::GameConfig& config;
+    ResourceLoader& loader;
 };
 
 class State {

@@ -2,13 +2,14 @@
 #include "DialogState.h"
 
 void CombatMenuState::initMenu() {
-    this->menuItems.addItem({ "Fight", this->font.font() });
-    this->menuItems.addItem({ "Run", this->font.font() });
+    const sf::Font& font =
+        state_config.loader.getFont(state_config.config.stateConfig("combat_menu"), { "font" });
+    this->menuItems.addItem({ "Fight", font });
+    this->menuItems.addItem({ "Run", font });
 }
 
 CombatMenuState::CombatMenuState(const StateConfig& config)
-    : State(config), font(config.config.stateConfig("combat_menu").value<std::string>({ "font" })),
-      menuItems(static_cast<sf::Vector2f>(window().getSize()), 1, 2) {
+    : State(config), menuItems(static_cast<sf::Vector2f>(window().getSize()), 1, 2) {
     window().setKeyRepeatEnabled(false);
     this->initMenu();
 }

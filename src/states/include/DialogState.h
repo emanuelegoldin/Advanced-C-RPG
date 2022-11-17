@@ -2,12 +2,10 @@
 #define DIALOGSTATE_H
 
 #include "DialogBox.h"
-#include "Font.h"
 #include "State.h"
 
 class DialogState : public State {
   private:
-    Font font;
     DialogBox dialog;
 
     bool should_exit_;
