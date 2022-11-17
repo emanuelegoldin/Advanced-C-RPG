@@ -19,7 +19,8 @@ void Game::initStates() {
     // *this->statesVector));
 }
 
-Game::Game(const std::string& config_file) : config_(std::filesystem::path{ config_file }) {
+Game::Game(const std::string& config_file)
+    : config_(std::filesystem::path{ config_file }), loader_(config_.rootPath()) {
     this->initWindow();
     this->initStates();
 }

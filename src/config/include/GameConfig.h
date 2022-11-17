@@ -36,6 +36,8 @@ class GameConfig {
     std::unordered_map<std::string, Config>& entityConfig();
     std::unordered_map<std::string, Config>& stateConfig();
 
+    const std::filesystem::path& rootPath() const;
+
     std::unordered_map<std::string, std::unordered_map<std::string, Config>>& internalConfig();
 
   public:

@@ -71,6 +71,10 @@ std::unordered_map<std::string, Config>& GameConfig::stateConfig() {
     return sub_config_.at(state_config_key);
 }
 
+const std::filesystem::path& GameConfig::rootPath() const {
+    return root_path_;
+}
+
 std::unordered_map<std::string, std::unordered_map<std::string, Config>>&
 GameConfig::internalConfig() {
     return sub_config_;

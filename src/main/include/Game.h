@@ -8,6 +8,7 @@
 #include "CombatState.h"
 #include "GameConfig.h"
 #include "GameState.h"
+#include "ResourceLoader.h"
 
 class Game {
 
@@ -15,6 +16,7 @@ class Game {
     Player player;
 
     config::GameConfig config_;
+    ResourceLoader loader_;
     std::unique_ptr<sf::RenderWindow> window;
     sf::Event sfmlEvent;
 

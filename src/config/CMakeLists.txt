@@ -1,5 +1,5 @@
-add_library(libconfig OBJECT src/ResourcePath.cpp src/GameConfig.cpp)
-target_link_libraries(libconfig INTERFACE compile_flags PUBLIC tomlplusplus::tomlplusplus)
+add_library(libconfig OBJECT src/ResourcePath.cpp src/GameConfig.cpp src/ResourceLoader.cpp)
+target_link_libraries(libconfig INTERFACE compile_flags PUBLIC tomlplusplus::tomlplusplus sfml-graphics)
 target_include_directories(libconfig PUBLIC include/)
 
 add_executable(test-config test/ResourcePathTest.cpp)
