@@ -1,3 +1,4 @@
+#include <cmath>
 #include "GameState.h"
 #include "ResourcePath.h"
 
@@ -132,7 +133,7 @@ void GameState::render(sf::RenderTarget &target) {
 }
 
 void GameState::renderTileHitboxes() {
-    auto gridPosition = player.getGridPosition(gridSize);
+    sf::Vector2u gridPosition = player.getGridPosition(gridSize);
     std::vector<sf::Vector2i> hitboxFilter = {
             {-1, -1},
             {0,  -1},
@@ -145,13 +146,17 @@ void GameState::renderTileHitboxes() {
             {1,  1}
     };
     for (const auto &layer: layers) {
-        for (auto filter: hitboxFilter) {
-            int tileIndex = layer.getData()[calculateVectorIndex(
+        unsigned maxIndex = layer.getWidth() * layer.getHeight() - 1;
+        for (sf::Vector2i filter: hitboxFilter) {
+            unsigned int tileIndex = calculateVectorIndex(
                     gridPosition.x + filter.x, gridPosition.y + filter.y, layer.getWidth()
-            )];
-            Hitbox hitbox = tileHitboxes[tileIndex];
-            hitbox.setPosition((gridPosition.x + filter.x) * gridSize, (gridPosition.y + filter.y) * gridSize);
-            hitbox.render(renderTexture);
+            );
+            if (tileIndex > 0 && tileIndex <= maxIndex) {
+                int tile = layer.getData()[tileIndex];
+                Hitbox hitbox = tileHitboxes[tile];
+                hitbox.setPosition((gridPosition.x + filter.x) * gridSize, (gridPosition.y + filter.y) * gridSize);
+                hitbox.render(renderTexture);
+            }
         }
     }
 }
@@ -192,7 +197,7 @@ void GameState::handleEvent(const sf::Event &event, const float &dTime) {
 }
 
 void GameState::updateView() {
-    view.setCenter(player.getPosition());
+    view.setCenter(std::floor(player.getPosition().x * 10) / 10, std::floor(player.getPosition().y * 10) / 10);
 
     viewGridPosition.x = static_cast<int>(view.getCenter().x) / 16;
     viewGridPosition.y = static_cast<int>(view.getCenter().y) / 16;
