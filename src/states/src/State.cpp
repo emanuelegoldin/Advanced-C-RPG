@@ -9,7 +9,7 @@ State::~State()
 }
 
 bool State::paused() const {
-	return isPaused;
+	return this->status == StateStatus::Paused;
 }
 
 void State::updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional)

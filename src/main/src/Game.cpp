@@ -1,6 +1,7 @@
 #include "Game.h"
 
 #include "ResourcePath.h"
+#include "MainMenuState.h"
 
 void Game::initWindow()
 {
@@ -26,9 +27,9 @@ void Game::initWindow()
 
 void Game::initStates()
 {
-    this->stateStack.push(std::make_unique<MainMenuState>(*this->window));
+    //this->stateStack.push(std::make_unique<MainMenuState>(*this->window));
     this->stateStack.push(std::make_unique<GameState>(*this->window));
-    this->stateStack.push(std::make_unique<CombatState>(*this->window));
+    this->stateStack.push(std::make_unique<CombatState>(*this->window, this->player, Slime()));
 }
 
 Game::Game()

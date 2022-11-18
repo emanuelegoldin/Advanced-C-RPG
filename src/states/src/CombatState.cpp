@@ -19,8 +19,8 @@ void CombatState::initBackgroundElements(){
     });
 }
 
-CombatState::CombatState(sf::RenderWindow& window, statesStackRef statesStack, Player& player, Slime&& enemy)
-    :   State(window, statesStack),
+CombatState::CombatState(sf::RenderWindow& window, Player& player, Slime&& enemy)
+    :   State(window),
         background(sf::Vector2f{window.getSize()}),
         player(player),
         enemy(std::move(enemy))
@@ -33,32 +33,31 @@ CombatState::~CombatState(){}
 void CombatState::update(const float& dTime){
     // Terminate the combat
     // TODO: move pop operation to Game.cpp
-    if (this->status == EXIT_COMBAT){
+    if (this->battleStatus == EXIT_COMBAT){
         // Update player status, inventory, etc. here
-        this->statesStack.pop();
+        this->status = StateStatus::Finished;
         return;
     }
 
     // Create the menu when initialize.
-    if (this->status == INIT){
-        this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->statesStack, this->renderingVector, this->enemyHp, this->status));
-        this->status = IDLE;
+    if (this->battleStatus == INIT){
+        this->renderingVector.push_back(std::make_unique<CombatMenuState>(this->window, this->renderingVector, this->enemyHp, this->battleStatus));
+        this->battleStatus = IDLE;
     }
 
-    if (this->status == POP_BACK){
+    if (this->battleStatus == POP_BACK){
         this->renderingVector.pop_back();
-        this->status = IDLE;
+        this->battleStatus = IDLE;
     }
 
     // Check if the battle is over.
     if (this->enemyHp <= 0){
-        this->status = WIN;
+        this->battleStatus = WIN;
         this->renderingVector.push_back(std::make_unique<DialogState>(
                     this->window,
-                    this->statesStack,
                     "You defeated the enemy!",
-                    [&status = this->status]() mutable {
-                        status = EXIT_COMBAT;
+                    [&battleStatus = this->battleStatus]() mutable {
+                        battleStatus = EXIT_COMBAT;
                     }));
     }
 

@@ -18,8 +18,8 @@ class CombatState:
         void renderBackgroundElements(sf::RenderTarget& target);
     public:
         enum class Status {EXIT_COMBAT, IDLE, INIT, LOSE, POP_BACK, WIN};
-        Status status = Status::INIT;
-        CombatState(sf::RenderWindow& window, statesStackRef statesStack, Player& player, Slime&& enemy);
+        Status battleStatus = Status::INIT;
+        CombatState(sf::RenderWindow& window, Player& player, Slime&& enemy);
         virtual ~CombatState();
 
         void pause(){};
@@ -27,7 +27,6 @@ class CombatState:
 	    void update(const float& dTime);
 	    void render(sf::RenderTarget& target);
 	    void handleEvent(const sf::Event& event, const float& dTime);
-	    void updateMousePositions(){};
 };
 
 #endif

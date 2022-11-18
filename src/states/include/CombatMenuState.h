@@ -23,7 +23,7 @@ class CombatMenuState:
         void initCallbacksVector(rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
         void initMenu();
     public:
-        CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
+        CombatMenuState(sf::RenderWindow& window, rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
         virtual ~CombatMenuState();
 
         void pause(){};
