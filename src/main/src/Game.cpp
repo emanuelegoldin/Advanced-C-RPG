@@ -58,7 +58,7 @@ void Game::update()
 
     if (!this->stateStack.empty())
     {
-        auto current_state = stateStack.top().get();
+        const auto& current_state = stateStack.top();
         StateStatus status = current_state->getStatus();
         switch (status) {
             case StateStatus::Finished: stateStack.pop(); break;
