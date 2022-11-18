@@ -37,7 +37,7 @@ private:
     static std::string readFile(const std::string& filename);
 
 public:
-    GameState(sf::RenderWindow& window, statesStackRef statesStack);
+    GameState(sf::RenderWindow& window);
     virtual ~GameState();
 
     // Functions

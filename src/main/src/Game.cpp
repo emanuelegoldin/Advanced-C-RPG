@@ -26,10 +26,9 @@ void Game::initWindow()
 
 void Game::initStates()
 {
-    this->stateStack.push(std::make_unique<MainMenuState>(*this->window, this->stateStack));
-    this->stateStack.push(std::make_unique<GameState>(*this->window, this->statesStack));
-    this->stateStack.push(std::make_unique<CombatState>(*this->window, this->statesStack, this->player, Slime()));
-    
+    this->stateStack.push(std::make_unique<MainMenuState>(*this->window));
+    this->stateStack.push(std::make_unique<GameState>(*this->window));
+    this->stateStack.push(std::make_unique<CombatState>(*this->window));
 }
 
 Game::Game()
@@ -59,6 +58,13 @@ void Game::update()
 
     if (!this->stateStack.empty())
     {
+        auto current_state = stateStack.top().get();
+        StateStatus status = current_state->getStatus();
+        switch (status) {
+            case StateStatus::Finished: stateStack.pop(); break;
+            case StateStatus::AddState: stateStack.push(current_state->getNextState()); break;
+            default: break;
+        }
         this->stateStack.top()->update(this->dTime);
     }
 }
