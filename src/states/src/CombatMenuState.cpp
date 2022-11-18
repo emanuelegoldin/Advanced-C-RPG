@@ -12,36 +12,33 @@ void CombatMenuState::initCallbacksVector(rendVecRef renderingVector, hpRef hp, 
     this->callbacks.push_back({
         [
             &hp = hp,
-            &status = battleStatus,
-            &s = this->statesStack,
+            &battleStatus = battleStatus,
             &v = renderingVector,
             &w = this->window
         ]() mutable{
             hp--;
             v.push_back(std::make_unique<DialogState>(
                     w,
-                    s,
                     "The enemy still has "+std::to_string(hp)+" hp",
-                    [&status = status]() mutable {
-                        status = POP_BACK;
+                    [&battleStatus = battleStatus]() mutable {
+                        battleStatus = POP_BACK;
                     }));
         }
     });
     this->callbacks.push_back({
-        [&status = battleStatus, &s = this->statesStack, &v = renderingVector, &w = this->window]() mutable {
+        [&battleStatus = battleStatus, &v = renderingVector, &w = this->window]() mutable {
                 v.push_back(std::make_unique<DialogState>(
                     w,
-                    s,
-                    "You f****** coward...",
-                    [&status = status]() mutable {
-                        status = EXIT_COMBAT;
+                    "Got away safely...",
+                    [&battleStatus = battleStatus]() mutable {
+                        battleStatus = EXIT_COMBAT;
                     }));
             }
     });
 }
 
-CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef statesStack, rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus) 
-    : State(window, statesStack),
+CombatMenuState::CombatMenuState(sf::RenderWindow& window, rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus)
+    : State(window),
     font(BATTLE_MENU_STATE_FONT),
     menuItems(
         static_cast<sf::Vector2f>(window.getSize()),

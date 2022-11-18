@@ -1,7 +1,7 @@
 #include "GameState.h"
 
-GameState::GameState(sf::RenderWindow &window, statesStackRef statesStack)
-        : State(window, statesStack), windowSize(window.getSize()) {
+GameState::GameState(sf::RenderWindow &window)
+        : State(window), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
     this->initDeferredRender();
@@ -11,9 +11,7 @@ GameState::GameState(sf::RenderWindow &window, statesStackRef statesStack)
 }
 
 GameState::~GameState()
-{
-
-}
+= default;
 
 void GameState::initDeferredRender() {
     this->renderTexture.create(this->windowSize.x, this->windowSize.y);
@@ -75,13 +73,13 @@ const TileSet &GameState::findTileSet(Layer& layer) {
 
 void GameState::pause()
 {
-	this->isPaused = true;
+	this->status = StateStatus::Paused;
 	std::cout << "GameState paused!" << std::endl;
 }
 
 void GameState::resume()
 {
-	this->isPaused = false;
+    this->status = StateStatus::Running;
 	std::cout << "GameState resumed!" << std::endl;
 }
 
@@ -115,7 +113,7 @@ void GameState::handleEvent(const sf::Event& event, const float& dTime)
 	{
 		if (event.key.code == sf::Keyboard::Escape)
 		{
-			if (!this->isPaused) {
+			if (this->getStatus() != StateStatus::Paused) {
 				this->pause();
 			} else {
 				this->resume();
