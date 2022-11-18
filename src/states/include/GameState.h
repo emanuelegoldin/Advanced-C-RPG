@@ -8,6 +8,7 @@
 #include "Map.h"
 #include "TileSet.h"
 #include "TileMap.h"
+#include "ResourcePath.h"
 
 class GameState :
     public State

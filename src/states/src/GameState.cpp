@@ -1,5 +1,4 @@
 #include "GameState.h"
-#include "ResourcePath.h"
 
 GameState::GameState(sf::RenderWindow &window, statesStackRef statesStack)
         : State(window, statesStack), windowSize(window.getSize()) {

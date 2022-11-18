@@ -55,7 +55,6 @@ CombatMenuState::CombatMenuState(sf::RenderWindow& window, statesStackRef states
 }
 
 CombatMenuState::~CombatMenuState(){}
-void CombatMenuState::updateMousePositions(){}
 
 void CombatMenuState::update([[maybe_unused]]const float& dTime){}
 

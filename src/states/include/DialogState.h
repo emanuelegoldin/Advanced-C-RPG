@@ -21,8 +21,7 @@ class DialogState :
 	    void update(const float& dTime);
 	    void render(sf::RenderTarget& target);
 	    void handleEvent(const sf::Event& event, const float& dTime);
-	    void updateMousePositions(){};
-        
+
         static inline constexpr const char* DIALOG_FONT = "fonts/alagard.ttf";
 };
 
