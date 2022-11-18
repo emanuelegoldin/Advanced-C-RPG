@@ -3,10 +3,14 @@
 
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include "UiComponent.h"
+
 template<class T>
-class Selection{
+class Selection :
+    public UiComponent
+{
     private:
-        sf::RectangleShape background{0.0, 0.0};
+        sf::RectangleShape background;
         sf::CircleShape cursor;
         std::pair<int,int> cursorPosition = {0, 0};
         std::vector<T> items;
@@ -42,7 +46,7 @@ class Selection{
 
         ~Selection(){};
 
-        void render(sf::RenderTarget& target){
+        void render(sf::RenderTarget& target) override{
             target.draw(this->background);
             for (auto&& item : this->items){
                 target.draw(item);
@@ -113,6 +117,14 @@ class Selection{
 
         int getCurrentSelectedItem(){
             return this->cursorPosition.second + (this->columns * this->cursorPosition.first);
+        }
+
+        bool isActive() override {
+            return false;
+        }
+
+        void update(const sf::Vector2f mousePosView) override {
+            (void) mousePosView;
         }
 };
 

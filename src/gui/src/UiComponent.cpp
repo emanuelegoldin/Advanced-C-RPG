@@ -12,3 +12,13 @@ void UiComponent::renderSelfAndChildren(sf::RenderTarget &target) {
         child.second->render(target);
     }
 }
+
+std::unique_ptr<UiComponent> UiComponent::findChildById(const std::string& id) {  //NOLINT(misc-no-recursion)
+    for (auto &child: this->children) {
+        if (child.first == id) {
+            return std::move(child.second);
+        }
+        return child.second->findChildById(id);
+    }
+    return nullptr;
+}

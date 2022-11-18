@@ -19,12 +19,14 @@ private:
 
 public:
 	UiComponent();
-	~UiComponent();
+	virtual ~UiComponent();
 
 	virtual void update(sf::Vector2f mousePosView) = 0;
 	virtual void render(sf::RenderTarget& target) = 0;
-    virtual void renderSelfAndChildren(sf::RenderTarget& target);
     virtual bool isActive() = 0;
+
+    virtual void renderSelfAndChildren(sf::RenderTarget& target);
+    virtual std::unique_ptr<UiComponent> findChildById(const std::string& id);
 };
 
 #endif

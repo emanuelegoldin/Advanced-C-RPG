@@ -19,10 +19,9 @@ void CombatState::initBackgroundElements(){
     });
 }
 
-CombatState::CombatState(sf::RenderWindow& window, Player& player, Slime&& enemy)
+CombatState::CombatState(sf::RenderWindow& window, Slime&& enemy)
     :   State(window),
         background(sf::Vector2f{window.getSize()}),
-        player(player),
         enemy(std::move(enemy))
     {
         this->initBackgroundElements();
@@ -88,5 +87,9 @@ void CombatState::renderBackgroundElements(sf::RenderTarget& target){
     target.draw(this->background);
     this->enemy.render(target);
     this->player.render(target);
+}
+
+const Player& CombatState::getPlayer() const {
+    return player;
 }
 
