@@ -38,6 +38,7 @@ public:
     virtual sf::Vector2u getGridPosition(const int &gridSize) const;
     const float &getMovementSpeed() const;
     float &getMovementSpeed();
+    const sf::Vector2f &getVelocity() const;
     void stopVelocityX();
     void stopVelocityY();
     const sf::Sprite &getSprite() const;

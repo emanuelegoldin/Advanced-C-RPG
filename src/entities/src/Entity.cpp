@@ -46,6 +46,10 @@ float &Entity::getMovementSpeed() {
     return movementSpeed;
 }
 
+const sf::Vector2f &Entity::getVelocity() const {
+    return velocity;
+}
+
 void Entity::stopVelocityX() {
     velocity.x = 0.f;
 }
