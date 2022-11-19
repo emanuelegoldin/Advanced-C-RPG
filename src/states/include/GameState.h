@@ -42,13 +42,18 @@ private:
     void parseTileHitboxes(const std::string &tileSetJson);
     void renderTileHitboxes();
     void updateView();
-    void updatePlayer(const float &dTime);
+    void updatePlayerInput(const float &dTime);
+    void updatePlayer();
     void updatePlayerCollisions();
     void updateWorldBoundsCollision(Entity &entity) const;
     void updatePlayerTileCollision();
 
     static std::string readFile(const std::string& filename);
     static unsigned calculateVectorIndex(const unsigned &x, const unsigned &y, const int &width);
+    static bool isBottomCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) ;
+    static bool isTopCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) ;
+    static bool isRightCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) ;
+    static bool isLeftCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) ;
 
 public:
     GameState(sf::RenderWindow& window);

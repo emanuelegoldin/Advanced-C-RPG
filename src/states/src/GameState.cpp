@@ -113,12 +113,17 @@ void GameState::resume() {
 void GameState::update(const float &dTime) {
     updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{view});
     updateView();
-    updatePlayer(dTime);
+    updatePlayerInput(dTime);
     updatePlayerCollisions();
+    updatePlayer();
 }
 
-void GameState::updatePlayer(const float &dTime) {
-    player.update(dTime);
+void GameState::updatePlayerInput(const float &dTime) {
+    player.updateVelocity(dTime);
+}
+
+void GameState::updatePlayer() {
+    player.update();
 }
 
 void GameState::updatePlayerCollisions() {
@@ -161,42 +166,16 @@ void GameState::updatePlayerTileCollision() {
                         sf::FloatRect nextPosition = player.getNextPositionBounds();
 
                         if (hitbox.intersects(nextPosition)) {
-                            if (playerBounds.top < tileHitboxBounds.top
-                                && playerBounds.top + playerBounds.height < tileHitboxBounds.top + tileHitboxBounds.height
-                                && playerBounds.left < tileHitboxBounds.left + tileHitboxBounds.width
-                                && playerBounds.left + playerBounds.width > tileHitboxBounds.left
-                                    ) {
-                                //Bottom collision
-                                std::cout << "bottom" << std::endl;
+                            if (isBottomCollision(tileHitboxBounds, playerBounds)) {
                                 player.stopVelocityY();
                                 player.setPosition(playerBounds.left, tileHitboxBounds.top - playerBounds.height);
-                                playerBounds = player.getGlobalBounds();
-                            } else if (playerBounds.top > tileHitboxBounds.top
-                                       && playerBounds.top + playerBounds.height > tileHitboxBounds.top + tileHitboxBounds.height
-                                       && playerBounds.left < tileHitboxBounds.left + tileHitboxBounds.width
-                                       && playerBounds.left + playerBounds.width > tileHitboxBounds.left
-                                    ) {
-                                //Top collision
-                                std::cout << "top" << std::endl;
+                            } else if (isTopCollision(tileHitboxBounds, playerBounds)) {
                                 player.stopVelocityY();
                                 player.setPosition(playerBounds.left, tileHitboxBounds.top + tileHitboxBounds.height);
-                                playerBounds = player.getGlobalBounds();
-                            } else if (playerBounds.left < tileHitboxBounds.left
-                                       && playerBounds.left + playerBounds.width < tileHitboxBounds.left + tileHitboxBounds.width
-                                       && playerBounds.top < tileHitboxBounds.top + tileHitboxBounds.height
-                                       && playerBounds.top + playerBounds.height > tileHitboxBounds.top
-                                    ) {
-                                //Right collision
-                                std::cout << "right" << std::endl;
+                            } else if (isRightCollision(tileHitboxBounds, playerBounds)) {
                                 player.stopVelocityX();
                                 player.setPosition(tileHitboxBounds.left - playerBounds.width, playerBounds.top);
-                            } else if (playerBounds.left > tileHitboxBounds.left
-                                       && playerBounds.left + playerBounds.width > tileHitboxBounds.left + tileHitboxBounds.width
-                                       && playerBounds.top < tileHitboxBounds.top + tileHitboxBounds.height
-                                       && playerBounds.top + playerBounds.height > tileHitboxBounds.top
-                                    ) {
-                                //Left collision
-                                std::cout << "left" << std::endl;
+                            } else if (isLeftCollision(tileHitboxBounds, playerBounds)) {
                                 player.stopVelocityX();
                                 player.setPosition(tileHitboxBounds.left + tileHitboxBounds.width, playerBounds.top);
                             }
@@ -206,6 +185,34 @@ void GameState::updatePlayerTileCollision() {
             }
         }
     }
+}
+
+bool GameState::isBottomCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) {
+    return playerBounds.top < tileHitboxBounds.top
+           && playerBounds.top + playerBounds.height < tileHitboxBounds.top + tileHitboxBounds.height
+           && playerBounds.left < tileHitboxBounds.left + tileHitboxBounds.width
+           && playerBounds.left + playerBounds.width > tileHitboxBounds.left;
+}
+
+bool GameState::isTopCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) {
+    return playerBounds.top > tileHitboxBounds.top
+           && playerBounds.top + playerBounds.height > tileHitboxBounds.top + tileHitboxBounds.height
+           && playerBounds.left < tileHitboxBounds.left + tileHitboxBounds.width
+           && playerBounds.left + playerBounds.width > tileHitboxBounds.left;
+}
+
+bool GameState::isRightCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) {
+    return playerBounds.left < tileHitboxBounds.left
+           && playerBounds.left + playerBounds.width < tileHitboxBounds.left + tileHitboxBounds.width
+           && playerBounds.top < tileHitboxBounds.top + tileHitboxBounds.height
+           && playerBounds.top + playerBounds.height > tileHitboxBounds.top;
+}
+
+bool GameState::isLeftCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) {
+    return playerBounds.left > tileHitboxBounds.left
+           && playerBounds.left + playerBounds.width > tileHitboxBounds.left + tileHitboxBounds.width
+           && playerBounds.top < tileHitboxBounds.top + tileHitboxBounds.height
+           && playerBounds.top + playerBounds.height > tileHitboxBounds.top;
 }
 
 void GameState::render(sf::RenderTarget &target) {

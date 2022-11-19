@@ -22,8 +22,7 @@ Player::Player()
     }
 }
 
-void Player::update(const float &dTime) {
-    updateVelocity(dTime);
+void Player::update() {
     move();
 }
 

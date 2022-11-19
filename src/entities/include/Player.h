@@ -18,7 +18,7 @@ public:
     bool moveUp = false;
     bool moveDown = false;
 
-    void update(const float &dTime) override;
+    void update() override;
     void render(sf::RenderTarget &target) override;
     void renderHitbox(sf::RenderTarget &target);
     void updateVelocity(const float &dTime) override;
