@@ -44,10 +44,10 @@ public:
     const sf::Sprite &getSprite() const;
     float rotation() const;
 
-    virtual void update() = 0;
+    virtual void update(const float &dTime) = 0;
     virtual void render(sf::RenderTarget &target) = 0;
     virtual void updateVelocity(const float &dTime) = 0;
-    virtual void move() = 0;
+    virtual void move(const float &dTime) = 0;
     virtual void scaleSprite(sf::Vector2f scale);
     virtual void setSpritePosition(sf::Vector2f position);
 };

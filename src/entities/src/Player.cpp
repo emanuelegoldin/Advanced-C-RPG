@@ -22,8 +22,8 @@ Player::Player()
     }
 }
 
-void Player::update() {
-    move();
+void Player::update([[maybe_unused]]const float &dTime) {
+    move(dTime);
 }
 
 void Player::render(sf::RenderTarget &target) {
@@ -36,7 +36,7 @@ void Player::renderHitbox(sf::RenderTarget &target) {
     }
 }
 
-void Player::move() {
+void Player::move([[maybe_unused]]const float &dTime) {
     sprite.move(velocity);
     hitbox->setPosition(sprite.getPosition().x, sprite.getPosition().y);
 }

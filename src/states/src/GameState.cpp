@@ -114,15 +114,15 @@ void GameState::update(const float &dTime) {
     updateView();
     updatePlayerInput(dTime);
     updatePlayerCollisions();
-    updatePlayer();
+    updatePlayer(dTime);
 }
 
 void GameState::updatePlayerInput(const float &dTime) {
     player.updateVelocity(dTime);
 }
 
-void GameState::updatePlayer() {
-    player.update();
+void GameState::updatePlayer(const float &dTime) {
+    player.update(dTime);
 }
 
 void GameState::updatePlayerCollisions() {

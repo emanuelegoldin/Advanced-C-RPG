@@ -44,7 +44,7 @@ private:
     void renderTileHitboxes();
     void updateView();
     void updatePlayerInput(const float &dTime);
-    void updatePlayer();
+    void updatePlayer(const float &dTime);
     void updatePlayerCollisions();
     void updateWorldBoundsCollision(Entity &entity) const;
     void updatePlayerTileCollision();
