@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <stack>
+#include <optional>
 
 #include "Hitbox.h"
 
@@ -19,8 +20,9 @@ class Entity
 {
 protected:
     float movementSpeed;
+    sf::Vector2f velocity;
     sf::Sprite sprite;
-    std::unique_ptr<Hitbox> hitbox;
+    std::optional<Hitbox> hitbox;
     sf::Texture texture;
 
 public:
@@ -31,15 +33,20 @@ public:
 
     // Functions
     virtual const sf::Vector2f &getPosition() const;
+    void setPosition(const float &x, const float &y);
+    sf::FloatRect getGlobalBounds() const;
     virtual sf::Vector2u getGridPosition(const int &gridSize) const;
     const float &getMovementSpeed() const;
     float &getMovementSpeed();
+    void stopVelocityX();
+    void stopVelocityY();
     const sf::Sprite &getSprite() const;
     float rotation() const;
 
     virtual void update(const float &dTime) = 0;
     virtual void render(sf::RenderTarget &target) = 0;
-    virtual void move(const float &x, const float &y, const float &dTime) = 0;
+    virtual void updateVelocity(const float &dTime) = 0;
+    virtual void move() = 0;
 };
 
 #endif

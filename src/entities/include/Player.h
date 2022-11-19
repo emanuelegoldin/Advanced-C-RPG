@@ -8,6 +8,7 @@ class Player :
 {
 private:
     bool orientationIsRight = true;
+    sf::FloatRect nextPosition;
 
 public:
     Player();
@@ -19,9 +20,10 @@ public:
 
     void update(const float &dTime) override;
     void render(sf::RenderTarget &target) override;
-    void move(const float &x, const float &y, const float &dTime) override;
-    void setPosition(const float &x, const float &y);
-    void updateMovement(const float &dTime);
+    void renderHitbox(sf::RenderTarget &target);
+    void updateVelocity(const float &dTime) override;
+    void move() override;
+    const sf::FloatRect &getNextPositionBounds();
 };
 
 #endif

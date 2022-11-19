@@ -18,6 +18,8 @@ private:
     int gridSize;
     bool debugEnabled;
     sf::Vector2u windowSize;
+    sf::Vector2u worldSize;
+    sf::Vector2u worldGridSize;
     sf::Vector2i viewGridPosition;
 
     sf::View view;
@@ -39,6 +41,11 @@ private:
     const TileSet &findTileSet(Layer &layer);
     void parseTileHitboxes(const std::string &tileSetJson);
     void renderTileHitboxes();
+    void updateView();
+    void updatePlayer(const float &dTime);
+    void updatePlayerCollisions();
+    void updateWorldBoundsCollision(Entity &entity) const;
+    void updatePlayerTileCollision();
 
     static std::string readFile(const std::string& filename);
     static unsigned calculateVectorIndex(const unsigned &x, const unsigned &y, const int &width);
@@ -55,7 +62,6 @@ public:
     void update(const float &dTime) override;
     void render(sf::RenderTarget &target) override;
     void handleEvent(const sf::Event &event, const float& dTime) override;
-    void updateView();
 };
 
 #endif

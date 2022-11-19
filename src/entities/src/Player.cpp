@@ -1,3 +1,4 @@
+#include <cmath>
 #include "Player.h"
 
 #include "ResourcePath.h"
@@ -5,8 +6,15 @@
 Player::Player()
         : Entity() {
     movementSpeed = 100.f;
+    float width = 15.f;
+    float height = 21.f;
 
-    createHitbox(sprite.getPosition().x, sprite.getPosition().y, 0.f, 0.f, 15.f, 21.f);
+    nextPosition.left = 0.f;
+    nextPosition.top = 0.f;
+    nextPosition.width = width;
+    nextPosition.height = height;
+
+    createHitbox(sprite.getPosition().x, sprite.getPosition().y, 0.f, 0.f, width, height);
 
     const ResourcePath asset_path("assets/characters/player.png");
     if (texture.loadFromFile(asset_path.path().string(), sf::IntRect(17, 22, 15, 21))) {
@@ -15,33 +23,40 @@ Player::Player()
 }
 
 void Player::update(const float &dTime) {
-    updateMovement(dTime);
-    hitbox->setPosition(sprite.getPosition().x, sprite.getPosition().y);
+    updateVelocity(dTime);
+    move();
 }
 
 void Player::render(sf::RenderTarget &target) {
     target.draw(sprite);
+}
+
+void Player::renderHitbox(sf::RenderTarget &target) {
     if (hitbox) {
         hitbox->render(target);
     }
 }
 
-void Player::move(const float &x, const float &y, const float &dTime) {
-    sprite.move(x * movementSpeed * dTime, y * movementSpeed * dTime);
+void Player::move() {
+    sprite.move(velocity);
+    hitbox->setPosition(sprite.getPosition().x, sprite.getPosition().y);
 }
 
-void Player::setPosition(const float &x, const float &y) {
-    sprite.setPosition(x, y);
+const sf::FloatRect &Player::getNextPositionBounds() {
+    nextPosition.left = getPosition().x + velocity.x;
+    nextPosition.top = getPosition().y + velocity.y;
+    return nextPosition;
 }
 
-void Player::updateMovement(const float &dTime) {
+void Player::updateVelocity(const float &dTime) {
+    velocity = {0, 0};
     if (moveLeft) {
         if (orientationIsRight) {
             sprite.setOrigin({sprite.getLocalBounds().width, 0});
             sprite.scale({-1, 1});
             orientationIsRight = false;
         }
-        move(-1.f, 0.f, dTime);
+        velocity.x -= 1;
     }
     if (moveRight) {
         if (!orientationIsRight) {
@@ -49,12 +64,17 @@ void Player::updateMovement(const float &dTime) {
             sprite.scale({-1, 1});
             orientationIsRight = true;
         }
-        move(1.f, 0.f, dTime);
+        velocity.x += 1;
     }
     if (moveUp) {
-        move(0.f, -1.f, dTime);
+        velocity.y -= 1;
     }
     if (moveDown) {
-        move(0.f, 1.f, dTime);
+        velocity.y += 1;
     }
+
+    if (velocity.x != 0 && velocity.y != 0) {
+        velocity /= std::sqrt(2.f);
+    }
+    velocity *= dTime * movementSpeed;
 }
