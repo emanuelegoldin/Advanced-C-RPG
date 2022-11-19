@@ -2,6 +2,7 @@
 #define FONT_H
 
 #include <filesystem>
+#include <functional>
 
 #include <SFML/Graphics.hpp>
 

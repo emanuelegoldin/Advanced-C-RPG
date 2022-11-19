@@ -5,21 +5,27 @@
 
 // SFML includes
 #include <SFML/Graphics.hpp>
+#include <stack>
+#include <memory>
+
+#include "StateStatus.h"
 
 class State
 {
 private:
 
 protected:
+	using statesStackRef = std::stack<std::unique_ptr<State>>&;
 	sf::RenderWindow& window;
-	bool isPaused = false;
+    StateStatus status;
+    std::unique_ptr<State> nextState;
 
-	sf::Vector2i mousePosScreen;
+    sf::Vector2i mousePosScreen;
 	sf::Vector2i mousePosWindow;
 	sf::Vector2f mousePosView;
 
 public:
-	State(sf::RenderWindow& window);
+	explicit State(sf::RenderWindow& window);
 	virtual ~State();
 
 	virtual void pause() = 0;
@@ -28,9 +34,12 @@ public:
 	virtual void render(sf::RenderTarget& target) = 0;
 	virtual void handleEvent(const sf::Event& event, const float& dTime) = 0;
 
-	bool paused() const;
-
+    virtual void addState(std::unique_ptr<State> newState);
+    virtual StateStatus getStatus();
+    virtual std::unique_ptr<State> getNextState();
 	virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);
+
+    virtual bool paused() const;
 };
 
 #endif

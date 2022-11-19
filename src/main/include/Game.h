@@ -3,12 +3,15 @@
 
 #include <memory>
 
-#include "MainMenuState.h"
+#include "CombatState.h"
+#include "GameState.h"
+#include "CombatMenuState.h"
 
 class Game
 {
 
 private:
+	Player player;
 
 	std::unique_ptr<sf::RenderWindow> window;
 	sf::Event sfmlEvent;

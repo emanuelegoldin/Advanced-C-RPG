@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <cstdlib>
+#include <memory>
 
 // SFML includes
 #include <SFML/Graphics.hpp>

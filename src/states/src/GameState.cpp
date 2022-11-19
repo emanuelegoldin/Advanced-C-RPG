@@ -1,6 +1,5 @@
 #include <cmath>
 #include "GameState.h"
-#include "ResourcePath.h"
 
 GameState::GameState(sf::RenderWindow &window)
         : State(window), windowSize(window.getSize()) {
@@ -101,12 +100,12 @@ unsigned GameState::calculateVectorIndex(const unsigned &x, const unsigned &y, c
 }
 
 void GameState::pause() {
-    isPaused = true;
+    status = StateStatus::Paused;
     std::cout << "GameState paused!" << std::endl;
 }
 
 void GameState::resume() {
-    isPaused = false;
+    status = StateStatus::Running;
     std::cout << "GameState resumed!" << std::endl;
 }
 
@@ -263,7 +262,7 @@ void GameState::handleEvent(const sf::Event &event, const float &dTime) {
     (void) dTime;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::Escape) {
-            if (!isPaused) {
+            if (getStatus() != StateStatus::Paused) {
                 pause();
             } else {
                 resume();

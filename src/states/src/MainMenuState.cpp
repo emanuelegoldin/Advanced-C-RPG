@@ -8,7 +8,6 @@ MainMenuState::MainMenuState(sf::RenderWindow& window)
 		this->font, sf::Color(70, 70, 70, 200), sf::Color(150, 150, 150, 255),
 		sf::Color(20, 20, 20, 200))
 {
-	this->isPaused = false;
 	window.setKeyRepeatEnabled(false);
 	this->background.setSize(sf::Vector2f(window.getSize()));
 	this->background.setFillColor(sf::Color::White);
@@ -20,16 +19,17 @@ MainMenuState::~MainMenuState()
 
 void MainMenuState::pause()
 {
-	this->isPaused = true;
+	this->status = StateStatus::Paused;
 	this->background.setFillColor(sf::Color::Green);
 	std::cout << "MainMenuState paused!" << std::endl;
 }
 
 void MainMenuState::resume()
 {
-	this->isPaused = false;
+    this->status = StateStatus::Running;
 	this->background.setFillColor(sf::Color::White);
 	std::cout << "MainMenuState resumed!" << std::endl;
+    this->addState(std::make_unique<GameState>(this->window));
 }
 
 void MainMenuState::update(const float& dTime)
@@ -50,7 +50,7 @@ void MainMenuState::handleEvent(const sf::Event& event, const float& dTime)
 	(void)dTime;
 	if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
 	{
-		if (!this->isPaused)
+		if (this->status != StateStatus::Paused)
 		{
 			this->pause();
 		}

@@ -48,6 +48,8 @@ public:
     virtual void render(sf::RenderTarget &target) = 0;
     virtual void updateVelocity(const float &dTime) = 0;
     virtual void move() = 0;
+    virtual void scaleSprite(sf::Vector2f scale);
+    virtual void setSpritePosition(sf::Vector2f position);
 };
 
 #endif
