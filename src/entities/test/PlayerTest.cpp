@@ -30,7 +30,7 @@ TEST_CASE("Player: Move changes getPosition", "[Player]") {
     player.moveDown = true;
     player.updateVelocity(10.0f);
 
-    player.move();
+    player.move(1.0f);
 
     const sf::Vector2f expected_position(707.1f, 707.1f);
     std::cout << player.getPosition().x << " " << player.getPosition().y << std::endl;
