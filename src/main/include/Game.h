@@ -13,8 +13,6 @@
 class Game {
 
   private:
-    Player player;
-
     config::GameConfig config_;
     ResourceLoader loader_;
     std::unique_ptr<sf::RenderWindow> window;

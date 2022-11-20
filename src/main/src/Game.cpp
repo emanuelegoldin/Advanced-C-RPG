@@ -14,10 +14,6 @@ void Game::initWindow() {
 
 void Game::initStates() {
     statesStack.push(std::make_unique<GameState>(StateConfig{ *this->window, config_, loader_ }));
-    statesStack.push(std::make_unique<CombatState>(StateConfig{ *this->window, config_, loader_ },
-                                                   this->player, Slime()));
-    // this->statesVector->push_back(std::make_unique<CombatMenuState>(*this->window,
-    // *this->statesVector));
 }
 
 Game::Game(const std::string& config_file)
