@@ -1,15 +1,13 @@
 #include "Entity.h"
 
-#include <memory>
 
 Entity::Entity() {
     hitbox = std::nullopt;
     movementSpeed = 0.f;
-    velocity = {0, 0};
 }
 
-void Entity::createHitbox(const float &x, const float &y, float offsetX, float offsetY, float width, float height) {
-    hitbox = Hitbox(x, y, offsetX, offsetY, width, height);
+void Entity::createHitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size) {
+    hitbox = Hitbox(position, offset, size);
 }
 
 const sf::Vector2f &Entity::getPosition() const {
@@ -33,9 +31,13 @@ sf::FloatRect Entity::getGlobalBounds() const {
     return sprite.getGlobalBounds();
 }
 
-sf::Vector2u Entity::getGridPosition(const int &gridSize) const {
-    return {static_cast<unsigned>((sprite.getPosition().x + sprite.getLocalBounds().width / 2) / static_cast<float>(gridSize)),
-            static_cast<unsigned>((sprite.getPosition().y + sprite.getLocalBounds().height / 2) / static_cast<float>(gridSize))};
+sf::Vector2i Entity::getGridPosition(const int &gridSize) const {
+    return {static_cast<int>((sprite.getPosition().x + sprite.getLocalBounds().width / 2) / static_cast<float>(gridSize)),
+            static_cast<int>((sprite.getPosition().y + sprite.getLocalBounds().height / 2) / static_cast<float>(gridSize))};
+}
+
+const sf::FloatRect &Entity::getLastPosition() const {
+    return lastPosition;
 }
 
 const float &Entity::getMovementSpeed() const {
@@ -44,18 +46,6 @@ const float &Entity::getMovementSpeed() const {
 
 float &Entity::getMovementSpeed() {
     return movementSpeed;
-}
-
-const sf::Vector2f &Entity::getVelocity() const {
-    return velocity;
-}
-
-void Entity::stopVelocityX() {
-    velocity.x = 0.f;
-}
-
-void Entity::stopVelocityY() {
-    velocity.y = 0.f;
 }
 
 const sf::Sprite &Entity::getSprite() const {

@@ -10,6 +10,8 @@ private:
     bool orientationIsRight = true;
     sf::FloatRect nextPosition;
 
+    sf::Vector2f calculateVelocity(const float &dTime);
+
 public:
     Player();
 
@@ -21,9 +23,7 @@ public:
     void update(const float &dTime) override;
     void render(sf::RenderTarget &target) override;
     void renderHitbox(sf::RenderTarget &target);
-    void updateVelocity(const float &dTime) override;
     void move(const float &dTime) override;
-    const sf::FloatRect &getNextPositionBounds();
 };
 
 #endif

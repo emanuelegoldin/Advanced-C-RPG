@@ -14,12 +14,11 @@
 class Hitbox {
 private:
     sf::RectangleShape hitbox;
-    float offsetX;
-    float offsetY;
+    sf::Vector2f offset;
 
 public:
     Hitbox() = default;
-    Hitbox(const float &x, const float &y, float offsetX, float offsetY, float width, float height);
+    Hitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size);
     virtual ~Hitbox() = default;
 
     // Functions

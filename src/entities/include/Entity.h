@@ -20,7 +20,7 @@ class Entity
 {
 protected:
     float movementSpeed;
-    sf::Vector2f velocity;
+    sf::FloatRect lastPosition;
     sf::Sprite sprite;
     std::optional<Hitbox> hitbox;
     sf::Texture texture;
@@ -29,24 +29,21 @@ public:
 	Entity();
 
     // Component functions
-    void createHitbox(const float &x, const float &y, float offsetX, float offsetY, float width, float height);
+    void createHitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size);
 
     // Functions
     virtual const sf::Vector2f &getPosition() const;
     void setPosition(const float &x, const float &y);
     sf::FloatRect getGlobalBounds() const;
-    virtual sf::Vector2u getGridPosition(const int &gridSize) const;
+    virtual sf::Vector2i getGridPosition(const int &gridSize) const;
+    const sf::FloatRect &getLastPosition() const;
     const float &getMovementSpeed() const;
     float &getMovementSpeed();
-    const sf::Vector2f &getVelocity() const;
-    void stopVelocityX();
-    void stopVelocityY();
     const sf::Sprite &getSprite() const;
     float rotation() const;
 
     virtual void update(const float &dTime) = 0;
     virtual void render(sf::RenderTarget &target) = 0;
-    virtual void updateVelocity(const float &dTime) = 0;
     virtual void move(const float &dTime) = 0;
     virtual void scaleSprite(sf::Vector2f scale);
     virtual void setSpritePosition(sf::Vector2f position);
