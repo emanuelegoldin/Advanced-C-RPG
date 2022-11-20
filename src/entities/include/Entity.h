@@ -22,20 +22,15 @@ protected:
     float movementSpeed;
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
-    std::optional<Hitbox> hitbox;
     sf::Texture texture;
 
 public:
 	Entity();
 
-    // Component functions
-    void createHitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size);
-
-    // Functions
     virtual const sf::Vector2f &getPosition() const;
-    void setPosition(const float &x, const float &y);
-    sf::FloatRect getGlobalBounds() const;
-    virtual sf::Vector2i getGridPosition(const int &gridSize) const;
+    virtual void setPosition(const float &x, const float &y);
+    virtual sf::FloatRect getGlobalBounds() const;
+    sf::Vector2i getGridPosition(const int &gridSize) const;
     const sf::FloatRect &getLastPosition() const;
     const float &getMovementSpeed() const;
     float &getMovementSpeed();

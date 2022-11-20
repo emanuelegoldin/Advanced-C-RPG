@@ -1,4 +1,4 @@
-add_library(libentities OBJECT src/Entity.cpp src/Hitbox.cpp src/Player.cpp src/Slime.cpp)
+add_library(libentities OBJECT src/Entity.cpp src/CollidableEntity.cpp src/Hitbox.cpp src/Player.cpp src/Slime.cpp)
 target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics PRIVATE libutils)
 target_include_directories(libentities PUBLIC include/)
 

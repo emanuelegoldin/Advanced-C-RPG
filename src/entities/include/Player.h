@@ -1,10 +1,10 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-#include "Entity.h"
+#include "CollidableEntity.h"
 
 class Player :
-    public Entity
+    public CollidableEntity
 {
 private:
     bool orientationIsRight = true;

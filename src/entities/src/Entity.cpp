@@ -2,32 +2,18 @@
 
 
 Entity::Entity() {
-    hitbox = std::nullopt;
     movementSpeed = 0.f;
 }
 
-void Entity::createHitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size) {
-    hitbox = Hitbox(position, offset, size);
-}
-
 const sf::Vector2f &Entity::getPosition() const {
-    if (hitbox) {
-        return hitbox->getPosition();
-    }
     return sprite.getPosition();
 }
 
 void Entity::setPosition(const float &x, const float &y) {
     sprite.setPosition(x, y);
-    if (hitbox) {
-        hitbox->setPosition(sprite.getPosition().x, sprite.getPosition().y);
-    }
 }
 
 sf::FloatRect Entity::getGlobalBounds() const {
-    if (hitbox) {
-        return hitbox->getGlobalBounds();
-    }
     return sprite.getGlobalBounds();
 }
 

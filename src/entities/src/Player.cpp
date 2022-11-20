@@ -4,7 +4,7 @@
 #include "ResourcePath.h"
 
 Player::Player()
-        : Entity() {
+        : CollidableEntity() {
     movementSpeed = 100.f;
     sf::Vector2f hitboxSize(15.f, 21.f);
     sf::Vector2f hitboxOffset(0.f, 0.f);
@@ -14,7 +14,7 @@ Player::Player()
     nextPosition.width = hitboxSize.x;
     nextPosition.height = hitboxSize.y;
 
-    createHitbox(sprite.getPosition(), hitboxOffset, hitboxSize);
+    initHitbox(sprite.getPosition(), hitboxOffset, hitboxSize);
 
     const ResourcePath asset_path("assets/characters/player.png");
     if (texture.loadFromFile(asset_path.path().string(), sf::IntRect(17, 22, 15, 21))) {
@@ -31,9 +31,7 @@ void Player::render(sf::RenderTarget &target) {
 }
 
 void Player::renderHitbox(sf::RenderTarget &target) {
-    if (hitbox) {
-        hitbox->render(target);
-    }
+    hitbox.render(target);
 }
 
 sf::Vector2f Player::calculateVelocity(const float &dTime) {
@@ -72,5 +70,5 @@ sf::Vector2f Player::calculateVelocity(const float &dTime) {
 void Player::move(const float &dTime) {
     lastPosition = sprite.getGlobalBounds();
     sprite.move(calculateVelocity(dTime));
-    hitbox->setPosition(sprite.getPosition().x, sprite.getPosition().y);
+    hitbox.setPosition(sprite.getPosition().x, sprite.getPosition().y);
 }
