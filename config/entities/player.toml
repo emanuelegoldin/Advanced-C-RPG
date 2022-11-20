@@ -1,5 +1,4 @@
-[movement]
+[entity]
 movement_speed=100.0
-
-[graphics]
-sprite="assets/characters/player.png"
+texture="assets/characters/player.png"
+texture_area=[ 17, 22, 15, 21 ]

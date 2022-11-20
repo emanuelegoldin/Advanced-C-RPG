@@ -4,11 +4,9 @@
 #include "Entity.h"
 
 class Slime : public Entity {
-  private:
-    sf::Texture texture;
-
   public:
     Slime();
+    Slime(const config::Config& initialValues, ResourceLoader& loader);
 
     void update(const float& dTime);
     void render(sf::RenderTarget& target);

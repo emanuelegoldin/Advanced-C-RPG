@@ -6,6 +6,12 @@ Entity::Entity() {
     hitbox = nullptr;
 }
 
+Entity::Entity(const config::Config& initialValues, ResourceLoader& loader)
+    : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
+      sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
+                               initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
+      hitbox{ nullptr } {}
+
 void Entity::createHitbox(sf::Sprite& spriteRef, float offsetX, float offsetY, float width,
                           float height) {
     hitbox = std::make_unique<Hitbox>(spriteRef, offsetX, offsetY, width, height);

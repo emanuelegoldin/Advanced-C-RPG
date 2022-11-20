@@ -7,7 +7,6 @@
 #include <sstream>
 #include <stack>
 
-
 #include "Hitbox.h"
 
 // SFML includes
@@ -16,16 +15,19 @@
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
 
+#include "Config.h"
+#include "ResourceLoader.h"
 
 class Entity {
   protected:
     float movementSpeed;
     sf::Sprite sprite;
     std::unique_ptr<Hitbox> hitbox;
-    sf::Texture texture;
 
   public:
     Entity();
+    Entity([[maybe_unused]] const config::Config& initialValues,
+           [[maybe_unused]] ResourceLoader& loader);
 
     // Component functions
     void createHitbox(sf::Sprite& spriteRef, float offsetX, float offsetY, float width,

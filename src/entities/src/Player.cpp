@@ -6,11 +6,11 @@ Player::Player() : Entity() {
     movementSpeed = 100.f;
 
     createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
+}
 
-    const ResourcePath asset_path("assets/characters/player.png");
-    if (texture.loadFromFile(asset_path.path().string(), sf::IntRect(17, 22, 15, 21))) {
-        sprite.setTexture(texture);
-    }
+Player::Player(const config::Config& initialValues, ResourceLoader& loader)
+    : Entity(initialValues, loader) {
+    createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
 }
 
 void Player::update(const float& dTime) {

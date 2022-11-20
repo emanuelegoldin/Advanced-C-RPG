@@ -1,7 +1,9 @@
 #include "GameState.h"
 #include "ResourcePath.h"
 
-GameState::GameState(const StateConfig& config) : State(config), windowSize(window().getSize()) {
+GameState::GameState(const StateConfig& config)
+    : State(config), windowSize(window().getSize()),
+      player(config.config.entityConfig("player"), config.loader) {
     window().setKeyRepeatEnabled(false);
 
     this->initDeferredRender();

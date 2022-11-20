@@ -14,7 +14,7 @@ TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     REQUIRE_FALSE(player.moveLeft);
     REQUIRE_FALSE(player.moveRight);
 
-    REQUIRE(player.getSprite().getTexture() != nullptr);
+    REQUIRE(player.getSprite().getTexture() == nullptr);
     REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     REQUIRE(player.rotation() == 0);
 }
