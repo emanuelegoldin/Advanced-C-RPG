@@ -15,7 +15,7 @@ class MainMenuState : public State {
     bool start_game_;
 
   public:
-    MainMenuState(const StateConfig& config);
+    explicit MainMenuState(const StateConfig& config);
     ~MainMenuState();
 
     void pause() override;
@@ -23,9 +23,6 @@ class MainMenuState : public State {
     void update(const float& dTime) override;
     void render(sf::RenderTarget& target) override;
     void handleEvent(const sf::Event& event, const float& dTime) override;
-
-    StateStatus status() const override;
-    std::unique_ptr<State> nextState() const override;
 };
 
 #endif

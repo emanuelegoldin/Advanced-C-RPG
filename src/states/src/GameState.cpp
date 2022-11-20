@@ -1,5 +1,8 @@
 #include "GameState.h"
+
+#include "CombatState.h"
 #include "ResourcePath.h"
+#include "Slime.h"
 
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()),
@@ -12,7 +15,7 @@ GameState::GameState(const StateConfig& config)
     this->player.setPosition(32.f, 64.f);
 }
 
-GameState::~GameState() {}
+GameState::~GameState() = default;
 
 void GameState::initDeferredRender() {
     this->renderTexture.create(this->windowSize.x, this->windowSize.y);
@@ -76,13 +79,27 @@ const TileSet& GameState::findTileSet(Layer& layer) {
 }
 
 void GameState::pause() {
-    this->isPaused = true;
+    this->status = StateStatus::Paused;
     std::cout << "GameState paused!" << std::endl;
 }
 
 void GameState::resume() {
-    this->isPaused = false;
     std::cout << "GameState resumed!" << std::endl;
+    // Add new combat state on each resume for test purposes
+    status = StateStatus::AddState;
+    nextState = std::make_unique<CombatState>(
+        state_config, this->player,
+        Slime(state_config.config.entityConfig("slime"), state_config.loader));
+}
+
+StateStatus GameState::getStatus() {
+    // Small hack in order to trigger a combat arbitrarily
+    if (status == StateStatus::AddState) {
+        status = StateStatus::Running;
+        return StateStatus::AddState;
+    }
+
+    return status;
 }
 
 void GameState::update(const float& dTime) {
@@ -110,7 +127,7 @@ void GameState::handleEvent(const sf::Event& event, const float& dTime) {
     (void)dTime;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::Escape) {
-            if (!this->isPaused) {
+            if (this->getStatus() != StateStatus::Paused) {
                 this->pause();
             } else {
                 this->resume();
@@ -144,14 +161,6 @@ void GameState::updateView() {
 
     this->viewGridPosition.x = static_cast<int>(this->view.getCenter().x) / 16;
     this->viewGridPosition.y = static_cast<int>(this->view.getCenter().y) / 16;
-}
-
-StateStatus GameState::status() const {
-    return StateStatus::RUNNING;
-}
-
-std::unique_ptr<State> GameState::nextState() const {
-    return std::unique_ptr<State>();
 }
 
 const Player& GameState::getPlayer() const {

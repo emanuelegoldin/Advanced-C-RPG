@@ -1,11 +1,11 @@
 #include "State.h"
 
-State::State(const StateConfig& config) : state_config(config), isPaused(false) {}
+State::State(const StateConfig& config) : state_config(config), status(StateStatus::Running) {}
 
 State::~State() {}
 
 bool State::paused() const {
-    return isPaused;
+    return this->status == StateStatus::Paused;
 }
 
 sf::RenderWindow& State::window() {
@@ -24,4 +24,17 @@ void State::updateMousePositions(std::optional<std::reference_wrapper<sf::View>>
     mousePosView = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
     window.setView(window.getDefaultView());
+}
+
+StateStatus State::getStatus() {
+    return this->status;
+}
+
+void State::addState(std::unique_ptr<State> newState) {
+    this->nextState = std::move(newState);
+    this->status = StateStatus::AddState;
+}
+
+std::unique_ptr<State> State::getNextState() {
+    return std::move(this->nextState);
 }

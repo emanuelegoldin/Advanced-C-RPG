@@ -2,6 +2,8 @@
 
 #include <filesystem>
 
+#include "MainMenuState.h"
+#include "State.h"
 #include "StateStatus.h"
 
 void Game::initWindow() {
@@ -13,7 +15,8 @@ void Game::initWindow() {
 }
 
 void Game::initStates() {
-    statesStack.push(std::make_unique<GameState>(StateConfig{ *this->window, config_, loader_ }));
+    this->stateStack.push(std::make_unique<MainMenuState>(
+        StateConfig{ .window = *window, .config = config_, .loader = loader_ }));
 }
 
 Game::Game(const std::string& config_file)
@@ -30,16 +33,22 @@ void Game::run() {
         this->updateDTime();
         this->update();
         this->render();
-
-        updateStateStack();
     }
 }
 
 void Game::update() {
     this->updateSFMLEvents();
 
-    if (!statesStack.empty()) {
-        statesStack.top()->update(this->dTime);
+    if (!this->stateStack.empty()) {
+        const auto& current_state = stateStack.top();
+        StateStatus status = current_state->getStatus();
+        switch (status) {
+            case StateStatus::Finished: stateStack.pop(); break;
+            case StateStatus::AddState: stateStack.push(current_state->getNextState()); break;
+            default: break;
+        }
+
+        this->stateStack.top()->update(this->dTime);
     }
 }
 
@@ -49,8 +58,8 @@ void Game::updateSFMLEvents() {
         if (this->sfmlEvent.type == sf::Event::Closed) {
             this->window->close();
         } else {
-            if (!statesStack.empty()) {
-                statesStack.top()->handleEvent(this->sfmlEvent, this->dTime);
+            if (!this->stateStack.empty()) {
+                this->stateStack.top()->handleEvent(this->sfmlEvent, this->dTime);
             }
         }
     }
@@ -64,25 +73,9 @@ void Game::updateDTime() {
 void Game::render() {
     this->window->clear();
 
-    if (!statesStack.empty()) {
-        statesStack.top()->render(*this->window);
+    if (!this->stateStack.empty()) {
+        this->stateStack.top()->render(*this->window);
     }
 
     this->window->display();
-}
-
-void Game::updateStateStack() {
-    const auto& current_state = statesStack.top();
-    switch (current_state->status()) {
-        case StateStatus::POP: statesStack.pop(); break;
-        case StateStatus::PUSH: statesStack.push(current_state->nextState()); break;
-        case StateStatus::POP_AND_PUSH: {
-            std::unique_ptr<State> next_state = current_state->nextState();
-            statesStack.pop();
-            statesStack.push(std::move(next_state));
-            break;
-        }
-        case StateStatus::RUNNING:
-        default: break;
-    }
 }

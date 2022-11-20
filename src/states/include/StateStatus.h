@@ -1,10 +1,6 @@
-#pragma once
+#ifndef STATESTATUS_H
+#define STATESTATUS_H
 
-#include <cstdint>
+enum class StateStatus { Running, Paused, Finished, AddState };
 
-enum class StateStatus : uint32_t {
-    RUNNING,     // State is currently running
-    POP,         // State is finished => pop it
-    PUSH,        // Push new state
-    POP_AND_PUSH // State is finished & New state should be pushed
-};
+#endif

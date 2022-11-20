@@ -8,8 +8,6 @@ class DialogState : public State {
   private:
     DialogBox dialog;
 
-    bool should_exit_;
-
   public:
     DialogState(const StateConfig& config, const std::string& text);
     virtual ~DialogState();
@@ -20,9 +18,6 @@ class DialogState : public State {
     void render(sf::RenderTarget& target) override;
     void handleEvent(const sf::Event& event, const float& dTime) override;
     void updateMousePositions(){};
-
-    StateStatus status() const override;
-    std::unique_ptr<State> nextState() const override;
 };
 
 #endif

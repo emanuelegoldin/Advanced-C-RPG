@@ -5,6 +5,9 @@
 
 class Slime : public Entity {
   public:
+    uint32_t hp;
+
+  public:
     Slime();
     Slime(const config::Config& initialValues, ResourceLoader& loader);
 

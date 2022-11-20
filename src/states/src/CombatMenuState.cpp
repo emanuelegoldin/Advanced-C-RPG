@@ -8,18 +8,16 @@ void CombatMenuState::initMenu() {
     this->menuItems.addItem({ "Run", font });
 }
 
-CombatMenuState::CombatMenuState(const StateConfig& config)
-    : State(config), menuItems(static_cast<sf::Vector2f>(window().getSize()), 1, 2) {
+CombatMenuState::CombatMenuState(const StateConfig& config, Player& player, Slime& slime)
+    : State(config), menuItems(static_cast<sf::Vector2f>(window().getSize()), 1, 2),
+      player_(player), slime_(slime), close_menu_(false) {
     window().setKeyRepeatEnabled(false);
     this->initMenu();
 }
 
 CombatMenuState::~CombatMenuState() {}
-void CombatMenuState::updateMousePositions() {}
 
-CombatState::Action CombatMenuState::getAction() const {
-    return action_;
-}
+void CombatMenuState::updateMousePositions() {}
 
 void CombatMenuState::update([[maybe_unused]] const float& dTime) {}
 
@@ -27,23 +25,50 @@ void CombatMenuState::render(sf::RenderTarget& target) {
     this->menuItems.render(target);
 }
 void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] const float& dTime) {
-    action_ = CombatState::Action::NONE;
+    Action action = Action::NONE;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::A) {
             this->menuItems.moveCursorLeft();
         } else if (event.key.code == sf::Keyboard::D) {
             this->menuItems.moveCursorRight();
         } else if (event.key.code == sf::Keyboard::Enter) {
-            action_ = (menuItems.getCurrentSelectedItem() == 0) ? CombatState::Action::FIGHT
-                                                                : CombatState::Action::RUN;
+            action = (menuItems.getCurrentSelectedItem() == 0) ? Action::FIGHT : Action::RUN;
         }
+    }
+
+    performAction(action);
+}
+
+void CombatMenuState::performAction(Action action) {
+    if (action == Action::FIGHT) {
+        status = StateStatus::AddState;
+        if (slime_.hp == 0 || --slime_.hp == 0) {
+            nextState = std::make_unique<DialogState>(state_config, "You defeated the enemy!");
+            close_menu_ = true;
+        } else {
+            nextState = std::make_unique<DialogState>(
+                state_config, "The enemy still has " + std::to_string(slime_.hp) + " hp");
+        }
+    } else if (action == Action::RUN) {
+        status = StateStatus::AddState;
+        nextState = std::make_unique<DialogState>(state_config, "You f****** coward...");
+        close_menu_ = true;
     }
 }
 
-StateStatus CombatMenuState::status() const {
-    return StateStatus::RUNNING;
+StateStatus CombatMenuState::getStatus() {
+    if (status == StateStatus::AddState) {
+        status = (close_menu_) ? StateStatus::Finished : StateStatus::Running;
+        return StateStatus::AddState;
+    }
+
+    return status;
 }
 
-std::unique_ptr<State> CombatMenuState::nextState() const {
-    return std::unique_ptr<State>();
+void CombatMenuState::pause() {
+    status = StateStatus::Paused;
+}
+
+void CombatMenuState::resume() {
+    status = StateStatus::Running;
 }

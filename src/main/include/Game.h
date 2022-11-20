@@ -21,7 +21,7 @@ class Game {
     sf::Clock dTimeClock;
     float dTime;
 
-    std::stack<std::unique_ptr<State>> statesStack;
+    std::stack<std::unique_ptr<State>> stateStack;
 
     void initWindow();
     void initStates();

@@ -6,7 +6,6 @@
 // SFML includes
 #include <SFML/Graphics.hpp>
 #include <memory>
-#include <stack>
 
 #include "GameConfig.h"
 #include "ResourceLoader.h"
@@ -19,17 +18,17 @@ struct StateConfig {
 };
 
 class State {
-  private:
   protected:
     StateConfig state_config;
-    bool isPaused = false;
+    StateStatus status;
+    std::unique_ptr<State> nextState;
 
     sf::Vector2i mousePosScreen;
     sf::Vector2i mousePosWindow;
     sf::Vector2f mousePosView;
 
   public:
-    State(const StateConfig& config);
+    explicit State(const StateConfig& config);
     virtual ~State();
 
     virtual void pause() = 0;
@@ -38,13 +37,13 @@ class State {
     virtual void render(sf::RenderTarget& target) = 0;
     virtual void handleEvent(const sf::Event& event, const float& dTime) = 0;
 
-    virtual StateStatus status() const = 0;
-    virtual std::unique_ptr<State> nextState() const = 0;
-
-    sf::RenderWindow& window();
-    bool paused() const;
-
+    virtual void addState(std::unique_ptr<State> newState);
+    virtual StateStatus getStatus();
+    virtual std::unique_ptr<State> getNextState();
     virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);
+
+    bool paused() const;
+    sf::RenderWindow& window();
 };
 
 #endif

@@ -1,9 +1,6 @@
 #ifndef HITBOX_H
 #define HITBOX_H
 
-#include <cstdlib>
-#include <iostream>
-
 // SFML includes
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>

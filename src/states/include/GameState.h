@@ -35,7 +35,7 @@ class GameState : public State {
     static std::string readFile(const std::string& filename);
 
   public:
-    GameState(const StateConfig& config);
+    explicit GameState(const StateConfig& config);
     virtual ~GameState();
 
     // Functions
@@ -48,8 +48,7 @@ class GameState : public State {
     void handleEvent(const sf::Event& event, const float& dTime) override;
     void updateView();
 
-    StateStatus status() const override;
-    std::unique_ptr<State> nextState() const override;
+    StateStatus getStatus() override;
 };
 
 #endif
