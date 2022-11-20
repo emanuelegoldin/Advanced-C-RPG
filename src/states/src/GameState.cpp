@@ -1,7 +1,8 @@
 #include "GameState.h"
 
+#include <filesystem>
+
 #include "CombatState.h"
-#include "ResourcePath.h"
 #include "Slime.h"
 
 GameState::GameState(const StateConfig& config)
@@ -35,24 +36,27 @@ void GameState::initMap() {
     std::string target_map{ state_config.config.stateConfig("game").value<std::string>({ "map" }) };
     const auto& map_config = state_config.config.mapConfig(target_map);
 
-    const ResourcePath mapPath(map_config.value<std::string>({ "map" }));
-    std::string mapContent = readFile(mapPath.path().string());
+    const std::filesystem::path root_path = state_config.config.rootPath();
+
+    const auto mapPath = root_path / map_config.value<std::string>({ "map" });
+    std::string mapContent = readFile(mapPath.string());
     Map map(mapContent);
 
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
     for (auto& tileSetMap : tileSetMaps) {
-        const ResourcePath tileSetMapPath(map_config.value<std::string>({ "tileset" }));
-        TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.path().string()));
+        const auto tileSetMapPath = root_path / map_config.value<std::string>({ "tileset" });
+        TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.string()));
         tileSets.push_back(tileSet);
     }
 
     // Get tiles/background from map
+    const auto tileset_path = root_path / "assets/tilesets/";
     layers = map.getLayers();
     for (auto& layer : layers) {
         if (layer.getType() == "tilelayer") {
             tileMapRender.emplace_back();
-            tileMapRender.back().load(findTileSet(layer), layer);
+            tileMapRender.back().load(findTileSet(layer), layer, tileset_path);
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         }

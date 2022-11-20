@@ -1,5 +1,4 @@
 #include "Slime.h"
-#include "ResourcePath.h"
 
 Slime::Slime() : Entity() {}
 

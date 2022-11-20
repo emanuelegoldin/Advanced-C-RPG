@@ -1,11 +1,11 @@
 #include "TileMap.h"
-#include "ResourcePath.h"
 
 #include <cmath>
 
-bool TileMap::load(const TileSet& tileSet, const Layer& layer) {
-    const ResourcePath tileSetSourcePath("assets/tilesets/" + tileSet.getImage());
-    texture.loadFromFile(tileSetSourcePath.path().string());
+bool TileMap::load(const TileSet& tileSet, const Layer& layer,
+                   const std::filesystem::path& tileset_path) {
+    auto tileSetSourcePath = tileset_path / tileSet.getImage();
+    texture.loadFromFile(tileSetSourcePath.string());
 
     vertices.setPrimitiveType(sf::Quads);
     vertices.resize(layer.getWidth() * layer.getHeight() * 4);

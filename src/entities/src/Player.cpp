@@ -1,7 +1,5 @@
 #include "Player.h"
 
-#include "ResourcePath.h"
-
 Player::Player() : Entity() {
     movementSpeed = 100.f;
 
