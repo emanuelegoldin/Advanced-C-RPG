@@ -9,7 +9,7 @@ class CombatState:
 {
     private:
         sf::RectangleShape background;
-        Player& player;
+        Player player;
         Slime enemy;
         std::vector<std::unique_ptr<State>> renderingVector = {};
         int enemyHp = 3;
@@ -19,8 +19,11 @@ class CombatState:
     public:
         enum class Status {EXIT_COMBAT, IDLE, INIT, LOSE, POP_BACK, WIN};
         Status battleStatus = Status::INIT;
-        CombatState(sf::RenderWindow& window, Player& player, Slime&& enemy);
+
+        CombatState(sf::RenderWindow& window, Slime&& enemy);
         virtual ~CombatState();
+
+        const Player& getPlayer() const;
 
         void pause(){};
 	    void resume(){};

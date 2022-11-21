@@ -1,4 +1,6 @@
 #include "GameState.h"
+#include "CombatState.h"
+#include "MainMenuState.h"
 
 GameState::GameState(sf::RenderWindow &window)
         : State(window), windowSize(window.getSize()) {
@@ -74,6 +76,10 @@ const TileSet &GameState::findTileSet(Layer& layer) {
 void GameState::pause()
 {
 	this->status = StateStatus::Paused;
+    this->player.moveLeft = false;
+    this->player.moveDown = false;
+    this->player.moveRight = false;
+    this->player.moveUp = false;
 	std::cout << "GameState paused!" << std::endl;
 }
 
@@ -135,6 +141,15 @@ void GameState::handleEvent(const sf::Event& event, const float& dTime)
 		{
 			this->player.moveDown = true;
 		}
+        else if (event.key.code == sf::Keyboard::C)
+        {
+            std::cout << "C Pressed" << std::endl;
+            this->pushNewState(StateType::Combat);
+        }
+        else if (event.key.code == sf::Keyboard::Q)
+        {
+            this->status = StateStatus::Finished;
+        }
 	}
 
 	if (event.type == sf::Event::KeyReleased)

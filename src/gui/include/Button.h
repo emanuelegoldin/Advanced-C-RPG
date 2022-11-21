@@ -11,10 +11,14 @@
 #include <SFML/Audio.hpp>
 
 #include "Font.h"
+#include "UiComponent.h"
 
-class Button
+class Button :
+    public UiComponent
 {
 private:
+    enum class ButtonState { Default, Hover, Active };
+    ButtonState state = ButtonState::Default;
 	sf::RectangleShape shape;
 	sf::Text text;
 	sf::Color baseColor;
@@ -22,12 +26,12 @@ private:
 	sf::Color activeColor;
 
 public:
-	Button(sf::Vector2f position, sf::Vector2f dimensions, std::string text, const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor);
-	~Button();
+	Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string& text, const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor);
+	virtual ~Button();
 
-	void update(const sf::Vector2f mousePosView);
-	void render(sf::RenderTarget& target);
-	virtual void pressed();
+	void update(sf::Vector2f mousePosView) override;
+	void render(sf::RenderTarget& target) override;
+	bool isActive() override;
 };
 
 #endif

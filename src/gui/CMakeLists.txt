@@ -1,4 +1,4 @@
-add_library(libgui OBJECT src/Button.cpp src/Font.cpp src/DialogBox.cpp)
+add_library(libgui OBJECT src/UiComponent.cpp src/Button.cpp src/Font.cpp src/DialogBox.cpp)
 target_link_libraries(libgui INTERFACE compile_flags PUBLIC sfml-graphics PRIVATE libutils libentities)
 target_include_directories(libgui PUBLIC include/)
 
