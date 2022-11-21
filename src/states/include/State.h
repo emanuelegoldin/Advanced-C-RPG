@@ -31,9 +31,9 @@ public:
 
 	virtual void pause() = 0;
 	virtual void resume() = 0;
-	virtual void update(const sf::Time& dTime) = 0;
+	virtual void update(sf::Time dTime) = 0;
 	virtual void render(sf::RenderTarget& target) = 0;
-	virtual void handleEvent(const sf::Event& event, const sf::Time& dTime) = 0;
+	virtual void handleEvent(const sf::Event& event, sf::Time dTime) = 0;
 
     virtual void pushNewState(StateType newState);
     virtual StateStatus getStatus();

@@ -45,9 +45,9 @@ public:
 
     void pause() override;
     void resume() override;
-    void update(const sf::Time& dTime) override;
+    void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
-    void handleEvent(const sf::Event& event, const sf::Time& dTime) override;
+    void handleEvent(const sf::Event& event, sf::Time dTime) override;
     void updateView();
 };
 

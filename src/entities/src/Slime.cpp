@@ -9,11 +9,11 @@ Slime::Slime()
     }
 }
 
-void Slime::update([[maybe_unused]]const sf::Time &dTime){
+void Slime::update([[maybe_unused]]sf::Time dTime){
 }
 
 void Slime::render(sf::RenderTarget &target){
     target.draw(this->sprite);
 }
 
-void Slime::move([[maybe_unused]]float x, [[maybe_unused]]float y, [[maybe_unused]]const sf::Time &dTime){};
+void Slime::move([[maybe_unused]]float x, [[maybe_unused]]float y, [[maybe_unused]]sf::Time dTime){};

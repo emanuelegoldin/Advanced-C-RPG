@@ -38,9 +38,9 @@ public:
     const sf::Sprite &getSprite() const;
     float rotation() const;
 
-    virtual void update(const sf::Time &dTime) = 0;
+    virtual void update(sf::Time dTime) = 0;
     virtual void render(sf::RenderTarget &target) = 0;
-    virtual void move(float x, float y, const sf::Time &dTime) = 0;
+    virtual void move(float x, float y, sf::Time dTime) = 0;
 	virtual void scaleSprite(sf::Vector2f scale);
 	virtual void setSpritePosition(sf::Vector2f position);
 };

@@ -29,7 +29,7 @@ CombatState::CombatState(sf::RenderWindow& window, Slime&& enemy)
 
 CombatState::~CombatState(){}
 
-void CombatState::update(const sf::Time& dTime){
+void CombatState::update(sf::Time dTime){
     // Terminate the combat
     // TODO: move pop operation to Game.cpp
     if (this->battleStatus == EXIT_COMBAT){
@@ -77,7 +77,7 @@ void CombatState::render(sf::RenderTarget& target){
         }
     }
 }
-void CombatState::handleEvent(const sf::Event& event, const sf::Time& dTime){
+void CombatState::handleEvent(const sf::Event& event, sf::Time dTime){
     if(!this->renderingVector.empty()){
         this->renderingVector.back()->handleEvent(event, dTime);
     }

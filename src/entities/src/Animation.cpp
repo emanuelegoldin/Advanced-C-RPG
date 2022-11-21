@@ -29,7 +29,7 @@ void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration, 
     }
 }
 
-void Animation::update(const sf::Time& elapsedTime){
+void Animation::update(sf::Time elapsedTime){
     this->totalProgress += elapsedTime;
     float progress = this->totalProgress.asSeconds();
     for(auto&& frame : this->frames) {

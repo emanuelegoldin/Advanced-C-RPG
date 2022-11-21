@@ -18,9 +18,9 @@ class DialogState :
 
         void pause(){};
 	    void resume(){};
-	    void update(const sf::Time& dTime);
+	    void update(sf::Time dTime);
 	    void render(sf::RenderTarget& target);
-	    void handleEvent(const sf::Event& event, const sf::Time& dTime);
+	    void handleEvent(const sf::Event& event, sf::Time dTime);
 
         static inline constexpr const char* DIALOG_FONT = "fonts/alagard.ttf";
 };

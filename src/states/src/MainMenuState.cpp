@@ -28,7 +28,7 @@ void MainMenuState::resume()
 	std::cout << "MainMenuState resumed!" << std::endl;
 }
 
-void MainMenuState::update(const sf::Time& dTime)
+void MainMenuState::update(sf::Time dTime)
 {
 	(void)dTime;
 	this->updateMousePositions(std::nullopt);
@@ -45,7 +45,7 @@ void MainMenuState::render(sf::RenderTarget& target)
     }
 }
 
-void MainMenuState::handleEvent(const sf::Event& event, const sf::Time& dTime)
+void MainMenuState::handleEvent(const sf::Event& event, sf::Time dTime)
 {
 	(void)dTime;
 	if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)

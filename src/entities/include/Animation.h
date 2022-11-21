@@ -25,7 +25,7 @@ class Animation{
         ~Animation();
         void addFrame(Frame&& frame);
         void addFrames(int numberOfSprites, int row, sf::Time frameDuration, sf::Vector2i padding = sf::Vector2i(1,1));
-        void update(const sf::Time& elapsedTime);
+        void update(sf::Time elapsedTime);
 };
 
 #endif
