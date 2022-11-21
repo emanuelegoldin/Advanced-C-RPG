@@ -25,6 +25,10 @@ void Hitbox::setPosition(const float &x, const float &y) {
     hitbox.setPosition(x + offset.x, y + offset.y);
 }
 
+void Hitbox::setPosition(const sf::Vector2f &position) {
+    hitbox.setPosition(position + offset);
+}
+
 void Hitbox::render(sf::RenderTarget &target) {
     target.draw(hitbox);
 }

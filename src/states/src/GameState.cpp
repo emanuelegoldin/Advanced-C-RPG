@@ -42,12 +42,7 @@ void GameState::update(const float &dTime) {
     updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{view});
     updateView();
     player.update(dTime);
-    updatePlayerCollisions();
-}
-
-void GameState::updatePlayerCollisions() {
-    gameMap.updateWorldBoundsCollision(player);
-    gameMap.updatePlayerTileCollision(player);
+    player.setPosition(gameMap.calculatePositionAfterCollisions(player));
 }
 
 void GameState::render(sf::RenderTarget &target) {

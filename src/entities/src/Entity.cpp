@@ -13,6 +13,10 @@ void Entity::setPosition(const float &x, const float &y) {
     sprite.setPosition(x, y);
 }
 
+void Entity::setPosition(const sf::Vector2f &position) {
+    sprite.setPosition(position);
+}
+
 sf::FloatRect Entity::getGlobalBounds() const {
     return sprite.getGlobalBounds();
 }

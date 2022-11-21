@@ -29,6 +29,7 @@ public:
 
     virtual const sf::Vector2f &getPosition() const;
     virtual void setPosition(const float &x, const float &y);
+    virtual void setPosition(const sf::Vector2f &position);
     virtual sf::FloatRect getGlobalBounds() const;
     sf::Vector2i getGridPosition(const int &gridSize) const;
     const sf::FloatRect &getLastPosition() const;

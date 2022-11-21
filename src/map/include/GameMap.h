@@ -31,6 +31,9 @@ private:
     const TileSet &findTileSet(Layer &layer);
     void parseTileHitboxes(const std::string &tileSetJson);
 
+    sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const;
+    sf::Vector2f calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentPosition);
+
     static std::string readFile(const std::string& filename);
     static unsigned calculateVectorIndex(const unsigned &x, const unsigned &y, const int &width);
     static bool isBottomCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
@@ -43,9 +46,7 @@ public:
 
     int getGridSize() const;
     void updateViewGridPosition(const sf::View &view);
-
-    void updateWorldBoundsCollision(Entity &entity) const;
-    void updatePlayerTileCollision(Player &player);
+    sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity &entity);
     void render(sf::RenderTarget &target);
     void renderTileHitboxes(sf::RenderTarget &target, const sf::Vector2i &playerGridPosition);
 };

@@ -27,7 +27,6 @@ private:
     void initDeferredRender();
     void initView();
     void updateView();
-    void updatePlayerCollisions();
 
 public:
     GameState(sf::RenderWindow& window);

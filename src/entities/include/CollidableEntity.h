@@ -15,6 +15,7 @@ public:
 
     const sf::Vector2f &getPosition() const override;
     void setPosition(const float &x, const float &y) override;
+    void setPosition(const sf::Vector2f &position) override;
     sf::FloatRect getGlobalBounds() const override;
 
 };

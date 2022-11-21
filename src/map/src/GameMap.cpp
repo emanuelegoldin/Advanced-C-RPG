@@ -69,23 +69,31 @@ unsigned GameMap::calculateVectorIndex(const unsigned &x, const unsigned &y, con
     return x + y * width;
 }
 
-void GameMap::updateWorldBoundsCollision(Entity &entity) const {
+sf::Vector2f GameMap::calculatePositionAfterCollisions(const CollidableEntity &entity) {
+    sf::Vector2f currentPosition = calculatePositionAfterWorldBoundsCollision(entity, entity.getPosition());
+    return calculatePositionAfterPlayerTileCollision(entity, currentPosition);
+}
+
+sf::Vector2f GameMap::calculatePositionAfterWorldBoundsCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const {
     sf::FloatRect entityBounds = entity.getGlobalBounds();
     sf::Vector2f worldSizeF(worldSize);
     if (entityBounds.left < 0.f) {
-        entity.setPosition(0.f, entityBounds.top);
+        currentPosition = {0.f, entityBounds.top};
     } else if (entityBounds.left + entityBounds.width > worldSizeF.x) {
-        entity.setPosition(worldSizeF.x - entityBounds.width, entityBounds.top);
+        currentPosition = {worldSizeF.x - entityBounds.width, entityBounds.top};
     }
     if (entityBounds.top < 0.f) {
-        entity.setPosition(entityBounds.left, 0.f);
+        currentPosition = {entityBounds.left, 0.f};
     } else if (entityBounds.top + entityBounds.height > worldSizeF.y) {
-        entity.setPosition(entityBounds.left, worldSizeF.y - entityBounds.height);
+        currentPosition = {entityBounds.left, worldSizeF.y - entityBounds.height};
     }
+    return currentPosition;
 }
 
-void GameMap::updatePlayerTileCollision(Player &player) {
-    sf::Vector2i gridPosition = player.getGridPosition(gridSize);
+sf::Vector2f GameMap::calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) {
+    sf::Vector2i gridPosition = entity.getGridPosition(gridSize);
+    sf::FloatRect playerBounds = entity.getGlobalBounds();
+    sf::FloatRect lastPlayerPositionBounds = entity.getLastPosition();
     unsigned maxIndex = worldGridSize.x * worldGridSize.y - 1;
     for (const auto &layer: layers) {
         for (int offsetX = -1; offsetX <= 1; offsetX++) {
@@ -102,19 +110,17 @@ void GameMap::updatePlayerTileCollision(Player &player) {
                             hitbox.setPosition(static_cast<float>((gridPosition.x + offsetX) * gridSize),
                                                static_cast<float>((gridPosition.y + offsetY) * gridSize));
                             sf::FloatRect tileHitboxBounds = hitbox.getGlobalBounds();
-                            sf::FloatRect playerBounds = player.getGlobalBounds();
-                            sf::FloatRect lastPlayerPositionBounds = player.getLastPosition();
 
                             if (hitbox.intersects(playerBounds)) {
                                 if (isBottomCollision(tileHitboxBounds, lastPlayerPositionBounds)) {
-                                    player.setPosition(playerBounds.left, tileHitboxBounds.top - lastPlayerPositionBounds.height);
+                                    currentPosition = {currentPosition.x, tileHitboxBounds.top - lastPlayerPositionBounds.height};
                                 } else if (isTopCollision(tileHitboxBounds, lastPlayerPositionBounds)) {
-                                    player.setPosition(playerBounds.left, tileHitboxBounds.top + tileHitboxBounds.height);
+                                    currentPosition = {currentPosition.x, tileHitboxBounds.top + tileHitboxBounds.height};
                                 }
                                 if (isRightCollision(tileHitboxBounds, lastPlayerPositionBounds)) {
-                                    player.setPosition(tileHitboxBounds.left - lastPlayerPositionBounds.width, playerBounds.top);
+                                    currentPosition = {tileHitboxBounds.left - lastPlayerPositionBounds.width, currentPosition.y};
                                 } else if (isLeftCollision(tileHitboxBounds, lastPlayerPositionBounds)) {
-                                    player.setPosition(tileHitboxBounds.left + tileHitboxBounds.width, playerBounds.top);
+                                    currentPosition = {tileHitboxBounds.left + tileHitboxBounds.width, currentPosition.y};
                                 }
                             }
                         }
@@ -123,6 +129,7 @@ void GameMap::updatePlayerTileCollision(Player &player) {
             }
         }
     }
+    return currentPosition;
 }
 
 bool GameMap::isBottomCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds) {

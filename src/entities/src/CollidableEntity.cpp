@@ -17,6 +17,11 @@ void CollidableEntity::setPosition(const float &x, const float &y) {
     hitbox.setPosition(sprite.getPosition().x, sprite.getPosition().y);
 }
 
+void CollidableEntity::setPosition(const sf::Vector2f &position) {
+    sprite.setPosition(position);
+    hitbox.setPosition(position);
+}
+
 sf::FloatRect CollidableEntity::getGlobalBounds() const {
     return hitbox.getGlobalBounds();
 }
