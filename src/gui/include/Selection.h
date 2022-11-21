@@ -3,10 +3,14 @@
 
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include "UiComponent.h"
+
 template<class T>
-class Selection{
+class Selection :
+    public UiComponent
+{
     private:
-        sf::RectangleShape background{0.0, 0.0};
+        sf::RectangleShape background;
         sf::CircleShape cursor;
         std::pair<int,int> cursorPosition = {0, 0};
         std::vector<T> items;
@@ -30,19 +34,21 @@ class Selection{
                 CELL_WIDTH(size.x * 0.9f / columns),
                 CELL_HEIGHT(size.y * 0.25f / rows)
                 {
-                    this->background.setFillColor(sf::Color::Green);
+                    this->background.setFillColor(sf::Color(110,186,116));
+                    this->background.setOutlineColor(sf::Color::Black);
+                    this->background.setOutlineThickness(5);
                     this->background.move(size.x * 0.05f, size.y * 0.75f);
 
                     this->cursor.rotate(90.f);
                     this->cursor.setPosition(
-                        this->background.getPosition().x + this->CELL_WIDTH * .15f,
+                        this->background.getPosition().x + this->CELL_WIDTH * .20f,
                         this->background.getPosition().y + this->CELL_HEIGHT * .5f - this->cursor.getGlobalBounds().height * .5f
                     );
                 };
 
         ~Selection(){};
 
-        void render(sf::RenderTarget& target){
+        void render(sf::RenderTarget& target) override{
             target.draw(this->background);
             for (auto&& item : this->items){
                 target.draw(item);
@@ -113,6 +119,14 @@ class Selection{
 
         int getCurrentSelectedItem(){
             return this->cursorPosition.second + (this->columns * this->cursorPosition.first);
+        }
+
+        bool isActive() override {
+            return false;
+        }
+
+        void update(const sf::Vector2f mousePosView) override {
+            (void) mousePosView;
         }
 };
 

@@ -27,8 +27,8 @@ void Game::initWindow()
 
 void Game::initStates()
 {
-    //this->stateStack.push(std::make_unique<MainMenuState>(*this->window));
-    this->stateStack.push(std::make_unique<GameState>(*this->window));
+    this->stateStack.push(std::make_unique<MainMenuState>(*this->window));
+    //this->stateStack.push(std::make_unique<GameState>(*this->window));
     //this->stateStack.push(std::make_unique<CombatState>(*this->window, this->player, Slime()));
 }
 
@@ -59,14 +59,23 @@ void Game::update()
 
     if (!this->stateStack.empty())
     {
-        const auto& current_state = stateStack.top();
+        const auto & current_state = stateStack.top();
+        current_state->update(this->dTime);
         StateStatus status = current_state->getStatus();
         switch (status) {
-            case StateStatus::Finished: stateStack.pop(); break;
-            case StateStatus::AddState: stateStack.push(current_state->getNextState()); break;
+            case StateStatus::Finished:
+                stateStack.pop();
+                if (!stateStack.empty()){
+                    stateStack.top()->resume();
+                }
+                break;
+            case StateStatus::AddState:
+                current_state->pause();
+                pushState(current_state->getNextState()); break;
             default: break;
         }
-        this->stateStack.top()->update(this->dTime);
+    } else {
+        this->window->close();
     }
 }
 
@@ -107,4 +116,19 @@ void Game::render()
     }
 
     this->window->display();
+}
+
+void Game::pushState(StateType stateType)
+{
+    switch (stateType){
+        case StateType::MainMenu:
+            this->stateStack.push(std::make_unique<MainMenuState>(*this->window));
+            break;
+        case StateType::Combat:
+            this->stateStack.push(std::make_unique<CombatState>(*this->window, Slime()));
+            break;
+        case StateType::Game:
+            this->stateStack.push(std::make_unique<GameState>(*this->window));
+            break;
+    }
 }
