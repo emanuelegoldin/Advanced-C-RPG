@@ -8,6 +8,8 @@ class Player :
 {
 private:
     bool orientationIsRight = true;
+    bool isIdle();
+    void initAnimations();
 
 public:
     Player();

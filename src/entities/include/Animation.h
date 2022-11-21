@@ -1,6 +1,11 @@
 #ifndef ANIMATION_H
 #define ANIMATION_H
 
+#define SPRITE_WIDTH 15
+#define SPRITE_HEIGHT 21
+#define OFFSET_X 16
+#define OFFSET_Y 48
+
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 
@@ -19,6 +24,7 @@ class Animation{
         Animation(sf::Sprite& target);
         ~Animation();
         void addFrame(Frame&& frame);
+        void addFrames(int numberOfSprites, int row, sf::Time frameDuration, sf::Vector2i padding = sf::Vector2i(1,1));
         void update(const float& elapsedTime);
 };
 

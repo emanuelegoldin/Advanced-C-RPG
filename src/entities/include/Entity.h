@@ -8,6 +8,7 @@
 #include <stack>
 
 #include "Hitbox.h"
+#include "Animation.h"
 
 // SFML includes
 #include <SFML/Graphics.hpp>
@@ -22,6 +23,7 @@ protected:
     sf::Sprite sprite;
     std::unique_ptr<Hitbox> hitbox;
     sf::Texture texture;
+    std::unordered_map<std::string, Animation> animations;
 
 public:
 	Entity();
