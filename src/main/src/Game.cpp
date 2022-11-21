@@ -60,7 +60,8 @@ void Game::update()
     if (!this->stateStack.empty())
     {
         const auto & current_state = stateStack.top();
-        current_state->update(this->dTime);
+        if (current_state->getStatus() != StateStatus::Paused)
+            current_state->update(this->dTime);
         StateStatus status = current_state->getStatus();
         switch (status) {
             case StateStatus::Finished:
@@ -103,7 +104,7 @@ void Game::updateSFMLEvents()
 // Update delta time
 void Game::updateDTime()
 {
-    this->dTime = this->dTimeClock.restart().asSeconds();
+    this->dTime = this->dTimeClock.restart();
 }
 
 void Game::render()

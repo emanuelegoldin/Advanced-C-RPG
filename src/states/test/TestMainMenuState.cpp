@@ -38,9 +38,9 @@ TEST_CASE("MainMenuState: Pause/Resume via ESC", "[MainMenuState]") {
 
     REQUIRE_FALSE(state.paused());
 
-    state.handleEvent(esc_press, 0.0);
+    state.handleEvent(esc_press, sf::Time());
     REQUIRE(state.paused());
 
-    state.handleEvent(esc_press, 0.0);
+    state.handleEvent(esc_press, sf::Time());
     REQUIRE_FALSE(state.paused());
 }

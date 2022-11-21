@@ -53,12 +53,12 @@ CombatMenuState::CombatMenuState(sf::RenderWindow& window, rendVecRef renderingV
 
 CombatMenuState::~CombatMenuState(){}
 
-void CombatMenuState::update([[maybe_unused]]const float& dTime){}
+void CombatMenuState::update([[maybe_unused]]sf::Time dTime){}
 
 void CombatMenuState::render(sf::RenderTarget& target){
     this->menuItems.render(target);
 }
-void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]]const float& dTime){
+void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]]sf::Time dTime){
     if (event.type == sf::Event::KeyPressed)
 	{
 	    if (event.key.code == sf::Keyboard::A)

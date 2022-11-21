@@ -17,7 +17,7 @@ private:
 	sf::Event sfmlEvent;
 
 	sf::Clock dTimeClock;
-	float dTime;
+	sf::Time dTime;
 
 	std::stack<std::unique_ptr<State>> stateStack;
 
