@@ -33,6 +33,8 @@ public:
 	void updateSFMLEvents();
 	void updateDTime();
 	void render();
+
+    void pushState(StateType stateType);
 };
 
 #endif
