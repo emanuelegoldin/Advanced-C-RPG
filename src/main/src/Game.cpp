@@ -104,7 +104,7 @@ void Game::updateSFMLEvents()
 // Update delta time
 void Game::updateDTime()
 {
-    this->dTime = this->dTimeClock.restart().asSeconds();
+    this->dTime = this->dTimeClock.restart();
 }
 
 void Game::render()

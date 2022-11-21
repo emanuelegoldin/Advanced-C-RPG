@@ -11,6 +11,10 @@ void Animation::addFrame(Frame&& frame){
     this->length += frame.duration;
 }
 
+// padding(x,y) represent the space between two sprites
+// on the x and y axis respectively.
+// e.g. our player.png has 3 times the offset between two sprites
+// on the x axe for idle and move animation.
 void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration, sf::Vector2i padding){
     for (int i = 0; i < numberOfSprites; i++){
         this->addFrame({
@@ -25,10 +29,10 @@ void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration, 
     }
 }
 
-void Animation::update(const float& elapsedTime){
-    this->totalProgress += sf::seconds(elapsedTime);
+void Animation::update(const sf::Time& elapsedTime){
+    this->totalProgress += elapsedTime;
     float progress = this->totalProgress.asSeconds();
-    for(auto frame : this->frames) {
+    for(auto&& frame : this->frames) {
         progress -= frame.duration.asSeconds();  
 
         if (progress <= 0.f)

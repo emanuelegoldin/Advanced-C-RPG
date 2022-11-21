@@ -89,7 +89,7 @@ void GameState::resume()
 	std::cout << "GameState resumed!" << std::endl;
 }
 
-void GameState::update(const float& dTime)
+void GameState::update(const sf::Time& dTime)
 {
 	this->updateMousePositions(std::optional<std::reference_wrapper<sf::View>> { view });
 	this->updateView();
@@ -112,7 +112,7 @@ void GameState::render(sf::RenderTarget& target)
     target.draw(this->renderSprite);
 }
 
-void GameState::handleEvent(const sf::Event& event, const float& dTime)
+void GameState::handleEvent(const sf::Event& event, const sf::Time& dTime)
 {
 	(void)dTime;
 	if (event.type == sf::Event::KeyPressed)

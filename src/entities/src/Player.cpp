@@ -25,7 +25,7 @@ Player::Player()
     this->initAnimations();
 }
 
-void Player::update(const float &dTime) {
+void Player::update(const sf::Time &dTime) {
     if (this->isIdle())
         this->animations.at("IDLE").update(dTime);
     else
@@ -40,15 +40,15 @@ void Player::render(sf::RenderTarget &target) {
     }
 }
 
-void Player::move(const float &x, const float &y, const float &dTime) {
-    sprite.move(x * movementSpeed * dTime, y * movementSpeed * dTime);
+void Player::move(float x, float y, const sf::Time &dTime) {
+    sprite.move(x * movementSpeed * dTime.asSeconds(), y * movementSpeed * dTime.asSeconds());
 }
 
-void Player::setPosition(const float &x, const float &y) {
+void Player::setPosition(float x, float y) {
     sprite.setPosition(x, y);
 }
 
-void Player::updateMovement(const float &dTime) {
+void Player::updateMovement(const sf::Time &dTime) {
     if (moveLeft) {
         if (orientationIsRight) {
             sprite.setOrigin({sprite.getLocalBounds().width, 0});

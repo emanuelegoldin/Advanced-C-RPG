@@ -19,11 +19,11 @@ public:
     bool moveUp = false;
     bool moveDown = false;
 
-    void update(const float &dTime) override;
+    void update(const sf::Time &dTime) override;
     void render(sf::RenderTarget &target) override;
-    void move(const float &x, const float &y, const float &dTime) override;
-    void setPosition(const float &x, const float &y);
-    void updateMovement(const float &dTime);
+    void move(float x, float y, const sf::Time &dTime) override;
+    void setPosition(float x, float y);
+    void updateMovement(const sf::Time &dTime);
 };
 
 #endif

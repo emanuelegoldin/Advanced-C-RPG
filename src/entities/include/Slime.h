@@ -12,10 +12,10 @@ private:
 public:
     Slime();
 
-    void update(const float& dTime);
+    void update(const sf::Time& dTime);
     void render(sf::RenderTarget& target);
-    void move(const float &x, const float &y, const float &dTime);
-    void updateMovement([[maybe_unused]]const float& dTime){};
+    void move(float x, float y, const sf::Time &dTime);
+    void updateMovement([[maybe_unused]]const sf::Time& dTime){};
 };
 
 #endif
