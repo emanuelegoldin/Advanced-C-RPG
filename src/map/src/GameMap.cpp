@@ -69,7 +69,7 @@ unsigned GameMap::calculateVectorIndex(const unsigned &x, const unsigned &y, con
     return x + y * width;
 }
 
-sf::Vector2f GameMap::calculatePositionAfterCollisions(const CollidableEntity &entity) {
+sf::Vector2f GameMap::calculatePositionAfterCollisions(const CollidableEntity &entity) const {
     sf::Vector2f currentPosition = calculatePositionAfterWorldBoundsCollision(entity, entity.getPosition());
     return calculatePositionAfterPlayerTileCollision(entity, currentPosition);
 }
@@ -90,7 +90,7 @@ sf::Vector2f GameMap::calculatePositionAfterWorldBoundsCollision(const Collidabl
     return currentPosition;
 }
 
-sf::Vector2f GameMap::calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) {
+sf::Vector2f GameMap::calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const {
     sf::Vector2i gridPosition = entity.getGridPosition(gridSize);
     sf::FloatRect playerBounds = entity.getGlobalBounds();
     sf::FloatRect lastPlayerPositionBounds = entity.getLastPosition();
@@ -105,8 +105,9 @@ sf::Vector2f GameMap::calculatePositionAfterPlayerTileCollision(const Collidable
                     );
                     if (tileIndex <= maxIndex) {
                         int tile = layer.getData()[tileIndex];
-                        if (tileHitboxes.contains(tile)) {
-                            Hitbox hitbox = tileHitboxes[tile];
+                        auto hitboxIterator = tileHitboxes.find(tile);
+                        if (hitboxIterator != tileHitboxes.end()) {
+                            Hitbox hitbox = hitboxIterator->second;
                             hitbox.setPosition(static_cast<float>((gridPosition.x + offsetX) * gridSize),
                                                static_cast<float>((gridPosition.y + offsetY) * gridSize));
                             sf::FloatRect tileHitboxBounds = hitbox.getGlobalBounds();

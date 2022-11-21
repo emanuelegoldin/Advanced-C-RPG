@@ -26,13 +26,13 @@ private:
     std::vector<TileSetMap> tileSetMaps;
     std::vector<TileMap> tileMapRender;
     std::vector<Layer> layers;
-    std::map<int, Hitbox> tileHitboxes;
+    std::unordered_map<int, Hitbox> tileHitboxes;
 
     const TileSet &findTileSet(Layer &layer);
     void parseTileHitboxes(const std::string &tileSetJson);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const;
-    sf::Vector2f calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentPosition);
+    sf::Vector2f calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const;
 
     static std::string readFile(const std::string& filename);
     static unsigned calculateVectorIndex(const unsigned &x, const unsigned &y, const int &width);
@@ -46,7 +46,7 @@ public:
 
     int getGridSize() const;
     void updateViewGridPosition(const sf::View &view);
-    sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity &entity);
+    sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity &entity) const;
     void render(sf::RenderTarget &target);
     void renderTileHitboxes(sf::RenderTarget &target, const sf::Vector2i &playerGridPosition);
 };
