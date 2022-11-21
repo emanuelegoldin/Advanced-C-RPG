@@ -14,8 +14,8 @@ private:
     sf::RectangleShape background;
     Font font;
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
-    const std::string quit_button_id = "QUIT_BUTTON";
-    const std::string start_button_id = "START_BUTTON";
+    inline static const std::string quit_button_id = "QUIT_BUTTON";
+    inline static const std::string start_button_id = "START_BUTTON";
 
 public:
     MainMenuState(sf::RenderWindow& window);

@@ -34,12 +34,14 @@ class Selection :
                 CELL_WIDTH(size.x * 0.9f / columns),
                 CELL_HEIGHT(size.y * 0.25f / rows)
                 {
-                    this->background.setFillColor(sf::Color::Green);
+                    this->background.setFillColor(sf::Color(110,186,116));
+                    this->background.setOutlineColor(sf::Color::Black);
+                    this->background.setOutlineThickness(5);
                     this->background.move(size.x * 0.05f, size.y * 0.75f);
 
                     this->cursor.rotate(90.f);
                     this->cursor.setPosition(
-                        this->background.getPosition().x + this->CELL_WIDTH * .15f,
+                        this->background.getPosition().x + this->CELL_WIDTH * .20f,
                         this->background.getPosition().y + this->CELL_HEIGHT * .5f - this->cursor.getGlobalBounds().height * .5f
                     );
                 };

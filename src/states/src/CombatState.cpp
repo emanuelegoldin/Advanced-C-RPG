@@ -5,7 +5,7 @@
 using enum CombatState::Status;
 
 void CombatState::initBackgroundElements(){
-    this->background.setFillColor(sf::Color::Cyan);
+    this->background.setFillColor(sf::Color(160,160,160));
 
     this->enemy.scaleSprite({-3.f,3.f});
     this->enemy.setSpritePosition({
