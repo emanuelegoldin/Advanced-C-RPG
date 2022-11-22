@@ -19,12 +19,12 @@ CombatMenuState::~CombatMenuState() {}
 
 void CombatMenuState::updateMousePositions() {}
 
-void CombatMenuState::update([[maybe_unused]] const float& dTime) {}
+void CombatMenuState::update([[maybe_unused]] sf::Time dTime) {}
 
 void CombatMenuState::render(sf::RenderTarget& target) {
     this->menuItems.render(target);
 }
-void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] const float& dTime) {
+void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
     Action action = Action::NONE;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::A) {
@@ -40,28 +40,26 @@ void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] const
 }
 
 void CombatMenuState::performAction(Action action) {
-    if (action == Action::FIGHT) {
-        status = StateStatus::AddState;
-        if (slime_.hp == 0 || --slime_.hp == 0) {
-            nextState = std::make_unique<DialogState>(state_config, "You defeated the enemy!");
+    status = (close_menu_) ? StateStatus::Finished : StateStatus::Running;
+    if (status != StateStatus::Finished) {
+        if (action == Action::FIGHT) {
+            status = StateStatus::AddState;
+            if (slime_.hp == 0 || --slime_.hp == 0) {
+                nextState = std::make_unique<DialogState>(state_config, "You defeated the enemy!");
+                close_menu_ = true;
+            } else {
+                nextState = std::make_unique<DialogState>(
+                    state_config, "The enemy still has " + std::to_string(slime_.hp) + " hp");
+            }
+        } else if (action == Action::RUN) {
+            status = StateStatus::AddState;
+            nextState = std::make_unique<DialogState>(state_config, "You f****** coward...");
             close_menu_ = true;
-        } else {
-            nextState = std::make_unique<DialogState>(
-                state_config, "The enemy still has " + std::to_string(slime_.hp) + " hp");
         }
-    } else if (action == Action::RUN) {
-        status = StateStatus::AddState;
-        nextState = std::make_unique<DialogState>(state_config, "You f****** coward...");
-        close_menu_ = true;
     }
 }
 
 StateStatus CombatMenuState::getStatus() {
-    if (status == StateStatus::AddState) {
-        status = (close_menu_) ? StateStatus::Finished : StateStatus::Running;
-        return StateStatus::AddState;
-    }
-
     return status;
 }
 

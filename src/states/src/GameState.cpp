@@ -1,4 +1,6 @@
 #include "GameState.h"
+#include "CombatState.h"
+#include "MainMenuState.h"
 
 #include <filesystem>
 
@@ -84,29 +86,19 @@ const TileSet& GameState::findTileSet(Layer& layer) {
 
 void GameState::pause() {
     this->status = StateStatus::Paused;
+    this->player.moveLeft = false;
+    this->player.moveDown = false;
+    this->player.moveRight = false;
+    this->player.moveUp = false;
     std::cout << "GameState paused!" << std::endl;
 }
 
 void GameState::resume() {
     std::cout << "GameState resumed!" << std::endl;
-    // Add new combat state on each resume for test purposes
-    status = StateStatus::AddState;
-    nextState = std::make_unique<CombatState>(
-        state_config, this->player,
-        Slime(state_config.config.entityConfig("slime"), state_config.loader));
+    status = StateStatus::Running;
 }
 
-StateStatus GameState::getStatus() {
-    // Small hack in order to trigger a combat arbitrarily
-    if (status == StateStatus::AddState) {
-        status = StateStatus::Running;
-        return StateStatus::AddState;
-    }
-
-    return status;
-}
-
-void GameState::update(const float& dTime) {
+void GameState::update(sf::Time dTime) {
     this->updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{ view });
     this->updateView();
     this->player.update(dTime);
@@ -127,7 +119,7 @@ void GameState::render(sf::RenderTarget& target) {
     target.draw(this->renderSprite);
 }
 
-void GameState::handleEvent(const sf::Event& event, const float& dTime) {
+void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
     (void)dTime;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::Escape) {
@@ -144,6 +136,14 @@ void GameState::handleEvent(const sf::Event& event, const float& dTime) {
             this->player.moveUp = true;
         } else if (event.key.code == sf::Keyboard::S) {
             this->player.moveDown = true;
+        } else if (event.key.code == sf::Keyboard::C) {
+            std::cout << "C Pressed" << std::endl;
+            nextState = std::make_unique<CombatState>(
+                state_config, player,
+                Slime(state_config.config.entityConfig("slime"), state_config.loader));
+            status = StateStatus::AddState;
+        } else if (event.key.code == sf::Keyboard::Q) {
+            this->status = StateStatus::Finished;
         }
     }
 

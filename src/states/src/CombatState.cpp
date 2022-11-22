@@ -22,17 +22,17 @@ void CombatState::deinitBackgroundElements() {
 
 CombatState::CombatState(const StateConfig& config, Player& player, Slime&& enemy)
     : State(config), background(sf::Vector2f{ window().getSize() }), player(player),
-      enemy(std::move(enemy)), renderingVector{} {
-    renderingVector.emplace_back(
+      enemy(std::move(enemy)), combat_states{} {
+    combat_states.emplace_back(
         std::move(std::make_unique<CombatMenuState>(state_config, player, this->enemy)));
     this->initBackgroundElements();
 }
 
 CombatState::~CombatState() {}
 
-void CombatState::update(const float& dTime) {
+void CombatState::update(sf::Time dTime) {
     // Default: update background and element to render (if there are any).
-    for (auto& elem : renderingVector) {
+    for (auto& elem : combat_states) {
         elem->update(dTime);
     }
 
@@ -43,27 +43,27 @@ void CombatState::update(const float& dTime) {
 void CombatState::render(sf::RenderTarget& target) {
     renderBackgroundElements(target);
 
-    for (auto& elem : renderingVector) {
+    for (auto& elem : combat_states) {
         elem->render(target);
     }
 }
-void CombatState::handleEvent(const sf::Event& event, const float& dTime) {
-    auto& top_state = renderingVector.back();
+void CombatState::handleEvent(const sf::Event& event, sf::Time dTime) {
+    auto& top_state = combat_states.back();
     top_state->handleEvent(event, dTime);
 
     StateStatus top_state_status = top_state->getStatus();
 
     if (top_state_status == StateStatus::Finished) {
-        renderingVector.pop_back();
+        combat_states.pop_back();
 
-        if (renderingVector.empty()) {
+        if (combat_states.empty()) {
             status = StateStatus::Finished;
 
             // reset player
             deinitBackgroundElements();
         }
     } else if (top_state_status == StateStatus::AddState) {
-        renderingVector.emplace_back(top_state->getNextState());
+        combat_states.emplace_back(top_state->getNextState());
     }
 }
 

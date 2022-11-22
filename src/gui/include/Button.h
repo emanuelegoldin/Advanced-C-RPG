@@ -10,8 +10,12 @@
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
 
-class Button {
+#include "UiComponent.h"
+
+class Button : public UiComponent {
   private:
+    enum class ButtonState { Default, Hover, Active };
+    ButtonState state = ButtonState::Default;
     sf::RectangleShape shape;
     sf::Text text;
     sf::Color baseColor;
@@ -21,11 +25,11 @@ class Button {
   public:
     Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string& text,
            const sf::Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor);
-    ~Button();
+    virtual ~Button();
 
-    void update(const sf::Vector2f mousePosView);
-    void render(sf::RenderTarget& target);
-    virtual void pressed();
+    void update(sf::Vector2f mousePosView) override;
+    void render(sf::RenderTarget& target) override;
+    bool isActive() override;
 };
 
 #endif

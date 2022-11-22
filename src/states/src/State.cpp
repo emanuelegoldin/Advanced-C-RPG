@@ -30,9 +30,8 @@ StateStatus State::getStatus() {
     return this->status;
 }
 
-void State::addState(std::unique_ptr<State> newState) {
-    this->nextState = std::move(newState);
-    this->status = StateStatus::AddState;
+void State::setStatus(StateStatus newStatus) {
+    this->status = newStatus;
 }
 
 std::unique_ptr<State> State::getNextState() {

@@ -11,10 +11,10 @@ class Slime : public Entity {
     Slime();
     Slime(const config::Config& initialValues, ResourceLoader& loader);
 
-    void update(const float& dTime);
+    void update(sf::Time dTime);
     void render(sf::RenderTarget& target);
-    void move(const float& x, const float& y, const float& dTime);
-    void updateMovement([[maybe_unused]] const float& dTime){};
+    void move(float x, float y, sf::Time dTime);
+    void updateMovement([[maybe_unused]] sf::Time dTime){};
 };
 
 #endif

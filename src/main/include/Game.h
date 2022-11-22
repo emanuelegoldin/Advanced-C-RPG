@@ -19,9 +19,11 @@ class Game {
     sf::Event sfmlEvent;
 
     sf::Clock dTimeClock;
-    float dTime;
+    sf::Time dTime;
 
     std::stack<std::unique_ptr<State>> stateStack;
+
+    const StateConfig state_config_;
 
     void initWindow();
     void initStates();

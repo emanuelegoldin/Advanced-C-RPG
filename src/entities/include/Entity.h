@@ -7,7 +7,9 @@
 #include <sstream>
 #include <stack>
 
+#include "Animation.h"
 #include "Hitbox.h"
+
 
 // SFML includes
 #include <SFML/Audio.hpp>
@@ -23,6 +25,7 @@ class Entity {
     float movementSpeed;
     sf::Sprite sprite;
     std::unique_ptr<Hitbox> hitbox;
+    std::unordered_map<std::string, Animation> animations;
 
   public:
     Entity();
@@ -40,9 +43,9 @@ class Entity {
     const sf::Sprite& getSprite() const;
     float rotation() const;
 
-    virtual void update(const float& dTime) = 0;
+    virtual void update(sf::Time dTime) = 0;
     virtual void render(sf::RenderTarget& target) = 0;
-    virtual void move(const float& x, const float& y, const float& dTime) = 0;
+    virtual void move(float x, float y, sf::Time dTime) = 0;
     virtual void scaleSprite(sf::Vector2f scale);
     virtual void setSpritePosition(sf::Vector2f position);
 };

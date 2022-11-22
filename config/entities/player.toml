@@ -1,4 +1,4 @@
 [entity]
 movement_speed=100.0
 texture="assets/characters/player.png"
-texture_area=[ 17, 22, 15, 21 ]
+texture_area=[16, 21, 260, 140]

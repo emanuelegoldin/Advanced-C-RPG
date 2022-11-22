@@ -2,7 +2,8 @@
 
 Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string& text,
                const sf::Font& font, sf::Color baseColor, sf::Color hoverColor,
-               sf::Color activeColor) {
+               sf::Color activeColor)
+    : UiComponent() {
     this->shape.setPosition(position);
     this->shape.setSize(dimensions);
 
@@ -30,11 +31,16 @@ Button::~Button() {}
 
 void Button::update(const sf::Vector2f mousePosView) {
     if (this->shape.getGlobalBounds().contains(mousePosView)) {
-        this->shape.setFillColor(this->hoverColor);
         if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
+            this->state = ButtonState::Active;
             this->shape.setFillColor(this->activeColor);
-            this->pressed();
+        } else {
+            this->state = ButtonState::Hover;
+            this->shape.setFillColor(this->hoverColor);
         }
+    } else {
+        this->state = ButtonState::Default;
+        this->shape.setFillColor(this->baseColor);
     }
 }
 
@@ -43,4 +49,6 @@ void Button::render(sf::RenderTarget& target) {
     target.draw(this->text);
 }
 
-void Button::pressed() {}
+bool Button::isActive() {
+    return this->state == ButtonState::Active;
+}

@@ -7,9 +7,11 @@
 #include <SFML/Graphics.hpp>
 #include <memory>
 
+#include "Config.h"
 #include "GameConfig.h"
 #include "ResourceLoader.h"
-#include "StateStatus.h"
+
+#include "StateStatusEnum.h"
 
 struct StateConfig {
     sf::RenderWindow& window;
@@ -33,16 +35,16 @@ class State {
 
     virtual void pause() = 0;
     virtual void resume() = 0;
-    virtual void update(const float& dTime) = 0;
+    virtual void update(sf::Time dTime) = 0;
     virtual void render(sf::RenderTarget& target) = 0;
-    virtual void handleEvent(const sf::Event& event, const float& dTime) = 0;
+    virtual void handleEvent(const sf::Event& event, sf::Time dTime) = 0;
 
-    virtual void addState(std::unique_ptr<State> newState);
     virtual StateStatus getStatus();
+    virtual void setStatus(StateStatus newStatus);
     virtual std::unique_ptr<State> getNextState();
     virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);
+    virtual bool paused() const;
 
-    bool paused() const;
     sf::RenderWindow& window();
 };
 

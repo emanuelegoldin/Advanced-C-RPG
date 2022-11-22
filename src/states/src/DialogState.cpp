@@ -9,13 +9,13 @@ DialogState::DialogState(const StateConfig& config, const std::string& text)
 
 DialogState::~DialogState() {}
 
-void DialogState::update([[maybe_unused]] const float& dTime) {}
+void DialogState::update([[maybe_unused]] sf::Time dTime) {}
 
 void DialogState::render(sf::RenderTarget& target) {
     this->dialog.render(target);
 }
 
-void DialogState::handleEvent(const sf::Event& event, [[maybe_unused]] const float& dTime) {
+void DialogState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
     if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Enter) {
         status = StateStatus::Finished;
     }

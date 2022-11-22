@@ -49,10 +49,10 @@ TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
 
     REQUIRE_FALSE(state.paused());
 
-    state.handleEvent(esc_press, 0.0);
+    state.handleEvent(esc_press, sf::Time());
     REQUIRE(state.paused());
 
-    state.handleEvent(esc_press, 0.0);
+    state.handleEvent(esc_press, sf::Time());
     REQUIRE_FALSE(state.paused());
 }
 
@@ -89,7 +89,7 @@ TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     for (size_t key_index = 0; key_index < presses.size(); ++key_index) {
         // Send key press - e.g. start player movement
         CAPTURE(key_index);
-        state.handleEvent(presses[key_index], 0.0);
+        state.handleEvent(presses[key_index], sf::Time());
 
         for (size_t i = 0; i < player_movement.size(); ++i) {
             CAPTURE(i);
@@ -101,7 +101,7 @@ TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
         }
 
         // Send key release - e.g. stop player moevement
-        state.handleEvent(releases[key_index], 0.0);
+        state.handleEvent(releases[key_index], sf::Time());
         for (size_t i = 0; i < player_movement.size(); ++i) {
             REQUIRE_FALSE(*player_movement[i]);
         }

@@ -14,9 +14,9 @@ class DialogState : public State {
 
     void pause() override{};
     void resume() override{};
-    void update(const float& dTime) override;
+    void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
-    void handleEvent(const sf::Event& event, const float& dTime) override;
+    void handleEvent(const sf::Event& event, sf::Time dTime) override;
     void updateMousePositions(){};
 };
 
