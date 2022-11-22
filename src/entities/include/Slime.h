@@ -12,9 +12,9 @@ private:
 public:
     Slime();
 
-    void update(const float& dTime) override;
+    void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
-    void move(const float &dTime) override;
+    void move(sf::Time dTime) override;
 };
 
 #endif

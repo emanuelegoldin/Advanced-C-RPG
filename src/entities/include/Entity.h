@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "Hitbox.h"
+#include "Animation.h"
 
 // SFML includes
 #include <SFML/Graphics.hpp>
@@ -23,6 +24,7 @@ protected:
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
     sf::Texture texture;
+    std::unordered_map<std::string, Animation> animations;
 
 public:
 	Entity();
@@ -38,9 +40,9 @@ public:
     const sf::Sprite &getSprite() const;
     float rotation() const;
 
-    virtual void update(const float &dTime) = 0;
+    virtual void update(sf::Time dTime) = 0;
     virtual void render(sf::RenderTarget &target) = 0;
-    virtual void move(const float &dTime) = 0;
+    virtual void move(sf::Time dTime) = 0;
     virtual void scaleSprite(sf::Vector2f scale);
     virtual void setSpritePosition(sf::Vector2f position);
 };

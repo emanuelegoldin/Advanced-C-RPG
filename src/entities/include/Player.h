@@ -11,6 +11,8 @@ private:
     sf::FloatRect nextPosition;
 
     sf::Vector2f calculateVelocity(const float &dTime);
+    bool isIdle();
+    void initAnimations();
 
 public:
     Player();
@@ -20,10 +22,10 @@ public:
     bool moveUp = false;
     bool moveDown = false;
 
-    void update(const float &dTime) override;
+    void update(sf::Time dTime) override;
     void render(sf::RenderTarget &target) override;
     void renderHitbox(sf::RenderTarget &target);
-    void move(const float &dTime) override;
+    void move(sf::Time dTime) override;
 };
 
 #endif

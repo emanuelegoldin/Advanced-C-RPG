@@ -27,9 +27,9 @@ class CombatState:
 
         void pause(){};
 	    void resume(){};
-	    void update(const float& dTime);
+	    void update(sf::Time dTime);
 	    void render(sf::RenderTarget& target);
-	    void handleEvent(const sf::Event& event, const float& dTime);
+	    void handleEvent(const sf::Event& event, sf::Time dTime);
 };
 
 #endif
