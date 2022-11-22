@@ -10,7 +10,7 @@ private:
     bool orientationIsRight = true;
     sf::FloatRect nextPosition;
 
-    sf::Vector2f calculateVelocity(const float &dTime);
+    sf::Vector2f calculateVelocity(sf::Time dTime);
     bool isIdle();
     void initAnimations();
 
