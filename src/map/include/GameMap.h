@@ -17,6 +17,7 @@
 class GameMap {
 private:
     int gridSize;
+    unsigned maxTileIndex;
     sf::Vector2u worldSize;
     sf::Vector2u worldGridSize;
     sf::Vector2i viewGridPosition;
@@ -32,23 +33,34 @@ private:
     void parseTileHitboxes(const std::string &tileSetJson);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const;
-    sf::Vector2f calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const;
+    sf::Vector2f calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentEntityPosition) const;
 
     static std::string readFile(const std::string& filename);
-    static unsigned calculateVectorIndex(const unsigned &x, const unsigned &y, const int &width);
+    static unsigned calculateVectorIndex(unsigned x, unsigned y, int width);
     static bool isBottomCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
     static bool isTopCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
     static bool isRightCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
     static bool isLeftCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    void renderTileHitbox(sf::RenderTarget &target, sf::Vector2i hitboxGridPosition, const Layer &layer);
+    sf::Vector2f calculatePositionAfterHitboxCollision(
+            sf::Vector2f currentEntityPosition,
+            const sf::FloatRect &entityBounds,
+            const sf::FloatRect &lastEntityPositionBounds,
+            sf::Vector2i hitboxGridPosition,
+            const Layer &layer
+    ) const;
+    bool isInsideWorldGrid(sf::Vector2i gridPosition) const;
 
 public:
-    GameMap();
 
+    GameMap();
     int getGridSize() const;
     void updateViewGridPosition(const sf::View &view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity &entity) const;
     void render(sf::RenderTarget &target);
-    void renderTileHitboxes(sf::RenderTarget &target, const sf::Vector2i &playerGridPosition);
+
+    void renderTileHitboxes(sf::RenderTarget &target, sf::Vector2i playerGridPosition);
+
 };
 
 
