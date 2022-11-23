@@ -6,19 +6,19 @@
 
 #include "SfmlEventGenerator.hpp"
 
-#include <MainMenuState.h>
 #include <State.h>
+#include <MainMenuState.h>
 
 TEST_CASE("MainMenuState: Pause/Resume game", "[MainMenuState]") {
     sf::RenderWindow dummy{};
     std::stack<std::unique_ptr<State>> dummyStack{};
-    MainMenuState state(dummy, dummyStack);
+    MainMenuState state(dummy);
 
     REQUIRE_FALSE(state.paused());
-
+    
     state.pause();
     REQUIRE(state.paused());
-
+    
     state.pause();
     REQUIRE(state.paused());
 
@@ -32,15 +32,15 @@ TEST_CASE("MainMenuState: Pause/Resume game", "[MainMenuState]") {
 TEST_CASE("MainMenuState: Pause/Resume via ESC", "[MainMenuState]") {
     sf::RenderWindow dummy{};
     std::stack<std::unique_ptr<State>> dummyStack{};
-    MainMenuState state{ dummy, dummyStack };
+    MainMenuState state{dummy};
 
     const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
 
     REQUIRE_FALSE(state.paused());
 
-    state.handleEvent(esc_press, 0.0);
+    state.handleEvent(esc_press, sf::Time());
     REQUIRE(state.paused());
 
-    state.handleEvent(esc_press, 0.0);
+    state.handleEvent(esc_press, sf::Time());
     REQUIRE_FALSE(state.paused());
 }

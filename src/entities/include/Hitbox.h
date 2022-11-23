@@ -1,30 +1,33 @@
 #ifndef HITBOX_H
 #define HITBOX_H
 
-#include <cstdlib>
 #include <iostream>
+#include <cstdlib>
+#include <memory>
 
 // SFML includes
-#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
-#include <SFML/System.hpp>
 #include <SFML/Window.hpp>
+#include <SFML/System.hpp>
+#include <SFML/Audio.hpp>
 
 class Hitbox {
-  private:
-    sf::Sprite& sprite;
+private:
     sf::RectangleShape hitbox;
-    float offsetX;
-    float offsetY;
+    sf::Vector2f offset;
 
-  public:
-    Hitbox(sf::Sprite& sprite, float offsetX, float offsetY, float width, float height);
+public:
+    Hitbox() = default;
+    Hitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size);
 
     // Functions
-    bool checkIntersect(const sf::FloatRect& rectF);
+    bool intersects(const sf::FloatRect &rectF);
 
-    void update();
-    void render(sf::RenderTarget& target);
+    const sf::Vector2f &getPosition() const;
+    sf::FloatRect getGlobalBounds() const;
+    void setPosition(const float &x, const float &y);
+    void setPosition(const sf::Vector2f &position);
+    void render(sf::RenderTarget &target);
 };
 
 #endif

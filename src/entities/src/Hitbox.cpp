@@ -1,22 +1,34 @@
 #include "Hitbox.h"
 
-Hitbox::Hitbox(sf::Sprite& sprite, float offsetX, float offsetY, float width, float height)
-    : sprite(sprite), offsetX(offsetX), offsetY(offsetY) {
-    hitbox.setPosition(sprite.getPosition().x + offsetX, sprite.getPosition().y + offsetY);
-    hitbox.setSize(sf::Vector2f(width, height));
+Hitbox::Hitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size)
+        : offset(offset) {
+    hitbox.setPosition(position.x + offset.x, position.y + offset.y);
+    hitbox.setSize(size);
     hitbox.setFillColor(sf::Color::Transparent);
-    hitbox.setOutlineThickness(1.f);
+    hitbox.setOutlineThickness(-1.f);
     hitbox.setOutlineColor(sf::Color::Red);
 }
 
-void Hitbox::update() {
-    hitbox.setPosition(sprite.getPosition().x + offsetX, sprite.getPosition().y + offsetY);
-}
-
-void Hitbox::render(sf::RenderTarget& target) {
-    target.draw(hitbox);
-}
-
-bool Hitbox::checkIntersect(const sf::FloatRect& rectF) {
+bool Hitbox::intersects(const sf::FloatRect &rectF) {
     return hitbox.getGlobalBounds().intersects(rectF);
+}
+
+const sf::Vector2f &Hitbox::getPosition() const {
+    return hitbox.getPosition();
+}
+
+sf::FloatRect Hitbox::getGlobalBounds() const {
+    return hitbox.getGlobalBounds();
+}
+
+void Hitbox::setPosition(const float &x, const float &y) {
+    hitbox.setPosition(x + offset.x, y + offset.y);
+}
+
+void Hitbox::setPosition(const sf::Vector2f &position) {
+    hitbox.setPosition(position + offset);
+}
+
+void Hitbox::render(sf::RenderTarget &target) {
+    target.draw(hitbox);
 }

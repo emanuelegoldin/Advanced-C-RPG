@@ -1,13 +1,19 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-#include "Entity.h"
+#include "CollidableEntity.h"
 
-class Player : public Entity {
-  private:
+class Player :
+    public CollidableEntity
+{
+private:
     bool orientationIsRight = true;
 
-  public:
+    sf::Vector2f calculateVelocity(sf::Time dTime);
+    bool isIdle() const;
+    void initAnimations();
+
+public:
     Player();
 
     bool moveRight = false;
@@ -15,11 +21,9 @@ class Player : public Entity {
     bool moveUp = false;
     bool moveDown = false;
 
-    void update(const float& dTime) override;
-    void render(sf::RenderTarget& target) override;
-    void move(const float& x, const float& y, const float& dTime) override;
-    void setPosition(const float& x, const float& y);
-    void updateMovement(const float& dTime);
+    void update(sf::Time dTime) override;
+    void render(sf::RenderTarget &target) override;
+    void move(sf::Time dTime) override;
 };
 
 #endif
