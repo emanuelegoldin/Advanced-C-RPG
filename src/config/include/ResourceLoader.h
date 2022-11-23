@@ -18,13 +18,13 @@ class ResourceLoader {
     explicit ResourceLoader(const std::filesystem::path& root_path);
 
     const sf::Texture& getTexture(const std::string& texture_path,
-                                  const sf::IntRect& area = sf::IntRect());
-    const sf::Font& getFont(const std::string& font_path);
+                                  const sf::IntRect& area = sf::IntRect()) const;
+    const sf::Font& getFont(const std::string& font_path) const;
 
-    const sf::Font& getFont(const config::Config& config, const config::ConfigPath& key);
+    const sf::Font& getFont(const config::Config& config, const config::ConfigPath& key) const;
 
   private:
     const std::filesystem::path root_path_;
-    std::unordered_map<std::string, std::unique_ptr<sf::Texture>> textures_;
-    std::unordered_map<std::string, std::unique_ptr<sf::Font>> fonts_;
+    mutable std::unordered_map<std::string, std::unique_ptr<sf::Texture>> textures_;
+    mutable std::unordered_map<std::string, std::unique_ptr<sf::Font>> fonts_;
 };

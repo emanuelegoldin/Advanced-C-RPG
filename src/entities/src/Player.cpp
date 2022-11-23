@@ -4,7 +4,7 @@ Player::Player() : Entity() {
     createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
 }
 
-Player::Player(const config::Config& initialValues, ResourceLoader& loader)
+Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
     : Entity(initialValues, loader) {
     createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
 }

@@ -31,7 +31,7 @@ class Entity {
   public:
     Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
-           [[maybe_unused]] ResourceLoader& loader);
+           [[maybe_unused]] const ResourceLoader& loader);
 
     // Component functions
     void createHitbox(sf::Sprite& spriteRef, float offsetX, float offsetY, float width,

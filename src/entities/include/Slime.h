@@ -9,7 +9,7 @@ class Slime : public Entity {
 
   public:
     Slime();
-    Slime(const config::Config& initialValues, ResourceLoader& loader);
+    Slime(const config::Config& initialValues, const ResourceLoader& loader);
 
     void update(sf::Time dTime);
     void render(sf::RenderTarget& target);

@@ -10,7 +10,7 @@ class Player : public Entity {
 
   public:
     Player();
-    Player(const config::Config& initialValues, ResourceLoader& loader);
+    Player(const config::Config& initialValues, const ResourceLoader& loader);
 
     bool moveRight = false;
     bool moveLeft = false;

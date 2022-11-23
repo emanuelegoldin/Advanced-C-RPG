@@ -16,7 +16,7 @@
 struct StateConfig {
     sf::RenderWindow& window;
     const config::GameConfig& config;
-    ResourceLoader& loader;
+    const ResourceLoader& loader;
 };
 
 class State {
