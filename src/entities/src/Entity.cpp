@@ -1,6 +1,5 @@
 #include "Entity.h"
 
-
 Entity::Entity() {
     movementSpeed = 0.f;
 }
@@ -22,11 +21,13 @@ sf::FloatRect Entity::getGlobalBounds() const {
 }
 
 sf::Vector2i Entity::getGridPosition(int gridSize) const {
-    return {static_cast<int>((sprite.getPosition().x + sprite.getLocalBounds().width / 2) / static_cast<float>(gridSize)),
-            static_cast<int>((sprite.getPosition().y + sprite.getLocalBounds().height / 2) / static_cast<float>(gridSize))};
+    return { static_cast<int>((sprite.getPosition().x + sprite.getLocalBounds().width / 2) /
+                              static_cast<float>(gridSize)),
+             static_cast<int>((sprite.getPosition().y + sprite.getLocalBounds().height / 2) /
+                              static_cast<float>(gridSize)) };
 }
 
-const sf::FloatRect &Entity::getLastPosition() const {
+const sf::FloatRect& Entity::getLastPosition() const {
     return lastPosition;
 }
 
@@ -38,7 +39,7 @@ void Entity::setMovementSpeed(float speed) {
     movementSpeed = speed;
 }
 
-const sf::Sprite &Entity::getSprite() const {
+const sf::Sprite& Entity::getSprite() const {
     return sprite;
 }
 
@@ -46,6 +47,6 @@ float Entity::rotation() const {
     return sprite.getRotation();
 }
 
-void Entity::scaleSprite(sf::Vector2f scale){
-	sprite.scale(scale);
+void Entity::scaleSprite(sf::Vector2f scale) {
+    sprite.scale(scale);
 }

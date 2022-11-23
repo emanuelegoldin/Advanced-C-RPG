@@ -3,13 +3,11 @@
 
 #include "Entity.h"
 
-class Slime :
-    public Entity
-{
-private:
+class Slime : public Entity {
+  private:
     sf::Texture texture;
 
-public:
+  public:
     Slime();
 
     void update(sf::Time dTime) override;

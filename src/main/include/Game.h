@@ -3,36 +3,36 @@
 
 #include <memory>
 
+#include "CombatMenuState.h"
 #include "CombatState.h"
 #include "GameState.h"
-#include "CombatMenuState.h"
 
-class Game
-{
 
-private:
-	Player player;
+class Game {
 
-	std::unique_ptr<sf::RenderWindow> window;
-	sf::Event sfmlEvent;
+  private:
+    Player player;
 
-	sf::Clock dTimeClock;
-	sf::Time dTime;
+    std::unique_ptr<sf::RenderWindow> window;
+    sf::Event sfmlEvent;
 
-	std::stack<std::unique_ptr<State>> stateStack;
+    sf::Clock dTimeClock;
+    sf::Time dTime;
 
-	void initWindow();
-	void initStates();
+    std::stack<std::unique_ptr<State>> stateStack;
 
-public:
-	Game();
-	~Game();
+    void initWindow();
+    void initStates();
 
-	void run();
-	void update();
-	void updateSFMLEvents();
-	void updateDTime();
-	void render();
+  public:
+    Game();
+    ~Game();
+
+    void run();
+    void update();
+    void updateSFMLEvents();
+    void updateDTime();
+    void render();
 
     void pushState(StateType stateType);
 };
