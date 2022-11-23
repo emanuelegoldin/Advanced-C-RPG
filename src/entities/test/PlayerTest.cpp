@@ -38,7 +38,7 @@ TEST_CASE("Player: Move changes getPosition", "[Player]") {
 
 TEST_CASE("Player: update changes the velocity", "[Player]") {
     Player player;
-    player.getMovementSpeed() = 1.0f;
+    player.setMovementSpeed(1.0f);
 
     REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
 
@@ -69,7 +69,7 @@ TEST_CASE("Player: update changes the velocity", "[Player]") {
 
 TEST_CASE("Player: Velocity stays 0 when moving in opposite directions", "[Player]") {
     Player player;
-    player.getMovementSpeed() = 1.0f;
+    player.setMovementSpeed(1.0f);
 
     REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
 
@@ -88,7 +88,7 @@ TEST_CASE("Player: Velocity stays 0 when moving in opposite directions", "[Playe
 
 TEST_CASE("Player: updateVelocity changes the velocity correctly for diagonal movement", "[Player]") {
     Player player;
-    player.getMovementSpeed() = 10.0f;
+    player.setMovementSpeed(10.0f);
 
     player.moveUp = player.moveRight = true;
     player.update(sf::seconds(1.0f));

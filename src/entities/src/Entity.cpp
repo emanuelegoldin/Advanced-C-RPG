@@ -34,6 +34,10 @@ float Entity::getMovementSpeed() const {
     return movementSpeed;
 }
 
+void Entity::setMovementSpeed(float speed) {
+    movementSpeed = speed;
+}
+
 const sf::Sprite &Entity::getSprite() const {
     return sprite;
 }

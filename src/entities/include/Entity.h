@@ -36,6 +36,7 @@ public:
     sf::Vector2i getGridPosition(int gridSize) const;
     const sf::FloatRect &getLastPosition() const;
     float getMovementSpeed() const;
+    void setMovementSpeed(float speed);
     const sf::Sprite &getSprite() const;
     float rotation() const;
     void scaleSprite(sf::Vector2f scale);
