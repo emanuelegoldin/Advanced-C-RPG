@@ -3,9 +3,8 @@
 
 #include <optional>
 
-#include "Button.h"
-#include "GameState.h"
 #include "State.h"
+#include "UiComponent.h"
 
 class MainMenuState : public State {
   private:

@@ -1,5 +1,6 @@
 #include "MainMenuState.h"
 
+#include "Button.h"
 #include "GameState.h"
 
 MainMenuState::MainMenuState(const StateConfig& config) : State(config) {
@@ -9,7 +10,7 @@ MainMenuState::MainMenuState(const StateConfig& config) : State(config) {
     this->initButtons();
 }
 
-MainMenuState::~MainMenuState() {}
+MainMenuState::~MainMenuState() = default;
 
 void MainMenuState::pause() {
     this->status = StateStatus::Paused;

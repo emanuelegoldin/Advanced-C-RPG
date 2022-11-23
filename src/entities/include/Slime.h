@@ -11,10 +11,9 @@ class Slime : public Entity {
     Slime();
     Slime(const config::Config& initialValues, const ResourceLoader& loader);
 
-    void update(sf::Time dTime);
-    void render(sf::RenderTarget& target);
-    void move(float x, float y, sf::Time dTime);
-    void updateMovement([[maybe_unused]] sf::Time dTime){};
+    void update(sf::Time dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void move(sf::Time dTime) override;
 };
 
 #endif

@@ -1,46 +1,36 @@
 #include "Player.h"
+#include <cmath>
 
-Player::Player() : Entity() {
-    createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
+Player::Player() : CollidableEntity() {
+    initHitbox(getPosition(), { 0, 0 }, { 15, 21 });
 }
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : Entity(initialValues, loader) {
-    createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
+    : CollidableEntity(initialValues, loader) {
+    initHitbox(getPosition(), { 0, 0 }, { 15, 21 });
 }
 
 void Player::update(sf::Time dTime) {
     if (this->isIdle()) {
         updateAnimation(dTime, "idle");
     } else {
-        updateMovement(dTime);
+        move(dTime);
     }
-    hitbox->update();
 }
 
 void Player::render(sf::RenderTarget& target) {
     target.draw(sprite);
-    if (hitbox) {
-        hitbox->render(target);
-    }
 }
 
-void Player::move(float x, float y, sf::Time dTime) {
-    sprite.move(x * movementSpeed * dTime.asSeconds(), y * movementSpeed * dTime.asSeconds());
-}
-
-void Player::setPosition(float x, float y) {
-    sprite.setPosition(x, y);
-}
-
-void Player::updateMovement(sf::Time dTime) {
+sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
+    sf::Vector2f velocity = { 0, 0 };
     if (moveLeft) {
         if (orientationIsRight) {
             sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
             sprite.scale({ -1, 1 });
             orientationIsRight = false;
         }
-        move(-1.f, 0.f, dTime);
+        velocity.x -= 1;
     }
     if (moveRight) {
         if (!orientationIsRight) {
@@ -48,18 +38,29 @@ void Player::updateMovement(sf::Time dTime) {
             sprite.scale({ -1, 1 });
             orientationIsRight = true;
         }
-        move(1.f, 0.f, dTime);
+        velocity.x += 1;
     }
     if (moveUp) {
-        move(0.f, -1.f, dTime);
+        velocity.y -= 1;
     }
     if (moveDown) {
-        move(0.f, 1.f, dTime);
+        velocity.y += 1;
     }
 
+    // Normalize velocity vector for diagonal movement
+    if (velocity.x != 0 && velocity.y != 0) {
+        velocity /= std::sqrt(2.f);
+    }
+
+    return velocity * dTime.asSeconds() * movementSpeed;
+}
+
+void Player::move(sf::Time dTime) {
+    lastPosition = sprite.getGlobalBounds();
+    CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
     updateAnimation(dTime, "move");
 }
 
-bool Player::isIdle() {
-    return !(this->moveLeft || this->moveUp || this->moveRight || this->moveDown);
+bool Player::isIdle() const {
+    return !(moveLeft || moveUp || moveRight || moveDown);
 }

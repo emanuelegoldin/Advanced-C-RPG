@@ -31,9 +31,6 @@ class CombatMenuState : public State {
     void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
     void handleEvent(const sf::Event& event, sf::Time dTime) override;
-    void updateMousePositions();
-
-    StateStatus getStatus() override;
 };
 
 #endif

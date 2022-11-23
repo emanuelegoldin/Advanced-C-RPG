@@ -8,7 +8,7 @@
 class CombatState : public State {
   private:
     sf::RectangleShape background;
-    Player& player;
+    Player player;
     Slime enemy;
 
     std::vector<std::unique_ptr<State>> combat_states;

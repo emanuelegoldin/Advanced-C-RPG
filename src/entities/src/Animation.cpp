@@ -1,5 +1,6 @@
 #include "Animation.h"
 #include <iostream>
+
 Animation::Animation(sf::Sprite& target) : target(target) {}
 
 Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_frames)

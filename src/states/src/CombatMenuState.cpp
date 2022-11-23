@@ -16,8 +16,6 @@ CombatMenuState::CombatMenuState(const StateConfig& config, Player& player, Slim
 
 CombatMenuState::~CombatMenuState() {}
 
-void CombatMenuState::updateMousePositions() {}
-
 void CombatMenuState::update([[maybe_unused]] sf::Time dTime) {}
 
 void CombatMenuState::render(sf::RenderTarget& target) {
@@ -52,14 +50,10 @@ void CombatMenuState::performAction(Action action) {
             }
         } else if (action == Action::RUN) {
             status = StateStatus::AddState;
-            nextState = std::make_unique<DialogState>(state_config, "You f****** coward...");
+            nextState = std::make_unique<DialogState>(state_config, "Got away safely...");
             close_menu_ = true;
         }
     }
-}
-
-StateStatus CombatMenuState::getStatus() {
-    return status;
 }
 
 void CombatMenuState::pause() {
