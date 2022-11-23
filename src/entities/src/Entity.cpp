@@ -10,7 +10,9 @@ Entity::Entity(const config::Config& initialValues, ResourceLoader& loader)
     : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
                                initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
-      hitbox{ nullptr } {}
+      hitbox{ nullptr } {
+    loadAnimations(initialValues.table({ "animation" }));
+}
 
 void Entity::createHitbox(sf::Sprite& spriteRef, float offsetX, float offsetY, float width,
                           float height) {
@@ -43,4 +45,16 @@ void Entity::scaleSprite(sf::Vector2f scale) {
 
 void Entity::setSpritePosition(sf::Vector2f position) {
     this->sprite.setPosition(position);
+}
+
+void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {
+    if (animation_config.has_value()) {
+        const config::ConfigTable& t = animation_config.value();
+        for (auto it = t.begin(); it != t.end(); ++it) {
+            if (it.isTable()) {
+                std::string name{ it.key() };
+                animations.insert({ name, Animation(sprite, it.table().value()) });
+            }
+        }
+    }
 }

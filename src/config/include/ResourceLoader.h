@@ -21,7 +21,7 @@ class ResourceLoader {
                                   const sf::IntRect& area = sf::IntRect());
     const sf::Font& getFont(const std::string& font_path);
 
-    const sf::Font& getFont(const config::Config& config, const config::Config::ConfigPath& key);
+    const sf::Font& getFont(const config::Config& config, const config::ConfigPath& key);
 
   private:
     const std::filesystem::path root_path_;

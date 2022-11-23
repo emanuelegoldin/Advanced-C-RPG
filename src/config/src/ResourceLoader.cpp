@@ -35,7 +35,7 @@ const sf::Font& ResourceLoader::getFont(const std::string& font_path) {
 }
 
 const sf::Font& ResourceLoader::getFont(const config::Config& config,
-                                        const config::Config::ConfigPath& key) {
+                                        const config::ConfigPath& key) {
     std::string font_path = config.value<std::string>(key);
     return getFont(font_path);
 }

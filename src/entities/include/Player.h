@@ -7,7 +7,6 @@ class Player : public Entity {
   private:
     bool orientationIsRight = true;
     bool isIdle();
-    void initAnimations();
 
   public:
     Player();

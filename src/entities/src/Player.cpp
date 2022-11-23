@@ -1,33 +1,20 @@
 #include "Player.h"
 
-#include "ResourcePath.h"
-
-void Player::initAnimations() {
-    Animation move{ this->sprite };
-    move.addFrames(6, 1, sf::seconds(.15f), sf::Vector2i{ 3, 1 });
-    this->animations.insert({ "MOVE", move });
-
-    Animation idle{ this->sprite };
-    idle.addFrames(6, 0, sf::seconds(.15f), sf::Vector2i{ 3, 1 });
-    this->animations.insert({ "IDLE", idle });
-}
-
 Player::Player() : Entity() {
-    this->initAnimations();
+    createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
 }
 
 Player::Player(const config::Config& initialValues, ResourceLoader& loader)
     : Entity(initialValues, loader) {
     createHitbox(sprite, 0.f, 0.f, 15.f, 21.f);
-    this->sprite.setTextureRect(sf::IntRect(0, 0, 15, 21));
-    this->initAnimations();
 }
 
 void Player::update(sf::Time dTime) {
-    if (this->isIdle())
-        this->animations.at("IDLE").update(dTime);
-    else
+    if (this->isIdle()) {
+        updateAnimation(dTime, "idle");
+    } else {
         updateMovement(dTime);
+    }
     hitbox->update();
 }
 
@@ -69,7 +56,8 @@ void Player::updateMovement(sf::Time dTime) {
     if (moveDown) {
         move(0.f, 1.f, dTime);
     }
-    this->animations.at("MOVE").update(dTime);
+
+    updateAnimation(dTime, "move");
 }
 
 bool Player::isIdle() {
