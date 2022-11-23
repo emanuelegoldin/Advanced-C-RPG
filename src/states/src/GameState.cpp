@@ -8,8 +8,7 @@
 #include "Slime.h"
 
 GameState::GameState(const StateConfig& config)
-    : State(config), windowSize(window().getSize()),
-      player(config.config.entityConfig("player"), config.loader) {
+    : State(config), windowSize(window().getSize()), player(entityConfig("player"), loader()) {
     window().setKeyRepeatEnabled(false);
 
     this->initDeferredRender();
@@ -35,8 +34,8 @@ void GameState::initView() {
 
 void GameState::initMap() {
     // Parse map from map file
-    std::string target_map{ state_config.config.stateConfig("game").value<std::string>({ "map" }) };
-    const auto& map_config = state_config.config.mapConfig(target_map);
+    std::string target_map{ stateConfig("game").value<std::string>({ "map" }) };
+    const auto& map_config = mapConfig(target_map);
 
     const std::filesystem::path root_path = state_config.config.rootPath();
 
@@ -44,16 +43,19 @@ void GameState::initMap() {
     std::string mapContent = readFile(mapPath.string());
     Map map(mapContent);
 
+    const auto tileset_path = root_path / map_config.value<std::string>({ "tileset_path" });
+    const auto tileSetMapPath = tileset_path / map_config.value<std::string>({ "tileset_name" });
+
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
     for (auto& tileSetMap : tileSetMaps) {
-        const auto tileSetMapPath = root_path / map_config.value<std::string>({ "tileset" });
+        // TODO: Known limitation that only 1 tileset map is loaded
+        //       There could be more but the question is how to handle this in the config file
         TileSet tileSet(tileSetMap.getFirstGId(), readFile(tileSetMapPath.string()));
         tileSets.push_back(tileSet);
     }
 
     // Get tiles/background from map
-    const auto tileset_path = root_path / "assets/tilesets/";
     layers = map.getLayers();
     for (auto& layer : layers) {
         if (layer.getType() == "tilelayer") {
@@ -138,9 +140,8 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             this->player.moveDown = true;
         } else if (event.key.code == sf::Keyboard::C) {
             std::cout << "C Pressed" << std::endl;
-            nextState = std::make_unique<CombatState>(
-                state_config, player,
-                Slime(state_config.config.entityConfig("slime"), state_config.loader));
+            nextState = std::make_unique<CombatState>(state_config, player,
+                                                      Slime(entityConfig("slime"), loader()));
             status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
             this->status = StateStatus::Finished;

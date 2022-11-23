@@ -12,6 +12,26 @@ sf::RenderWindow& State::window() {
     return state_config.window;
 }
 
+const config::GameConfig& State::gameConfig() const {
+    return state_config.config;
+}
+
+const config::Config& State::stateConfig(const std::string& state_name) const {
+    return state_config.config.stateConfig(state_name);
+}
+
+const config::Config& State::entityConfig(const std::string& entity_name) const {
+    return state_config.config.entityConfig(entity_name);
+}
+
+const config::Config& State::mapConfig(const std::string& map_name) const {
+    return state_config.config.mapConfig(map_name);
+}
+
+const ResourceLoader& State::loader() const {
+    return state_config.loader;
+}
+
 void State::updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional) {
     auto& window{ this->window() };
     mousePosScreen = sf::Mouse::getPosition();

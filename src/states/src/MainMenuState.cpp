@@ -52,8 +52,8 @@ void MainMenuState::initButtons() {
     auto baseBtnColor = sf::Color(70, 70, 70, 200);
     auto hoverBtnColor = sf::Color(150, 150, 150, 255);
     auto activeBtnColor = sf::Color(20, 20, 20, 200);
-    const sf::Font& font = state_config.loader.getFont(
-        state_config.config.stateConfig("main_menu").value<std::string>({ "font" }));
+    const sf::Font& font =
+        loader().getFont(stateConfig("main_menu").value<std::string>({ "font" }));
 
     this->ui_components[start_button_id] =
         std::make_unique<Button>(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game",

@@ -46,6 +46,11 @@ class State {
     virtual bool paused() const;
 
     sf::RenderWindow& window();
+    const config::GameConfig& gameConfig() const;
+    const config::Config& stateConfig(const std::string& state_name) const;
+    const config::Config& entityConfig(const std::string& entity_name) const;
+    const config::Config& mapConfig(const std::string& map_name) const;
+    const ResourceLoader& loader() const;
 };
 
 #endif

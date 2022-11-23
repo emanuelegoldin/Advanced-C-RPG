@@ -2,8 +2,7 @@
 #include "DialogState.h"
 
 void CombatMenuState::initMenu() {
-    const sf::Font& font =
-        state_config.loader.getFont(state_config.config.stateConfig("combat_menu"), { "font" });
+    const sf::Font& font = loader().getFont(stateConfig("combat_menu"), { "font" });
     this->menuItems.addItem({ "Fight", font });
     this->menuItems.addItem({ "Run", font });
 }

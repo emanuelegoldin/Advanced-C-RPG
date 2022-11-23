@@ -1,2 +1,3 @@
 map="assets/maps/TestMap.json"
-tileset="assets/tilesets/EnvironmentTiles.json"
+tileset_path="assets/tilesets/"
+tileset_name="EnvironmentTiles.json"
