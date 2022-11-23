@@ -1,12 +1,10 @@
 #include "Animation.h"
 #include <iostream>
-Animation::Animation(sf::Sprite& target)
-    :   target(target)
-    {}
+Animation::Animation(sf::Sprite& target) : target(target) {}
 
-Animation::~Animation(){}
+Animation::~Animation() {}
 
-void Animation::addFrame(Frame&& frame){
+void Animation::addFrame(Frame&& frame) {
     this->frames.emplace_back(std::move(frame));
     this->length += frame.duration;
 }
@@ -15,36 +13,29 @@ void Animation::addFrame(Frame&& frame){
 // on the x and y axis respectively.
 // e.g. our player.png has 3 times the offset between two sprites
 // on the x axe for idle and move animation.
-void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration, sf::Vector2i padding){
-    for (int i = 0; i < numberOfSprites; i++){
-        this->addFrame({
-            sf::IntRect(
-                i*padding.x*OFFSET_X,
-                row*OFFSET_Y,
-                SPRITE_WIDTH,
-                SPRITE_HEIGHT
-            ),
-            frameDuration
-        });
+void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration,
+                          sf::Vector2i padding) {
+    for (int i = 0; i < numberOfSprites; i++) {
+        this->addFrame(
+            { sf::IntRect(i * padding.x * OFFSET_X, row * OFFSET_Y, SPRITE_WIDTH, SPRITE_HEIGHT),
+              frameDuration });
     }
 }
 
-void Animation::update(sf::Time elapsedTime){
+void Animation::update(sf::Time elapsedTime) {
     this->totalProgress += elapsedTime;
     float progress = this->totalProgress.asSeconds();
-    for(auto&& frame : this->frames) {
-        progress -= frame.duration.asSeconds();  
+    for (auto&& frame : this->frames) {
+        progress -= frame.duration.asSeconds();
 
-        if (progress <= 0.f)
-        {
-           target.setTextureRect(frame.rect);  
-           return;
+        if (progress <= 0.f) {
+            target.setTextureRect(frame.rect);
+            return;
         }
     }
-    
+
     // If progress remains positive --> we are at the last frame.
     // Reset the total progress after this iteration.
     target.setTextureRect(frames.back().rect);
     this->totalProgress = sf::Time::Zero;
 }
-

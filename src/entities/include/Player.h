@@ -3,17 +3,15 @@
 
 #include "CollidableEntity.h"
 
-class Player :
-    public CollidableEntity
-{
-private:
+class Player : public CollidableEntity {
+  private:
     bool orientationIsRight = true;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
     bool isIdle() const;
     void initAnimations();
 
-public:
+  public:
     Player();
 
     bool moveRight = false;
@@ -22,7 +20,7 @@ public:
     bool moveDown = false;
 
     void update(sf::Time dTime) override;
-    void render(sf::RenderTarget &target) override;
+    void render(sf::RenderTarget& target) override;
     void move(sf::Time dTime) override;
 };
 

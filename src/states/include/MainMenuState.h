@@ -3,21 +3,20 @@
 
 #include <optional>
 
-#include "GameState.h"
 #include "Button.h"
 #include "Font.h"
+#include "GameState.h"
 
-class MainMenuState :
-    public State
-{
-private:
+
+class MainMenuState : public State {
+  private:
     sf::RectangleShape background;
     Font font;
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
     inline static const std::string quit_button_id = "QUIT_BUTTON";
     inline static const std::string start_button_id = "START_BUTTON";
 
-public:
+  public:
     MainMenuState(sf::RenderWindow& window);
     ~MainMenuState();
 

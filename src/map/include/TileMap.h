@@ -3,20 +3,20 @@
 
 #include "SFML/Graphics.hpp"
 
-#include "TileSet.h"
 #include "Map.h"
+#include "TileSet.h"
 
 #include <vector>
 
 class TileMap : public sf::Drawable, public sf::Transformable {
-public:
-    bool load(const TileSet &tileSet, const Layer &layer);
+  public:
+    bool load(const TileSet& tileSet, const Layer& layer);
 
-private:
+  private:
     sf::VertexArray vertices;
     sf::Texture texture;
 
-    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
 
 #endif

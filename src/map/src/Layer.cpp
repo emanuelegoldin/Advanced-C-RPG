@@ -4,7 +4,7 @@ Layer::Layer(const rapidjson::Value& value) {
     id = value["id"].GetInt();
     type = value["type"].GetString();
     if (type == "tilelayer") {
-        for (auto& a: value["data"].GetArray()) {
+        for (auto& a : value["data"].GetArray()) {
             data.push_back(a.GetInt());
         }
         height = value["height"].GetInt();

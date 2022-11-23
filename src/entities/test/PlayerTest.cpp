@@ -6,7 +6,6 @@
 
 #include <Player.h>
 
-
 TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     Player player;
 
@@ -16,7 +15,7 @@ TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     REQUIRE_FALSE(player.moveRight);
 
     REQUIRE(player.getSprite().getTexture() != nullptr);
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     REQUIRE(player.rotation() == 0);
 }
 
@@ -40,29 +39,29 @@ TEST_CASE("Player: update changes the velocity", "[Player]") {
     Player player;
     player.setMovementSpeed(1.0f);
 
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
 
     player.moveUp = true;
     player.update(sf::seconds(1.0f));
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, -1.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, -1.0f });
     player.setPosition(0.f, 0.f);
     player.moveUp = false;
 
     player.moveDown = true;
     player.update(sf::seconds(1.0f));
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 1.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 1.0f });
     player.setPosition(0.f, 0.f);
     player.moveDown = false;
 
     player.moveLeft = true;
     player.update(sf::seconds(1.0f));
-    REQUIRE(player.getPosition() == sf::Vector2f{-1.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ -1.0f, 0.0f });
     player.setPosition(0.f, 0.f);
     player.moveLeft = false;
 
     player.moveRight = true;
     player.update(sf::seconds(1.0f));
-    REQUIRE(player.getPosition() == sf::Vector2f{1.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 1.0f, 0.0f });
     player.setPosition(0.f, 0.f);
     player.moveRight = false;
 }
@@ -71,22 +70,23 @@ TEST_CASE("Player: Velocity stays 0 when moving in opposite directions", "[Playe
     Player player;
     player.setMovementSpeed(1.0f);
 
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
 
     player.moveUp = player.moveDown = true;
     player.update(sf::seconds(1.0f));
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     player.setPosition(0.f, 0.f);
     player.moveUp = player.moveDown = false;
 
     player.moveLeft = player.moveRight = true;
     player.update(sf::seconds(1.0f));
-    REQUIRE(player.getPosition() == sf::Vector2f{0.0f, 0.0f});
+    REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     player.setPosition(0.f, 0.f);
     player.moveLeft = player.moveRight = false;
 }
 
-TEST_CASE("Player: updateVelocity changes the velocity correctly for diagonal movement", "[Player]") {
+TEST_CASE("Player: updateVelocity changes the velocity correctly for diagonal movement",
+          "[Player]") {
     Player player;
     player.setMovementSpeed(10.0f);
 

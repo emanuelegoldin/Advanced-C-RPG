@@ -1,9 +1,9 @@
-#include <cmath>
 #include "GameState.h"
 #include "CombatState.h"
+#include <cmath>
 
-GameState::GameState(sf::RenderWindow &window)
-        : State(window), windowSize(window.getSize()) {
+
+GameState::GameState(sf::RenderWindow& window) : State(window), windowSize(window.getSize()) {
     window.setKeyRepeatEnabled(false);
 
     debugEnabled = false;
@@ -18,14 +18,14 @@ void GameState::initDeferredRender() {
     renderTexture.create(windowSize.x, windowSize.y);
 
     renderSprite.setTexture(renderTexture.getTexture());
-    renderSprite.setTextureRect(sf::IntRect(
-            0, 0, static_cast<int>(windowSize.x), static_cast<int>(windowSize.y)
-    ));
+    renderSprite.setTextureRect(
+        sf::IntRect(0, 0, static_cast<int>(windowSize.x), static_cast<int>(windowSize.y)));
 }
 
 void GameState::initView() {
     view.setSize(sf::Vector2f(static_cast<float>(windowSize.x), static_cast<float>(windowSize.y)));
-    view.setCenter(sf::Vector2f(static_cast<float>(windowSize.x) / 2, static_cast<float>(windowSize.y) / 2));
+    view.setCenter(
+        sf::Vector2f(static_cast<float>(windowSize.x) / 2, static_cast<float>(windowSize.y) / 2));
     view.zoom(0.5f);
 }
 
@@ -44,13 +44,13 @@ void GameState::resume() {
 }
 
 void GameState::update(sf::Time dTime) {
-    updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{view});
+    updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{ view });
     updateView();
     player.update(dTime);
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
 }
 
-void GameState::render(sf::RenderTarget &target) {
+void GameState::render(sf::RenderTarget& target) {
     // Draw everything to renderTexture
     renderTexture.clear();
     renderTexture.setView(view);
@@ -71,8 +71,8 @@ void GameState::render(sf::RenderTarget &target) {
     target.draw(renderSprite);
 }
 
-void GameState::handleEvent(const sf::Event &event, sf::Time dTime) {
-    (void) dTime;
+void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
+    (void)dTime;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::Escape) {
             if (getStatus() != StateStatus::Paused) {
@@ -90,14 +90,10 @@ void GameState::handleEvent(const sf::Event &event, sf::Time dTime) {
             player.moveUp = true;
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = true;
-        }
-        else if (event.key.code == sf::Keyboard::C)
-        {
+        } else if (event.key.code == sf::Keyboard::C) {
             std::cout << "C Pressed" << std::endl;
             this->pushNewState(StateType::Combat);
-        }
-        else if (event.key.code == sf::Keyboard::Q)
-        {
+        } else if (event.key.code == sf::Keyboard::Q) {
             this->status = StateStatus::Finished;
         }
     }
@@ -116,10 +112,11 @@ void GameState::handleEvent(const sf::Event &event, sf::Time dTime) {
 }
 
 void GameState::updateView() {
-    view.setCenter(std::floor(player.getPosition().x * 10) / 10, std::floor(player.getPosition().y * 10) / 10);
+    view.setCenter(std::floor(player.getPosition().x * 10) / 10,
+                   std::floor(player.getPosition().y * 10) / 10);
     gameMap.updateViewGridPosition(view);
 }
 
-const Player &GameState::getPlayer() const {
+const Player& GameState::getPlayer() const {
     return player;
 }

@@ -3,22 +3,20 @@
 
 #include "Entity.h"
 
-class CollidableEntity
-        : public Entity {
-protected:
+class CollidableEntity : public Entity {
+  protected:
     Hitbox hitbox;
 
-public:
+  public:
     CollidableEntity();
 
     void initHitbox(sf::Vector2f position, sf::Vector2f offset, sf::Vector2f size);
-    void renderHitbox(sf::RenderTarget &target);
+    void renderHitbox(sf::RenderTarget& target);
 
     sf::Vector2f getPosition() const override;
     void setPosition(float x, float y) override;
     void setPosition(sf::Vector2f position) override;
     sf::FloatRect getGlobalBounds() const override;
-
 };
 
 #endif

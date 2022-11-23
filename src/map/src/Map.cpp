@@ -37,6 +37,4 @@ Map::Map(const std::string& map) {
     width = mapDoc["width"].GetInt();
 }
 
-void Map::render() {
-
-}
+void Map::render() {}

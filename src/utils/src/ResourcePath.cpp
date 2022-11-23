@@ -8,16 +8,13 @@ const std::filesystem::path ResourcePath::default_resource_prefix = RESOURCE_PAT
 const std::filesystem::path ResourcePath::default_resource_prefix = std::filesystem::path("");
 #endif
 
-ResourcePath::ResourcePath(const std::filesystem::path& path,
-                           const std::filesystem::path& prefix)
-        : path_(prefix / path) {}
+ResourcePath::ResourcePath(const std::filesystem::path& path, const std::filesystem::path& prefix)
+    : path_(prefix / path) {}
 
-std::filesystem::path& ResourcePath::path()
-{
+std::filesystem::path& ResourcePath::path() {
     return path_;
 }
 
-const std::filesystem::path& ResourcePath::path() const
-{
+const std::filesystem::path& ResourcePath::path() const {
     return path_;
 }

@@ -1,10 +1,10 @@
-#include <cmath>
 #include "Player.h"
+#include <cmath>
+
 
 #include "ResourcePath.h"
 
-Player::Player()
-        : CollidableEntity() {
+Player::Player() : CollidableEntity() {
     movementSpeed = 100.f;
     sf::Vector2f hitboxSize(15.f, 21.f);
     sf::Vector2f hitboxOffset(0.f, 0.f);
@@ -12,21 +12,21 @@ Player::Player()
     initHitbox(sprite.getPosition(), hitboxOffset, hitboxSize);
 
     const ResourcePath asset_path("assets/characters/player.png");
-    if (texture.loadFromFile(asset_path.path().string(), sf::IntRect(16,21,260,140))) {
+    if (texture.loadFromFile(asset_path.path().string(), sf::IntRect(16, 21, 260, 140))) {
         sprite.setTexture(texture);
     }
-    sprite.setTextureRect(sf::IntRect(0,0,15,21));
+    sprite.setTextureRect(sf::IntRect(0, 0, 15, 21));
     initAnimations();
 }
 
-void Player::initAnimations(){
-    Animation move{this->sprite};
-    move.addFrames(6, 1, sf::seconds(.15f),sf::Vector2i{3,1});
-    this->animations.insert({"MOVE", move});
+void Player::initAnimations() {
+    Animation move{ this->sprite };
+    move.addFrames(6, 1, sf::seconds(.15f), sf::Vector2i{ 3, 1 });
+    this->animations.insert({ "MOVE", move });
 
-    Animation idle{this->sprite};
-    idle.addFrames(6, 0, sf::seconds(.15f),sf::Vector2i{3,1});
-    this->animations.insert({"IDLE", idle});
+    Animation idle{ this->sprite };
+    idle.addFrames(6, 0, sf::seconds(.15f), sf::Vector2i{ 3, 1 });
+    this->animations.insert({ "IDLE", idle });
 }
 
 void Player::update(sf::Time dTime) {
@@ -37,24 +37,24 @@ void Player::update(sf::Time dTime) {
     }
 }
 
-void Player::render(sf::RenderTarget &target) {
+void Player::render(sf::RenderTarget& target) {
     target.draw(sprite);
 }
 
 sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
-    sf::Vector2f velocity = {0, 0};
+    sf::Vector2f velocity = { 0, 0 };
     if (moveLeft) {
         if (orientationIsRight) {
-            sprite.setOrigin({sprite.getLocalBounds().width, 0});
-            sprite.scale({-1, 1});
+            sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
+            sprite.scale({ -1, 1 });
             orientationIsRight = false;
         }
         velocity.x -= 1;
     }
     if (moveRight) {
         if (!orientationIsRight) {
-            sprite.setOrigin({0, 0});
-            sprite.scale({-1, 1});
+            sprite.setOrigin({ 0, 0 });
+            sprite.scale({ -1, 1 });
             orientationIsRight = true;
         }
         velocity.x += 1;
@@ -80,6 +80,6 @@ void Player::move(sf::Time dTime) {
     animations.at("MOVE").update(dTime);
 }
 
-bool Player::isIdle() const{
+bool Player::isIdle() const {
     return !(moveLeft || moveUp || moveRight || moveDown);
 }

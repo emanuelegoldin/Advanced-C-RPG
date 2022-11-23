@@ -8,7 +8,7 @@ void CollidableEntity::initHitbox(sf::Vector2f position, sf::Vector2f offset, sf
     hitbox = Hitbox(position, offset, size);
 }
 
-void CollidableEntity::renderHitbox(sf::RenderTarget &target) {
+void CollidableEntity::renderHitbox(sf::RenderTarget& target) {
     hitbox.render(target);
 }
 

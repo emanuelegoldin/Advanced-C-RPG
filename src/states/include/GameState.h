@@ -3,15 +3,14 @@
 
 #include <optional>
 
-#include "Player.h"
-#include "State.h"
-#include "ResourcePath.h"
 #include "GameMap.h"
+#include "Player.h"
+#include "ResourcePath.h"
+#include "State.h"
 
-class GameState :
-    public State
-{
-private:
+
+class GameState : public State {
+  private:
     bool debugEnabled;
     sf::Vector2u windowSize;
 
@@ -27,7 +26,7 @@ private:
     void initView();
     void updateView();
 
-public:
+  public:
     explicit GameState(sf::RenderWindow& window);
 
     // Functions
@@ -36,8 +35,8 @@ public:
     void pause() override;
     void resume() override;
     void update(sf::Time dTime) override;
-    void render(sf::RenderTarget &target) override;
-    void handleEvent(const sf::Event &event, sf::Time dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void handleEvent(const sf::Event& event, sf::Time dTime) override;
 };
 
 #endif
