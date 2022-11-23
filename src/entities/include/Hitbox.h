@@ -13,18 +13,20 @@
 
 class Hitbox {
 private:
-    sf::Sprite& sprite;
     sf::RectangleShape hitbox;
-    float offsetX;
-    float offsetY;
+    sf::Vector2f offset;
 
 public:
-    Hitbox(sf::Sprite& sprite, float offsetX, float offsetY, float width, float height);
+    Hitbox() = default;
+    Hitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size);
 
     // Functions
-    bool checkIntersect(const sf::FloatRect &rectF);
+    bool intersects(const sf::FloatRect &rectF);
 
-    void update();
+    const sf::Vector2f &getPosition() const;
+    sf::FloatRect getGlobalBounds() const;
+    void setPosition(const float &x, const float &y);
+    void setPosition(const sf::Vector2f &position);
     void render(sf::RenderTarget &target);
 };
 

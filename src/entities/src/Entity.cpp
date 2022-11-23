@@ -1,25 +1,41 @@
 #include "Entity.h"
 
-#include <memory>
 
 Entity::Entity() {
-    hitbox = nullptr;
+    movementSpeed = 0.f;
 }
 
-void Entity::createHitbox(sf::Sprite &spriteRef, float offsetX, float offsetY, float width, float height) {
-    hitbox = std::make_unique<Hitbox>(spriteRef, offsetX, offsetY, width, height);
-}
-
-const sf::Vector2f &Entity::getPosition() const {
+sf::Vector2f Entity::getPosition() const {
     return sprite.getPosition();
 }
 
-const float &Entity::getMovementSpeed() const {
+void Entity::setPosition(float x, float y) {
+    sprite.setPosition(x, y);
+}
+
+void Entity::setPosition(sf::Vector2f position) {
+    sprite.setPosition(position);
+}
+
+sf::FloatRect Entity::getGlobalBounds() const {
+    return sprite.getGlobalBounds();
+}
+
+sf::Vector2i Entity::getGridPosition(int gridSize) const {
+    return {static_cast<int>((sprite.getPosition().x + sprite.getLocalBounds().width / 2) / static_cast<float>(gridSize)),
+            static_cast<int>((sprite.getPosition().y + sprite.getLocalBounds().height / 2) / static_cast<float>(gridSize))};
+}
+
+const sf::FloatRect &Entity::getLastPosition() const {
+    return lastPosition;
+}
+
+float Entity::getMovementSpeed() const {
     return movementSpeed;
 }
 
-float &Entity::getMovementSpeed() {
-    return movementSpeed;
+void Entity::setMovementSpeed(float speed) {
+    movementSpeed = speed;
 }
 
 const sf::Sprite &Entity::getSprite() const {
@@ -31,9 +47,5 @@ float Entity::rotation() const {
 }
 
 void Entity::scaleSprite(sf::Vector2f scale){
-	this->sprite.scale(scale);
-}
-
-void Entity::setSpritePosition(sf::Vector2f position){
-	this->sprite.setPosition(position);
+	sprite.scale(scale);
 }

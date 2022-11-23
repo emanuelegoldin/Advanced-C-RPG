@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <stack>
+#include <optional>
 
 #include "Hitbox.h"
 #include "Animation.h"
@@ -20,29 +21,29 @@ class Entity
 {
 protected:
     float movementSpeed;
+    sf::FloatRect lastPosition;
     sf::Sprite sprite;
-    std::unique_ptr<Hitbox> hitbox;
     sf::Texture texture;
     std::unordered_map<std::string, Animation> animations;
 
 public:
 	Entity();
 
-    // Component functions
-    void createHitbox(sf::Sprite &spriteRef, float offsetX, float offsetY, float width, float height);
-
-    // Functions
-    virtual const sf::Vector2f &getPosition() const;
-    const float &getMovementSpeed() const;
-    float &getMovementSpeed();
+    virtual sf::Vector2f getPosition() const;
+    virtual void setPosition(float x, float y);
+    virtual void setPosition(sf::Vector2f position);
+    virtual sf::FloatRect getGlobalBounds() const;
+    sf::Vector2i getGridPosition(int gridSize) const;
+    const sf::FloatRect &getLastPosition() const;
+    float getMovementSpeed() const;
+    void setMovementSpeed(float speed);
     const sf::Sprite &getSprite() const;
     float rotation() const;
+    void scaleSprite(sf::Vector2f scale);
 
     virtual void update(sf::Time dTime) = 0;
     virtual void render(sf::RenderTarget &target) = 0;
-    virtual void move(float x, float y, sf::Time dTime) = 0;
-	virtual void scaleSprite(sf::Vector2f scale);
-	virtual void setSpritePosition(sf::Vector2f position);
+    virtual void move(sf::Time dTime) = 0;
 };
 
 #endif

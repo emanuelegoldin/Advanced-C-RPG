@@ -1,0 +1,66 @@
+#ifndef GAMEMAP_H
+#define GAMEMAP_H
+
+#include "Player.h"
+#include "Map.h"
+#include "TileSet.h"
+#include "TileMap.h"
+#include "Hitbox.h"
+#include "ResourcePath.h"
+
+// SFML includes
+#include <SFML/Graphics.hpp>
+#include <stack>
+#include <memory>
+#include <optional>
+
+class GameMap {
+private:
+    int gridSize;
+    unsigned maxTileIndex;
+    sf::Vector2u worldSize;
+    sf::Vector2u worldGridSize;
+    sf::Vector2i viewGridPosition;
+
+    sf::Texture background;
+    std::vector<TileSet> tileSets;
+    std::vector<TileSetMap> tileSetMaps;
+    std::vector<TileMap> tileMapRender;
+    std::vector<Layer> layers;
+    std::unordered_map<int, Hitbox> tileHitboxes;
+
+    const TileSet &findTileSet(Layer &layer) const;
+    void parseTileHitboxes(const std::string &tileSetJson);
+
+    sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const;
+    sf::Vector2f calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentEntityPosition) const;
+
+    static std::string readFile(const std::string& filename);
+    static unsigned calculateVectorIndex(unsigned x, unsigned y, int width);
+    static bool isBottomCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    static bool isTopCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    static bool isRightCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    static bool isLeftCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    void renderTileHitbox(sf::RenderTarget &target, sf::Vector2i hitboxGridPosition, const Layer &layer) const;
+    sf::Vector2f calculatePositionAfterHitboxCollision(
+            sf::Vector2f currentEntityPosition,
+            const sf::FloatRect &entityBounds,
+            const sf::FloatRect &lastEntityPositionBounds,
+            sf::Vector2i hitboxGridPosition,
+            const Layer &layer
+    ) const;
+    bool isInsideWorldGrid(sf::Vector2i gridPosition) const;
+
+public:
+
+    GameMap();
+    int getGridSize() const;
+    void updateViewGridPosition(const sf::View &view);
+    sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity &entity) const;
+    void render(sf::RenderTarget &target) const;
+    void renderTileHitboxes(sf::RenderTarget &target, sf::Vector2i playerGridPosition) const;
+
+};
+
+
+#endif
