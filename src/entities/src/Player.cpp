@@ -1,14 +1,10 @@
 #include "Player.h"
 #include <cmath>
 
-Player::Player() : CollidableEntity() {
-    initHitbox(getPosition(), { 0, 0 }, { 15, 21 });
-}
+Player::Player() : CollidableEntity() {}
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {
-    initHitbox(getPosition(), { 0, 0 }, { 15, 21 });
-}
+    : CollidableEntity(initialValues, loader) {}
 
 void Player::update(sf::Time dTime) {
     if (this->isIdle()) {

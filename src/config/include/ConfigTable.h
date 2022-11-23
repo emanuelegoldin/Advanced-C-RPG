@@ -121,6 +121,11 @@ template <> inline sf::IntRect config::ConfigTable::value(const ConfigPath& path
     return sf::IntRect(data[0], data[1], data[2], data[3]);
 }
 
+template <> inline sf::Vector2f config::ConfigTable::value(const ConfigPath& path) const {
+    std::array<float, 2> data{ arrayValue<float, 2>(path) };
+    return sf::Vector2f{ data[0], data[1] };
+}
+
 template <typename T>
 T config::ConfigTable::valueOrDefault(const ConfigPath& path, const T& default_value) const {
     auto optional_value = lookup<T>(path);
@@ -136,13 +141,21 @@ inline sf::IntRect config::ConfigTable::valueOrDefault(const ConfigPath& path,
     return sf::IntRect(data[0], data[1], data[2], data[3]);
 }
 
+template <>
+inline sf::Vector2f config::ConfigTable::valueOrDefault(const ConfigPath& path,
+                                                        const sf::Vector2f& default_value) const {
+    std::array<float, 2> default_array{ default_value.x, default_value.y };
+    std::array<float, 2> data{ arrayValueOrDefault<float, 2>(path, default_array) };
+    return sf::Vector2f{ data[0], data[1] };
+}
+
 template <typename T, size_t size>
 std::array<T, size> config::ConfigTable::arrayValue(const ConfigPath& path) const {
     auto node = resolvePath(path);
     const toml::array* arr = node.as_array();
     std::array<T, size> result;
 
-    if (arr->size() != result.size()) {
+    if (arr == nullptr || arr->size() != result.size()) {
         throw std::invalid_argument("Path '" + toTomlPath(path) + "' doesn't contain " +
                                     std::to_string(size) + " values");
     }
