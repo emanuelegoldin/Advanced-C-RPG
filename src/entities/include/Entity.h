@@ -29,22 +29,20 @@ protected:
 public:
 	Entity();
 
-    virtual const sf::Vector2f &getPosition() const;
-    virtual void setPosition(const float &x, const float &y);
-    virtual void setPosition(const sf::Vector2f &position);
+    virtual sf::Vector2f getPosition() const;
+    virtual void setPosition(float x, float y);
+    virtual void setPosition(sf::Vector2f position);
     virtual sf::FloatRect getGlobalBounds() const;
-    sf::Vector2i getGridPosition(const int &gridSize) const;
+    sf::Vector2i getGridPosition(int gridSize) const;
     const sf::FloatRect &getLastPosition() const;
-    const float &getMovementSpeed() const;
-    float &getMovementSpeed();
+    float getMovementSpeed() const;
     const sf::Sprite &getSprite() const;
     float rotation() const;
+    void scaleSprite(sf::Vector2f scale);
 
     virtual void update(sf::Time dTime) = 0;
     virtual void render(sf::RenderTarget &target) = 0;
     virtual void move(sf::Time dTime) = 0;
-    virtual void scaleSprite(sf::Vector2f scale);
-    virtual void setSpritePosition(sf::Vector2f position);
 };
 
 #endif

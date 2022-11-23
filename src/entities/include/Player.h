@@ -8,10 +8,9 @@ class Player :
 {
 private:
     bool orientationIsRight = true;
-    sf::FloatRect nextPosition;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
-    bool isIdle();
+    bool isIdle() const;
     void initAnimations();
 
 public:
@@ -24,7 +23,6 @@ public:
 
     void update(sf::Time dTime) override;
     void render(sf::RenderTarget &target) override;
-    void renderHitbox(sf::RenderTarget &target);
     void move(sf::Time dTime) override;
 };
 

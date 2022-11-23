@@ -29,7 +29,7 @@ private:
     std::vector<Layer> layers;
     std::unordered_map<int, Hitbox> tileHitboxes;
 
-    const TileSet &findTileSet(Layer &layer);
+    const TileSet &findTileSet(Layer &layer) const;
     void parseTileHitboxes(const std::string &tileSetJson);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const;
@@ -41,7 +41,7 @@ private:
     static bool isTopCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
     static bool isRightCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
     static bool isLeftCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
-    void renderTileHitbox(sf::RenderTarget &target, sf::Vector2i hitboxGridPosition, const Layer &layer);
+    void renderTileHitbox(sf::RenderTarget &target, sf::Vector2i hitboxGridPosition, const Layer &layer) const;
     sf::Vector2f calculatePositionAfterHitboxCollision(
             sf::Vector2f currentEntityPosition,
             const sf::FloatRect &entityBounds,
@@ -57,9 +57,8 @@ public:
     int getGridSize() const;
     void updateViewGridPosition(const sf::View &view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity &entity) const;
-    void render(sf::RenderTarget &target);
-
-    void renderTileHitboxes(sf::RenderTarget &target, sf::Vector2i playerGridPosition);
+    void render(sf::RenderTarget &target) const;
+    void renderTileHitboxes(sf::RenderTarget &target, sf::Vector2i playerGridPosition) const;
 
 };
 

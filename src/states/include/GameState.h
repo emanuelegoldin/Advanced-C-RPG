@@ -2,7 +2,6 @@
 #define GAMESTATE_H
 
 #include <optional>
-#include <map>
 
 #include "Player.h"
 #include "State.h"
@@ -29,8 +28,7 @@ private:
     void updateView();
 
 public:
-    GameState(sf::RenderWindow& window);
-    virtual ~GameState() = default;
+    explicit GameState(sf::RenderWindow& window);
 
     // Functions
     const Player& getPlayer() const;

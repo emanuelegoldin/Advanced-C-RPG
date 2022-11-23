@@ -1,7 +1,6 @@
 #include <cmath>
 #include "GameState.h"
 #include "CombatState.h"
-#include "MainMenuState.h"
 
 GameState::GameState(sf::RenderWindow &window)
         : State(window), windowSize(window.getSize()) {

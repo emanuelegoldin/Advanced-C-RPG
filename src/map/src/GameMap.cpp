@@ -53,7 +53,7 @@ std::string GameMap::readFile(const std::string &filename) {
     return contents;
 }
 
-const TileSet &GameMap::findTileSet(Layer &layer) {
+const TileSet &GameMap::findTileSet(Layer &layer) const {
     for (auto tileId: layer.getData()) {
         if (tileId != 0) {
             for (auto &tileSet: tileSets) {
@@ -183,13 +183,13 @@ void GameMap::updateViewGridPosition(const sf::View &view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16, static_cast<int>(view.getCenter().y) / 16);
 }
 
-void GameMap::render(sf::RenderTarget &target) {
+void GameMap::render(sf::RenderTarget &target) const {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
         target.draw(tileMapRender[i - 1]);
     }
 }
 
-void GameMap::renderTileHitboxes(sf::RenderTarget &target, sf::Vector2i playerGridPosition) {
+void GameMap::renderTileHitboxes(sf::RenderTarget &target, sf::Vector2i playerGridPosition) const {
     for (const auto &layer: layers) {
         for (int offsetX = -1; offsetX <= 1; offsetX++) {
             for (int offsetY = -1; offsetY <= 1; offsetY++) {
@@ -200,7 +200,7 @@ void GameMap::renderTileHitboxes(sf::RenderTarget &target, sf::Vector2i playerGr
     }
 }
 
-void GameMap::renderTileHitbox(sf::RenderTarget &target, sf::Vector2i hitboxGridPosition, const Layer &layer) {
+void GameMap::renderTileHitbox(sf::RenderTarget &target, sf::Vector2i hitboxGridPosition, const Layer &layer) const {
     if (!isInsideWorldGrid(hitboxGridPosition)) return;
 
     unsigned tileIndex = calculateVectorIndex(hitboxGridPosition.x, hitboxGridPosition.y, layer.getWidth());

@@ -19,12 +19,11 @@ private:
 public:
     Hitbox() = default;
     Hitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size);
-    virtual ~Hitbox() = default;
 
     // Functions
     bool intersects(const sf::FloatRect &rectF);
 
-    virtual const sf::Vector2f &getPosition() const;
+    const sf::Vector2f &getPosition() const;
     sf::FloatRect getGlobalBounds() const;
     void setPosition(const float &x, const float &y);
     void setPosition(const sf::Vector2f &position);

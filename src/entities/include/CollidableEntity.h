@@ -11,11 +11,12 @@ protected:
 public:
     CollidableEntity();
 
-    void initHitbox(const sf::Vector2f &position, const sf::Vector2f &offset, const sf::Vector2f &size);
+    void initHitbox(sf::Vector2f position, sf::Vector2f offset, sf::Vector2f size);
+    void renderHitbox(sf::RenderTarget &target);
 
-    const sf::Vector2f &getPosition() const override;
-    void setPosition(const float &x, const float &y) override;
-    void setPosition(const sf::Vector2f &position) override;
+    sf::Vector2f getPosition() const override;
+    void setPosition(float x, float y) override;
+    void setPosition(sf::Vector2f position) override;
     sf::FloatRect getGlobalBounds() const override;
 
 };
