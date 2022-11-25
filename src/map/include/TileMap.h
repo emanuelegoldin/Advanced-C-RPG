@@ -8,14 +8,12 @@
 
 #include <vector>
 
-class TileMap : public sf::Drawable, public sf::Transformable {
+class TileMap : public sf::Transformable {
 private:
     sf::VertexArray vertices;
     sf::Texture texture;
     sf::Vector2u worldGridSize;
     sf::Vector2u viewGridSize;
-
-    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
 
 public:
     explicit TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize);

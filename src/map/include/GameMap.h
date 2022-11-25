@@ -13,6 +13,7 @@
 #include <stack>
 #include <memory>
 #include <optional>
+#include <cmath>
 
 class GameMap {
 private:

@@ -10,8 +10,8 @@ void GameMap::init(sf::Vector2f viewSize) {
     worldGridSize = sf::Vector2u(map.getWidth(), map.getHeight());
     maxTileIndex = worldGridSize.x * worldGridSize.y - 1;
     worldSize = sf::Vector2u(map.getWidth() * gridSize, map.getHeight() * gridSize);
-    sf::Vector2u viewGridSize = {static_cast<unsigned>(viewSize.x / static_cast<float>(gridSize)),
-                                 static_cast<unsigned>(viewSize.y / static_cast<float>(gridSize))};
+    sf::Vector2u viewGridSize = {static_cast<unsigned>(std::ceil(viewSize.x / static_cast<float>(gridSize))),
+                                 static_cast<unsigned>(std::ceil(viewSize.y / static_cast<float>(gridSize)))};
 
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
