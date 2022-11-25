@@ -1,6 +1,6 @@
 #include "GameMap.h"
 
-GameMap::GameMap() {
+void GameMap::init(sf::Vector2f viewSize) {
     // Parse map from map file
     const ResourcePath mapPath("assets/maps/TestMap.json");
     std::string mapContent = readFile(mapPath.path().string());
@@ -10,6 +10,8 @@ GameMap::GameMap() {
     worldGridSize = sf::Vector2u(map.getWidth(), map.getHeight());
     maxTileIndex = worldGridSize.x * worldGridSize.y - 1;
     worldSize = sf::Vector2u(map.getWidth() * gridSize, map.getHeight() * gridSize);
+    sf::Vector2u viewGridSize = {static_cast<unsigned>(viewSize.x / static_cast<float>(gridSize)),
+                                 static_cast<unsigned>(viewSize.y / static_cast<float>(gridSize))};
 
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
@@ -25,7 +27,7 @@ GameMap::GameMap() {
     layers = map.getLayers();
     for (auto &layer: layers) {
         if (layer.getType() == "tilelayer") {
-            tileMapRender.emplace_back();
+            tileMapRender.emplace_back(worldGridSize, viewGridSize);
             tileMapRender.back().load(findTileSet(layer), layer);
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
@@ -185,7 +187,8 @@ void GameMap::updateViewGridPosition(const sf::View &view) {
 
 void GameMap::render(sf::RenderTarget &target) const {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
-        target.draw(tileMapRender[i - 1]);
+//        target.draw(tileMapRender[i - 1]);
+        tileMapRender[i - 1].render(target, viewGridPosition);
     }
 }
 

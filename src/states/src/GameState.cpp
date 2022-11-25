@@ -10,7 +10,7 @@ GameState::GameState(sf::RenderWindow &window)
 
     initDeferredRender();
     initView();
-    gameMap = GameMap();
+    gameMap.init(view.getSize());
     player.setPosition(32.f, 64.f);
 }
 
@@ -31,10 +31,10 @@ void GameState::initView() {
 
 void GameState::pause() {
     status = StateStatus::Paused;
-    this->player.moveLeft = false;
-    this->player.moveDown = false;
-    this->player.moveRight = false;
-    this->player.moveUp = false;
+    player.moveLeft = false;
+    player.moveDown = false;
+    player.moveRight = false;
+    player.moveUp = false;
     std::cout << "GameState paused!" << std::endl;
 }
 

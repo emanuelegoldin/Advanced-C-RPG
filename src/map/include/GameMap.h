@@ -34,13 +34,6 @@ private:
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity &entity, sf::Vector2f currentPosition) const;
     sf::Vector2f calculatePositionAfterPlayerTileCollision(const CollidableEntity &entity, sf::Vector2f currentEntityPosition) const;
-
-    static std::string readFile(const std::string& filename);
-    static unsigned calculateVectorIndex(unsigned x, unsigned y, int width);
-    static bool isBottomCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
-    static bool isTopCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
-    static bool isRightCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
-    static bool isLeftCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
     void renderTileHitbox(sf::RenderTarget &target, sf::Vector2i hitboxGridPosition, const Layer &layer) const;
     sf::Vector2f calculatePositionAfterHitboxCollision(
             sf::Vector2f currentEntityPosition,
@@ -51,9 +44,17 @@ private:
     ) const;
     bool isInsideWorldGrid(sf::Vector2i gridPosition) const;
 
+    static std::string readFile(const std::string& filename);
+    static bool isBottomCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    static bool isTopCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    static bool isRightCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    static bool isLeftCollision(const sf::FloatRect &tileHitboxBounds, const sf::FloatRect &playerBounds);
+    static unsigned calculateVectorIndex(unsigned x, unsigned y, int width);
+
 public:
 
-    GameMap();
+    void init(sf::Vector2f viewSize);
+
     int getGridSize() const;
     void updateViewGridPosition(const sf::View &view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity &entity) const;
