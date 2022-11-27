@@ -1,9 +1,9 @@
 #include "GameMap.h"
 
-GameMap::GameMap() {
+GameMap::GameMap(const std::filesystem::path& root_path, const config::Config& map_config) {
     // Parse map from map file
-    const ResourcePath mapPath("assets/maps/TestMap.json");
-    std::string mapContent = readFile(mapPath.path().string());
+    const auto mapPath = root_path / map_config.value<std::string>({ "map" });
+    std::string mapContent = readFile(mapPath.string());
     Map map(mapContent);
 
     gridSize = map.getTileWidth();
@@ -11,11 +11,13 @@ GameMap::GameMap() {
     maxTileIndex = worldGridSize.x * worldGridSize.y - 1;
     worldSize = sf::Vector2u(map.getWidth() * gridSize, map.getHeight() * gridSize);
 
+    const auto tileset_path = root_path / map_config.value<std::string>({ "tileset_path" });
+
     // Parse tileSets from map
     tileSetMaps = map.getTileSetMap();
     for (auto& tileSetMap : tileSetMaps) {
-        const ResourcePath tileSetMapPath("assets/tilesets/" + tileSetMap.getSource());
-        const std::string& tileSetJson = readFile(tileSetMapPath.path().string());
+        const auto tileSetMapPath = tileset_path / tileSetMap.getSource();
+        const std::string& tileSetJson = readFile(tileSetMapPath.string());
         TileSet tileSet(tileSetMap.getFirstGId(), tileSetJson);
         tileSets.push_back(tileSet);
         parseTileHitboxes(tileSetJson);
@@ -26,7 +28,7 @@ GameMap::GameMap() {
     for (auto& layer : layers) {
         if (layer.getType() == "tilelayer") {
             tileMapRender.emplace_back();
-            tileMapRender.back().load(findTileSet(layer), layer);
+            tileMapRender.back().load(findTileSet(layer), layer, tileset_path);
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         }

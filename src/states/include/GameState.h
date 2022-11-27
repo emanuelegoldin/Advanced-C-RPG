@@ -3,11 +3,10 @@
 
 #include <optional>
 
+#include "Config.h"
 #include "GameMap.h"
 #include "Player.h"
-#include "ResourcePath.h"
 #include "State.h"
-
 
 class GameState : public State {
   private:
@@ -27,7 +26,7 @@ class GameState : public State {
     void updateView();
 
   public:
-    explicit GameState(sf::RenderWindow& window);
+    explicit GameState(const StateConfig& config);
 
     // Functions
     const Player& getPlayer() const;

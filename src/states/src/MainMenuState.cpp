@@ -1,8 +1,11 @@
 #include "MainMenuState.h"
 
-MainMenuState::MainMenuState(sf::RenderWindow& window) : State(window), font(MAIN_MENU_STATE_FONT) {
-    window.setKeyRepeatEnabled(false);
-    this->background.setSize(sf::Vector2f(window.getSize()));
+#include "Button.h"
+#include "GameState.h"
+
+MainMenuState::MainMenuState(const StateConfig& config) : State(config) {
+    window().setKeyRepeatEnabled(false);
+    this->background.setSize(sf::Vector2f(window().getSize()));
     this->background.setFillColor(sf::Color::White);
     this->initButtons();
 }
@@ -50,13 +53,15 @@ void MainMenuState::initButtons() {
     auto baseBtnColor = sf::Color(70, 70, 70, 200);
     auto hoverBtnColor = sf::Color(150, 150, 150, 255);
     auto activeBtnColor = sf::Color(20, 20, 20, 200);
+    const sf::Font& font =
+        loader().getFont(stateConfig("main_menu").value<std::string>({ "font" }));
 
     this->ui_components[start_button_id] =
         std::make_unique<Button>(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game",
-                                 this->font, baseBtnColor, hoverBtnColor, activeBtnColor);
+                                 font, baseBtnColor, hoverBtnColor, activeBtnColor);
     this->ui_components[quit_button_id] =
         std::make_unique<Button>(sf::Vector2f(400.f, 200.f), sf::Vector2f(150.f, 50.f), "Quit",
-                                 this->font, baseBtnColor, hoverBtnColor, activeBtnColor);
+                                 font, baseBtnColor, hoverBtnColor, activeBtnColor);
 }
 
 void MainMenuState::updateButtonStates() {
@@ -69,7 +74,8 @@ void MainMenuState::handleButtonPress() {
     auto& start_button = ui_components[start_button_id];
     auto& quit_button = ui_components[quit_button_id];
     if (start_button != nullptr && start_button->isActive()) {
-        this->pushNewState(StateType::Game);
+        nextState = std::make_unique<GameState>(state_config);
+        status = StateStatus::AddState;
     } else if (quit_button != nullptr && quit_button->isActive()) {
         this->status = StateStatus::Finished;
     }

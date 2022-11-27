@@ -4,6 +4,13 @@ CollidableEntity::CollidableEntity() {
     hitbox = Hitbox();
 }
 
+CollidableEntity::CollidableEntity([[maybe_unused]] const config::Config& initialValues,
+                                   [[maybe_unused]] const ResourceLoader& loader)
+    : Entity(initialValues, loader),
+      hitbox(getPosition(),
+             initialValues.value<sf::Vector2f>({ "collidable_entity", "hitbox_offset" }),
+             initialValues.value<sf::Vector2f>({ "collidable_entity", "hitbox_size" })) {}
+
 void CollidableEntity::initHitbox(sf::Vector2f position, sf::Vector2f offset, sf::Vector2f size) {
     hitbox = Hitbox(position, offset, size);
 }

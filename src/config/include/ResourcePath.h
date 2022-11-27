@@ -1,9 +1,12 @@
-#ifndef RESOURCE_LOADER_H
-#define RESOURCE_LOADER_H
+#pragma once
 
 #include <filesystem>
 #include <string>
 
+/**
+ * @brief Wrapper for a path rooted at the build directory (if supported).
+ *        Note that this class should only be used for test purposes.
+ */
 class ResourcePath {
   public:
     explicit ResourcePath(const std::filesystem::path& path,
@@ -18,5 +21,3 @@ class ResourcePath {
   private:
     std::filesystem::path path_;
 };
-
-#endif

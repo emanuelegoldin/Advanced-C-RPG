@@ -2,6 +2,7 @@
 
 #include <SFML/Graphics.hpp>
 
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
 #include <Player.h>
@@ -14,7 +15,7 @@ TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     REQUIRE_FALSE(player.moveLeft);
     REQUIRE_FALSE(player.moveRight);
 
-    REQUIRE(player.getSprite().getTexture() != nullptr);
+    REQUIRE(player.getSprite().getTexture() == nullptr);
     REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     REQUIRE(player.rotation() == 0);
 }
@@ -23,7 +24,11 @@ TEST_CASE("Player: Move changes getPosition", "[Player]") {
     Player player;
 
     const sf::Vector2f start_position(0.0f, 0.0f);
+    const float expected_movement_speed = 100.0f;
+
+    player.setMovementSpeed(expected_movement_speed);
     REQUIRE(player.getPosition() == start_position);
+    REQUIRE(player.getMovementSpeed() == Catch::Approx(expected_movement_speed));
 
     player.moveRight = true;
     player.moveDown = true;
@@ -31,8 +36,8 @@ TEST_CASE("Player: Move changes getPosition", "[Player]") {
     player.move(sf::seconds(10.0f));
 
     const sf::Vector2f expected_position(707.1f, 707.1f);
-    REQUIRE(std::abs(player.getPosition().x - expected_position.x) < 0.01f);
-    REQUIRE(std::abs(player.getPosition().y - expected_position.y) < 0.01f);
+    REQUIRE(player.getPosition().x == Catch::Approx(expected_position.x));
+    REQUIRE(player.getPosition().y == Catch::Approx(expected_position.y));
 }
 
 TEST_CASE("Player: update changes the velocity", "[Player]") {

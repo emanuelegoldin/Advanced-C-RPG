@@ -8,28 +8,30 @@
 #include <sstream>
 #include <stack>
 
-
-#include "Animation.h"
-#include "Hitbox.h"
-
-
 // SFML includes
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
 
+#include "Animation.h"
+#include "Config.h"
+#include "ResourceLoader.h"
 
 class Entity {
   protected:
     float movementSpeed;
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
-    sf::Texture texture;
     std::unordered_map<std::string, Animation> animations;
+
+    void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
+    void updateAnimation(sf::Time dTime, const std::string& animation);
 
   public:
     Entity();
+    Entity([[maybe_unused]] const config::Config& initialValues,
+           [[maybe_unused]] const ResourceLoader& loader);
 
     virtual sf::Vector2f getPosition() const;
     virtual void setPosition(float x, float y);

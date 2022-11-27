@@ -2,26 +2,21 @@
 #define DIALOGSTATE_H
 
 #include "DialogBox.h"
-#include "Font.h"
 #include "State.h"
 
 class DialogState : public State {
   private:
-    Font font;
     DialogBox dialog;
-    std::function<void()> callback;
 
   public:
-    DialogState(sf::RenderWindow& window, const std::string& text, std::function<void()> callback);
+    DialogState(const StateConfig& config, const std::string& text);
     virtual ~DialogState();
 
-    void pause(){};
-    void resume(){};
-    void update(sf::Time dTime);
-    void render(sf::RenderTarget& target);
-    void handleEvent(const sf::Event& event, sf::Time dTime);
-
-    static inline constexpr const char* DIALOG_FONT = "fonts/alagard.ttf";
+    void pause() override{};
+    void resume() override{};
+    void update(sf::Time dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void handleEvent(const sf::Event& event, sf::Time dTime) override;
 };
 
 #endif

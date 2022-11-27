@@ -13,6 +13,7 @@ class Player : public CollidableEntity {
 
   public:
     Player();
+    Player(const config::Config& initialValues, const ResourceLoader& loader);
 
     bool moveRight = false;
     bool moveLeft = false;

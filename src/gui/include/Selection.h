@@ -45,7 +45,7 @@ template <class T> class Selection : public UiComponent {
             target.draw(item);
         }
         target.draw(this->cursor);
-    };
+    }
 
     void addItem(T&& item) {
         if (this->size < this->capacity) {
@@ -55,7 +55,7 @@ template <class T> class Selection : public UiComponent {
         } else {
             throw std::length_error("Object is full.");
         };
-    };
+    }
 
     void placeItem() {
         sf::FloatRect r = this->items.back().getGlobalBounds();
@@ -72,28 +72,28 @@ template <class T> class Selection : public UiComponent {
             this->cursor.move(-this->CELL_WIDTH, 0.f);
             this->cursorPosition.second--;
         }
-    };
+    }
 
     void moveCursorRight() {
         if (this->cursorPosition.second < this->columns - 1) {
             this->cursor.move(this->CELL_WIDTH, 0.f);
             this->cursorPosition.second++;
         }
-    };
+    }
 
     void moveCursorUp() {
         if (this->cursorPosition.first > 0) {
             this->cursor.move(0.f, -this->CELL_HEIGHT);
             this->cursorPosition.first--;
         }
-    };
+    }
 
     void moveCursorDown() {
         if (this->cursorPosition.first < this->rows - 1) {
             this->cursor.move(0.f, this->CELL_HEIGHT);
             this->cursorPosition.first++;
         }
-    };
+    }
 
     int getCurrentSelectedItem() {
         return this->cursorPosition.second + (this->columns * this->cursorPosition.first);

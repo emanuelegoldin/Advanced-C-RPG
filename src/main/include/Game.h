@@ -2,17 +2,19 @@
 #define GAME_H
 
 #include <memory>
+#include <stack>
 
 #include "CombatMenuState.h"
 #include "CombatState.h"
+#include "GameConfig.h"
 #include "GameState.h"
-
+#include "ResourceLoader.h"
 
 class Game {
 
   private:
-    Player player;
-
+    config::GameConfig config_;
+    ResourceLoader loader_;
     std::unique_ptr<sf::RenderWindow> window;
     sf::Event sfmlEvent;
 
@@ -21,11 +23,14 @@ class Game {
 
     std::stack<std::unique_ptr<State>> stateStack;
 
+    const StateConfig state_config_;
+
     void initWindow();
     void initStates();
+    void updateStateStack();
 
   public:
-    Game();
+    Game(const std::string& config_file);
     ~Game();
 
     void run();
@@ -33,8 +38,6 @@ class Game {
     void updateSFMLEvents();
     void updateDTime();
     void render();
-
-    void pushState(StateType stateType);
 };
 
 #endif

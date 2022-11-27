@@ -1,12 +1,9 @@
 #include "Slime.h"
-#include "ResourcePath.h"
 
-Slime::Slime() : Entity() {
-    const ResourcePath path{ "assets/characters/slime.png" };
-    if (this->texture.loadFromFile(path.path().string(), sf::IntRect(0, 0, 40, 40))) {
-        this->sprite.setTexture(texture);
-    }
-}
+Slime::Slime() : Entity() {}
+
+Slime::Slime(const config::Config& initialValues, const ResourceLoader& loader)
+    : Entity(initialValues, loader), hp(initialValues.value<uint32_t>({ "slime", "hp" })) {}
 
 void Slime::update([[maybe_unused]] sf::Time dTime) {}
 

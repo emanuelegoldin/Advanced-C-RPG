@@ -1,6 +1,16 @@
 #include "Animation.h"
 #include <iostream>
+
 Animation::Animation(sf::Sprite& target) : target(target) {}
+
+Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_frames)
+    : target(target) {
+    std::array<int, 2> padding{ animation_frames.arrayValue<int, 2>({ "padding" }) };
+    addFrames(animation_frames.value<int>({ "number_of_sprites" }),
+              animation_frames.value<int>({ "row" }),
+              sf::seconds(animation_frames.value<float>({ "frame_duration_seconds" })),
+              sf::Vector2i(padding[0], padding[1]));
+}
 
 Animation::~Animation() {}
 

@@ -9,6 +9,8 @@ constexpr int OFFSET_Y = 48;
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 
+#include "ConfigTable.h"
+
 struct Frame {
     sf::IntRect rect;
     sf::Time duration;
@@ -23,6 +25,7 @@ class Animation {
 
   public:
     Animation(sf::Sprite& target);
+    Animation(sf::Sprite& target, const config::ConfigTable& animation_frames);
     ~Animation();
     void addFrame(Frame&& frame);
     void addFrames(int numberOfSprites, int row, sf::Time frameDuration,

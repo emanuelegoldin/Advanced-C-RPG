@@ -4,6 +4,13 @@ Entity::Entity() {
     movementSpeed = 0.f;
 }
 
+Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader)
+    : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
+      sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
+                               initialValues.value<sf::IntRect>({ "entity", "texture_area" }))) {
+    loadAnimations(initialValues.table({ "animation" }));
+}
+
 sf::Vector2f Entity::getPosition() const {
     return sprite.getPosition();
 }
@@ -49,4 +56,21 @@ float Entity::rotation() const {
 
 void Entity::scaleSprite(sf::Vector2f scale) {
     sprite.scale(scale);
+}
+void Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
+    if (animations.contains(animation)) {
+        animations.at(animation).update(dTime);
+    }
+}
+
+void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {
+    if (animation_config.has_value()) {
+        const config::ConfigTable& t = animation_config.value();
+        for (auto it = t.begin(); it != t.end(); ++it) {
+            if (it.isTable()) {
+                std::string name{ it.key() };
+                animations.insert({ name, Animation(sprite, it.table().value()) });
+            }
+        }
+    }
 }

@@ -1,12 +1,13 @@
 #include "Button.h"
 
 Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string& text,
-               const Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor)
+               const sf::Font& font, sf::Color baseColor, sf::Color hoverColor,
+               sf::Color activeColor)
     : UiComponent() {
     this->shape.setPosition(position);
     this->shape.setSize(dimensions);
 
-    this->text.setFont(font.font());
+    this->text.setFont(font);
     this->text.setString(text);
     this->text.setFillColor(sf::Color::White);
     this->text.setCharacterSize(14);

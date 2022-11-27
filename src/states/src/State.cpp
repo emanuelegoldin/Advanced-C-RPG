@@ -1,6 +1,6 @@
 #include "State.h"
 
-State::State(sf::RenderWindow& window) : window(window), status(StateStatus::Running) {}
+State::State(const StateConfig& config) : state_config(config), status(StateStatus::Running) {}
 
 State::~State() {}
 
@@ -8,7 +8,32 @@ bool State::paused() const {
     return this->status == StateStatus::Paused;
 }
 
+sf::RenderWindow& State::window() {
+    return state_config.window;
+}
+
+const config::GameConfig& State::gameConfig() const {
+    return state_config.config;
+}
+
+const config::Config& State::stateConfig(const std::string& state_name) const {
+    return state_config.config.stateConfig(state_name);
+}
+
+const config::Config& State::entityConfig(const std::string& entity_name) const {
+    return state_config.config.entityConfig(entity_name);
+}
+
+const config::Config& State::mapConfig(const std::string& map_name) const {
+    return state_config.config.mapConfig(map_name);
+}
+
+const ResourceLoader& State::loader() const {
+    return state_config.loader;
+}
+
 void State::updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional) {
+    auto& window{ this->window() };
     mousePosScreen = sf::Mouse::getPosition();
     mousePosWindow = sf::Mouse::getPosition(window);
 
@@ -29,11 +54,6 @@ void State::setStatus(StateStatus newStatus) {
     this->status = newStatus;
 }
 
-void State::pushNewState(StateType newState) {
-    this->nextState = newState;
-    this->status = StateStatus::AddState;
-}
-
-StateType State::getNextState() {
-    return this->nextState;
+std::unique_ptr<State> State::getNextState() {
+    return std::move(this->nextState);
 }

@@ -1,6 +1,14 @@
 #ifndef GAMEMAP_H
 #define GAMEMAP_H
 
+#include <filesystem>
+#include <memory>
+#include <optional>
+#include <stack>
+
+// SFML includes
+#include <SFML/Graphics.hpp>
+
 #include "Hitbox.h"
 #include "Map.h"
 #include "Player.h"
@@ -8,11 +16,7 @@
 #include "TileMap.h"
 #include "TileSet.h"
 
-// SFML includes
-#include <SFML/Graphics.hpp>
-#include <memory>
-#include <optional>
-#include <stack>
+#include "Config.h"
 
 class GameMap {
   private:
@@ -57,7 +61,8 @@ class GameMap {
     bool isInsideWorldGrid(sf::Vector2i gridPosition) const;
 
   public:
-    GameMap();
+    GameMap(const std::filesystem::path& root_path, const config::Config& map_config);
+
     int getGridSize() const;
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;

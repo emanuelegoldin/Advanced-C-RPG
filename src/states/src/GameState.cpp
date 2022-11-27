@@ -2,15 +2,22 @@
 #include "CombatState.h"
 #include <cmath>
 
+#include <filesystem>
 
-GameState::GameState(sf::RenderWindow& window) : State(window), windowSize(window.getSize()) {
-    window.setKeyRepeatEnabled(false);
+#include "CombatState.h"
+#include "Slime.h"
+
+GameState::GameState(const StateConfig& config)
+    : State(config), windowSize(window().getSize()),
+      gameMap(state_config.config.rootPath(),
+              mapConfig(stateConfig("game").value<std::string>({ "map" }))),
+      player(entityConfig("player"), loader()) {
+    window().setKeyRepeatEnabled(false);
 
     debugEnabled = false;
 
     initDeferredRender();
     initView();
-    gameMap = GameMap();
     player.setPosition(32.f, 64.f);
 }
 
@@ -64,7 +71,7 @@ void GameState::render(sf::RenderTarget& target) {
         player.renderHitbox(renderTexture);
     }
 
-    renderTexture.setView(window.getDefaultView());
+    renderTexture.setView(window().getDefaultView());
 
     // Draw renderTexture on target
     renderTexture.display();
@@ -92,9 +99,11 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             player.moveDown = true;
         } else if (event.key.code == sf::Keyboard::C) {
             std::cout << "C Pressed" << std::endl;
-            this->pushNewState(StateType::Combat);
+            nextState = std::make_unique<CombatState>(state_config, player,
+                                                      Slime(entityConfig("slime"), loader()));
+            status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
-            this->status = StateStatus::Finished;
+            status = StateStatus::Finished;
         }
     }
 

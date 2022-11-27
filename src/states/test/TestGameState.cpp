@@ -6,15 +6,21 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "SfmlEventGenerator.hpp"
+#include "SfmlEventGenerator.h"
 
+#include <GameConfig.h>
 #include <GameState.h>
+#include <ResourceLoader.h>
+#include <ResourcePath.h>
 #include <State.h>
 
 TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
     sf::RenderWindow dummy{};
-    std::stack<std::unique_ptr<State>> dummyStack{};
-    GameState state(dummy);
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
+    GameState state(state_config);
 
     REQUIRE_FALSE(state.paused());
 
@@ -33,8 +39,11 @@ TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
 
 TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
     sf::RenderWindow dummy{};
-    std::stack<std::unique_ptr<State>> dummyStack{};
-    GameState state{ dummy };
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
+    GameState state(state_config);
 
     const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
 
@@ -49,8 +58,11 @@ TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
 
 TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     sf::RenderWindow dummy{};
-    std::stack<std::unique_ptr<State>> dummyStack{};
-    GameState state{ dummy };
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
+    GameState state(state_config);
 
     const sf::Event w_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::W);
     const sf::Event a_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::A);
