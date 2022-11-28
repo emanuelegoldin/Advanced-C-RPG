@@ -1,11 +1,11 @@
 #ifndef GAMEMAP_H
 #define GAMEMAP_H
 
+#include <cmath>
 #include <filesystem>
 #include <memory>
 #include <optional>
 #include <stack>
-#include <cmath>
 
 // SFML includes
 #include <SFML/Graphics.hpp>
@@ -63,7 +63,8 @@ class GameMap {
                                 const sf::FloatRect& playerBounds);
 
   public:
-    GameMap(const std::filesystem::path& root_path, const config::Config& map_config, sf::Vector2f viewSize);
+    void init(const std::filesystem::path& root_path, const config::Config& map_config,
+              sf::Vector2f viewSize);
 
     int getGridSize() const;
     void updateViewGridPosition(const sf::View& view);

@@ -1,13 +1,10 @@
 #include "TileMap.h"
 
-#include <cmath>
 #include <algorithm>
-#include <iostream>
+#include <cmath>
 
 TileMap::TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize)
-        : worldGridSize(worldGridSize), viewGridSize(viewGridSize) {
-
-}
+    : worldGridSize(worldGridSize), viewGridSize(viewGridSize) {}
 
 bool TileMap::load(const TileSet& tileSet, const Layer& layer,
                    const std::filesystem::path& tileset_path) {
@@ -58,14 +55,20 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
     return true;
 }
 
-void TileMap::render(sf::RenderTarget &target, sf::Vector2i viewGridPosition) const {
+void TileMap::render(sf::RenderTarget& target, sf::Vector2i viewGridPosition) const {
     sf::RenderStates states = sf::RenderStates::Default;
     states.transform *= getTransform();
     states.texture = &texture;
-    sf::Vector2i from = {std::max(0, viewGridPosition.x - static_cast<int>(std::floor(viewGridSize.x / 2)) - 1),
-                         std::max(0, viewGridPosition.y - static_cast<int>(std::floor(viewGridSize.y / 2)) - 1)};
-    sf::Vector2i to = {std::min(static_cast<int>(worldGridSize.x), viewGridPosition.x + static_cast<int>(std::ceil(viewGridSize.x / 2)) + 2),
-                       std::min(static_cast<int>(worldGridSize.y), viewGridPosition.y + static_cast<int>(std::ceil(viewGridSize.y / 2)) + 2)};
+    sf::Vector2i from = {
+        std::max(0, viewGridPosition.x - static_cast<int>(std::floor(viewGridSize.x / 2)) - 1),
+        std::max(0, viewGridPosition.y - static_cast<int>(std::floor(viewGridSize.y / 2)) - 1)
+    };
+    sf::Vector2i to = {
+        std::min(static_cast<int>(worldGridSize.x),
+                 viewGridPosition.x + static_cast<int>(std::ceil(viewGridSize.x / 2)) + 2),
+        std::min(static_cast<int>(worldGridSize.y),
+                 viewGridPosition.y + static_cast<int>(std::ceil(viewGridSize.y / 2)) + 2)
+    };
 
     sf::VertexArray renderVertices;
     renderVertices.setPrimitiveType(sf::Quads);

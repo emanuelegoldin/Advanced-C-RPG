@@ -1,24 +1,21 @@
-#include "GameState.h"
-#include "CombatState.h"
 #include <cmath>
 
 #include <filesystem>
 
 #include "CombatState.h"
+#include "GameState.h"
 #include "Slime.h"
 
 GameState::GameState(const StateConfig& config)
-    : State(config), windowSize(window().getSize()),
-      gameMap(state_config.config.rootPath(),
-              mapConfig(stateConfig("game").value<std::string>({ "map" }))),
-      player(entityConfig("player"), loader()) {
+    : State(config), windowSize(window().getSize()), player(entityConfig("player"), loader()) {
     window().setKeyRepeatEnabled(false);
 
     debugEnabled = false;
 
     initDeferredRender();
     initView();
-    gameMap.init(view.getSize());
+    gameMap.init(state_config.config.rootPath(),
+                 mapConfig(stateConfig("game").value<std::string>({ "map" })), view.getSize());
     player.setPosition(32.f, 64.f);
 }
 
