@@ -6,7 +6,7 @@
 #include <vector>
 
 class Layer {
-private:
+  private:
     std::vector<int> data;
     int height;
     int id;
@@ -19,17 +19,17 @@ private:
     int x;
     int y;
 
-public:
+  public:
     Layer() = default;
     Layer(const rapidjson::Value& value);
 
-    const std::vector<int> &getData() const { return data; }
+    const std::vector<int>& getData() const { return data; }
     int getHeight() const { return height; }
     int getId() const { return id; }
-    const std::string &getImage() const { return image; }
-    const std::string &getName() const { return name; }
+    const std::string& getImage() const { return image; }
+    const std::string& getName() const { return name; }
     int getOpacity() const { return opacity; }
-    const std::string &getType() const { return type; }
+    const std::string& getType() const { return type; }
     bool isVisible() const { return visible; }
     int getWidth() const { return width; }
     int getX() const { return x; }

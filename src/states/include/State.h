@@ -5,42 +5,52 @@
 
 // SFML includes
 #include <SFML/Graphics.hpp>
-#include <stack>
 #include <memory>
 
+#include "Config.h"
+#include "GameConfig.h"
+#include "ResourceLoader.h"
+
 #include "StateStatusEnum.h"
-#include "StateTypeEnum.h"
 
-class State
-{
-private:
+struct StateConfig {
+    sf::RenderWindow& window;
+    const config::GameConfig& config;
+    const ResourceLoader& loader;
+};
 
-protected:
-	using statesStackRef = std::stack<std::unique_ptr<State>>&;
-	sf::RenderWindow& window;
+class State {
+  protected:
+    StateConfig state_config;
     StateStatus status;
-    StateType nextState;
+    std::unique_ptr<State> nextState;
 
     sf::Vector2i mousePosScreen;
-	sf::Vector2i mousePosWindow;
-	sf::Vector2f mousePosView;
+    sf::Vector2i mousePosWindow;
+    sf::Vector2f mousePosView;
 
-public:
-	explicit State(sf::RenderWindow& window);
-	virtual ~State();
+  public:
+    explicit State(const StateConfig& config);
+    virtual ~State();
 
-	virtual void pause() = 0;
-	virtual void resume() = 0;
-	virtual void update(sf::Time dTime) = 0;
-	virtual void render(sf::RenderTarget& target) = 0;
-	virtual void handleEvent(const sf::Event& event, sf::Time dTime) = 0;
+    virtual void pause() = 0;
+    virtual void resume() = 0;
+    virtual void update(sf::Time dTime) = 0;
+    virtual void render(sf::RenderTarget& target) = 0;
+    virtual void handleEvent(const sf::Event& event, sf::Time dTime) = 0;
 
-    virtual void pushNewState(StateType newState);
     virtual StateStatus getStatus();
     virtual void setStatus(StateStatus newStatus);
-    virtual StateType getNextState();
-	virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);
+    virtual std::unique_ptr<State> getNextState();
+    virtual void updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional);
     virtual bool paused() const;
+
+    sf::RenderWindow& window();
+    const config::GameConfig& gameConfig() const;
+    const config::Config& stateConfig(const std::string& state_name) const;
+    const config::Config& entityConfig(const std::string& entity_name) const;
+    const config::Config& mapConfig(const std::string& map_name) const;
+    const ResourceLoader& loader() const;
 };
 
 #endif

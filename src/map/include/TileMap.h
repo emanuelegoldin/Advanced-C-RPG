@@ -1,25 +1,27 @@
 #ifndef TILEMAP_H
 #define TILEMAP_H
 
-#include "SFML/Graphics.hpp"
-
-#include "TileSet.h"
-#include "Map.h"
-
+#include <filesystem>
 #include <vector>
 
+#include "SFML/Graphics.hpp"
+
+#include "Map.h"
+#include "TileSet.h"
+
 class TileMap : public sf::Transformable {
-private:
+  public:
+    explicit TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize);
+
+    bool load(const TileSet& tileSet, const Layer& layer,
+              const std::filesystem::path& tileset_path);
+    void render(sf::RenderTarget &target, sf::Vector2i viewGridPosition) const;
+
+  private:
     sf::VertexArray vertices;
     sf::Texture texture;
     sf::Vector2u worldGridSize;
     sf::Vector2u viewGridSize;
-
-public:
-    explicit TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize);
-
-    bool load(const TileSet &tileSet, const Layer &layer);
-    void render(sf::RenderTarget &target, sf::Vector2i viewGridPosition) const;
 
 };
 

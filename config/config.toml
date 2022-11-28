@@ -1,0 +1,11 @@
+[window]
+width=800
+height=600
+frame_rate_limit=140
+v_sync_enabled=false
+title="RPG"
+
+[config]
+state_config_dir="config/states/"
+entity_config_dir="config/entities/"
+map_config_dir="config/maps/"

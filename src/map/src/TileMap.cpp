@@ -1,5 +1,4 @@
 #include "TileMap.h"
-#include "ResourcePath.h"
 
 #include <cmath>
 #include <algorithm>
@@ -10,9 +9,10 @@ TileMap::TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize)
 
 }
 
-bool TileMap::load(const TileSet &tileSet, const Layer &layer) {
-    const ResourcePath tileSetSourcePath("assets/tilesets/" + tileSet.getImage());
-    texture.loadFromFile(tileSetSourcePath.path().string());
+bool TileMap::load(const TileSet& tileSet, const Layer& layer,
+                   const std::filesystem::path& tileset_path) {
+    auto tileSetSourcePath = tileset_path / tileSet.getImage();
+    texture.loadFromFile(tileSetSourcePath.string());
 
     vertices.setPrimitiveType(sf::Quads);
     vertices.resize(layer.getWidth() * layer.getHeight() * 4);
@@ -30,7 +30,7 @@ bool TileMap::load(const TileSet &tileSet, const Layer &layer) {
             size_t yPos = floor(i / layer.getWidth());
             size_t xPos = i % layer.getWidth();
 
-            sf::Vertex *quad = &vertices[i * 4];
+            sf::Vertex* quad = &vertices[i * 4];
 
             auto xPos1 = static_cast<float>(xPos * tileSet.getTileWidth());
             auto xPos2 = static_cast<float>((xPos + 1) * tileSet.getTileWidth());
@@ -80,4 +80,3 @@ void TileMap::render(sf::RenderTarget &target, sf::Vector2i viewGridPosition) co
     }
     target.draw(renderVertices, states);
 }
-

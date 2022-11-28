@@ -1,38 +1,36 @@
 #ifndef COMBATMENUSTATE_H
 #define COMBATMENUSTATE_H
 
-#include "State.h"
-#include "Selection.h"
-#include "CombatState.h"
-#include "Font.h"
-#include <iostream>
 #include <memory>
 
-using rendVecRef = std::vector<std::unique_ptr<State>>&;
-using battleStatusRef = CombatState::Status&;
-using hpRef = int&;
-class CombatMenuState:
-    public State
-{
-    private:
-        Font font;
-        Selection<sf::Text> menuItems;
-        int currentSelectedItem = 0;
-        std::vector<std::function<void()>> callbacks;
+#include "Player.h"
+#include "Selection.h"
+#include "Slime.h"
+#include "State.h"
 
-        void initCallbacksVector(rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
-        void initMenu();
-    public:
-        CombatMenuState(sf::RenderWindow& window, rendVecRef renderingVector, hpRef hp, battleStatusRef battleStatus);
-        virtual ~CombatMenuState();
+class CombatMenuState : public State {
+  private:
+    enum class Action : int { NONE, FIGHT, RUN };
 
-        void pause(){};
-	    void resume(){};
-	    void update(sf::Time dTime);
-	    void render(sf::RenderTarget& target);
-	    void handleEvent(const sf::Event& event, sf::Time dTime);
+    Selection<sf::Text> menuItems;
 
-        static inline constexpr const char* BATTLE_MENU_STATE_FONT = "fonts/alagard.ttf";
+    Player& player_;
+    Slime& slime_;
+
+    bool close_menu_;
+
+    void initMenu();
+    void performAction(Action action);
+
+  public:
+    explicit CombatMenuState(const StateConfig& config, Player& player, Slime& slime);
+    virtual ~CombatMenuState();
+
+    void pause() override;
+    void resume() override;
+    void update(sf::Time dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void handleEvent(const sf::Event& event, sf::Time dTime) override;
 };
 
 #endif

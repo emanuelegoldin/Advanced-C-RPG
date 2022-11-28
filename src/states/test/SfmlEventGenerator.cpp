@@ -1,9 +1,9 @@
-#include "SfmlEventGenerator.hpp"
+#include "SfmlEventGenerator.h"
 
 sf::Event EventGenerator::generateKeyEvent(sf::Keyboard::Key key, KeyEventType type) {
     sf::Event event;
-    event.type = (type == KeyEventType::Pressed) ? sf::Event::EventType::KeyPressed :
-                                                   sf::Event::EventType::KeyReleased;
+    event.type = (type == KeyEventType::Pressed) ? sf::Event::EventType::KeyPressed
+                                                 : sf::Event::EventType::KeyReleased;
     event.key = { .code = key, .alt = false, .control = false, .shift = false, .system = false };
     return event;
 }

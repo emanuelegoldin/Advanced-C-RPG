@@ -3,14 +3,13 @@
 
 #include "Entity.h"
 
-class Slime :
-    public Entity
-{
-private:
-    sf::Texture texture;
+class Slime : public Entity {
+  public:
+    uint32_t hp;
 
-public:
+  public:
     Slime();
+    Slime(const config::Config& initialValues, const ResourceLoader& loader);
 
     void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;

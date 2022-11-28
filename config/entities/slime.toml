@@ -1,0 +1,7 @@
+[entity]
+movement_speed=100.0
+texture="assets/characters/slime.png"
+texture_area=[ 0, 0, 40, 40 ]
+
+[slime]
+hp=3

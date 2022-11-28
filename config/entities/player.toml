@@ -1,0 +1,22 @@
+[entity]
+movement_speed=100.0
+texture="assets/characters/player.png"
+texture_area=[16, 21, 260, 140]
+
+[collidable_entity]
+hitbox_offset=[0, 0]
+hitbox_size=[15, 21]
+
+# nested structure for animations - the '.' is the nesting symbol in toml
+[animation]
+[animation.idle]
+number_of_sprites=6
+row=0
+frame_duration_seconds=0.15
+padding=[3, 1]
+
+[animation.move]
+number_of_sprites=6
+row=1
+frame_duration_seconds=0.15
+padding=[3, 1]

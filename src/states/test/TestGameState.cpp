@@ -6,22 +6,27 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "SfmlEventGenerator.hpp"
+#include "SfmlEventGenerator.h"
 
-#include <State.h>
+#include <GameConfig.h>
 #include <GameState.h>
-
+#include <ResourceLoader.h>
+#include <ResourcePath.h>
+#include <State.h>
 
 TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
     sf::RenderWindow dummy{};
-    std::stack<std::unique_ptr<State>> dummyStack{};
-    GameState state(dummy);
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
+    GameState state(state_config);
 
     REQUIRE_FALSE(state.paused());
-    
+
     state.pause();
     REQUIRE(state.paused());
-    
+
     state.pause();
     REQUIRE(state.paused());
 
@@ -34,8 +39,11 @@ TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
 
 TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
     sf::RenderWindow dummy{};
-    std::stack<std::unique_ptr<State>> dummyStack{};
-    GameState state{dummy};
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
+    GameState state(state_config);
 
     const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
 
@@ -50,8 +58,11 @@ TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
 
 TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     sf::RenderWindow dummy{};
-    std::stack<std::unique_ptr<State>> dummyStack{};
-    GameState state{dummy};
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
+    GameState state(state_config);
 
     const sf::Event w_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::W);
     const sf::Event a_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::A);
@@ -68,12 +79,12 @@ TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     REQUIRE_FALSE(state.getPlayer().moveLeft);
     REQUIRE_FALSE(state.getPlayer().moveRight);
 
-    const std::array<sf::Event, 4> presses{w_press, a_press, s_press, d_press};
-    const std::array<sf::Event, 4> releases{w_release, a_release, s_release, d_release};
-    const std::array<const bool*, 4> player_movement{
-        &state.getPlayer().moveUp, &state.getPlayer().moveLeft, 
-        &state.getPlayer().moveDown, &state.getPlayer().moveRight
-    };
+    const std::array<sf::Event, 4> presses{ w_press, a_press, s_press, d_press };
+    const std::array<sf::Event, 4> releases{ w_release, a_release, s_release, d_release };
+    const std::array<const bool*, 4> player_movement{ &state.getPlayer().moveUp,
+                                                      &state.getPlayer().moveLeft,
+                                                      &state.getPlayer().moveDown,
+                                                      &state.getPlayer().moveRight };
 
     for (size_t key_index = 0; key_index < presses.size(); ++key_index) {
         // Send key press - e.g. start player movement

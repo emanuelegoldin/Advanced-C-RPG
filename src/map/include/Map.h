@@ -10,13 +10,13 @@
 #include <vector>
 
 // SFML includes
-#include <SFML/Graphics.hpp>
-#include <SFML/Window.hpp>
-#include <SFML/System.hpp>
 #include <SFML/Audio.hpp>
+#include <SFML/Graphics.hpp>
+#include <SFML/System.hpp>
+#include <SFML/Window.hpp>
 
 class Map {
-private:
+  private:
     int height;
     bool infinite;
     std::vector<Layer> layers;
@@ -32,22 +32,22 @@ private:
     float version;
     int width;
 
-public:
+  public:
     Map(const std::string& mapContent);
 
     // Getters
     int getHeight() { return height; }
     bool isInfinite() { return infinite; }
-    const std::vector<Layer> &getLayers(){ return layers; }
+    const std::vector<Layer>& getLayers() { return layers; }
     int getNextLayerId() { return nextlayerid; }
     int getNextObjectId() { return nextobjectid; }
-    const std::string &getOrientation() { return orientation; }
-    const std::string &getRenderOrder() { return renderorder; }
-    const std::string &getTiledVersion(){ return tiledversion; }
+    const std::string& getOrientation() { return orientation; }
+    const std::string& getRenderOrder() { return renderorder; }
+    const std::string& getTiledVersion() { return tiledversion; }
     int getTileHeight() { return tileheight; }
-    const std::vector<TileSetMap> &getTileSetMap() { return tilesets; }
+    const std::vector<TileSetMap>& getTileSetMap() { return tilesets; }
     int getTileWidth() { return tilewidth; }
-    const std::string &getType() { return type; }
+    const std::string& getType() { return type; }
     float getVersion() { return version; }
     int getWidth() { return width; }
 

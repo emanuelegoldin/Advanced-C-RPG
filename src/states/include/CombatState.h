@@ -4,32 +4,31 @@
 #include "Player.h"
 #include "Slime.h"
 #include "State.h"
-class CombatState:
-    public State
-{
-    private:
-        sf::RectangleShape background;
-        Player player;
-        Slime enemy;
-        std::vector<std::unique_ptr<State>> renderingVector = {};
-        int enemyHp = 3;
 
-        void initBackgroundElements();
-        void renderBackgroundElements(sf::RenderTarget& target);
-    public:
-        enum class Status {EXIT_COMBAT, IDLE, INIT, LOSE, POP_BACK, WIN};
-        Status battleStatus = Status::INIT;
+class CombatState : public State {
+  private:
+    sf::RectangleShape background;
+    Player player;
+    Slime enemy;
 
-        CombatState(sf::RenderWindow& window, Slime&& enemy);
-        virtual ~CombatState();
+    std::vector<std::unique_ptr<State>> combat_states;
 
-        const Player& getPlayer() const;
+    sf::Vector2f player_starting_position_;
 
-        void pause(){};
-	    void resume(){};
-	    void update(sf::Time dTime);
-	    void render(sf::RenderTarget& target);
-	    void handleEvent(const sf::Event& event, sf::Time dTime);
+    void initBackgroundElements();
+    void deinitBackgroundElements();
+    void renderBackgroundElements(sf::RenderTarget& target);
+
+  public:
+    CombatState(const StateConfig& config, Player& player, Slime&& enemy);
+    virtual ~CombatState();
+
+    void pause() override;
+    void resume() override;
+    void update(sf::Time dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void handleEvent(const sf::Event& event, sf::Time dTime);
+    void updateMousePositions(){};
 };
 
 #endif

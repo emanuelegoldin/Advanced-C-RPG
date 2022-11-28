@@ -18,7 +18,7 @@ TEST_CASE("ResourcePath: Create prefixed", "[ResourcePath]") {
     const std::filesystem::path foo = "foo";
     const std::filesystem::path test = "test.txt";
     ResourcePath path(test, foo);
-    
+
     const std::filesystem::path expected_path = foo / test;
     REQUIRE(path.path() == expected_path);
 }
