@@ -1,9 +1,44 @@
 #include "Slime.h"
+#include "Node.h"
+#include "Selector.h"
 
-Slime::Slime() : Entity() {}
+class Attack : public Node {
+  public:
+    Attack() : Node(){};
+    ~Attack(){};
+    virtual Node::Status update() override {
+        auto percentage = 1 + std::rand() / ((RAND_MAX + 1u) / 100);
+        if (percentage > 50) {
+            std::cout << "Regular attack" << std::endl;
+            return Status::SUCCESS;
+        }
+        return Status::FAILURE;
+    };
+};
+
+class Critical : public Node {
+  public:
+    virtual Node::Status update() override {
+        std::cout << "Critical hit" << std::endl;
+        return Status::SUCCESS;
+    };
+};
+
+void Slime::initBehavior() {
+    auto selector = std::make_unique<Selector>();
+    selector->insert(std::make_unique<Attack>());
+    selector->insert(std::make_unique<Critical>());
+    behavior.setRoot(std::move(selector));
+}
+
+Slime::Slime() : Entity() {
+    initBehavior();
+}
 
 Slime::Slime(const config::Config& initialValues, const ResourceLoader& loader)
-    : Entity(initialValues, loader), hp(initialValues.value<uint32_t>({ "slime", "hp" })) {}
+    : Entity(initialValues, loader), hp(initialValues.value<uint32_t>({ "slime", "hp" })) {
+    initBehavior();
+}
 
 void Slime::update([[maybe_unused]] sf::Time dTime) {}
 

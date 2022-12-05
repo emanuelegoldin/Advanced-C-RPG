@@ -1,11 +1,16 @@
 #ifndef SLIME_H
 #define SLIME_H
 
+#include "BehaviorTree.h"
 #include "Entity.h"
 
 class Slime : public Entity {
+  private:
+    void initBehavior();
+
   public:
     uint32_t hp;
+    BehaviorTree behavior = {};
 
   public:
     Slime();
