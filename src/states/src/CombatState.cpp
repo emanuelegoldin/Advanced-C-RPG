@@ -65,11 +65,13 @@ void CombatState::handleEvent(const sf::Event& event, sf::Time dTime) {
 
         // Whenever we end up with a single state in the combat_states after a call to
         // pop_back(), it means that either the player's turn or the enemy's one is terminated.
+        // TODO: actually when player selects RUN, enemy shouldn't perform its turn (if slower).
         if (combat_states.size() == 1) {
             // Switch turn
             isPlayerTurn_ = !isPlayerTurn_;
-            if (!isPlayerTurn_ && enemy.hp > 0) {
-                enemy.behavior.update();
+            if (!isPlayerTurn_ && enemy.stats_.hp > 0) {
+                // TODO verify existence of Combat behavior.
+                enemy.behaviors_.at("Combat").update();
                 combat_states.push_back(
                     std::make_unique<DialogState>(state_config, "Enemy's turn."));
             };

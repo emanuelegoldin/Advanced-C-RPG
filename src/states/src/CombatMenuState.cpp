@@ -41,12 +41,13 @@ void CombatMenuState::performAction(Action action) {
     if (status != StateStatus::Finished) {
         if (action == Action::FIGHT) {
             status = StateStatus::AddState;
-            if (slime_.hp == 0 || --slime_.hp == 0) {
+            if (slime_.stats_.hp == 0 || --slime_.stats_.hp == 0) {
                 nextState = std::make_unique<DialogState>(state_config, "You defeated the enemy!");
                 close_menu_ = true;
             } else {
                 nextState = std::make_unique<DialogState>(
-                    state_config, "The enemy still has " + std::to_string(slime_.hp) + " hp");
+                    state_config,
+                    "The enemy still has " + std::to_string(slime_.stats_.hp) + " hp");
             }
         } else if (action == Action::RUN) {
             status = StateStatus::AddState;

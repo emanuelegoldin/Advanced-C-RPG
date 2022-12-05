@@ -3,14 +3,21 @@
 
 #include "BehaviorTree.h"
 #include "Entity.h"
+#include <string>
+#include <unordered_map>
+
+
+struct Stats {
+    uint32_t hp;
+};
 
 class Slime : public Entity {
   private:
     void initBehavior();
 
   public:
-    uint32_t hp;
-    BehaviorTree behavior = {};
+    Stats stats_;
+    std::unordered_map<std::string, BehaviorTree> behaviors_;
 
   public:
     Slime();

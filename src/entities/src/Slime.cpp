@@ -7,6 +7,7 @@ class Attack : public Node {
     Attack() : Node(){};
     ~Attack(){};
     virtual Node::Status update() override {
+        std::srand(std::time(nullptr));
         auto percentage = 1 + std::rand() / ((RAND_MAX + 1u) / 100);
         if (percentage > 50) {
             std::cout << "Regular attack" << std::endl;
@@ -25,10 +26,12 @@ class Critical : public Node {
 };
 
 void Slime::initBehavior() {
+    BehaviorTree combatBehavior = {};
     auto selector = std::make_unique<Selector>();
     selector->insert(std::make_unique<Attack>());
     selector->insert(std::make_unique<Critical>());
-    behavior.setRoot(std::move(selector));
+    combatBehavior.setRoot(std::move(selector));
+    behaviors_["Combat"] = std::move(combatBehavior);
 }
 
 Slime::Slime() : Entity() {
@@ -36,7 +39,7 @@ Slime::Slime() : Entity() {
 }
 
 Slime::Slime(const config::Config& initialValues, const ResourceLoader& loader)
-    : Entity(initialValues, loader), hp(initialValues.value<uint32_t>({ "slime", "hp" })) {
+    : Entity(initialValues, loader), stats_({ initialValues.value<uint32_t>({ "slime", "hp" }) }) {
     initBehavior();
 }
 
