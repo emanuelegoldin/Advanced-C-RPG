@@ -62,6 +62,18 @@ void CombatState::handleEvent(const sf::Event& event, sf::Time dTime) {
             // reset player
             deinitBackgroundElements();
         }
+
+        // Whenever we end up with a single state in the combat_states after a call to
+        // pop_back(), it means that either the player's turn or the enemy's one is terminated.
+        if (combat_states.size() == 1) {
+            // Switch turn
+            isPlayerTurn_ = !isPlayerTurn_;
+            if (!isPlayerTurn_ && enemy.hp > 0) {
+                enemy.behavior.update();
+                combat_states.push_back(
+                    std::make_unique<DialogState>(state_config, "Enemy's turn."));
+            };
+        }
     } else if (top_state_status == StateStatus::AddState) {
         combat_states.emplace_back(top_state->getNextState());
     }

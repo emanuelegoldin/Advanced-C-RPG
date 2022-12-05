@@ -10,6 +10,7 @@ class CombatState : public State {
     sf::RectangleShape background;
     Player player;
     Slime enemy;
+    bool isPlayerTurn_ = true;
 
     std::vector<std::unique_ptr<State>> combat_states;
 
