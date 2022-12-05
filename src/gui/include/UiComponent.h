@@ -3,6 +3,7 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <memory>
 
 // SFML includes
 #include <SFML/Audio.hpp>
@@ -11,14 +12,14 @@
 #include <SFML/Window.hpp>
 
 class UiComponent {
-  private:
+  protected:
     std::map<std::string, std::unique_ptr<UiComponent>> children;
 
   public:
     UiComponent();
     virtual ~UiComponent();
 
-    virtual void update(sf::Vector2f mousePosView) = 0;
+    virtual void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) = 0;
     virtual void render(sf::RenderTarget& target) = 0;
     virtual bool isActive() = 0;
 

@@ -66,7 +66,7 @@ void MainMenuState::initButtons() {
 
 void MainMenuState::updateButtonStates() {
     for (auto& ui_component : this->ui_components) {
-        ui_component.second->update(this->mousePosView);
+        ui_component.second->update(mousePosView, mousePosWindow);
     }
 }
 

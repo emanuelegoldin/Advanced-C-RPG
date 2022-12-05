@@ -4,20 +4,22 @@
 
 #include <filesystem>
 
-#include "CombatState.h"
 #include "Slime.h"
+#include "InventoryDialog.h"
 
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()),
       gameMap(state_config.config.rootPath(),
               mapConfig(stateConfig("game").value<std::string>({ "map" }))),
-      player(entityConfig("player"), loader()) {
+      player(entityConfig("player"), loader()),
+      itemLoader(itemConfig("items"), loader()) {
     window().setKeyRepeatEnabled(false);
 
     debugEnabled = false;
 
     initDeferredRender();
     initView();
+    initInventoryDialog();
     player.setPosition(32.f, 64.f);
 }
 
@@ -34,6 +36,21 @@ void GameState::initView() {
     view.setCenter(
         sf::Vector2f(static_cast<float>(windowSize.x) / 2, static_cast<float>(windowSize.y) / 2));
     view.zoom(0.5f);
+}
+
+void GameState::initInventoryDialog() {
+    const sf::Font& font =
+            loader().getFont(stateConfig("main_menu").value<std::string>({ "font" }));
+    this->ui_components[inventory_dialog] = std::make_unique<InventoryDialog>(
+            sf::Vector2f(0, 0),
+            sf::Vector2f(static_cast<float>(windowSize.x), static_cast<float>(windowSize.y)),
+            font,
+            itemLoader
+            );
+}
+
+void GameState::showInventoryDialog(sf::RenderTarget& target) {
+    this->ui_components[inventory_dialog]->renderSelfAndChildren(target);
 }
 
 void GameState::pause() {
@@ -76,6 +93,12 @@ void GameState::render(sf::RenderTarget& target) {
     // Draw renderTexture on target
     renderTexture.display();
     target.draw(renderSprite);
+    if (showInventory) {
+        showInventoryDialog(target);
+    }
+    for (auto& ui_component : this->ui_components) {
+        ui_component.second->update(mousePosView, mousePosWindow);
+    }
 }
 
 void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
@@ -97,6 +120,9 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             player.moveUp = true;
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = true;
+        } else if (event.key.code == sf::Keyboard::I) {
+            std::cout << "test" << std::endl;
+            showInventory = !showInventory;
         } else if (event.key.code == sf::Keyboard::C) {
             std::cout << "C Pressed" << std::endl;
             nextState = std::make_unique<CombatState>(state_config, player,
@@ -117,6 +143,10 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = false;
         }
+    }
+
+    if (event.type == sf::Event::LostFocus) {
+        pause();
     }
 }
 

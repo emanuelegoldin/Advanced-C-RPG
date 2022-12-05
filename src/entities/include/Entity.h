@@ -1,22 +1,11 @@
 #ifndef ENTITY_H
 #define ENTITY_H
 
-#include <cstdlib>
-#include <fstream>
-#include <iostream>
-#include <optional>
-#include <sstream>
-#include <stack>
-
-// SFML includes
-#include <SFML/Audio.hpp>
-#include <SFML/Graphics.hpp>
-#include <SFML/System.hpp>
-#include <SFML/Window.hpp>
-
 #include "Animation.h"
 #include "Config.h"
 #include "ResourceLoader.h"
+#include "ItemLoader.h"
+
 
 class Entity {
   protected:

@@ -1,15 +1,6 @@
 #ifndef BUTTON_H
 #define BUTTON_H
 
-#include <cstdlib>
-#include <iostream>
-
-// SFML includes
-#include <SFML/Audio.hpp>
-#include <SFML/Graphics.hpp>
-#include <SFML/System.hpp>
-#include <SFML/Window.hpp>
-
 #include "UiComponent.h"
 
 class Button : public UiComponent {
@@ -27,7 +18,7 @@ class Button : public UiComponent {
            const sf::Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor);
     virtual ~Button();
 
-    void update(sf::Vector2f mousePosView) override;
+    void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;
     bool isActive() override;
 };
