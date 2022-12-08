@@ -14,14 +14,17 @@
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
 
+#include "Config.h"
+#include "ResourceLoader.h"
+
 class Item {
 private:
     u_int32_t itemId;
     std::string description;
+    sf::Texture texture;
 
 public:
-    explicit Item(u_int32_t itemId);
-    Item(u_int32_t itemId, const sf::Texture& texture);
+    Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader); // TODO add coords for texture
     ~Item();
     sf::Sprite sprite;
 };

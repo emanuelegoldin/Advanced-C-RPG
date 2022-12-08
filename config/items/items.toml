@@ -1,5 +1,18 @@
-[item]
+[items]
+[items.sword]
 id=1
 name="Sword"
 texture="assets/items/weapons.png"
-texture_area=[3, 3, 13, 14]
+texture_area=[160, 544, 32, 32]
+
+[items.hammer]
+id=2
+name="Hammer"
+texture="assets/items/weapons2.png"
+texture_area=[2, 196, 26, 26]
+
+[items.axe]
+id=3
+name="Axe"
+texture="assets/items/weapons3.png"
+texture_area=[64, 1312, 32, 32]
