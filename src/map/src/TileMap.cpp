@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iostream>
 
 TileMap::TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize)
     : worldGridSize(worldGridSize), viewGridSize(viewGridSize) {}
@@ -11,8 +12,21 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
     auto tileSetSourcePath = tileset_path / tileSet.getImage();
     texture.loadFromFile(tileSetSourcePath.string());
 
-    vertices.setPrimitiveType(sf::Quads);
-    vertices.resize(layer.getWidth() * layer.getHeight() * 4);
+    sf::Vector2f worldGridSizeF = { static_cast<float>(worldGridSize.x),
+                                    static_cast<float>(worldGridSize.y) };
+    sf::Vector2f viewGridSizeF = { static_cast<float>(viewGridSize.x),
+                                   static_cast<float>(viewGridSize.y) };
+    sf::Vector2u mapTilesDimension = {
+        static_cast<unsigned>(std::ceil(worldGridSizeF.x / viewGridSizeF.x)),
+        static_cast<unsigned>(std::ceil(worldGridSizeF.y / viewGridSizeF.y))
+    };
+    mapTilesVertices.resize(mapTilesDimension.x * mapTilesDimension.y);
+    for (sf::VertexArray vertices : mapTilesVertices) {
+        vertices.setPrimitiveType(sf::Quads);
+        vertices.resize(viewGridSize.x * viewGridSize.y * 4);
+    }
+    std::cout << viewGridSize.x << " " << viewGridSize.y << std::endl;
+    std::cout << mapTilesDimension.x << " " << mapTilesDimension.y << std::endl;
 
     std::vector<int> data = layer.getData();
 
@@ -23,11 +37,12 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
 
             size_t y = floor(val / columns);
             size_t x = val % columns;
+            unsigned mapTileIndex = x / viewGridSize.x + y / viewGridSize.y * mapTilesDimension.y;
 
             size_t yPos = floor(i / layer.getWidth());
             size_t xPos = i % layer.getWidth();
 
-            sf::Vertex* quad = &vertices[i * 4];
+            sf::Vertex* quad = &mapTilesVertices[mapTileIndex][i * 4];
 
             auto xPos1 = static_cast<float>(xPos * tileSet.getTileWidth());
             auto xPos2 = static_cast<float>((xPos + 1) * tileSet.getTileWidth());
@@ -55,31 +70,34 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
     return true;
 }
 
-void TileMap::render(sf::RenderTarget& target, sf::Vector2i viewGridPosition) const {
+void TileMap::render(sf::RenderTarget& target, [[maybe_unused]]sf::Vector2i viewGridPosition) const {
     sf::RenderStates states = sf::RenderStates::Default;
     states.transform *= getTransform();
     states.texture = &texture;
-    sf::Vector2i from = {
-        std::max(0, viewGridPosition.x - static_cast<int>(std::floor(viewGridSize.x / 2)) - 1),
-        std::max(0, viewGridPosition.y - static_cast<int>(std::floor(viewGridSize.y / 2)) - 1)
-    };
-    sf::Vector2i to = {
-        std::min(static_cast<int>(worldGridSize.x),
-                 viewGridPosition.x + static_cast<int>(std::ceil(viewGridSize.x / 2)) + 2),
-        std::min(static_cast<int>(worldGridSize.y),
-                 viewGridPosition.y + static_cast<int>(std::ceil(viewGridSize.y / 2)) + 2)
-    };
-
-    sf::VertexArray renderVertices;
-    renderVertices.setPrimitiveType(sf::Quads);
-    renderVertices.resize((to.x - from.x + to.y - from.y) * 4);
-
-    for (int x = from.x; x < to.x; x++) {
-        for (int y = from.y; y < to.y; y++) {
-            for (int i = 0; i < 4; i++) {
-                renderVertices.append(vertices[(x + y * worldGridSize.x) * 4 + i]);
-            }
-        }
+//    sf::Vector2i from = {
+//        std::max(0, viewGridPosition.x - static_cast<int>(std::floor(viewGridSize.x / 2)) - 1),
+//        std::max(0, viewGridPosition.y - static_cast<int>(std::floor(viewGridSize.y / 2)) - 1)
+//    };
+//    sf::Vector2i to = {
+//        std::min(static_cast<int>(worldGridSize.x),
+//                 viewGridPosition.x + static_cast<int>(std::ceil(viewGridSize.x / 2)) + 2),
+//        std::min(static_cast<int>(worldGridSize.y),
+//                 viewGridPosition.y + static_cast<int>(std::ceil(viewGridSize.y / 2)) + 2)
+//    };
+//
+//    sf::VertexArray renderVertices;
+//    renderVertices.setPrimitiveType(sf::Quads);
+//    renderVertices.resize((to.x - from.x + to.y - from.y) * 4);
+//
+//    for (int x = from.x; x < to.x; x++) {
+//        for (int y = from.y; y < to.y; y++) {
+//            for (int i = 0; i < 4; i++) {
+//                renderVertices.append(vertices[(x + y * worldGridSize.x) * 4 + i]);
+//            }
+//        }
+//    }
+//    target.draw(renderVertices, states);
+    for (const sf::VertexArray& vertices : mapTilesVertices) {
+        target.draw(vertices, states);
     }
-    target.draw(renderVertices, states);
 }
