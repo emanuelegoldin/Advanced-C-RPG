@@ -20,11 +20,8 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
         static_cast<unsigned>(std::ceil(worldGridSizeF.x / viewGridSizeF.x)),
         static_cast<unsigned>(std::ceil(worldGridSizeF.y / viewGridSizeF.y))
     };
-    mapTilesVertices.resize(mapTilesDimension.x * mapTilesDimension.y);
-    for (sf::VertexArray vertices : mapTilesVertices) {
-        vertices.setPrimitiveType(sf::Quads);
-        vertices.resize(viewGridSize.x * viewGridSize.y * 4);
-    }
+    mapTilesVertices.resize(mapTilesDimension.x * mapTilesDimension.y,
+                            sf::VertexArray(sf::Quads, viewGridSize.x * viewGridSize.y * 4));
     std::cout << viewGridSize.x << " " << viewGridSize.y << std::endl;
     std::cout << mapTilesDimension.x << " " << mapTilesDimension.y << std::endl;
 
@@ -35,14 +32,20 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
             size_t columns = tileSet.getColumns();
             size_t val = data[i] - tileSet.getFirstGid();
 
-            size_t y = floor(val / columns);
             size_t x = val % columns;
-            unsigned mapTileIndex = x / viewGridSize.x + y / viewGridSize.y * mapTilesDimension.y;
+            size_t y = floor(val / columns);
 
-            size_t yPos = floor(i / layer.getWidth());
             size_t xPos = i % layer.getWidth();
+            size_t yPos = floor(i / layer.getWidth());
 
-            sf::Vertex* quad = &mapTilesVertices[mapTileIndex][i * 4];
+            unsigned mapTileIndex =
+                xPos / viewGridSize.x + yPos / viewGridSize.y * mapTilesDimension.y;
+            if (i != 0 && i % layer.getWidth() == 0) {
+                std::cout << std::endl;
+            }
+            std::cout << mapTileIndex;
+
+            sf::Vertex* quad = &mapTilesVertices[mapTileIndex][(xPos + yPos * viewGridSize.y) * 4];
 
             auto xPos1 = static_cast<float>(xPos * tileSet.getTileWidth());
             auto xPos2 = static_cast<float>((xPos + 1) * tileSet.getTileWidth());
