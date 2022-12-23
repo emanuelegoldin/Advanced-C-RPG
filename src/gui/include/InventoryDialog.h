@@ -4,23 +4,35 @@
 
 #include "UiComponent.h"
 #include "Button.h"
+#include "ItemCell.h"
 #include "ResourceLoader.h"
 #include "ItemLoader.h"
+#include "Player.h"
 
 class InventoryDialog : public UiComponent {
 private:
     sf::RectangleShape mainFrame;
-    Item& sword;
-    Item& hammer;
-    Item& axe;
+    sf::RectangleShape inventoryGrid;
+    Player& player;
+    ItemLoader& itemLoader;
+    sf::Font font;
+    bool isScaled = false;
+
+    inline static sf::Vector2f firstItemPosition = { 168, 16 };
+    inline static sf::Vector2f spacingBetweenCells = { 6, 6 };
+    inline static int numOfRows = 3;
+    inline static int numOfCols = 6;
 
 public:
-    InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, const sf::Font& font, ItemLoader& itemLoader);
+    InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, ItemLoader& itemLoader, Player& player, const config::Config& initialValues, const ResourceLoader &loader);
     ~InventoryDialog() override;
 
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;
     bool isActive() override;
+
+    void scaleChildren(sf::Vector2f scaleVector);
+    sf::Vector2f getScaleVector(sf::RenderTarget &target);
 };
 
 

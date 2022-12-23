@@ -25,6 +25,8 @@ class UiComponent {
 
     virtual void renderSelfAndChildren(sf::RenderTarget& target);
     virtual std::unique_ptr<UiComponent> findChildById(const std::string& id);
+
+    virtual void scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition);
 };
 
 #endif

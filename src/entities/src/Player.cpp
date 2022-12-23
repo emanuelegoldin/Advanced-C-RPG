@@ -5,10 +5,6 @@ Player::Player() : CollidableEntity() {}
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
     : CollidableEntity(initialValues, loader) {
-
-    // TODO: move inventory init to game state
-    std::cout << inventory.addItemsToInventory(1, 5) << std::endl;
-    std::cout << inventory.addItemsToInventory(3, 100) << std::endl;
 }
 
 void Player::update(sf::Time dTime) {
@@ -64,4 +60,8 @@ void Player::move(sf::Time dTime) {
 
 bool Player::isIdle() const {
     return !(moveLeft || moveUp || moveRight || moveDown);
+}
+
+Inventory& Player::getInventory() {
+    return this->inventory;
 }

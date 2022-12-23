@@ -39,13 +39,13 @@ void GameState::initView() {
 }
 
 void GameState::initInventoryDialog() {
-    const sf::Font& font =
-            loader().getFont(stateConfig("main_menu").value<std::string>({ "font" }));
     this->ui_components[inventory_dialog] = std::make_unique<InventoryDialog>(
             sf::Vector2f(0, 0),
             sf::Vector2f(static_cast<float>(windowSize.x), static_cast<float>(windowSize.y)),
-            font,
-            itemLoader
+            itemLoader,
+            player,
+            stateConfig("inventory"),
+            loader()
             );
 }
 
@@ -121,10 +121,8 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = true;
         } else if (event.key.code == sf::Keyboard::I) {
-            std::cout << "test" << std::endl;
             showInventory = !showInventory;
         } else if (event.key.code == sf::Keyboard::C) {
-            std::cout << "C Pressed" << std::endl;
             nextState = std::make_unique<CombatState>(state_config, player,
                                                       Slime(entityConfig("slime"), loader()));
             status = StateStatus::AddState;

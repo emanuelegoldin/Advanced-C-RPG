@@ -19,13 +19,16 @@
 
 class Item {
 private:
-    u_int32_t itemId;
+    uint32_t itemId;
     std::string description;
     sf::Texture texture;
 
 public:
     Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader); // TODO add coords for texture
     ~Item();
+
+    uint32_t getItemId() const;
+
     sf::Sprite sprite;
 };
 

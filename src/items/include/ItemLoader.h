@@ -7,12 +7,12 @@
 
 class ItemLoader {
 private:
-    std::unordered_map<u_int32_t, std::unique_ptr<Item>> itemMap;
+    std::unordered_map<uint32_t, std::unique_ptr<Item>> itemMap;
 public:
     ItemLoader(const config::Config& initialValues, const ResourceLoader& loader);
     ~ItemLoader();
 
-    Item& loadItemFromId(u_int32_t itemId);
+    Item& loadItemFromId(uint32_t itemId);
 };
 
 

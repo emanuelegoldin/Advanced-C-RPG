@@ -1,10 +1,18 @@
 #include "Inventory.h"
 
-Inventory::Inventory() = default;
+Inventory::Inventory() {
+    addItemsToInventory(1, 1);
+    addItemsToInventory(2, 1);
+    addItemsToInventory(3, 1);
+    addItemsToInventory(4, 3);
+    addItemsToInventory(5, 3);
+    addItemsToInventory(6, 3);
+    addItemsToInventory(7, 3);
+};
 Inventory::~Inventory() = default;
 
-u_int32_t Inventory::addItemsToInventory(const u_int32_t itemId, const u_int32_t quantity) {
-    u_int32_t newItemStackSize;
+uint32_t Inventory::addItemsToInventory(const uint32_t itemId, const uint32_t quantity) {
+    uint32_t newItemStackSize;
     if (items.find(itemId) == items.end()) {
         newItemStackSize = calcNewItemStackSizeAdd(0, quantity);
     }
@@ -15,7 +23,7 @@ u_int32_t Inventory::addItemsToInventory(const u_int32_t itemId, const u_int32_t
     return newItemStackSize;
 }
 
-u_int32_t Inventory::removeItemsFromInventory(const u_int32_t itemId, const u_int32_t quantity) {
+uint32_t Inventory::removeItemsFromInventory(const uint32_t itemId, const uint32_t quantity) {
     if (items.find(itemId) == items.end()) {
         return 0;
     }
@@ -24,7 +32,7 @@ u_int32_t Inventory::removeItemsFromInventory(const u_int32_t itemId, const u_in
     }
 }
 
-u_int32_t Inventory::calcNewItemStackSizeAdd(const u_int32_t currentSize, const u_int32_t quantityToAdd) {
+uint32_t Inventory::calcNewItemStackSizeAdd(const uint32_t currentSize, const uint32_t quantityToAdd) {
     if (currentSize >= max_stack_size || currentSize + quantityToAdd >= max_stack_size) {
         return max_stack_size;
     }
@@ -33,11 +41,15 @@ u_int32_t Inventory::calcNewItemStackSizeAdd(const u_int32_t currentSize, const 
     }
 }
 
-u_int32_t Inventory::calcNewItemStackSizeSubtract(const u_int32_t currentSize, const u_int32_t quantityToSubtract) {
+uint32_t Inventory::calcNewItemStackSizeSubtract(const uint32_t currentSize, const uint32_t quantityToSubtract) {
     if (currentSize <= 0 || quantityToSubtract >= currentSize) {
         return 0;
     }
     else {
         return currentSize - quantityToSubtract;
     }
+}
+
+std::unordered_map<uint32_t, uint32_t> Inventory::getAllItems() {
+    return items;
 }

@@ -21,3 +21,5 @@ UiComponent::findChildById(const std::string& id) { // NOLINT(misc-no-recursion)
     }
     return nullptr;
 }
+
+void UiComponent::scaleByVector([[maybe_unused]] sf::Vector2f scaleVector, [[maybe_unused]] sf::Vector2f newPosition) {}

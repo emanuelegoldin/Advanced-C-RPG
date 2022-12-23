@@ -6,18 +6,20 @@
 class Inventory {
 private:
     // Key: Item ID; Value: Quantity
-    std::unordered_map<u_int32_t, u_int32_t> items;
+    std::unordered_map<uint32_t, uint32_t> items;
     static inline u_int8_t max_stack_size = 99;
 
-    static u_int32_t calcNewItemStackSizeAdd(u_int32_t currentSize, u_int32_t quantityToAdd);
-    static u_int32_t calcNewItemStackSizeSubtract(u_int32_t currentSize, u_int32_t quantityToSubtract);
+    static uint32_t calcNewItemStackSizeAdd(uint32_t currentSize, uint32_t quantityToAdd);
+    static uint32_t calcNewItemStackSizeSubtract(uint32_t currentSize, uint32_t quantityToSubtract);
 
 public:
     Inventory();
     ~Inventory();
 
-    u_int32_t addItemsToInventory(u_int32_t itemId, u_int32_t quantity);
-    u_int32_t removeItemsFromInventory(u_int32_t itemId, u_int32_t quantity);
+    uint32_t addItemsToInventory(uint32_t itemId, uint32_t quantity);
+    uint32_t removeItemsFromInventory(uint32_t itemId, uint32_t quantity);
+
+    std::unordered_map<uint32_t, uint32_t> getAllItems();
 };
 
 
