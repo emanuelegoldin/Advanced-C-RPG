@@ -39,3 +39,39 @@ id=7
 name="Healing potion"
 texture="assets/items/potions/Crimson.png"
 texture_area=[0, 0, 32, 32]
+
+[[items]]
+id=8
+name="Healing potion"
+texture="assets/items/potions/Crimson.png"
+texture_area=[0, 0, 32, 32]
+
+[[items]]
+id=9
+name="Healing potion"
+texture="assets/items/potions/Crimson.png"
+texture_area=[0, 0, 32, 32]
+
+[[items]]
+id=10
+name="Healing potion"
+texture="assets/items/potions/Crimson.png"
+texture_area=[0, 0, 32, 32]
+
+[[items]]
+id=11
+name="Healing potion"
+texture="assets/items/potions/Crimson.png"
+texture_area=[0, 0, 32, 32]
+
+[[items]]
+id=12
+name="Stamina potion"
+texture="assets/items/potions/Light Green.png"
+texture_area=[0, 0, 32, 32]
+
+[[items]]
+id=13
+name="Mana potion"
+texture="assets/items/potions/Aqua.png"
+texture_area=[0, 0, 32, 32]

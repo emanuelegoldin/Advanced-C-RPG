@@ -16,16 +16,8 @@ InventoryDialog::InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions,
     sf::Vector2f itemPos = sf::Vector2f(inventoryGrid.getGlobalBounds().top, inventoryGrid.getGlobalBounds().left) + firstItemPosition;
     for(auto& item : player.getInventory().getAllItems()) {
         auto &loadedItem = itemLoader.loadItemFromId(item.first);
-        children["INVENTORY_CELL_" + std::to_string(cell_num)] = std::make_unique<ItemCell>(itemPos, sf::Vector2f(
-                32, 32), std::move(loadedItem.sprite), item.second, font);
-        cell_num++;
-        if (cell_num > numOfCols) {
-            itemPos.x = firstItemPosition.x;
-            itemPos.y = firstItemPosition.y + 36 + spacingBetweenCells.y;
-        }
-        else {
-            itemPos.x += (32 + spacingBetweenCells.x);
-        }
+        children["INVENTORY_CELL_" + std::to_string(cell_num++)] = std::make_unique<ItemCell>(itemPos, sf::Vector2f(
+                static_cast<float>(cellWidth), static_cast<float>(cellHeight)), std::move(loadedItem.sprite), item.second, font);
     }
 }
 
@@ -44,40 +36,28 @@ void InventoryDialog::render(sf::RenderTarget &target) {
     target.draw(inventoryGrid);
 
     inventoryGrid.setScale(scaleVector);
-    scaleChildren(scaleVector);
+    if (!isScaled) {
+        scaleChildren(scaleVector);
+        isScaled = true;
+    }
 }
 
 void InventoryDialog::scaleChildren(sf::Vector2f scaleVector){
-    if(!isScaled) {
-        int cell_num = 1;
-        sf::Vector2f itemPos = sf::Vector2f(inventoryGrid.getGlobalBounds().top, inventoryGrid.getGlobalBounds().left) + firstItemPosition * scaleVector.x;
-        for (auto &child: children) {
-//        auto& loadedItem = itemLoader.loadItemFromId(item.first);
-////        loadedItem.sprite.setPosition(itemPos);
-////        loadedItem.sprite.setScale(getScaleVector(target));
-////        target.draw(loadedItem.sprite);
-////        sf::Text itemCount = sf::Text(std::to_string(item.second), font);
-////        itemCount.setPosition(loadedItem.sprite.getGlobalBounds().left + loadedItem.sprite.getGlobalBounds().width - itemCount.getLocalBounds().width, loadedItem.sprite.getGlobalBounds().top + loadedItem.sprite.getGlobalBounds().height - itemCount.getLocalBounds().height);
-////        itemCount.setFillColor(sf::Color::White);
-////        itemCount.setCharacterSize(25);
-////        itemCount.setOutlineColor(sf::Color::Black);
-////        itemCount.setOutlineThickness(2);
-////        target.draw(itemCount);
-//        children["INVENTORY_CELL_" + std::to_string(cell_num)] = std::make_unique<ItemCell>(itemPos, sf::Vector2f(32 * scaleVector.x, 32 * scaleVector.y), loadedItem.sprite, item.second, font);
-//        cell_num++;
-//        itemPos.x += 38 * scaleVector.x;
-//        loadedItem.sprite.setScale(scaleVector);
-            child.second->scaleByVector(scaleVector, itemPos);
-            cell_num++;
-            if (cell_num > numOfCols) {
-                itemPos.x = firstItemPosition.x * scaleVector.x;
-                itemPos.y = (itemPos.y + 32 + spacingBetweenCells.y) * scaleVector.y;
-            }
-            else {
-                itemPos.x += (32 + spacingBetweenCells.x) * scaleVector.x;
-            }
+    int cell_num = 1;
+    int row_num = 1;
+    sf::Vector2f itemPos = sf::Vector2f(inventoryGrid.getGlobalBounds().top, inventoryGrid.getGlobalBounds().left) + firstItemPosition * scaleVector.x;
+    for (auto &child: children) {
+        child.second->scaleByVector(scaleVector, itemPos);
+        cell_num++;
+        if (cell_num > numOfCols) {
+            itemPos.x = inventoryGrid.getGlobalBounds().left + firstItemPosition.x * scaleVector.x;
+            itemPos.y = inventoryGrid.getGlobalBounds().top + (firstItemPosition.y + (static_cast<float>(cellHeight) + spacingBetweenCells.y) * static_cast<float>(row_num)) * scaleVector.y;
+            row_num++;
+            cell_num = 1;
         }
-        isScaled = true;
+        else {
+            itemPos.x += (static_cast<float>(cellWidth) + spacingBetweenCells.x) * scaleVector.x;
+        }
     }
 }
 

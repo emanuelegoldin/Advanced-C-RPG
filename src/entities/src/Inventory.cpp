@@ -8,6 +8,12 @@ Inventory::Inventory() {
     addItemsToInventory(5, 3);
     addItemsToInventory(6, 3);
     addItemsToInventory(7, 3);
+    addItemsToInventory(8, 3);
+    addItemsToInventory(9, 3);
+    addItemsToInventory(10, 7);
+    addItemsToInventory(11, 9);
+    addItemsToInventory(12, 10);
+    addItemsToInventory(13, 2);
 };
 Inventory::~Inventory() = default;
 

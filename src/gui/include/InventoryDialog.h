@@ -22,6 +22,8 @@ private:
     inline static sf::Vector2f spacingBetweenCells = { 6, 6 };
     inline static int numOfRows = 3;
     inline static int numOfCols = 6;
+    inline static int cellWidth = 32;
+    inline static int cellHeight = 32;
 
 public:
     InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, ItemLoader& itemLoader, Player& player, const config::Config& initialValues, const ResourceLoader &loader);
