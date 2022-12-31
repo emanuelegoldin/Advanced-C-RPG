@@ -9,8 +9,12 @@ Item::Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader) 
     sprite.setTextureRect(textureArea);
 }
 
+Item::~Item() = default;
+
 uint32_t Item::getItemId() const {
     return itemId;
 }
 
-Item::~Item() = default;
+void Item::useItem([[maybe_unused]] Entity& targetEntity) {
+
+}

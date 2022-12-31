@@ -49,6 +49,7 @@ class GameState : public State {
 
     void initInventoryDialog();
     void showInventoryDialog(sf::RenderTarget& target);
+    void hideInventoryDialog();
 };
 
 #endif

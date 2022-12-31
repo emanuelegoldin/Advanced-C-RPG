@@ -101,6 +101,8 @@ template <class T> class Selection : public UiComponent {
 
     bool isActive() override { return false; }
 
+    void resetState() override {}
+
     void update([[maybe_unused]] const sf::Vector2f mousePosView, [[maybe_unused]] const sf::Vector2i mousePosWindow) override {}
 };
 

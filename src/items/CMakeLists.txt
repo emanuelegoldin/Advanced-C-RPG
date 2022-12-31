@@ -1,5 +1,5 @@
-add_library(libitems OBJECT src/Item.cpp src/ItemLoader.cpp)
-target_link_libraries(libitems INTERFACE compile_flags PUBLIC libconfig)
+add_library(libitems OBJECT src/Item.cpp src/ItemLoader.cpp src/HealingPotion.cpp src/Weapon.cpp)
+target_link_libraries(libitems INTERFACE compile_flags PUBLIC libentities libconfig)
 target_include_directories(libitems PUBLIC include/)
 
 add_executable(test-items test/ItemTest.cpp)

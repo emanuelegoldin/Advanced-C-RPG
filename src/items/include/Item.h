@@ -16,6 +16,7 @@
 
 #include "Config.h"
 #include "ResourceLoader.h"
+#include "Inventory.h"
 
 class Item {
 private:
@@ -24,12 +25,13 @@ private:
     sf::Texture texture;
 
 public:
-    Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader); // TODO add coords for texture
-    ~Item();
-
-    uint32_t getItemId() const;
+    Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
+    virtual ~Item();
 
     sf::Sprite sprite;
+
+    uint32_t getItemId() const;
+    virtual void useItem(Entity& targetEntity);
 };
 
 

@@ -21,6 +21,7 @@ class Button : public UiComponent {
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;
     bool isActive() override;
+    void resetState() override;
 };
 
 #endif

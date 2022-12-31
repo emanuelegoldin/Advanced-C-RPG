@@ -11,13 +11,20 @@
 
 class InventoryDialog : public UiComponent {
 private:
+    enum class InventoryDialogState { Shown, Hidden };
+    InventoryDialogState state = InventoryDialogState::Hidden;
     sf::RectangleShape mainFrame;
     sf::RectangleShape inventoryGrid;
+    sf::RectangleShape playerRect;
+    const sf::Sprite& playerSprite;
     Player& player;
     ItemLoader& itemLoader;
     sf::Font font;
     bool isScaled = false;
 
+    inline static sf::Vector2f playerCharPosition = { 54, 34 };
+    inline static sf::Vector2f playerCharSize = { 52, 72 };
+    inline static sf::Vector2f playerCharPadding = { 5, 5 };
     inline static sf::Vector2f firstItemPosition = { 168, 16 };
     inline static sf::Vector2f spacingBetweenCells = { 6, 6 };
     inline static int numOfRows = 3;
@@ -32,9 +39,15 @@ public:
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;
     bool isActive() override;
+    void resetState() override;
+    void handleEvent(const sf::Event &event) override;
 
+    void scaleInventoryUi(sf::Vector2f scaleVector);
     void scaleChildren(sf::Vector2f scaleVector);
     sf::Vector2f getScaleVector(sf::RenderTarget &target);
+    void updateItemCells();
+
+    void initItemCells();
 };
 
 

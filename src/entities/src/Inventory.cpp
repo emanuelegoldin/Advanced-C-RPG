@@ -4,16 +4,9 @@ Inventory::Inventory() {
     addItemsToInventory(1, 1);
     addItemsToInventory(2, 1);
     addItemsToInventory(3, 1);
-    addItemsToInventory(4, 3);
-    addItemsToInventory(5, 3);
+    addItemsToInventory(4, 18);
+    addItemsToInventory(5, 2);
     addItemsToInventory(6, 3);
-    addItemsToInventory(7, 3);
-    addItemsToInventory(8, 3);
-    addItemsToInventory(9, 3);
-    addItemsToInventory(10, 7);
-    addItemsToInventory(11, 9);
-    addItemsToInventory(12, 10);
-    addItemsToInventory(13, 2);
 };
 Inventory::~Inventory() = default;
 
@@ -34,7 +27,14 @@ uint32_t Inventory::removeItemsFromInventory(const uint32_t itemId, const uint32
         return 0;
     }
     else {
-        return items[itemId] = calcNewItemStackSizeSubtract(items[itemId], quantity);
+        auto newStackSize = calcNewItemStackSizeSubtract(items[itemId], quantity);
+        if (newStackSize == 0) {
+            items.erase(itemId);
+        }
+        else {
+            items[itemId] = newStackSize;
+        }
+        return newStackSize;
     }
 }
 
@@ -58,4 +58,17 @@ uint32_t Inventory::calcNewItemStackSizeSubtract(const uint32_t currentSize, con
 
 std::unordered_map<uint32_t, uint32_t> Inventory::getAllItems() {
     return items;
+}
+
+bool Inventory::canUseItem(uint32_t itemId) {
+    return getItemQuantity(itemId) > 0;
+}
+
+uint32_t Inventory::getItemQuantity(uint32_t itemId) {
+    if (items.find(itemId) == items.end()) {
+        return 0;
+    }
+    else {
+        return items[itemId];
+    }
 }

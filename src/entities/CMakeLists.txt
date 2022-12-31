@@ -1,5 +1,5 @@
 add_library(libentities OBJECT src/Entity.cpp src/CollidableEntity.cpp src/Hitbox.cpp src/Player.cpp src/Slime.cpp src/Animation.cpp src/Inventory.cpp)
-target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics PRIVATE libitems libconfig)
+target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics PRIVATE libconfig)
 target_include_directories(libentities PUBLIC include/)
 
 add_executable(test-entities test/PlayerTest.cpp)

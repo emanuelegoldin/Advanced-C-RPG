@@ -3,75 +3,39 @@ id=1
 name="Sword"
 texture="assets/items/weapons.png"
 texture_area=[160, 544, 32, 32]
+type="WEAPON"
 
 [[items]]
 id=2
 name="Hammer"
 texture="assets/items/weapons.png"
 texture_area=[2, 196, 26, 26]
+type="WEAPON"
 
 [[items]]
 id=3
 name="Axe"
 texture="assets/items/weapons.png"
 texture_area=[64, 1312, 32, 32]
+type="WEAPON"
 
 [[items]]
 id=4
 name="Healing potion"
 texture="assets/items/potions/Crimson.png"
 texture_area=[0, 0, 32, 32]
+type="HEALING_POTION"
 
 [[items]]
 id=5
-name="Healing potion"
-texture="assets/items/potions/Crimson.png"
-texture_area=[0, 0, 32, 32]
-
-[[items]]
-id=6
-name="Healing potion"
-texture="assets/items/potions/Crimson.png"
-texture_area=[0, 0, 32, 32]
-
-[[items]]
-id=7
-name="Healing potion"
-texture="assets/items/potions/Crimson.png"
-texture_area=[0, 0, 32, 32]
-
-[[items]]
-id=8
-name="Healing potion"
-texture="assets/items/potions/Crimson.png"
-texture_area=[0, 0, 32, 32]
-
-[[items]]
-id=9
-name="Healing potion"
-texture="assets/items/potions/Crimson.png"
-texture_area=[0, 0, 32, 32]
-
-[[items]]
-id=10
-name="Healing potion"
-texture="assets/items/potions/Crimson.png"
-texture_area=[0, 0, 32, 32]
-
-[[items]]
-id=11
-name="Healing potion"
-texture="assets/items/potions/Crimson.png"
-texture_area=[0, 0, 32, 32]
-
-[[items]]
-id=12
 name="Stamina potion"
 texture="assets/items/potions/Light Green.png"
 texture_area=[0, 0, 32, 32]
+type="STAMINA_POTION"
 
 [[items]]
-id=13
+id=6
 name="Mana potion"
 texture="assets/items/potions/Aqua.png"
 texture_area=[0, 0, 32, 32]
+type="MANA_POTION"

@@ -53,3 +53,7 @@ void Button::render(sf::RenderTarget& target) {
 bool Button::isActive() {
     return this->state == ButtonState::Active;
 }
+
+void Button::resetState() {
+    this->state = ButtonState::Default;
+}

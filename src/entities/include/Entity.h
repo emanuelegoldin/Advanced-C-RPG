@@ -4,8 +4,6 @@
 #include "Animation.h"
 #include "Config.h"
 #include "ResourceLoader.h"
-#include "ItemLoader.h"
-
 
 class Entity {
   protected:
@@ -21,6 +19,11 @@ class Entity {
     Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
            [[maybe_unused]] const ResourceLoader& loader);
+
+    //TODO add real health value
+    uint16_t health = 100;
+
+    virtual void setHealth(uint16_t newHealth);
 
     virtual sf::Vector2f getPosition() const;
     virtual void setPosition(float x, float y);

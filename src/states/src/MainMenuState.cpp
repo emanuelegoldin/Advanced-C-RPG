@@ -27,7 +27,6 @@ void MainMenuState::resume() {
 void MainMenuState::update(sf::Time dTime) {
     (void)dTime;
     this->updateMousePositions(std::nullopt);
-    this->updateButtonStates();
     this->handleButtonPress();
 }
 
@@ -47,6 +46,7 @@ void MainMenuState::handleEvent(const sf::Event& event, sf::Time dTime) {
             this->resume();
         }
     }
+    this->updateButtonStates();
 }
 
 void MainMenuState::initButtons() {
@@ -76,6 +76,7 @@ void MainMenuState::handleButtonPress() {
     if (start_button != nullptr && start_button->isActive()) {
         nextState = std::make_unique<GameState>(state_config);
         status = StateStatus::AddState;
+        start_button->resetState();
     } else if (quit_button != nullptr && quit_button->isActive()) {
         this->status = StateStatus::Finished;
     }

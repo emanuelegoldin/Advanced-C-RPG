@@ -23,3 +23,11 @@ UiComponent::findChildById(const std::string& id) { // NOLINT(misc-no-recursion)
 }
 
 void UiComponent::scaleByVector([[maybe_unused]] sf::Vector2f scaleVector, [[maybe_unused]] sf::Vector2f newPosition) {}
+
+uint32_t UiComponent::getContainedItemId() {
+    return 0;
+}
+
+void UiComponent::updateContainedItem([[maybe_unused]] const uint32_t itemId, [[maybe_unused]] const sf::Sprite& sprite, [[maybe_unused]] uint32_t quantity) {}
+
+void UiComponent::handleEvent([[maybe_unused]] const sf::Event &event) {}

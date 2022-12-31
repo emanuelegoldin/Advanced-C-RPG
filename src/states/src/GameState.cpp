@@ -49,10 +49,6 @@ void GameState::initInventoryDialog() {
             );
 }
 
-void GameState::showInventoryDialog(sf::RenderTarget& target) {
-    this->ui_components[inventory_dialog]->renderSelfAndChildren(target);
-}
-
 void GameState::pause() {
     status = StateStatus::Paused;
     this->player.moveLeft = false;
@@ -72,6 +68,9 @@ void GameState::update(sf::Time dTime) {
     updateView();
     player.update(dTime);
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
+    for (auto& ui_component : this->ui_components) {
+        ui_component.second->update(mousePosView, mousePosWindow);
+    }
 }
 
 void GameState::render(sf::RenderTarget& target) {
@@ -96,8 +95,8 @@ void GameState::render(sf::RenderTarget& target) {
     if (showInventory) {
         showInventoryDialog(target);
     }
-    for (auto& ui_component : this->ui_components) {
-        ui_component.second->update(mousePosView, mousePosWindow);
+    else {
+        hideInventoryDialog();
     }
 }
 
@@ -120,8 +119,10 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             player.moveUp = true;
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = true;
-        } else if (event.key.code == sf::Keyboard::I) {
-            showInventory = !showInventory;
+        } else if (event.key.code == sf::Keyboard::I || event.key.code == sf::Keyboard::Tab) {
+            if (status != StateStatus::Paused) {
+                showInventory = !showInventory;
+            }
         } else if (event.key.code == sf::Keyboard::C) {
             nextState = std::make_unique<CombatState>(state_config, player,
                                                       Slime(entityConfig("slime"), loader()));
@@ -146,6 +147,13 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
     if (event.type == sf::Event::LostFocus) {
         pause();
     }
+
+    if (event.type == sf::Event::GainedFocus) {
+        resume();
+    }
+    for (auto &child : ui_components) {
+        child.second->handleEvent(event);
+    }
 }
 
 void GameState::updateView() {
@@ -156,4 +164,12 @@ void GameState::updateView() {
 
 const Player& GameState::getPlayer() const {
     return player;
+}
+
+void GameState::showInventoryDialog(sf::RenderTarget& target) {
+    this->ui_components[inventory_dialog]->renderSelfAndChildren(target);
+}
+
+void GameState::hideInventoryDialog() {
+    this->ui_components[inventory_dialog]->resetState();
 }

@@ -3,6 +3,8 @@
 
 
 #include "ResourceLoader.h"
+#include "HealingPotion.h"
+#include "Weapon.h"
 #include "Item.h"
 
 class ItemLoader {
