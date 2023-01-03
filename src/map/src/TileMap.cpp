@@ -78,3 +78,32 @@ void TileMap::render(sf::RenderTarget& target, sf::Vector2i viewGridPosition) co
         target.draw(mapTilesVertices[i], states);
     }
 }
+
+std::vector<unsigned>
+TileMap::calculateMapTileRenderIndices(const sf::Vector2i& viewGridPosition) const {
+    sf::Vector2u mapTileCoords = { viewGridPosition.x / mapTileGridSize.x,
+                                   viewGridPosition.y / mapTileGridSize.y };
+
+    unsigned mapTileIndex = mapTileCoords.x + mapTileCoords.y * mapTilesDimensions.x;
+    sf::Vector2i mapTileOffset = {
+        viewGridPosition.x % mapTileGridSize.x > mapTileGridSize.x / 2 ? 1 : -1,
+        viewGridPosition.y % mapTileGridSize.y > mapTileGridSize.y / 2 ? 1 : -1
+    };
+
+    std::vector<unsigned> mapTileRenderIndices = { mapTileIndex };
+    if (mapTileOffset.x == 1 && mapTileCoords.x < mapTilesDimensions.x) {
+        mapTileRenderIndices.emplace_back(mapTileIndex + 1);
+    } else if (mapTileOffset.x == -1 && mapTileCoords.x > 0) {
+        mapTileRenderIndices.emplace_back(mapTileIndex - 1);
+    }
+    if (mapTileOffset.y == 1 && mapTileCoords.y < mapTilesDimensions.y) {
+        mapTileRenderIndices.emplace_back(mapTileIndex + mapTilesDimensions.x);
+    } else if (mapTileOffset.y == -1 && mapTileCoords.y > 0) {
+        mapTileRenderIndices.emplace_back(mapTileIndex - mapTilesDimensions.x);
+    }
+    if (mapTileRenderIndices.size() == 3) {
+        mapTileRenderIndices.emplace_back(mapTileRenderIndices[1] + mapTileRenderIndices[2] -
+                                          mapTileIndex);
+    }
+    return mapTileRenderIndices;
+}

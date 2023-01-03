@@ -24,6 +24,8 @@ class TileMap : public sf::Transformable {
     sf::Vector2u mapTileGridSize;
     sf::Texture texture;
 
+    std::vector<unsigned int>
+    calculateMapTileRenderIndices(const sf::Vector2i& viewGridPosition) const;
 };
 
 #endif
