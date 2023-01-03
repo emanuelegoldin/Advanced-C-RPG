@@ -4,7 +4,6 @@
 #include <cmath>
 
 TileMap::TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize) {
-
     sf::Vector2f worldGridSizeF = { static_cast<float>(worldGridSize.x),
                                     static_cast<float>(worldGridSize.y) };
     mapTileGridSize = { viewGridSize.x + 2, viewGridSize.y + 2 };

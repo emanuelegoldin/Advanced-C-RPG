@@ -18,7 +18,6 @@ class TileMap : public sf::Transformable {
     void render(sf::RenderTarget &target, sf::Vector2i viewGridPosition) const;
 
   private:
-//    sf::VertexArray vertices;
     std::vector<sf::VertexArray> mapTilesVertices;
     sf::Vector2u mapTilesDimensions;
     sf::Vector2u mapTileGridSize;
