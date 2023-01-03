@@ -19,11 +19,10 @@ class TileMap : public sf::Transformable {
 
   private:
 //    sf::VertexArray vertices;
-    std::unique_ptr<std::vector<sf::VertexArray>> mapTilesVertices;
-    sf::Vector2u mapTilesDimension;
+    std::vector<sf::VertexArray> mapTilesVertices;
+    sf::Vector2u mapTilesDimensions;
+    sf::Vector2u mapTileGridSize;
     sf::Texture texture;
-    sf::Vector2u worldGridSize;
-    sf::Vector2u viewGridSize;
 
 };
 
