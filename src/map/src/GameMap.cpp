@@ -200,6 +200,10 @@ int GameMap::getGridSize() const {
     return gridSize;
 }
 
+sf::Vector2u GameMap::getWorldSize() const {
+    return worldSize;
+}
+
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);

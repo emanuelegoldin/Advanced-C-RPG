@@ -67,6 +67,7 @@ class GameMap {
               sf::Vector2f viewSize);
 
     int getGridSize() const;
+    sf::Vector2u getWorldSize() const;
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void render(sf::RenderTarget& target) const;

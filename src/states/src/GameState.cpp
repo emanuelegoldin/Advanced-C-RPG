@@ -119,8 +119,15 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
 }
 
 void GameState::updateView() {
-    view.setCenter(std::floor(player.getPosition().x * 10) / 10,
-                   std::floor(player.getPosition().y * 10) / 10);
+    sf::Vector2f viewSize = view.getSize();
+    sf::Vector2u worldSize = gameMap.getWorldSize();
+    sf::Vector2f lowerBounds = { viewSize.x / 2, viewSize.y / 2 };
+    sf::Vector2f upperBounds = { static_cast<float>(worldSize.x) - viewSize.x / 2,
+                                 static_cast<float>(worldSize.y) - viewSize.y / 2 };
+
+    view.setCenter(
+        std::clamp(std::floor(player.getPosition().x * 10) / 10, lowerBounds.x, upperBounds.x),
+        std::clamp(std::floor(player.getPosition().y * 10) / 10, lowerBounds.y, upperBounds.y));
     gameMap.updateViewGridPosition(view);
 }
 
