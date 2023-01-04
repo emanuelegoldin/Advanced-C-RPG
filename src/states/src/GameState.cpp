@@ -4,7 +4,6 @@
 
 #include <filesystem>
 
-#include "CombatState.h"
 #include "Slime.h"
 
 GameState::GameState(const StateConfig& config)
