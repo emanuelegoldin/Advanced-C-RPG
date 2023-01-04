@@ -31,6 +31,8 @@ GameMap::GameMap(const std::filesystem::path& root_path, const config::Config& m
             tileMapRender.back().load(findTileSet(layer), layer, tileset_path);
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
+        } else if (layer.getType() == "objectgroup") {
+            parseObjectgroup(layer.getLayerObjects());
         }
     }
 }
@@ -47,6 +49,10 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
         sf::Vector2f size(hitboxArray[0]["width"].GetFloat(), hitboxArray[0]["height"].GetFloat());
         tileHitboxes.insert({ tilesArray[i]["id"].GetInt() + 1, Hitbox(position, offset, size) });
     }
+}
+
+void GameMap::parseObjectgroup(const std::vector<LayerObject>& vector) {
+    // TODO: implement for items and entities
 }
 
 std::string GameMap::readFile(const std::string& filename) {

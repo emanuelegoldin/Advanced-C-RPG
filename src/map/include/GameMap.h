@@ -12,6 +12,7 @@
 #include "Hitbox.h"
 #include "Map.h"
 #include "Player.h"
+#include "Item.h"
 #include "ResourcePath.h"
 #include "TileMap.h"
 #include "TileSet.h"
@@ -33,8 +34,12 @@ class GameMap {
     std::vector<Layer> layers;
     std::unordered_map<int, Hitbox> tileHitboxes;
 
+    std::vector<Entity> entities;
+    std::vector<Item> items;
+
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
+    void parseObjectgroup(const std::vector<LayerObject>& vector);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
                                                             sf::Vector2f currentPosition) const;

@@ -1,6 +1,7 @@
 #ifndef LAYER_H
 #define LAYER_H
 
+#include "LayerObject.h"
 #include "rapidjson/document.h"
 
 #include <vector>
@@ -12,6 +13,7 @@ class Layer {
     int id;
     std::string image;
     std::string name;
+    std::vector<LayerObject> layerObjects;
     int opacity;
     std::string type;
     bool visible;
@@ -28,6 +30,7 @@ class Layer {
     int getId() const { return id; }
     const std::string& getImage() const { return image; }
     const std::string& getName() const { return name; }
+    const std::vector<LayerObject>& getLayerObjects() const { return layerObjects; }
     int getOpacity() const { return opacity; }
     const std::string& getType() const { return type; }
     bool isVisible() const { return visible; }

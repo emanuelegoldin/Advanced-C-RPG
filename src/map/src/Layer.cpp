@@ -11,6 +11,12 @@ Layer::Layer(const rapidjson::Value& value) {
         width = value["width"].GetInt();
     } else if (type == "imagelayer") {
         image = value["image"].GetString();
+    } else if (type == "objectgroup") {
+        auto objectsArray = value["objects"].GetArray();
+        for (size_t i = 0; i < objectsArray.Capacity(); ++i) {
+            LayerObject layerObject(objectsArray[i]);
+            layerObjects.push_back(layerObject);
+        }
     } else {
         throw std::invalid_argument("The type of layer " + std::to_string(id) + " is invalid");
     }
