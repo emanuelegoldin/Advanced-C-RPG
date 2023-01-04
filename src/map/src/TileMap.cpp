@@ -1,39 +1,54 @@
 #include "TileMap.h"
 
+#include <algorithm>
 #include <cmath>
+
+TileMap::TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize) {
+    sf::Vector2f worldGridSizeF = { static_cast<float>(worldGridSize.x),
+                                    static_cast<float>(worldGridSize.y) };
+    mapTileGridSize = { viewGridSize.x + 2, viewGridSize.y + 2 };
+    mapTilesDimensions = {
+        static_cast<unsigned>(std::ceil(worldGridSizeF.x / static_cast<float>(mapTileGridSize.x))),
+        static_cast<unsigned>(std::ceil(worldGridSizeF.y / static_cast<float>(mapTileGridSize.y)))
+    };
+    mapTilesVertices.resize(mapTilesDimensions.x * mapTilesDimensions.y,
+                            sf::VertexArray(sf::Quads, mapTileGridSize.x * mapTileGridSize.y * 4));
+}
 
 bool TileMap::load(const TileSet& tileSet, const Layer& layer,
                    const std::filesystem::path& tileset_path) {
     auto tileSetSourcePath = tileset_path / tileSet.getImage();
     texture.loadFromFile(tileSetSourcePath.string());
 
-    vertices.setPrimitiveType(sf::Quads);
-    vertices.resize(layer.getWidth() * layer.getHeight() * 4);
-
-    std::vector<int> data = layer.getData();
+    const std::vector<int>& data = layer.getData();
 
     for (size_t i = 0; i < data.size(); i++) {
         if (data[i] != 0) {
             size_t columns = tileSet.getColumns();
             size_t val = data[i] - tileSet.getFirstGid();
 
-            size_t y = floor(val / columns);
-            size_t x = val % columns;
+            sf::Vector2<size_t> texCoords = { val % columns,
+                                              static_cast<unsigned long>(floor(val / columns)) };
+            sf::Vector2<size_t> tilePosition = {
+                i % layer.getWidth(), static_cast<unsigned long>(floor(i / layer.getWidth()))
+            };
 
-            size_t yPos = floor(i / layer.getWidth());
-            size_t xPos = i % layer.getWidth();
+            unsigned mapTileIndex = tilePosition.x / mapTileGridSize.x +
+                                    tilePosition.y / mapTileGridSize.y * mapTilesDimensions.x;
+            unsigned mapTileTileIndex = tilePosition.x % mapTileGridSize.x +
+                                        tilePosition.y % mapTileGridSize.y * mapTileGridSize.x;
 
-            sf::Vertex* quad = &vertices[i * 4];
+            sf::Vertex* quad = &mapTilesVertices[mapTileIndex][mapTileTileIndex * 4];
 
-            auto xPos1 = static_cast<float>(xPos * tileSet.getTileWidth());
-            auto xPos2 = static_cast<float>((xPos + 1) * tileSet.getTileWidth());
-            auto yPos1 = static_cast<float>(yPos * tileSet.getTileHeight());
-            auto yPos2 = static_cast<float>((yPos + 1) * tileSet.getTileHeight());
+            auto xPos1 = static_cast<float>(tilePosition.x * tileSet.getTileWidth());
+            auto xPos2 = static_cast<float>((tilePosition.x + 1) * tileSet.getTileWidth());
+            auto yPos1 = static_cast<float>(tilePosition.y * tileSet.getTileHeight());
+            auto yPos2 = static_cast<float>((tilePosition.y + 1) * tileSet.getTileHeight());
 
-            auto x1 = static_cast<float>(x * tileSet.getTileWidth());
-            auto x2 = static_cast<float>((x + 1) * tileSet.getTileWidth());
-            auto y1 = static_cast<float>(y * tileSet.getTileHeight());
-            auto y2 = static_cast<float>((y + 1) * tileSet.getTileHeight());
+            auto x1 = static_cast<float>(texCoords.x * tileSet.getTileWidth());
+            auto x2 = static_cast<float>((texCoords.x + 1) * tileSet.getTileWidth());
+            auto y1 = static_cast<float>(texCoords.y * tileSet.getTileHeight());
+            auto y2 = static_cast<float>((texCoords.y + 1) * tileSet.getTileHeight());
 
             // define its 4 corners
             quad[0].position = sf::Vector2f(xPos1, yPos1);
@@ -51,8 +66,43 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
     return true;
 }
 
-void TileMap::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+void TileMap::render(sf::RenderTarget& target, sf::Vector2i viewGridPosition) const {
+    sf::RenderStates states = sf::RenderStates::Default;
     states.transform *= getTransform();
     states.texture = &texture;
-    target.draw(vertices, states);
+
+    std::vector<unsigned> mapTileRenderIndices = calculateMapTileRenderIndices(viewGridPosition);
+
+    for (unsigned i : mapTileRenderIndices) {
+        target.draw(mapTilesVertices[i], states);
+    }
+}
+
+std::vector<unsigned>
+TileMap::calculateMapTileRenderIndices(const sf::Vector2i& viewGridPosition) const {
+    sf::Vector2u mapTileCoords = { viewGridPosition.x / mapTileGridSize.x,
+                                   viewGridPosition.y / mapTileGridSize.y };
+
+    unsigned mapTileIndex = mapTileCoords.x + mapTileCoords.y * mapTilesDimensions.x;
+    sf::Vector2i mapTileOffset = {
+        viewGridPosition.x % mapTileGridSize.x > mapTileGridSize.x / 2 ? 1 : -1,
+        viewGridPosition.y % mapTileGridSize.y > mapTileGridSize.y / 2 ? 1 : -1
+    };
+
+    std::vector<unsigned> mapTileRenderIndices = { mapTileIndex };
+    if (mapTileOffset.x == 1 && mapTileCoords.x < mapTilesDimensions.x) {
+        mapTileRenderIndices.emplace_back(mapTileIndex + 1);
+    } else if (mapTileOffset.x == -1 && mapTileCoords.x > 0) {
+        mapTileRenderIndices.emplace_back(mapTileIndex - 1);
+    }
+    if (mapTileOffset.y == 1 && mapTileCoords.y < mapTilesDimensions.y) {
+        mapTileRenderIndices.emplace_back(mapTileIndex + mapTilesDimensions.x);
+    } else if (mapTileOffset.y == -1 && mapTileCoords.y > 0) {
+        mapTileRenderIndices.emplace_back(mapTileIndex - mapTilesDimensions.x);
+    }
+    if (mapTileRenderIndices.size() == 3) {
+        mapTileRenderIndices.emplace_back(mapTileRenderIndices[1] + mapTileRenderIndices[2] -
+                                          mapTileIndex);
+    }
+    return mapTileRenderIndices;
 }

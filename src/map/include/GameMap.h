@@ -1,6 +1,7 @@
 #ifndef GAMEMAP_H
 #define GAMEMAP_H
 
+#include <cmath>
 #include <filesystem>
 #include <memory>
 #include <optional>
@@ -47,6 +48,14 @@ class GameMap {
     calculatePositionAfterPlayerTileCollision(const CollidableEntity& entity,
                                               sf::Vector2f currentEntityPosition) const;
 
+    void renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGridPosition,
+                          const Layer& layer) const;
+    sf::Vector2f calculatePositionAfterHitboxCollision(
+        sf::Vector2f currentEntityPosition, const sf::FloatRect& entityBounds,
+        const sf::FloatRect& lastEntityPositionBounds, sf::Vector2i hitboxGridPosition,
+        const Layer& layer) const;
+    bool isInsideWorldGrid(sf::Vector2i gridPosition) const;
+
     static std::string readFile(const std::string& filename);
     static unsigned calculateVectorIndex(unsigned x, unsigned y, int width);
     static bool isBottomCollision(const sf::FloatRect& tileHitboxBounds,
@@ -57,18 +66,13 @@ class GameMap {
                                  const sf::FloatRect& playerBounds);
     static bool isLeftCollision(const sf::FloatRect& tileHitboxBounds,
                                 const sf::FloatRect& playerBounds);
-    void renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGridPosition,
-                          const Layer& layer) const;
-    sf::Vector2f calculatePositionAfterHitboxCollision(
-        sf::Vector2f currentEntityPosition, const sf::FloatRect& entityBounds,
-        const sf::FloatRect& lastEntityPositionBounds, sf::Vector2i hitboxGridPosition,
-        const Layer& layer) const;
-    bool isInsideWorldGrid(sf::Vector2i gridPosition) const;
 
   public:
-    GameMap(const std::filesystem::path& root_path, const config::Config& map_config);
+    void init(const std::filesystem::path& root_path, const config::Config& map_config,
+              sf::Vector2f viewSize);
 
     int getGridSize() const;
+    sf::Vector2u getWorldSize() const;
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void render(sf::RenderTarget& target) const;

@@ -1,6 +1,7 @@
 #include "GameMap.h"
 
-GameMap::GameMap(const std::filesystem::path& root_path, const config::Config& map_config) {
+void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
+                   sf::Vector2f viewSize) {
     // Parse map from map file
     const auto mapPath = root_path / map_config.value<std::string>({ "map" });
     std::string mapContent = readFile(mapPath.string());
@@ -10,6 +11,10 @@ GameMap::GameMap(const std::filesystem::path& root_path, const config::Config& m
     worldGridSize = sf::Vector2u(map.getWidth(), map.getHeight());
     maxTileIndex = worldGridSize.x * worldGridSize.y - 1;
     worldSize = sf::Vector2u(map.getWidth() * gridSize, map.getHeight() * gridSize);
+    sf::Vector2u viewGridSize = {
+        static_cast<unsigned>(std::ceil(viewSize.x / static_cast<float>(gridSize))),
+        static_cast<unsigned>(std::ceil(viewSize.y / static_cast<float>(gridSize)))
+    };
 
     const auto tileset_path = root_path / map_config.value<std::string>({ "tileset_path" });
 
@@ -27,7 +32,7 @@ GameMap::GameMap(const std::filesystem::path& root_path, const config::Config& m
     layers = map.getLayers();
     for (auto& layer : layers) {
         if (layer.getType() == "tilelayer") {
-            tileMapRender.emplace_back();
+            tileMapRender.emplace_back(worldGridSize, viewGridSize);
             tileMapRender.back().load(findTileSet(layer), layer, tileset_path);
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
@@ -201,6 +206,10 @@ int GameMap::getGridSize() const {
     return gridSize;
 }
 
+sf::Vector2u GameMap::getWorldSize() const {
+    return worldSize;
+}
+
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);
@@ -208,7 +217,7 @@ void GameMap::updateViewGridPosition(const sf::View& view) {
 
 void GameMap::render(sf::RenderTarget& target) const {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
-        target.draw(tileMapRender[i - 1]);
+        tileMapRender[i - 1].render(target, viewGridPosition);
     }
 }
 
