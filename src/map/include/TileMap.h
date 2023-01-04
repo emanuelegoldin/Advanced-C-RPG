@@ -11,7 +11,7 @@
 
 class TileMap : public sf::Transformable {
   public:
-    explicit TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize);
+    TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize);
 
     bool load(const TileSet& tileSet, const Layer& layer,
               const std::filesystem::path& tileset_path);
