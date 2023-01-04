@@ -1,23 +1,21 @@
-#include "GameState.h"
-#include "CombatState.h"
 #include <cmath>
 
 #include <filesystem>
 
 #include "CombatState.h"
+#include "GameState.h"
 #include "Slime.h"
 
 GameState::GameState(const StateConfig& config)
-    : State(config), windowSize(window().getSize()),
-      gameMap(state_config.config.rootPath(),
-              mapConfig(stateConfig("game").value<std::string>({ "map" }))),
-      player(entityConfig("player"), loader()) {
+    : State(config), windowSize(window().getSize()), player(entityConfig("player"), loader()) {
     window().setKeyRepeatEnabled(false);
 
     debugEnabled = false;
 
     initDeferredRender();
     initView();
+    gameMap.init(state_config.config.rootPath(),
+                 mapConfig(stateConfig("game").value<std::string>({ "map" })), view.getSize());
     player.setPosition(32.f, 64.f);
 }
 
@@ -38,10 +36,10 @@ void GameState::initView() {
 
 void GameState::pause() {
     status = StateStatus::Paused;
-    this->player.moveLeft = false;
-    this->player.moveDown = false;
-    this->player.moveRight = false;
-    this->player.moveUp = false;
+    player.moveLeft = false;
+    player.moveDown = false;
+    player.moveRight = false;
+    player.moveUp = false;
     std::cout << "GameState paused!" << std::endl;
 }
 
@@ -121,8 +119,15 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
 }
 
 void GameState::updateView() {
-    view.setCenter(std::floor(player.getPosition().x * 10) / 10,
-                   std::floor(player.getPosition().y * 10) / 10);
+    sf::Vector2f viewSize = view.getSize();
+    sf::Vector2u worldSize = gameMap.getWorldSize();
+    sf::Vector2f lowerBounds = { viewSize.x / 2, viewSize.y / 2 };
+    sf::Vector2f upperBounds = { static_cast<float>(worldSize.x) - viewSize.x / 2,
+                                 static_cast<float>(worldSize.y) - viewSize.y / 2 };
+
+    view.setCenter(
+        std::clamp(std::floor(player.getPosition().x * 10) / 10, lowerBounds.x, upperBounds.x),
+        std::clamp(std::floor(player.getPosition().y * 10) / 10, lowerBounds.y, upperBounds.y));
     gameMap.updateViewGridPosition(view);
 }
 
