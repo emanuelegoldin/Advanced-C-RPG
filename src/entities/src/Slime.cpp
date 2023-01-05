@@ -7,8 +7,8 @@ Slime::Slime(const config::Config& initialValues, const ResourceLoader& loader)
 
 void Slime::update([[maybe_unused]] sf::Time dTime) {}
 
-void Slime::render(sf::RenderTarget& target) {
-    target.draw(this->sprite);
+void Slime::render(sf::RenderTarget& target) const {
+    target.draw(sprite);
 }
 
 void Slime::move([[maybe_unused]] sf::Time dTime) {}

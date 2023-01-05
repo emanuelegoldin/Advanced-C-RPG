@@ -11,10 +11,11 @@
 #include <SFML/Graphics.hpp>
 
 #include "Hitbox.h"
+#include "Item.h"
 #include "Map.h"
 #include "Player.h"
-#include "Item.h"
 #include "ResourcePath.h"
+#include "Slime.h"
 #include "TileMap.h"
 #include "TileSet.h"
 
@@ -27,6 +28,7 @@ class GameMap {
     sf::Vector2u worldSize;
     sf::Vector2u worldGridSize;
     sf::Vector2i viewGridPosition;
+    sf::Vector2f playerSpawn;
 
     sf::Texture background;
     std::vector<TileSet> tileSets;
@@ -35,12 +37,13 @@ class GameMap {
     std::vector<Layer> layers;
     std::unordered_map<int, Hitbox> tileHitboxes;
 
-    std::vector<Entity> entities;
+    std::vector<Slime> slimes;
     std::vector<Item> items;
 
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
-    void parseObjectgroup(const std::vector<LayerObject>& vector);
+    void parseMapObjects(const std::vector<LayerObject>& layerObjects,
+                         const config::Config& slime_config, const ResourceLoader& loader);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
                                                             sf::Vector2f currentPosition) const;
@@ -69,10 +72,12 @@ class GameMap {
 
   public:
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
+              const config::Config& slime_config, const ResourceLoader& loader,
               sf::Vector2f viewSize);
 
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
+    sf::Vector2f getPlayerSpawn() const;
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void render(sf::RenderTarget& target) const;

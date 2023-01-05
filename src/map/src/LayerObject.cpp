@@ -12,3 +12,7 @@ LayerObject::LayerObject(const rapidjson::Value& value) {
     x = value["x"].GetFloat();
     y = value["y"].GetFloat();
 }
+
+sf::FloatRect LayerObject::getBounds() const {
+    return { x, y, static_cast<float>(width), static_cast<float>(height) };
+}

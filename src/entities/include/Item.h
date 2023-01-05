@@ -9,8 +9,12 @@ class Item {
     std::string name;
 
   public:
-    // TODO: implement item class
+    Item(const sf::FloatRect& bounds, const std::string& name);
 
+    [[nodiscard]] const sf::FloatRect& getBounds() const;
+    [[nodiscard]] const std::string& getName() const;
+
+    void render(sf::RenderTarget& target) const;
 };
 
 #endif

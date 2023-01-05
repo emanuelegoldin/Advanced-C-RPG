@@ -12,7 +12,7 @@ class Slime : public Entity {
     Slime(const config::Config& initialValues, const ResourceLoader& loader);
 
     void update(sf::Time dTime) override;
-    void render(sf::RenderTarget& target) override;
+    void render(sf::RenderTarget& target) const override;
     void move(sf::Time dTime) override;
 };
 

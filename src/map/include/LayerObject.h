@@ -1,6 +1,7 @@
 #ifndef LAYEROBJECT_H
 #define LAYEROBJECT_H
 
+#include <SFML/Graphics.hpp>
 #include "rapidjson/document.h"
 
 class LayerObject {
@@ -19,16 +20,18 @@ class LayerObject {
   public:
     LayerObject(const rapidjson::Value& value);
 
-    const std::string& getObjectClass() const { return objectClass; };
-    int getHeight() const { return height; };
-    int getId() const { return id; };
-    const std::string& getName() const { return name; };
-    bool isPoint() const { return point; };
-    int getRotation() const { return rotation; };
-    bool isVisible() const { return visible; };
-    int getWidth() const { return width; };
-    float getX() const { return x; };
-    float getY() const { return y; };
+    [[nodiscard]] std::string getObjectClass() const { return objectClass; };
+    [[nodiscard]] int getHeight() const { return height; };
+    [[nodiscard]] int getId() const { return id; };
+    [[nodiscard]] const std::string& getName() const { return name; };
+    [[nodiscard]] bool isPoint() const { return point; };
+    [[nodiscard]] int getRotation() const { return rotation; };
+    [[nodiscard]] bool isVisible() const { return visible; };
+    [[nodiscard]] int getWidth() const { return width; };
+    [[nodiscard]] float getX() const { return x; };
+    [[nodiscard]] float getY() const { return y; };
+
+    [[nodiscard]] sf::FloatRect getBounds() const;
 };
 
 #endif

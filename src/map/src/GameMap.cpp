@@ -1,7 +1,11 @@
 #include "GameMap.h"
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
+                   const config::Config& slime_config, const ResourceLoader& loader,
                    sf::Vector2f viewSize) {
+    // Set standard player spawn. Will be overridden by spawn object defined in the map.
+    playerSpawn = { 32.f, 64.f };
+
     // Parse map from map file
     const auto mapPath = root_path / map_config.value<std::string>({ "map" });
     std::string mapContent = readFile(mapPath.string());
@@ -37,7 +41,7 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         } else if (layer.getType() == "objectgroup") {
-            parseObjectgroup(layer.getLayerObjects());
+            parseMapObjects(layer.getLayerObjects(), slime_config, loader);
         }
     }
 }
@@ -56,8 +60,21 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
     }
 }
 
-void GameMap::parseObjectgroup(const std::vector<LayerObject>& vector) {
-    // TODO: implement for items and entities
+void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
+                              const config::Config& slime_config, const ResourceLoader& loader) {
+    for (const LayerObject& layerObject : layerObjects) {
+        auto objectClass = layerObject.getObjectClass();
+        if (objectClass == "spawn") {
+            playerSpawn = { layerObject.getX(), layerObject.getY() };
+        } else if (objectClass == "item") {
+            Item item(layerObject.getBounds(), layerObject.getName());
+            items.emplace_back(item);
+        } else if (objectClass == "enemy") {
+            Slime slime(slime_config, loader);
+            slime.setPosition(layerObject.getX(), layerObject.getY());
+            slimes.emplace_back(slime);
+        }
+    }
 }
 
 std::string GameMap::readFile(const std::string& filename) {
@@ -130,7 +147,7 @@ sf::Vector2f GameMap::calculatePositionAfterHitboxCollision(
     sf::Vector2f currentEntityPosition, const sf::FloatRect& entityBounds,
     const sf::FloatRect& lastEntityPositionBounds, sf::Vector2i hitboxGridPosition,
     const Layer& layer) const {
-    if (!isInsideWorldGrid(hitboxGridPosition))
+    if (!isInsideWorldGrid(hitboxGridPosition) || layer.getType() == "objectgroup")
         return currentEntityPosition;
 
     unsigned tileIndex =
@@ -210,6 +227,10 @@ sf::Vector2u GameMap::getWorldSize() const {
     return worldSize;
 }
 
+sf::Vector2f GameMap::getPlayerSpawn() const {
+    return playerSpawn;
+}
+
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);
@@ -218,6 +239,12 @@ void GameMap::updateViewGridPosition(const sf::View& view) {
 void GameMap::render(sf::RenderTarget& target) const {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
         tileMapRender[i - 1].render(target, viewGridPosition);
+    }
+    for (const Item& item : items) {
+        item.render(target);
+    }
+    for (const Slime& slime : slimes) {
+        slime.render(target);
     }
 }
 
@@ -252,7 +279,6 @@ void GameMap::renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGrid
         hitbox.render(target);
     }
 }
-
 bool GameMap::isInsideWorldGrid(sf::Vector2i gridPosition) const {
     return gridPosition.x >= 0 && gridPosition.x < static_cast<int>(worldGridSize.x) &&
            gridPosition.y >= 0 && gridPosition.y < static_cast<int>(worldGridSize.y);

@@ -14,7 +14,7 @@ void Player::update(sf::Time dTime) {
     }
 }
 
-void Player::render(sf::RenderTarget& target) {
+void Player::render(sf::RenderTarget& target) const {
     target.draw(sprite);
 }
 

@@ -1,5 +1,4 @@
 #include <cmath>
-
 #include <filesystem>
 
 #include "CombatState.h"
@@ -15,8 +14,9 @@ GameState::GameState(const StateConfig& config)
     initDeferredRender();
     initView();
     gameMap.init(state_config.config.rootPath(),
-                 mapConfig(stateConfig("game").value<std::string>({ "map" })), view.getSize());
-    player.setPosition(32.f, 64.f);
+                 mapConfig(stateConfig("game").value<std::string>({ "map" })),
+                 entityConfig("slime"), loader(), view.getSize());
+    player.setPosition(gameMap.getPlayerSpawn());
 }
 
 void GameState::initDeferredRender() {

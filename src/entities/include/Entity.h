@@ -32,6 +32,7 @@ class Entity {
     Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
            [[maybe_unused]] const ResourceLoader& loader);
+    virtual ~Entity() = default;
 
     virtual sf::Vector2f getPosition() const;
     virtual void setPosition(float x, float y);
@@ -46,7 +47,7 @@ class Entity {
     void scaleSprite(sf::Vector2f scale);
 
     virtual void update(sf::Time dTime) = 0;
-    virtual void render(sf::RenderTarget& target) = 0;
+    virtual void render(sf::RenderTarget& target) const = 0;
     virtual void move(sf::Time dTime) = 0;
 };
 
