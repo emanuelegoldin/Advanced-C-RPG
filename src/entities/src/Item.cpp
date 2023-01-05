@@ -1,19 +1,23 @@
 #include "Item.h"
 
-Item::Item(const sf::FloatRect& bounds, const std::string& name) : bounds(bounds), name(name) {}
+Item::Item(const sf::FloatRect& bounds, const std::string& name) : name(name) {
+    shape.setSize(sf::Vector2f(16.f, 16.f));
+    shape.setPosition(bounds.left, bounds.top);
+    shape.setFillColor(sf::Color::Magenta);
+}
 
-const sf::FloatRect& Item::getBounds() const {
-    return bounds;
+sf::FloatRect Item::getGlobalBounds() const {
+    return { shape.getPosition(), shape.getSize() };
 }
 
 const std::string& Item::getName() const {
     return name;
 }
 
+void Item::setColor(const sf::Color& color) {
+    shape.setFillColor(color);
+}
+
 void Item::render(sf::RenderTarget& target) const {
-    sf::RectangleShape rectangle;
-    rectangle.setSize(sf::Vector2f(16.f, 16.f));
-    rectangle.setPosition(bounds.left, bounds.top);
-    rectangle.setFillColor(sf::Color::Magenta);
-    target.draw(rectangle);
+    target.draw(shape);
 }

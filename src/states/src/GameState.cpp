@@ -53,6 +53,18 @@ void GameState::update(sf::Time dTime) {
     updateView();
     player.update(dTime);
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
+    checkForEnemyCollision();
+}
+
+void GameState::checkForEnemyCollision() {
+    for (Slime& slime : gameMap.getSlimes()) {
+        if (!slime.isDefeated() && slime.getGlobalBounds().intersects(player.getGlobalBounds())) {
+            nextState = std::make_unique<CombatState>(state_config, player,
+                                                      Slime(entityConfig("slime"), loader()));
+            status = StateStatus::AddState;
+            slime.setDefeated();
+        }
+    }
 }
 
 void GameState::render(sf::RenderTarget& target) {
@@ -95,6 +107,8 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             player.moveUp = true;
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = true;
+        } else if (event.key.code == sf::Keyboard::E) {
+            interactWithItem();
         } else if (event.key.code == sf::Keyboard::C) {
             std::cout << "C Pressed" << std::endl;
             nextState = std::make_unique<CombatState>(state_config, player,
@@ -114,6 +128,14 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             player.moveUp = false;
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = false;
+        }
+    }
+}
+
+void GameState::interactWithItem() {
+    for (Item& item : gameMap.getItems()) {
+        if (item.getGlobalBounds().intersects(player.getGlobalBounds())) {
+            item.setColor(sf::Color::Cyan);
         }
     }
 }

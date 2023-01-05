@@ -231,6 +231,14 @@ sf::Vector2f GameMap::getPlayerSpawn() const {
     return playerSpawn;
 }
 
+std::vector<Item>& GameMap::getItems() {
+    return items;
+}
+
+std::vector<Slime>& GameMap::getSlimes() {
+    return slimes;
+}
+
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);

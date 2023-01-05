@@ -5,15 +5,16 @@
 
 class Item {
   private:
-    sf::FloatRect bounds;
+    sf::RectangleShape shape;
     std::string name;
 
   public:
     Item(const sf::FloatRect& bounds, const std::string& name);
 
-    [[nodiscard]] const sf::FloatRect& getBounds() const;
     [[nodiscard]] const std::string& getName() const;
+    sf::FloatRect getGlobalBounds() const;
 
+    void setColor(const sf::Color& color);
     void render(sf::RenderTarget& target) const;
 };
 

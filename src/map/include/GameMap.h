@@ -78,6 +78,8 @@ class GameMap {
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
+    std::vector<Slime>& getSlimes();
+    std::vector<Item>& getItems();
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void render(sf::RenderTarget& target) const;
