@@ -15,7 +15,7 @@ DialogBox::DialogBox(const std::string& text, sf::Vector2f size, sf::Vector2f po
     this->text.setOutlineColor(sf::Color::Black);
     this->text.setOutlineThickness(5);
     this->text.setPosition({ position.x + this->background.getGlobalBounds().width / 10.f,
-                             position.y + this->background.getGlobalBounds().height / 2.f });
+                             position.y + this->background.getGlobalBounds().height / 5.f });
 }
 DialogBox::~DialogBox() {}
 
