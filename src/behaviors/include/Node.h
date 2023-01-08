@@ -1,28 +1,74 @@
-#ifndef NODE_H
-#define NODE_H
+#pragma once
 
-class Node {
+#include <memory>
+#include <optional>
+#include <vector>
 
+template <class BehaviorType, class ContextType> class Node {
   private:
+    std::vector<std::unique_ptr<Node>> children_;
+    uint32_t tick_count_;
+
+    std::unique_ptr<BehaviorType> content_;
+
   public:
-    enum class Status { RUNNING, SUCCESS, FAILURE };
-    Node();
-    ~Node();
+    Node(std::unique_ptr<BehaviorType>&& content);
 
-    virtual Status update() = 0;
-    Status tick();
+    std::optional<Node*> next(const ContextType& c);
+    void reset();
+    void increaseTick();
+    void addChild(std::unique_ptr<Node>&& child);
 
-  protected:
-    Status status_ = Status::RUNNING;
+    bool isConditionalNode() const;
+    bool isFinished() const;
+    bool hasNext() const;
+    uint32_t tickCount() const;
+
+    BehaviorType& content();
+    const BehaviorType& content() const;
 };
 
-inline Node::Node(){};
+template <class T, class C>
+Node<T, C>::Node(std::unique_ptr<T>&& content)
+    : children_{}, tick_count_{ 0 }, content_{ std::move(content) } {}
 
-inline Node::~Node(){};
+template <class T, class C> std::optional<Node<T, C>*> Node<T, C>::next(const C& c) {
+    return hasNext() ? children_.at(content_->nextIndex(c)).get() : std::optional<Node<T, C>*>();
+}
 
-inline Node::Status Node::tick() {
-    status_ = update();
-    return status_;
-};
+template <class T, class C> void Node<T, C>::reset() {
+    tick_count_ = 0;
+    content_->reset();
+}
 
-#endif
+template <class T, class C> void Node<T, C>::increaseTick() {
+    tick_count_++;
+}
+
+template <class T, class C> void Node<T, C>::addChild(std::unique_ptr<Node>&& child) {
+    children_.emplace_back(std::move(child));
+}
+
+template <class T, class C> bool Node<T, C>::isConditionalNode() const {
+    return content_->isConditional();
+}
+
+template <class T, class C> bool Node<T, C>::isFinished() const {
+    return content_->isFinished(tick_count_);
+}
+
+template <class T, class C> bool Node<T, C>::hasNext() const {
+    return !children_.empty();
+}
+
+template <class T, class C> uint32_t Node<T, C>::tickCount() const {
+    return tick_count_;
+}
+
+template <class T, class C> T& Node<T, C>::content() {
+    return *content_;
+}
+
+template <class T, class C> const T& Node<T, C>::content() const {
+    return *content_;
+}

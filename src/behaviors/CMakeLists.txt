@@ -1,2 +1,2 @@
-add_library(libbt OBJECT src/BehaviorTree.cpp src/Selector.cpp src/Succeeder.cpp)
-target_include_directories(libbt PUBLIC include/)
+add_library(libbt INTERFACE)
+target_include_directories(libbt INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
