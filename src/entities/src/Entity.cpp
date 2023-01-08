@@ -1,13 +1,19 @@
 #include "Entity.h"
 
-Entity::Entity() {
+Entity::Entity() : name{ "no name" } {
     movementSpeed = 0.f;
 }
 
 Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader)
-    : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
+    : is_alive_(true), movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
-                               initialValues.value<sf::IntRect>({ "entity", "texture_area" }))) {
+                               initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
+      name{ initialValues.value<std::string>({ "entity", "name" }) },
+      hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
+      base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
+      shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) }, base_initiative{
+          initialValues.value<uint32_t>({ "entity", "initiative" })
+      } {
     loadAnimations(initialValues.table({ "animation" }));
 }
 
@@ -73,4 +79,46 @@ void Entity::loadAnimations(const std::optional<const config::ConfigTable>& anim
             }
         }
     }
+}
+
+const std::string& Entity::getName() const {
+    return name;
+}
+
+uint32_t Entity::getHp() const {
+    return hp;
+}
+
+uint32_t Entity::getBaseAttackValue() const {
+    return base_attack_value;
+}
+
+uint32_t Entity::getShieldScore() const {
+    return shield_score;
+}
+
+bool Entity::isAlive() const {
+    return hp > 0;
+}
+
+void Entity::setHp(uint32_t new_amount) {
+    hp = new_amount;
+}
+
+void Entity::setShieldScore(uint32_t new_amount) {
+    shield_score = new_amount;
+}
+
+uint32_t Entity::getInitiative() {
+    return base_initiative;
+}
+
+uint32_t Entity::receiveDamage(uint32_t damage_value) {
+    if (damage_value < getShieldScore()) {
+        return 0;
+    }
+
+    uint32_t direct_damage = damage_value - getShieldScore();
+    hp = (hp >= direct_damage) ? hp - direct_damage : 0;
+    return direct_damage;
 }
