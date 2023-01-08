@@ -1,5 +1,18 @@
-add_library(libentities OBJECT src/Entity.cpp src/CollidableEntity.cpp src/Hitbox.cpp src/Player.cpp src/Slime.cpp src/Animation.cpp)
-target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics libbt PRIVATE libconfig)
+add_library(libentities OBJECT
+    src/Entity.cpp
+    src/CollidableEntity.cpp
+    src/Hitbox.cpp
+    src/Player.cpp
+    src/Animation.cpp
+    src/enemies/Enemy.cpp
+    src/enemies/BehavioralEnemy.cpp
+    src/enemies/Slime.cpp
+    src/enemies/behaviors/combat/AttackBehavior.cpp
+    src/enemies/behaviors/combat/BuffBehavior.cpp
+    src/enemies/behaviors/combat/RestBehavior.cpp
+    src/enemies/behaviors/entity/SlimeBehavior.cpp
+)
+target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt libbt PRIVATE libconfig)
 target_include_directories(libentities PUBLIC include/)
 
 add_executable(test-entities test/PlayerTest.cpp)
