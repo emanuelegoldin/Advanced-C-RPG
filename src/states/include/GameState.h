@@ -8,6 +8,8 @@
 #include "Player.h"
 #include "State.h"
 
+#include "enemies/Slime.h"
+
 class GameState : public State {
   private:
     bool debugEnabled;
@@ -19,6 +21,8 @@ class GameState : public State {
     sf::View view;
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
+
+    std::unique_ptr<Slime> enemy;
 
     // Functions
     void initDeferredRender();

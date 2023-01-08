@@ -2,26 +2,46 @@
 #define COMBATSTATE_H
 
 #include "Player.h"
-#include "Slime.h"
 #include "State.h"
+#include "enemies/Enemy.h"
+
+#include "CombatMenuState.h"
 
 class CombatState : public State {
   private:
-    sf::RectangleShape background;
-    Player player;
-    Slime enemy;
-    bool isPlayerTurn_ = true;
+    enum class CombatOrder {
+        CombatStart,
+        PlayerChooseAction,
+        ShowBattleOrder,
+        PerformAction1,
+        PerformAction2,
+        EvaluateCombatState,
+        CombatEnd
+    };
 
-    std::vector<std::unique_ptr<State>> combat_states;
+  private:
+    sf::RectangleShape background_;
+    Player& player_;
+    Enemy& enemy_;
+    CombatOrder order_;
+    bool player_starts_;
+
+    std::vector<std::unique_ptr<State>> combat_states_;
 
     sf::Vector2f player_starting_position_;
 
     void initBackgroundElements();
     void deinitBackgroundElements();
     void renderBackgroundElements(sf::RenderTarget& target);
+    void advanceState();
+    CombatOrder performTurn(uint32_t turn);
+    void showBattleState();
+    void evaluateBattleOrder();
+    std::string performPlayerTurn();
+    std::string performEnemyTurn();
 
   public:
-    CombatState(const StateConfig& config, Player& player, Slime&& enemy);
+    CombatState(const StateConfig& config, Player& player, Enemy& enemy);
     virtual ~CombatState();
 
     void pause() override;

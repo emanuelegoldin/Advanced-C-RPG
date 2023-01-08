@@ -1,15 +1,38 @@
 #include "CombatMenuState.h"
+
+#include <array>
+
 #include "DialogState.h"
+
+bool handleOtherKeys(const sf::Event::KeyEvent& event) {
+    static uint32_t key_sequence_index = 0;
+    constexpr std::array<sf::Keyboard::Key, 10> key_sequence{
+        sf::Keyboard::Up,   sf::Keyboard::Up,    sf::Keyboard::Down, sf::Keyboard::Down,
+        sf::Keyboard::Left, sf::Keyboard::Right, sf::Keyboard::Left, sf::Keyboard::Right,
+        sf::Keyboard::B,    sf::Keyboard::A
+    };
+
+    if (event.code == key_sequence[key_sequence_index]) {
+        if (++key_sequence_index == key_sequence.size()) {
+            key_sequence_index = 0;
+            return true;
+        }
+    } else {
+        key_sequence_index = 0;
+    }
+
+    return false;
+}
 
 void CombatMenuState::initMenu() {
     const sf::Font& font = loader().getFont(stateConfig("combat_menu"), { "font" });
-    this->menuItems.addItem({ "Fight", font });
-    this->menuItems.addItem({ "Run", font });
+    this->menu_items_.addItem({ "Fight", font });
+    this->menu_items_.addItem({ "Run", font });
 }
 
-CombatMenuState::CombatMenuState(const StateConfig& config, Player& player, Slime& slime)
-    : State(config), menuItems(static_cast<sf::Vector2f>(window().getSize()), 1, 2),
-      player_(player), slime_(slime), close_menu_(false) {
+CombatMenuState::CombatMenuState(const StateConfig& config, Player& player_)
+    : State(config), menu_items_(static_cast<sf::Vector2f>(window().getSize()), 1, 2),
+      player_(player_) {
     window().setKeyRepeatEnabled(false);
     this->initMenu();
 }
@@ -19,40 +42,23 @@ CombatMenuState::~CombatMenuState() {}
 void CombatMenuState::update([[maybe_unused]] sf::Time dTime) {}
 
 void CombatMenuState::render(sf::RenderTarget& target) {
-    this->menuItems.render(target);
+    this->menu_items_.render(target);
 }
 void CombatMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
-    Action action = Action::NONE;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::A) {
-            this->menuItems.moveCursorLeft();
+            this->menu_items_.moveCursorLeft();
         } else if (event.key.code == sf::Keyboard::D) {
-            this->menuItems.moveCursorRight();
+            this->menu_items_.moveCursorRight();
         } else if (event.key.code == sf::Keyboard::Enter) {
-            action = (menuItems.getCurrentSelectedItem() == 0) ? Action::FIGHT : Action::RUN;
+            player_.setCombatAction((menu_items_.getCurrentSelectedItem() == 0)
+                                        ? Player::CombatAction::Fight
+                                        : Player::CombatAction::Run);
+            status = StateStatus::Finished;
         }
-    }
-
-    performAction(action);
-}
-
-void CombatMenuState::performAction(Action action) {
-    status = (close_menu_) ? StateStatus::Finished : StateStatus::Running;
-    if (status != StateStatus::Finished) {
-        if (action == Action::FIGHT) {
-            status = StateStatus::AddState;
-            if (slime_.stats_.hp == 0 || --slime_.stats_.hp == 0) {
-                nextState = std::make_unique<DialogState>(state_config, "You defeated the enemy!");
-                close_menu_ = true;
-            } else {
-                nextState = std::make_unique<DialogState>(
-                    state_config,
-                    "The enemy still has " + std::to_string(slime_.stats_.hp) + " hp");
-            }
-        } else if (action == Action::RUN) {
-            status = StateStatus::AddState;
-            nextState = std::make_unique<DialogState>(state_config, "Got away safely...");
-            close_menu_ = true;
+        if (handleOtherKeys(event.key)) {
+            player_.setCombatAction(Player::CombatAction::None);
+            status = StateStatus::Finished;
         }
     }
 }

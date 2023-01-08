@@ -5,7 +5,7 @@
 #include <filesystem>
 
 #include "CombatState.h"
-#include "Slime.h"
+#include "enemies/Slime.h"
 
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()),
@@ -99,8 +99,8 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             player.moveDown = true;
         } else if (event.key.code == sf::Keyboard::C) {
             std::cout << "C Pressed" << std::endl;
-            nextState = std::make_unique<CombatState>(state_config, player,
-                                                      Slime(entityConfig("slime"), loader()));
+            enemy.reset(new Slime(entityConfig("slime"), loader()));
+            nextState = std::make_unique<CombatState>(state_config, player, *enemy);
             status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
             status = StateStatus::Finished;

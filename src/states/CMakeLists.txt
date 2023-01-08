@@ -1,5 +1,5 @@
 add_library(libstates OBJECT src/State.cpp src/MainMenuState.cpp src/GameState.cpp src/CombatMenuState.cpp src/CombatState.cpp src/DialogState.cpp)
-target_link_libraries(libstates INTERFACE compile_flags PUBLIC libconfig libentities libgui libmap sfml-graphics)
+target_link_libraries(libstates INTERFACE compile_flags PUBLIC libconfig libentities libgui libbt libmap sfml-graphics fmt::fmt)
 target_include_directories(libstates PUBLIC include/)
 
 add_executable(test-states test/TestGameState.cpp test/SfmlEventGenerator.cpp test/TestMainMenuState.cpp)

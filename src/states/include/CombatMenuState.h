@@ -5,25 +5,17 @@
 
 #include "Player.h"
 #include "Selection.h"
-#include "Slime.h"
 #include "State.h"
 
 class CombatMenuState : public State {
   private:
-    enum class Action : int { NONE, FIGHT, RUN };
-
-    Selection<sf::Text> menuItems;
-
+    Selection<sf::Text> menu_items_;
     Player& player_;
-    Slime& slime_;
-
-    bool close_menu_;
 
     void initMenu();
-    void performAction(Action action);
 
   public:
-    explicit CombatMenuState(const StateConfig& config, Player& player, Slime& slime);
+    explicit CombatMenuState(const StateConfig& config, Player& player_);
     virtual ~CombatMenuState();
 
     void pause() override;
