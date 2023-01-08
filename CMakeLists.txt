@@ -25,6 +25,16 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(tomlplusplus)
 
+# fmt
+message(STATUS "Fetching fmt")
+include(FetchContent)
+FetchContent_Declare(
+  fmt
+  GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+  GIT_TAG 9.1.0
+)
+FetchContent_MakeAvailable(fmt)
+
 # catch2
 message(STATUS "Fetching Catch2")
 FetchContent_Declare(
@@ -54,9 +64,9 @@ set(CMAKE_TEST_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/test)
 
 # components (Note: order is important)
 add_subdirectory(src/config)
+add_subdirectory(src/behaviors)
 add_subdirectory(src/entities)
 add_subdirectory(src/map)
-add_subdirectory(src/behaviors)
 add_subdirectory(src/gui)
 add_subdirectory(src/states)
 add_subdirectory(src/main)
