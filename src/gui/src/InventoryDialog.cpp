@@ -1,8 +1,8 @@
 
 #include "InventoryDialog.h"
 
-InventoryDialog::InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, ItemLoader& itemLoader, Player& player, const config::Config& initialValues, const ResourceLoader& loader)
-        : playerSprite(player.getSprite()), player(player), itemLoader(itemLoader), font(loader.getFont(initialValues.value<std::string>({ "font" }))) {
+InventoryDialog::InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, const ItemLoader& itemLoader, const Player& player, const config::Config& initialValues, const ResourceLoader& loader)
+        : playerSprite(player.getSprite()), player(player), itemLoader(const_cast<ItemLoader &>(itemLoader)), font(loader.getFont(initialValues.value<std::string>({"font" }))) {
     mainFrame.setPosition(position);
     mainFrame.setSize(dimensions);
     mainFrame.setFillColor(sf::Color(10, 10, 10, 100));
@@ -78,7 +78,7 @@ void InventoryDialog::scaleInventoryUi(sf::Vector2f scaleVector) {
     scaleChildren(scaleVector);
 }
 
-void InventoryDialog::scaleChildren(sf::Vector2f scaleVector){
+void InventoryDialog::scaleChildren(const sf::Vector2f scaleVector){
     int cell_num = 1;
     int row_num = 1;
     sf::Vector2f itemPos = sf::Vector2f(inventoryGrid.getGlobalBounds().top, inventoryGrid.getGlobalBounds().left) + firstItemPosition * scaleVector.x;
@@ -101,7 +101,7 @@ bool InventoryDialog::isActive() {
     return state == InventoryDialogState::Shown;
 }
 
-sf::Vector2f InventoryDialog::getScaleVector(sf::RenderTarget &target) {
+sf::Vector2f InventoryDialog::getScaleVector(const sf::RenderTarget &target) {
     float factor = (static_cast<float>(target.getView().getSize().y - 100)) / inventoryGrid.getSize().x;
     return { factor, factor };
 }

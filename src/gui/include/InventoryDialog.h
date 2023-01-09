@@ -17,8 +17,8 @@ private:
     sf::RectangleShape inventoryGrid;
     sf::RectangleShape playerRect;
     const sf::Sprite& playerSprite;
-    Player& player;
-    ItemLoader& itemLoader;
+    const Player& player;
+    const ItemLoader& itemLoader;
     sf::Font font;
     bool isScaled = false;
 
@@ -33,7 +33,7 @@ private:
     inline static int cellHeight = 32;
 
 public:
-    InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, ItemLoader& itemLoader, Player& player, const config::Config& initialValues, const ResourceLoader &loader);
+    InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, const ItemLoader& itemLoader, const Player& player, const config::Config& initialValues, const ResourceLoader &loader);
     ~InventoryDialog() override;
 
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
@@ -44,7 +44,7 @@ public:
 
     void scaleInventoryUi(sf::Vector2f scaleVector);
     void scaleChildren(sf::Vector2f scaleVector);
-    sf::Vector2f getScaleVector(sf::RenderTarget &target);
+    sf::Vector2f getScaleVector(const sf::RenderTarget &target);
     void updateItemCells();
 
     void initItemCells();
