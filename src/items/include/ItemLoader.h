@@ -14,7 +14,7 @@ public:
     ItemLoader(const config::Config& initialValues, const ResourceLoader& loader);
     ~ItemLoader();
 
-    Item& loadItemFromId(uint32_t itemId);
+    Item& loadItemFromId(uint32_t itemId) const;
 };
 
 

@@ -7,7 +7,7 @@ class HealingPotion : public Item {
 private:
 public:
     HealingPotion(const config::ConfigTable &itemConfig, const ResourceLoader &loader);
-    ~HealingPotion();
+    ~HealingPotion() override;
 
     void useItem(Entity& entity) override;
 };

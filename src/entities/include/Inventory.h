@@ -18,9 +18,9 @@ public:
 
     uint32_t addItemsToInventory(uint32_t itemId, uint32_t quantity);
     uint32_t removeItemsFromInventory(uint32_t itemId, uint32_t quantity);
-    bool canUseItem(uint32_t itemId);
-    std::unordered_map<uint32_t, uint32_t> getAllItems();
-    uint32_t getItemQuantity(uint32_t itemId);
+    bool canUseItem(uint32_t itemId) const;
+    std::unordered_map<uint32_t, uint32_t> getAllItems() const;
+    uint32_t getItemQuantity(uint32_t itemId) const;
 };
 
 

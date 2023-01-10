@@ -21,7 +21,7 @@ ItemLoader::ItemLoader(const config::Config &initialValues, const ResourceLoader
     }
 }
 
-Item& ItemLoader::loadItemFromId(const uint32_t itemId) {
+Item& ItemLoader::loadItemFromId(const uint32_t itemId) const {
     if (itemMap.find(itemId) == itemMap.end()){
         throw std::logic_error("Item could not be found");
     }

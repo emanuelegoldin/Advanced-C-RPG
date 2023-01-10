@@ -56,19 +56,19 @@ uint32_t Inventory::calcNewItemStackSizeSubtract(const uint32_t currentSize, con
     }
 }
 
-std::unordered_map<uint32_t, uint32_t> Inventory::getAllItems() {
+std::unordered_map<uint32_t, uint32_t> Inventory::getAllItems() const {
     return items;
 }
 
-bool Inventory::canUseItem(uint32_t itemId) {
+bool Inventory::canUseItem(uint32_t itemId) const {
     return getItemQuantity(itemId) > 0;
 }
 
-uint32_t Inventory::getItemQuantity(uint32_t itemId) {
+uint32_t Inventory::getItemQuantity(uint32_t itemId) const {
     if (items.find(itemId) == items.end()) {
         return 0;
     }
     else {
-        return items[itemId];
+        return items.at(itemId);
     }
 }
