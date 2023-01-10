@@ -8,8 +8,6 @@ private:
 public:
     Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
     ~Weapon() override;
-
-    uint16_t damage = 10;
 };
 
 #endif

@@ -103,7 +103,6 @@ bool InventoryDialog::isActive() {
 
 sf::Vector2f InventoryDialog::getScaleVector(const sf::RenderTarget &target) {
     float factorX = (static_cast<float>(target.getView().getSize().x - 100)) / inventoryGrid.getSize().x;
-//    float factorY = (static_cast<float>(target.getView().getSize().y - 100)) / inventoryGrid.getSize().y;
     return { factorX, factorX };
 }
 

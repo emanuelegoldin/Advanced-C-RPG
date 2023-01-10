@@ -3,7 +3,6 @@
 #include <cstdint>
 #include <filesystem>
 #include <stdexcept>
-#include <iostream>
 
 namespace config {
 GameConfig::GameConfig() {}

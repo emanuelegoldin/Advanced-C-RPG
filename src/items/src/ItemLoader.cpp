@@ -9,13 +9,22 @@ ItemLoader::ItemLoader(const config::Config &initialValues, const ResourceLoader
             auto item = std::make_unique<HealingPotion>(table, loader);
             itemMap[item->getItemId()] = std::move(item);
         }
+        else if (itemTypeStr == "STAMINA_POTION") {
+            //TODO: replace with StaminaPotion class
+            auto item = std::make_unique<Item>(table, loader);
+            itemMap[item->getItemId()] = std::move(item);
+        }
+        else if (itemTypeStr == "MANA_POTION") {
+            //TODO: replace with ManaPotion class
+            auto item = std::make_unique<Item>(table, loader);
+            itemMap[item->getItemId()] = std::move(item);
+        }
         else if (itemTypeStr == "WEAPON") {
             auto item = std::make_unique<Weapon>(table, loader);
             itemMap[item->getItemId()] = std::move(item);
         }
         else {
-            auto item = std::make_unique<Item>(table, loader);
-            itemMap[item->getItemId()] = std::move(item);
+            throw std::logic_error("Item type is undefined");
         }
     }
 }

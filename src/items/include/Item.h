@@ -20,9 +20,10 @@
 
 class Item {
 private:
-    uint32_t itemId;
-    std::string description;
-    sf::Texture texture;
+    const uint32_t itemId;
+    const std::string description;
+    const sf::Texture texture;
+    const sf::IntRect textureArea;
 
 public:
     Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
