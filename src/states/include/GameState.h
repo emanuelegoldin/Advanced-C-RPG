@@ -33,6 +33,8 @@ class GameState : public State {
     void initDeferredRender();
     void initView();
     void updateView();
+    void checkForEnemyCollision();
+    void interactWithItem();
 
   public:
     explicit GameState(const StateConfig& config);

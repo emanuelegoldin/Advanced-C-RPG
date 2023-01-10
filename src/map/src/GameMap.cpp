@@ -1,7 +1,13 @@
 #include "GameMap.h"
 
+GameMap::GameMap(const ItemLoader& itemLoader) : itemLoader(itemLoader) {}
+
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
+                   const config::Config& slime_config, const ResourceLoader& loader,
                    sf::Vector2f viewSize) {
+    // Set standard player spawn. Will be overridden by spawn object defined in the map.
+    playerSpawn = { 32.f, 64.f };
+
     // Parse map from map file
     const auto mapPath = root_path / map_config.value<std::string>({ "map" });
     std::string mapContent = readFile(mapPath.string());
@@ -36,6 +42,8 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
             tileMapRender.back().load(findTileSet(layer), layer, tileset_path);
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
+        } else if (layer.getType() == "objectgroup") {
+            parseMapObjects(layer.getLayerObjects(), slime_config, loader);
         }
     }
 }
@@ -51,6 +59,24 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
         sf::Vector2f offset(hitboxArray[0]["x"].GetFloat(), hitboxArray[0]["y"].GetFloat());
         sf::Vector2f size(hitboxArray[0]["width"].GetFloat(), hitboxArray[0]["height"].GetFloat());
         tileHitboxes.insert({ tilesArray[i]["id"].GetInt() + 1, Hitbox(position, offset, size) });
+    }
+}
+
+void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
+                              const config::Config& slime_config, const ResourceLoader& loader) {
+    for (const LayerObject& layerObject : layerObjects) {
+        const auto& objectClass = layerObject.getObjectClass();
+        if (objectClass == "spawn") {
+            playerSpawn = { layerObject.getX(), layerObject.getY() };
+        } else if (objectClass == "item") {
+            Item item = itemLoader.loadItemFromId(layerObject.getItemId());
+            item.sprite.setPosition(layerObject.getX(), layerObject.getY());
+            items.emplace_back(std::make_unique<Item>(item));
+        } else if (objectClass == "enemy") {
+            auto slime = std::make_unique<Slime>(slime_config, loader);
+            slime->setPosition(layerObject.getX(), layerObject.getY());
+            slimes.emplace_back(std::move(slime));
+        }
     }
 }
 
@@ -124,7 +150,7 @@ sf::Vector2f GameMap::calculatePositionAfterHitboxCollision(
     sf::Vector2f currentEntityPosition, const sf::FloatRect& entityBounds,
     const sf::FloatRect& lastEntityPositionBounds, sf::Vector2i hitboxGridPosition,
     const Layer& layer) const {
-    if (!isInsideWorldGrid(hitboxGridPosition))
+    if (!isInsideWorldGrid(hitboxGridPosition) || layer.getType() == "objectgroup")
         return currentEntityPosition;
 
     unsigned tileIndex =
@@ -204,6 +230,18 @@ sf::Vector2u GameMap::getWorldSize() const {
     return worldSize;
 }
 
+sf::Vector2f GameMap::getPlayerSpawn() const {
+    return playerSpawn;
+}
+
+std::vector<std::unique_ptr<Item>>& GameMap::getItems() {
+    return items;
+}
+
+std::vector<std::unique_ptr<Slime>>& GameMap::getSlimes() {
+    return slimes;
+}
+
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);
@@ -212,6 +250,12 @@ void GameMap::updateViewGridPosition(const sf::View& view) {
 void GameMap::render(sf::RenderTarget& target) const {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
         tileMapRender[i - 1].render(target, viewGridPosition);
+    }
+    for (const auto& item : items) {
+        target.draw(item->sprite);
+    }
+    for (const auto& slime : slimes) {
+        slime->render(target);
     }
 }
 
@@ -229,7 +273,7 @@ void GameMap::renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGr
 
 void GameMap::renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGridPosition,
                                const Layer& layer) const {
-    if (!isInsideWorldGrid(hitboxGridPosition))
+    if (!isInsideWorldGrid(hitboxGridPosition) || layer.getType() == "objectgroup")
         return;
 
     unsigned tileIndex =

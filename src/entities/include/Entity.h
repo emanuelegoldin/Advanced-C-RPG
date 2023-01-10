@@ -19,6 +19,7 @@ class Entity {
     Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
            [[maybe_unused]] const ResourceLoader& loader);
+    virtual ~Entity() = default;
 
     //TODO add real health value
     uint16_t health = 100;
@@ -37,7 +38,7 @@ class Entity {
     void scaleSprite(sf::Vector2f scale);
 
     virtual void update(sf::Time dTime) = 0;
-    virtual void render(sf::RenderTarget& target) = 0;
+    virtual void render(sf::RenderTarget& target) const = 0;
     virtual void move(sf::Time dTime) = 0;
 };
 

@@ -334,9 +334,62 @@
          "width":100,
          "x":0,
          "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":4,
+         "name":"Entities",
+         "objects":[
+                {
+                 "class":"spawn",
+                 "height":0,
+                 "id":1,
+                 "name":"spawn",
+                 "point":true,
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":91.6667,
+                 "y":112
+                }, 
+                {
+                 "class":"enemy",
+                 "height":0,
+                 "id":2,
+                 "name":"slime",
+                 "point":true,
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":286,
+                 "y":81.6667
+                }, 
+                {
+                 "class":"item",
+                 "height":0,
+                 "id":3,
+                 "name":"testItem",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"ItemId",
+                         "type":"int",
+                         "value":1
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":243,
+                 "y":145
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":4,
- "nextobjectid":1,
+ "nextlayerid":5,
+ "nextobjectid":4,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.9.2",

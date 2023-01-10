@@ -23,7 +23,7 @@ class Player : public CollidableEntity {
     bool moveDown = false;
 
     void update(sf::Time dTime) override;
-    void render(sf::RenderTarget& target) override;
+    void render(sf::RenderTarget& target) const override;
     void move(sf::Time dTime) override;
 
     Inventory& getInventory();
