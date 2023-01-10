@@ -2,10 +2,12 @@
 #define PLAYER_H
 
 #include "CollidableEntity.h"
+#include "Inventory.h"
 
 class Player : public CollidableEntity {
   private:
     bool orientationIsRight = true;
+    Inventory inventory;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
     bool isIdle() const;
@@ -23,6 +25,8 @@ class Player : public CollidableEntity {
     void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
     void move(sf::Time dTime) override;
+
+    Inventory& getInventory();
 };
 
 #endif

@@ -15,13 +15,13 @@ class MainMenuState : public State {
 
   public:
     explicit MainMenuState(const StateConfig& config);
-    ~MainMenuState();
+    ~MainMenuState() override;
 
-    void pause();
-    void resume();
-    void update(sf::Time dTime);
-    void render(sf::RenderTarget& target);
-    void handleEvent(const sf::Event& event, sf::Time dTime);
+    void pause() override;
+    void resume() override;
+    void update(sf::Time dTime) override;
+    void render(sf::RenderTarget& target) override;
+    void handleEvent(const sf::Event& event, sf::Time dTime) override;
 
     void initButtons();
     void updateButtonStates();

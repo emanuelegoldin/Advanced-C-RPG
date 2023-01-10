@@ -1,0 +1,9 @@
+add_library(libitems OBJECT src/Item.cpp src/ItemLoader.cpp src/HealingPotion.cpp src/Weapon.cpp)
+target_link_libraries(libitems INTERFACE compile_flags PUBLIC libentities libconfig)
+target_include_directories(libitems PUBLIC include/)
+
+add_executable(test-items test/ItemTest.cpp)
+set_target_properties(test-items PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_TEST_OUTPUT_DIRECTORY})
+target_include_directories(test-items PRIVATE include/)
+target_link_libraries(test-items INTERFACE compile_flags PRIVATE libconfig libitems Catch2::Catch2WithMain)
+catch_discover_tests(test-items)

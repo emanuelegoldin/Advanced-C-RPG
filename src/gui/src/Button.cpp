@@ -29,8 +29,8 @@ Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string
 
 Button::~Button() {}
 
-void Button::update(const sf::Vector2f mousePosView) {
-    if (this->shape.getGlobalBounds().contains(mousePosView)) {
+void Button::update([[maybe_unused]] const sf::Vector2f mousePosView, [[maybe_unused]] const sf::Vector2i mousePosWindow) {
+    if (this->shape.getGlobalBounds().contains(sf::Vector2f(mousePosWindow))) {
         if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
             this->state = ButtonState::Active;
             this->shape.setFillColor(this->activeColor);
@@ -51,4 +51,8 @@ void Button::render(sf::RenderTarget& target) {
 
 bool Button::isActive() {
     return this->state == ButtonState::Active;
+}
+
+void Button::resetState() {
+    this->state = ButtonState::Default;
 }

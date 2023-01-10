@@ -7,18 +7,27 @@
 #include "GameMap.h"
 #include "Player.h"
 #include "State.h"
+#include "ItemLoader.h"
+#include "InventoryDialog.h"
 
 class GameState : public State {
   private:
+
+    bool showInventory = false;
     bool debugEnabled;
     sf::Vector2u windowSize;
 
     GameMap gameMap;
     Player player;
+    ItemLoader itemLoader;
 
     sf::View view;
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
+
+    // Ui Elements
+    std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
+    inline static const std::string inventory_dialog = "INVENTORY_DIALOG";
 
     // Functions
     void initDeferredRender();
@@ -36,6 +45,10 @@ class GameState : public State {
     void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
     void handleEvent(const sf::Event& event, sf::Time dTime) override;
+
+    void initInventoryDialog();
+    void showInventoryDialog(sf::RenderTarget& target);
+    void hideInventoryDialog();
 };
 
 #endif

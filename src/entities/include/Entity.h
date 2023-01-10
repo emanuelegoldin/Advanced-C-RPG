@@ -1,19 +1,6 @@
 #ifndef ENTITY_H
 #define ENTITY_H
 
-#include <cstdlib>
-#include <fstream>
-#include <iostream>
-#include <optional>
-#include <sstream>
-#include <stack>
-
-// SFML includes
-#include <SFML/Audio.hpp>
-#include <SFML/Graphics.hpp>
-#include <SFML/System.hpp>
-#include <SFML/Window.hpp>
-
 #include "Animation.h"
 #include "Config.h"
 #include "ResourceLoader.h"
@@ -33,6 +20,10 @@ class Entity {
     Entity([[maybe_unused]] const config::Config& initialValues,
            [[maybe_unused]] const ResourceLoader& loader);
 
+    //TODO add real health value
+    uint16_t health = 100;
+
+    virtual void setHealth(uint16_t newHealth);
     virtual sf::Vector2f getPosition() const;
     virtual void setPosition(float x, float y);
     virtual void setPosition(sf::Vector2f position);

@@ -1,0 +1,3 @@
+font="fonts/alagard.ttf"
+texture="assets/inventory/Inventory_style_custom.png"
+texture_area=[160, 544, 32, 32]

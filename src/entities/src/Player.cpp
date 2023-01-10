@@ -4,7 +4,8 @@
 Player::Player() : CollidableEntity() {}
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {}
+    : CollidableEntity(initialValues, loader) {
+}
 
 void Player::update(sf::Time dTime) {
     if (this->isIdle()) {
@@ -59,4 +60,8 @@ void Player::move(sf::Time dTime) {
 
 bool Player::isIdle() const {
     return !(moveLeft || moveUp || moveRight || moveDown);
+}
+
+Inventory& Player::getInventory() {
+    return this->inventory;
 }
