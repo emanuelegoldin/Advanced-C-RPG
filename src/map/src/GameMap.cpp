@@ -1,5 +1,7 @@
 #include "GameMap.h"
 
+GameMap::GameMap(const ItemLoader& itemLoader) : itemLoader(itemLoader) {}
+
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const config::Config& slime_config, const ResourceLoader& loader,
                    sf::Vector2f viewSize) {
@@ -67,7 +69,9 @@ void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
         if (objectClass == "spawn") {
             playerSpawn = { layerObject.getX(), layerObject.getY() };
         } else if (objectClass == "item") {
-            items.emplace_back(std::make_unique<Item>(layerObject.getBounds(), layerObject.getName()));
+            Item item = itemLoader.loadItemFromId(layerObject.getItemId());
+            item.sprite.setPosition(layerObject.getX(), layerObject.getY());
+            items.emplace_back(std::make_unique<Item>(item));
         } else if (objectClass == "enemy") {
             auto slime = std::make_unique<Slime>(slime_config, loader);
             slime->setPosition(layerObject.getX(), layerObject.getY());
@@ -248,7 +252,7 @@ void GameMap::render(sf::RenderTarget& target) const {
         tileMapRender[i - 1].render(target, viewGridPosition);
     }
     for (const auto& item : items) {
-        item->render(target);
+        target.draw(item->sprite);
     }
     for (const auto& slime : slimes) {
         slime->render(target);
@@ -269,7 +273,7 @@ void GameMap::renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGr
 
 void GameMap::renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGridPosition,
                                const Layer& layer) const {
-    if (!isInsideWorldGrid(hitboxGridPosition))
+    if (!isInsideWorldGrid(hitboxGridPosition) || layer.getType() == "objectgroup")
         return;
 
     unsigned tileIndex =
@@ -286,6 +290,7 @@ void GameMap::renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGrid
         hitbox.render(target);
     }
 }
+
 bool GameMap::isInsideWorldGrid(sf::Vector2i gridPosition) const {
     return gridPosition.x >= 0 && gridPosition.x < static_cast<int>(worldGridSize.x) &&
            gridPosition.y >= 0 && gridPosition.y < static_cast<int>(worldGridSize.y);

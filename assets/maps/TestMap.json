@@ -349,7 +349,7 @@
                  "rotation":0,
                  "visible":true,
                  "width":0,
-                 "x":91.6666666666667,
+                 "x":91.6667,
                  "y":112
                 }, 
                 {
@@ -362,14 +362,20 @@
                  "visible":true,
                  "width":0,
                  "x":286,
-                 "y":81.6666666666667
+                 "y":81.6667
                 }, 
                 {
                  "class":"item",
                  "height":0,
                  "id":3,
-                 "name":"someItem",
+                 "name":"testItem",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"ItemId",
+                         "type":"int",
+                         "value":1
+                        }],
                  "rotation":0,
                  "visible":true,
                  "width":0,

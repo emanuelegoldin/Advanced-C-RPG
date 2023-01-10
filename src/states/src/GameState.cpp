@@ -3,11 +3,12 @@
 
 #include "CombatState.h"
 #include "GameState.h"
-#include "Slime.h"
 #include "InventoryDialog.h"
+#include "Slime.h"
 
 GameState::GameState(const StateConfig& config)
-    : State(config), windowSize(window().getSize()), player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()) {
+    : State(config), windowSize(window().getSize()), gameMap(itemLoader),
+      player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()) {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -37,13 +38,9 @@ void GameState::initView() {
 
 void GameState::initInventoryDialog() {
     this->ui_components[inventory_dialog] = std::make_unique<InventoryDialog>(
-            sf::Vector2f(0, 0),
-            sf::Vector2f(static_cast<float>(windowSize.x), static_cast<float>(windowSize.y)),
-            itemLoader,
-            player,
-            stateConfig("inventory"),
-            loader()
-            );
+        sf::Vector2f(0, 0),
+        sf::Vector2f(static_cast<float>(windowSize.x), static_cast<float>(windowSize.y)),
+        itemLoader, player, stateConfig("inventory"), loader());
 }
 
 void GameState::pause() {
@@ -161,16 +158,22 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
     if (event.type == sf::Event::GainedFocus) {
         resume();
     }
-    for (auto &child : ui_components) {
+    for (auto& child : ui_components) {
         child.second->handleEvent(event);
     }
 }
 
 void GameState::interactWithItem() {
-    for (auto& item : gameMap.getItems()) {
-        if (item->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            item->setColor(sf::Color::Cyan);
+    std::vector<std::reference_wrapper<std::unique_ptr<Item>>> interactedItems;
+    std::vector<std::unique_ptr<Item>>& items = gameMap.getItems();
+    for (auto& item : items) {
+        if (item->sprite.getGlobalBounds().intersects(player.getGlobalBounds())) {
+            player.getInventory().addItemsToInventory(item->getItemId(), 1);
+            interactedItems.emplace_back(item);
         }
+    }
+    for (const auto& interactedItem : interactedItems) {
+        items.erase(std::remove(items.begin(), items.end(), interactedItem.get()), items.end());
     }
 }
 

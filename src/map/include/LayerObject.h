@@ -9,6 +9,7 @@ class LayerObject {
     std::string objectClass;
     int height;
     int id;
+    int itemId;
     std::string name;
     bool point;
     int rotation;
@@ -23,6 +24,7 @@ class LayerObject {
     [[nodiscard]] const std::string& getObjectClass() const { return objectClass; };
     [[nodiscard]] int getHeight() const { return height; };
     [[nodiscard]] int getId() const { return id; };
+    [[nodiscard]] int getItemId() const { return itemId; };
     [[nodiscard]] const std::string& getName() const { return name; };
     [[nodiscard]] bool isPoint() const { return point; };
     [[nodiscard]] int getRotation() const { return rotation; };

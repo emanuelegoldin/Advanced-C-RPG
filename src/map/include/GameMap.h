@@ -20,6 +20,7 @@
 #include "TileSet.h"
 
 #include "Config.h"
+#include "ItemLoader.h"
 
 class GameMap {
   private:
@@ -37,6 +38,7 @@ class GameMap {
     std::vector<Layer> layers;
     std::unordered_map<int, Hitbox> tileHitboxes;
 
+    const ItemLoader& itemLoader;
     std::vector<std::unique_ptr<Slime>> slimes;
     std::vector<std::unique_ptr<Item>> items;
 
@@ -71,6 +73,8 @@ class GameMap {
                                 const sf::FloatRect& playerBounds);
 
   public:
+    GameMap(const ItemLoader& itemLoader);
+
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
               const config::Config& slime_config, const ResourceLoader& loader,
               sf::Vector2f viewSize);
