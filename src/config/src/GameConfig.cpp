@@ -47,6 +47,15 @@ const Config& GameConfig::mapConfig(const std::string& map_name) const {
     return map_config.at(map_name);
 }
 
+const Config& GameConfig::itemConfig(const std::string& items) const {
+    const auto& item_config = itemConfig();
+    if (item_config.find(items) == item_config.end()) {
+        throw std::invalid_argument("Unable to find config for item '" + items + "'");
+    }
+
+    return item_config.at(items);
+}
+
 const std::unordered_map<std::string, Config>& GameConfig::entityConfig() const {
     return sub_config_.at(entity_config_key);
 }
@@ -59,6 +68,10 @@ const std::unordered_map<std::string, Config>& GameConfig::mapConfig() const {
     return sub_config_.at(map_config_key);
 }
 
+const std::unordered_map<std::string, Config>& GameConfig::itemConfig() const {
+    return sub_config_.at(item_config_key);
+}
+
 GameWindowConfig& GameConfig::windowConfig() {
     return window_config_;
 }
@@ -69,6 +82,10 @@ std::unordered_map<std::string, Config>& GameConfig::entityConfig() {
 
 std::unordered_map<std::string, Config>& GameConfig::stateConfig() {
     return sub_config_.at(state_config_key);
+}
+
+std::unordered_map<std::string, Config>& GameConfig::itemConfig() {
+    return sub_config_.at(item_config_key);
 }
 
 const std::filesystem::path& GameConfig::rootPath() const {
@@ -85,6 +102,7 @@ void GameConfig::initialize() {
     loadAdditionalConfig(state_config_key);
     loadAdditionalConfig(entity_config_key);
     loadAdditionalConfig(map_config_key);
+    loadAdditionalConfig(item_config_key);
 }
 
 void GameConfig::initializeWindowConfig() {

@@ -17,6 +17,15 @@ class ResourceLoader {
   public:
     explicit ResourceLoader(const std::filesystem::path& root_path);
 
+    /**
+     * @brief Get the Texture object. If the Texture object already exists a
+     *        const reference to the existing object will get returned.
+     *        Note that the area parameter only has an effect when loading the
+     *        texture the first time since it defines which part of the texture
+     *        is usable.
+     *        In general it is recommended to load the whole texture (e.g. don't pass an area)
+     *        and limit the displayed texture via sf::Sprite's functions.
+     */
     const sf::Texture& getTexture(const std::string& texture_path,
                                   const sf::IntRect& area = sf::IntRect()) const;
     const sf::Font& getFont(const std::string& font_path) const;

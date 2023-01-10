@@ -75,6 +75,9 @@ class ConfigTable {
     std::optional<const ConfigTable> table(const ConfigPath& path) const;
     std::optional<ConfigTable> table(const ConfigPath& path);
 
+    const std::vector<ConfigTable> arrayOfTables(const ConfigPath& path) const;
+    std::vector<ConfigTable> arrayOfTables(const ConfigPath& path);
+
     iterator begin();
     iterator end();
     const_iterator begin() const;
@@ -83,6 +86,7 @@ class ConfigTable {
   private:
     template <typename T> std::optional<T> lookup(const ConfigPath& path) const;
     toml::node_view<toml::node> resolvePath(const ConfigPath& path) const;
+    std::vector<ConfigTable> internalArrayOfTables(const ConfigPath& path) const;
     static std::string toTomlPath(const ConfigPath& path);
 
   private:
@@ -212,6 +216,15 @@ inline std::optional<config::ConfigTable> config::ConfigTable::table(const Confi
     return const_this->table(path);
 }
 
+inline const std::vector<config::ConfigTable>
+config::ConfigTable::arrayOfTables(const ConfigPath& path) const {
+    return internalArrayOfTables(path);
+}
+
+inline std::vector<config::ConfigTable> config::ConfigTable::arrayOfTables(const ConfigPath& path) {
+    return internalArrayOfTables(path);
+}
+
 inline config::ConfigTable::iterator config::ConfigTable::begin() {
     return iterator(*this);
 }
@@ -248,6 +261,23 @@ inline std::string config::ConfigTable::toTomlPath(const ConfigPath& path) {
     }
 
     return toml_path;
+}
+
+inline std::vector<config::ConfigTable>
+config::ConfigTable::internalArrayOfTables(const ConfigPath& path) const {
+    if (path.size() == 0) {
+        return { *this };
+    }
+
+    std::vector<ConfigTable> tables;
+    toml::array* array_of_tables = source_[toTomlPath(path)].as_array();
+    for (auto it = array_of_tables->begin(); it != array_of_tables->end(); ++it) {
+        if (it->is_table()) {
+            tables.emplace_back(*(it->as_table()));
+        }
+    }
+
+    return tables;
 }
 
 template <class T>

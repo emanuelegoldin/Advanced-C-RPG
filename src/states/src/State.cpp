@@ -28,6 +28,10 @@ const config::Config& State::mapConfig(const std::string& map_name) const {
     return state_config.config.mapConfig(map_name);
 }
 
+const config::Config& State::itemConfig(const std::string& items) const {
+    return state_config.config.itemConfig(items);
+}
+
 const ResourceLoader& State::loader() const {
     return state_config.loader;
 }

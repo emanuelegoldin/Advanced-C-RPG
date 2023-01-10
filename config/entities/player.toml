@@ -1,7 +1,7 @@
 [entity]
 movement_speed=100.0
 texture="assets/characters/player.png"
-texture_area=[16, 21, 260, 140]
+texture_area=[16, 20, 260, 140]
 
 [collidable_entity]
 hitbox_offset=[0, 0]

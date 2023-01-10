@@ -41,6 +41,9 @@ class Config {
     std::optional<const ConfigTable> table(const ConfigPath& path) const;
     std::optional<ConfigTable> table(const ConfigPath& path);
 
+    const std::vector<ConfigTable> arrayOfTables(const ConfigPath& path) const;
+    std::vector<ConfigTable> arrayOfTables(const ConfigPath& path);
+
   private:
     toml::table table_;
     ConfigTable root_;
@@ -102,4 +105,13 @@ config::Config::table(const ConfigPath& path) const {
 
 inline std::optional<config::ConfigTable> config::Config::table(const ConfigPath& path) {
     return root_.table(path);
+}
+
+inline const std::vector<config::ConfigTable>
+config::Config::arrayOfTables(const ConfigPath& path) const {
+    return root_.arrayOfTables(path);
+}
+
+inline std::vector<config::ConfigTable> config::Config::arrayOfTables(const ConfigPath& path) {
+    return root_.arrayOfTables(path);
 }
