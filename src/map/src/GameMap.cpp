@@ -63,16 +63,15 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
 void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
                               const config::Config& slime_config, const ResourceLoader& loader) {
     for (const LayerObject& layerObject : layerObjects) {
-        auto objectClass = layerObject.getObjectClass();
+        const auto& objectClass = layerObject.getObjectClass();
         if (objectClass == "spawn") {
             playerSpawn = { layerObject.getX(), layerObject.getY() };
         } else if (objectClass == "item") {
-            Item item(layerObject.getBounds(), layerObject.getName());
-            items.emplace_back(item);
+            items.emplace_back(std::make_unique<Item>(layerObject.getBounds(), layerObject.getName()));
         } else if (objectClass == "enemy") {
-            Slime slime(slime_config, loader);
-            slime.setPosition(layerObject.getX(), layerObject.getY());
-            slimes.emplace_back(slime);
+            auto slime = std::make_unique<Slime>(slime_config, loader);
+            slime->setPosition(layerObject.getX(), layerObject.getY());
+            slimes.emplace_back(std::move(slime));
         }
     }
 }
@@ -231,11 +230,11 @@ sf::Vector2f GameMap::getPlayerSpawn() const {
     return playerSpawn;
 }
 
-std::vector<Item>& GameMap::getItems() {
+std::vector<std::unique_ptr<Item>>& GameMap::getItems() {
     return items;
 }
 
-std::vector<Slime>& GameMap::getSlimes() {
+std::vector<std::unique_ptr<Slime>>& GameMap::getSlimes() {
     return slimes;
 }
 
@@ -248,11 +247,11 @@ void GameMap::render(sf::RenderTarget& target) const {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
         tileMapRender[i - 1].render(target, viewGridPosition);
     }
-    for (const Item& item : items) {
-        item.render(target);
+    for (const auto& item : items) {
+        item->render(target);
     }
-    for (const Slime& slime : slimes) {
-        slime.render(target);
+    for (const auto& slime : slimes) {
+        slime->render(target);
     }
 }
 

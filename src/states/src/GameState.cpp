@@ -57,12 +57,12 @@ void GameState::update(sf::Time dTime) {
 }
 
 void GameState::checkForEnemyCollision() {
-    for (Slime& slime : gameMap.getSlimes()) {
-        if (!slime.isDefeated() && slime.getGlobalBounds().intersects(player.getGlobalBounds())) {
+    for (auto& slime : gameMap.getSlimes()) {
+        if (!slime->isDefeated() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
             nextState = std::make_unique<CombatState>(state_config, player,
                                                       Slime(entityConfig("slime"), loader()));
             status = StateStatus::AddState;
-            slime.setDefeated();
+            slime->setDefeated();
         }
     }
 }
@@ -133,9 +133,9 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
 }
 
 void GameState::interactWithItem() {
-    for (Item& item : gameMap.getItems()) {
-        if (item.getGlobalBounds().intersects(player.getGlobalBounds())) {
-            item.setColor(sf::Color::Cyan);
+    for (auto& item : gameMap.getItems()) {
+        if (item->getGlobalBounds().intersects(player.getGlobalBounds())) {
+            item->setColor(sf::Color::Cyan);
         }
     }
 }

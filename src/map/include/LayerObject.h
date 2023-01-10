@@ -20,7 +20,7 @@ class LayerObject {
   public:
     LayerObject(const rapidjson::Value& value);
 
-    [[nodiscard]] std::string getObjectClass() const { return objectClass; };
+    [[nodiscard]] const std::string& getObjectClass() const { return objectClass; };
     [[nodiscard]] int getHeight() const { return height; };
     [[nodiscard]] int getId() const { return id; };
     [[nodiscard]] const std::string& getName() const { return name; };

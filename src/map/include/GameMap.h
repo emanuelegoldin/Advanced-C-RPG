@@ -37,8 +37,8 @@ class GameMap {
     std::vector<Layer> layers;
     std::unordered_map<int, Hitbox> tileHitboxes;
 
-    std::vector<Slime> slimes;
-    std::vector<Item> items;
+    std::vector<std::unique_ptr<Slime>> slimes;
+    std::vector<std::unique_ptr<Item>> items;
 
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
@@ -78,8 +78,8 @@ class GameMap {
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
-    std::vector<Slime>& getSlimes();
-    std::vector<Item>& getItems();
+    std::vector<std::unique_ptr<Slime>>& getSlimes();
+    std::vector<std::unique_ptr<Item>>& getItems();
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void render(sf::RenderTarget& target) const;
