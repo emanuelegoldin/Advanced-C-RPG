@@ -28,13 +28,16 @@ class GameConfig {
     const Config& entityConfig(const std::string& entity_name) const;
     const Config& stateConfig(const std::string& state_name) const;
     const Config& mapConfig(const std::string& map_name) const;
+    const Config& itemConfig(const std::string& items) const;
     const std::unordered_map<std::string, Config>& entityConfig() const;
     const std::unordered_map<std::string, Config>& stateConfig() const;
     const std::unordered_map<std::string, Config>& mapConfig() const;
+    const std::unordered_map<std::string, Config>& itemConfig() const;
 
     GameWindowConfig& windowConfig();
     std::unordered_map<std::string, Config>& entityConfig();
     std::unordered_map<std::string, Config>& stateConfig();
+    std::unordered_map<std::string, Config>& itemConfig();
 
     const std::filesystem::path& rootPath() const;
 
@@ -44,6 +47,7 @@ class GameConfig {
     static inline const std::string state_config_key{ "state_config_dir" };
     static inline const std::string entity_config_key{ "entity_config_dir" };
     static inline const std::string map_config_key{ "map_config_dir" };
+    static inline const std::string item_config_key{ "item_config_dir" };
     static inline const std::string toml_file_suffix{ ".toml" };
 
   private:

@@ -1,19 +1,6 @@
 #ifndef ENTITY_H
 #define ENTITY_H
 
-#include <cstdlib>
-#include <fstream>
-#include <iostream>
-#include <optional>
-#include <sstream>
-#include <stack>
-
-// SFML includes
-#include <SFML/Audio.hpp>
-#include <SFML/Graphics.hpp>
-#include <SFML/System.hpp>
-#include <SFML/Window.hpp>
-
 #include "Animation.h"
 #include "Config.h"
 #include "ResourceLoader.h"
@@ -42,7 +29,12 @@ class Entity {
     Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
            [[maybe_unused]] const ResourceLoader& loader);
+    virtual ~Entity() = default;
 
+    //TODO add real health value
+    uint16_t health = 100;
+
+    virtual void setHealth(uint16_t newHealth);
     virtual sf::Vector2f getPosition() const;
     virtual void setPosition(float x, float y);
     virtual void setPosition(sf::Vector2f position);
@@ -56,7 +48,7 @@ class Entity {
     void scaleSprite(sf::Vector2f scale);
 
     virtual void update(sf::Time dTime) = 0;
-    virtual void render(sf::RenderTarget& target) = 0;
+    virtual void render(sf::RenderTarget& target) const = 0;
     virtual void move(sf::Time dTime) = 0;
 
     const std::string& getName() const;

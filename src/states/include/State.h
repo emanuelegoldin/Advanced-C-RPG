@@ -50,6 +50,7 @@ class State {
     const config::Config& stateConfig(const std::string& state_name) const;
     const config::Config& entityConfig(const std::string& entity_name) const;
     const config::Config& mapConfig(const std::string& map_name) const;
+    const config::Config& itemConfig(const std::string& items) const;
     const ResourceLoader& loader() const;
 };
 

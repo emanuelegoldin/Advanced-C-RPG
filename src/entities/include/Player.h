@@ -8,6 +8,8 @@
 
 #include "CollidableEntity.h"
 #include "CombatResult.h"
+#include "Inventory.h"
+
 
 class Player : public CollidableEntity {
   public:
@@ -15,6 +17,7 @@ class Player : public CollidableEntity {
 
   private:
     bool orientationIsRight = true;
+    Inventory inventory;
     CombatAction combat_action_;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
@@ -31,8 +34,10 @@ class Player : public CollidableEntity {
     bool moveDown = false;
 
     void update(sf::Time dTime) override;
-    void render(sf::RenderTarget& target) override;
+    void render(sf::RenderTarget& target) const override;
     void move(sf::Time dTime) override;
+
+    Inventory& getInventory();
 
     void setIdle();
 

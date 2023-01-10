@@ -1,24 +1,24 @@
-#include "GameState.h"
-#include "CombatState.h"
 #include <cmath>
-
 #include <filesystem>
 
 #include "CombatState.h"
+#include "GameState.h"
+#include "InventoryDialog.h"
 #include "enemies/Slime.h"
 
 GameState::GameState(const StateConfig& config)
-    : State(config), windowSize(window().getSize()),
-      gameMap(state_config.config.rootPath(),
-              mapConfig(stateConfig("game").value<std::string>({ "map" }))),
-      player(entityConfig("player"), loader()) {
+    : State(config), windowSize(window().getSize()), gameMap(itemLoader),
+      player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()) {
+
     window().setKeyRepeatEnabled(false);
-
     debugEnabled = false;
-
     initDeferredRender();
     initView();
-    player.setPosition(32.f, 64.f);
+    gameMap.init(state_config.config.rootPath(),
+                 mapConfig(stateConfig("game").value<std::string>({ "map" })),
+                 entityConfig("slime"), loader(), view.getSize());
+    initInventoryDialog();
+    player.setPosition(gameMap.getPlayerSpawn());
 }
 
 void GameState::initDeferredRender() {
@@ -36,12 +36,19 @@ void GameState::initView() {
     view.zoom(0.5f);
 }
 
+void GameState::initInventoryDialog() {
+    this->ui_components[inventory_dialog] = std::make_unique<InventoryDialog>(
+        sf::Vector2f(0, 0),
+        sf::Vector2f(static_cast<float>(windowSize.x), static_cast<float>(windowSize.y)),
+        itemLoader, player, stateConfig("inventory"), loader());
+}
+
 void GameState::pause() {
     status = StateStatus::Paused;
-    this->player.moveLeft = false;
-    this->player.moveDown = false;
-    this->player.moveRight = false;
-    this->player.moveUp = false;
+    player.moveLeft = false;
+    player.moveDown = false;
+    player.moveRight = false;
+    player.moveUp = false;
     std::cout << "GameState paused!" << std::endl;
 }
 
@@ -55,6 +62,20 @@ void GameState::update(sf::Time dTime) {
     updateView();
     player.update(dTime);
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
+    checkForEnemyCollision();
+    for (auto& ui_component : this->ui_components) {
+        ui_component.second->update(mousePosView, mousePosWindow);
+    }
+}
+
+void GameState::checkForEnemyCollision() {
+    for (auto& slime : gameMap.getSlimes()) {
+        if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
+            nextState = std::make_unique<CombatState>(state_config, player, *slime.get());
+            status = StateStatus::AddState;
+            slime->setShowOnMap();
+        }
+    }
 }
 
 void GameState::render(sf::RenderTarget& target) {
@@ -76,6 +97,11 @@ void GameState::render(sf::RenderTarget& target) {
     // Draw renderTexture on target
     renderTexture.display();
     target.draw(renderSprite);
+    if (showInventory) {
+        showInventoryDialog(target);
+    } else {
+        hideInventoryDialog();
+    }
 }
 
 void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
@@ -97,8 +123,13 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             player.moveUp = true;
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = true;
+        } else if (event.key.code == sf::Keyboard::E) {
+            interactWithItem();
+        } else if (event.key.code == sf::Keyboard::I || event.key.code == sf::Keyboard::Tab) {
+            if (status != StateStatus::Paused) {
+                showInventory = !showInventory;
+            }
         } else if (event.key.code == sf::Keyboard::C) {
-            std::cout << "C Pressed" << std::endl;
             enemy.reset(new Slime(entityConfig("slime"), loader()));
             nextState = std::make_unique<CombatState>(state_config, player, *enemy);
             status = StateStatus::AddState;
@@ -118,14 +149,54 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             player.moveDown = false;
         }
     }
+
+    if (event.type == sf::Event::LostFocus) {
+        pause();
+    }
+
+    if (event.type == sf::Event::GainedFocus) {
+        resume();
+    }
+    for (auto& child : ui_components) {
+        child.second->handleEvent(event);
+    }
+}
+
+void GameState::interactWithItem() {
+    std::vector<std::reference_wrapper<std::unique_ptr<Item>>> interactedItems;
+    std::vector<std::unique_ptr<Item>>& items = gameMap.getItems();
+    for (auto& item : items) {
+        if (item->sprite.getGlobalBounds().intersects(player.getGlobalBounds())) {
+            player.getInventory().addItemsToInventory(item->getItemId(), 1);
+            interactedItems.emplace_back(item);
+        }
+    }
+    for (const auto& interactedItem : interactedItems) {
+        items.erase(std::remove(items.begin(), items.end(), interactedItem.get()), items.end());
+    }
 }
 
 void GameState::updateView() {
-    view.setCenter(std::floor(player.getPosition().x * 10) / 10,
-                   std::floor(player.getPosition().y * 10) / 10);
+    sf::Vector2f viewSize = view.getSize();
+    sf::Vector2u worldSize = gameMap.getWorldSize();
+    sf::Vector2f lowerBounds = { viewSize.x / 2, viewSize.y / 2 };
+    sf::Vector2f upperBounds = { static_cast<float>(worldSize.x) - viewSize.x / 2,
+                                 static_cast<float>(worldSize.y) - viewSize.y / 2 };
+
+    view.setCenter(
+        std::clamp(std::floor(player.getPosition().x * 10) / 10, lowerBounds.x, upperBounds.x),
+        std::clamp(std::floor(player.getPosition().y * 10) / 10, lowerBounds.y, upperBounds.y));
     gameMap.updateViewGridPosition(view);
 }
 
 const Player& GameState::getPlayer() const {
     return player;
+}
+
+void GameState::showInventoryDialog(sf::RenderTarget& target) {
+    this->ui_components[inventory_dialog]->renderSelfAndChildren(target);
+}
+
+void GameState::hideInventoryDialog() {
+    this->ui_components[inventory_dialog]->resetState();
 }

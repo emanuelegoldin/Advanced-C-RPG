@@ -1,5 +1,4 @@
-#ifndef SLIME_H
-#define SLIME_H
+#pragma once
 
 #include <memory>
 
@@ -10,11 +9,9 @@ class Slime : public BehavioralEnemy {
     Slime(const config::Config& initialValues, const ResourceLoader& loader);
 
     void update(sf::Time dtime) override;
-    void render(sf::RenderTarget& target) override;
+    void render(sf::RenderTarget& target) const override;
     void move(sf::Time dTime) override;
 
   private:
     void initBehavior();
 };
-
-#endif

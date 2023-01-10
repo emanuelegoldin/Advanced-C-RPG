@@ -8,7 +8,7 @@ Slime::Slime(const config::Config& initialValues, const ResourceLoader& loader)
     initBehavior();
 }
 
-void Slime::render(sf::RenderTarget& target) {
+void Slime::render(sf::RenderTarget& target) const {
     target.draw(this->sprite);
 }
 

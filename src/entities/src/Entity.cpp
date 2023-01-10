@@ -81,6 +81,10 @@ void Entity::loadAnimations(const std::optional<const config::ConfigTable>& anim
     }
 }
 
+void Entity::setHealth(uint16_t newHealth) {
+    health = newHealth;
+}
+
 const std::string& Entity::getName() const {
     return name;
 }

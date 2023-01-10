@@ -19,6 +19,14 @@ bool Enemy::isDefeated() const {
     return !isAlive();
 }
 
+bool Enemy::isOnMap() const {
+    return show_on_map_;
+}
+
+void Enemy::setShowOnMap() {
+    show_on_map_ = false;
+}
+
 void Enemy::startCombat() {
     setInCombat(true);
 }

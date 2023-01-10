@@ -7,7 +7,8 @@
 Player::Player() : CollidableEntity() {}
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {}
+    : CollidableEntity(initialValues, loader) {
+}
 
 void Player::update(sf::Time dTime) {
     if (this->isIdle()) {
@@ -17,7 +18,7 @@ void Player::update(sf::Time dTime) {
     }
 }
 
-void Player::render(sf::RenderTarget& target) {
+void Player::render(sf::RenderTarget& target) const {
     target.draw(sprite);
 }
 
@@ -105,4 +106,8 @@ std::pair<uint32_t, Player::CombatAction> Player::getCombatAction() const {
 
 bool Player::isIdle() const {
     return !(moveLeft || moveUp || moveRight || moveDown);
+}
+
+Inventory& Player::getInventory() {
+    return this->inventory;
 }
