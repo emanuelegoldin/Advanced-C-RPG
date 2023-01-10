@@ -6,7 +6,6 @@ ItemLoader::ItemLoader(const config::Config &initialValues, const ResourceLoader
     for (const auto& table : items) {
         auto itemTypeStr = table.value<std::string>({"type"});
         if (itemTypeStr == "HEALING_POTION") {
-            std::cout << "init healing potion" << std::endl;
             auto item = std::make_unique<HealingPotion>(table, loader);
             itemMap[item->getItemId()] = std::move(item);
         }

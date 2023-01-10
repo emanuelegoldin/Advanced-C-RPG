@@ -7,7 +7,8 @@ HealingPotion::HealingPotion(const config::ConfigTable& itemConfig, const Resour
 HealingPotion::~HealingPotion() = default;
 
 void HealingPotion::useItem(Entity& entity) {
-    std::cout << entity.health << std::endl;
+    //TODO replace with real entity functions
+//    std::cout << entity.health << std::endl;
     entity.setHealth(entity.health + 5);
-    std::cout << entity.health << std::endl;
+//    std::cout << entity.health << std::endl;
 }

@@ -14,11 +14,6 @@ class GameState : public State {
   private:
 
     bool showInventory = false;
-
-    // Ui Elements
-    std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
-    inline static const std::string inventory_dialog = "INVENTORY_DIALOG";
-
     bool debugEnabled;
     sf::Vector2u windowSize;
 
@@ -29,6 +24,10 @@ class GameState : public State {
     sf::View view;
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
+
+    // Ui Elements
+    std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
+    inline static const std::string inventory_dialog = "INVENTORY_DIALOG";
 
     // Functions
     void initDeferredRender();

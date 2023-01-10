@@ -30,7 +30,6 @@ Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string
 Button::~Button() {}
 
 void Button::update([[maybe_unused]] const sf::Vector2f mousePosView, [[maybe_unused]] const sf::Vector2i mousePosWindow) {
-    shape.getGlobalBounds();
     if (this->shape.getGlobalBounds().contains(sf::Vector2f(mousePosWindow))) {
         if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
             this->state = ButtonState::Active;
