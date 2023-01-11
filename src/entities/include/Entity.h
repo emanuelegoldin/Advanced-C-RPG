@@ -6,9 +6,6 @@
 #include "ResourceLoader.h"
 
 class Entity {
-  private:
-    bool is_alive_;
-
   protected:
     float movementSpeed;
     sf::FloatRect lastPosition;
@@ -31,7 +28,7 @@ class Entity {
            [[maybe_unused]] const ResourceLoader& loader);
     virtual ~Entity() = default;
 
-    //TODO add real health value
+    // TODO add real health value
     uint16_t health = 100;
 
     virtual void setHealth(uint16_t newHealth);

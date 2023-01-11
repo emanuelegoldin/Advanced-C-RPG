@@ -5,7 +5,7 @@ Entity::Entity() : name{ "no name" } {
 }
 
 Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader)
-    : is_alive_(true), movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
+    : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
                                initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
       name{ initialValues.value<std::string>({ "entity", "name" }) },
