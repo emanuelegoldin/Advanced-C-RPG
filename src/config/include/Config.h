@@ -44,6 +44,10 @@ class Config {
     const std::vector<ConfigTable> arrayOfTables(const ConfigPath& path) const;
     std::vector<ConfigTable> arrayOfTables(const ConfigPath& path);
 
+    friend std::ostream& operator<<(std::ostream& os, const config::Config& config) {
+        return (os << config.table_);
+    }
+
   private:
     toml::table table_;
     ConfigTable root_;
