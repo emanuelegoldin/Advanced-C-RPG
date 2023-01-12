@@ -56,6 +56,15 @@ const Config& GameConfig::itemConfig(const std::string& items) const {
     return item_config.at(items);
 }
 
+const Config& GameConfig::musicConfig(const std::string& music_name) const {
+    const auto& item_config = itemConfig();
+    if (item_config.find(music_name) == item_config.end()) {
+        throw std::invalid_argument("Unable to find config for music '" + music_name + "'");
+    }
+
+    return item_config.at(music_name);
+}
+
 const std::unordered_map<std::string, Config>& GameConfig::entityConfig() const {
     return sub_config_.at(entity_config_key);
 }
@@ -70,6 +79,10 @@ const std::unordered_map<std::string, Config>& GameConfig::mapConfig() const {
 
 const std::unordered_map<std::string, Config>& GameConfig::itemConfig() const {
     return sub_config_.at(item_config_key);
+}
+
+const std::unordered_map<std::string, Config>& GameConfig::musicConfig() const {
+    return sub_config_.at(music_config_key);
 }
 
 GameWindowConfig& GameConfig::windowConfig() {

@@ -20,6 +20,7 @@ class GameState : public State {
     GameMap gameMap;
     Player player;
     ItemLoader itemLoader;
+    sf::Music music;
 
     sf::View view;
     sf::RenderTexture renderTexture;

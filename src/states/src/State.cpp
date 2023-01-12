@@ -32,6 +32,10 @@ const config::Config& State::itemConfig(const std::string& items) const {
     return state_config.config.itemConfig(items);
 }
 
+const config::Config& State::musicConfig(const std::string& music_name) const {
+    return state_config.config.itemConfig(music_name);
+}
+
 const ResourceLoader& State::loader() const {
     return state_config.loader;
 }
