@@ -1,25 +1,38 @@
 #include "DialogBox.h"
 
-DialogBox::DialogBox(const std::string& text, sf::Vector2f size, sf::Vector2f position,
-                     const sf::Font& font)
-    : background(size) {
-    this->background.setPosition(position);
-    this->background.setFillColor(sf::Color::White);
-    this->background.setOutlineColor(sf::Color::Black);
-    this->background.setOutlineThickness(5);
+DialogBox::DialogBox(sf::Vector2f size, sf::Vector2f position, const sf::Font& font,
+                     const std::string& text)
+    : background_(size) {
+    background_.setPosition(position);
+    background_.setFillColor(sf::Color::White);
+    background_.setOutlineColor(sf::Color::Black);
+    background_.setOutlineThickness(5);
 
-    this->text.setFont(font);
-    this->text.setString(text);
-    this->text.setCharacterSize(24);
-    this->text.setFillColor(sf::Color::White);
-    this->text.setOutlineColor(sf::Color::Black);
-    this->text.setOutlineThickness(5);
-    this->text.setPosition({ position.x + this->background.getGlobalBounds().width / 10.f,
-                             position.y + this->background.getGlobalBounds().height / 5.f });
+    text_.setFont(font);
+    text_.setString(text);
+    text_.setCharacterSize(24);
+    text_.setFillColor(sf::Color::White);
+    text_.setOutlineColor(sf::Color::Black);
+    text_.setOutlineThickness(5);
+    text_.setPosition({ position.x + background_.getGlobalBounds().width / 10.f,
+                        position.y + background_.getGlobalBounds().height / 5.f });
 }
 DialogBox::~DialogBox() {}
 
+void DialogBox::update([[maybe_unused]] sf::Vector2f mousePosView,
+                       [[maybe_unused]] sf::Vector2i mousePosWindow){};
+
 void DialogBox::render(sf::RenderTarget& target) {
-    target.draw(this->background);
-    target.draw(this->text);
+    target.draw(background_);
+    target.draw(text_);
 }
+
+bool DialogBox::isActive() {
+    return false;
+};
+
+void DialogBox::resetState(){};
+
+void DialogBox::setMessage(const std::string& msg) {
+    text_.setString(msg);
+};

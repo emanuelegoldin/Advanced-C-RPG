@@ -1,20 +1,24 @@
-#ifndef DIALOGBOX_H
-#define DIALOGBOX_H
+#pragma once
 
+#include "UiComponent.h"
 #include <string>
 
 #include <SFML/Graphics.hpp>
 
-class DialogBox {
+class DialogBox : public UiComponent {
   private:
-    sf::Text text;
-    sf::RectangleShape background;
+    sf::Text text_;
+    sf::RectangleShape background_;
 
   public:
-    DialogBox(const std::string& text, sf::Vector2f size, sf::Vector2f position,
-              const sf::Font& font);
+    DialogBox(sf::Vector2f size, sf::Vector2f position, const sf::Font& font,
+              const std::string& text = { "" });
     ~DialogBox();
-    void render(sf::RenderTarget& target);
-};
 
-#endif
+    void setMessage(const std::string& msg);
+
+    virtual void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
+    virtual void render(sf::RenderTarget& target) override;
+    virtual bool isActive() override;
+    virtual void resetState() override;
+};

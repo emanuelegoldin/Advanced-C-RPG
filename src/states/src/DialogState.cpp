@@ -1,10 +1,10 @@
 #include "DialogState.h"
 
 DialogState::DialogState(const StateConfig& config, const std::string& text)
-    : State(config), dialog({ text,
-                              { window().getSize().x * 0.9f, window().getSize().y * 0.25f },
+    : State(config), dialog({ { window().getSize().x * 0.9f, window().getSize().y * 0.25f },
                               { window().getSize().x * 0.05f, window().getSize().y * 0.75f },
-                              loader().getFont(stateConfig("dialog"), { "font" }) }) {}
+                              loader().getFont(stateConfig("dialog"), { "font" }),
+                              text }) {}
 
 DialogState::~DialogState() {}
 
