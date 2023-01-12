@@ -1,5 +1,4 @@
-#ifndef STATE_H
-#define STATE_H
+#pragma once
 
 #include <optional>
 
@@ -53,5 +52,3 @@ class State {
     const config::Config& itemConfig(const std::string& items) const;
     const ResourceLoader& loader() const;
 };
-
-#endif

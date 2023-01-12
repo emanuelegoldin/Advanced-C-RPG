@@ -1,5 +1,4 @@
-#ifndef COMBATMENUSTATE_H
-#define COMBATMENUSTATE_H
+#pragma once
 
 #include <memory>
 
@@ -24,5 +23,3 @@ class CombatMenuState : public State {
     void render(sf::RenderTarget& target) override;
     void handleEvent(const sf::Event& event, sf::Time dTime) override;
 };
-
-#endif

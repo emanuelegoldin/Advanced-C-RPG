@@ -1,5 +1,4 @@
-#ifndef ANIMATION_H
-#define ANIMATION_H
+#pragma once
 
 constexpr int SPRITE_WIDTH = 15;
 constexpr int SPRITE_HEIGHT = 21;
@@ -32,5 +31,3 @@ class Animation {
                    sf::Vector2i padding = sf::Vector2i(1, 1));
     void update(sf::Time elapsedTime);
 };
-
-#endif

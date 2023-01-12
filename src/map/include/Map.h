@@ -1,5 +1,4 @@
-#ifndef MAP_H
-#define MAP_H
+#pragma once
 
 #include "Layer.h"
 #include "TileSetMap.h"
@@ -54,5 +53,3 @@ class Map {
     // Functions
     void render();
 };
-
-#endif

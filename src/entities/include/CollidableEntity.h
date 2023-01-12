@@ -1,5 +1,4 @@
-#ifndef COLLIDABLEENTITY_H
-#define COLLIDABLEENTITY_H
+#pragma once
 
 #include "Entity.h"
 #include "Hitbox.h"
@@ -24,5 +23,3 @@ class CollidableEntity : public Entity {
     void setPosition(sf::Vector2f position) override;
     sf::FloatRect getGlobalBounds() const override;
 };
-
-#endif

@@ -1,5 +1,4 @@
-#ifndef SELECTION_H
-#define SELECTION_H
+#pragma once
 
 #include "UiComponent.h"
 #include <SFML/Graphics.hpp>
@@ -103,7 +102,6 @@ template <class T> class Selection : public UiComponent {
 
     void resetState() override {}
 
-    void update([[maybe_unused]] const sf::Vector2f mousePosView, [[maybe_unused]] const sf::Vector2i mousePosWindow) override {}
+    void update([[maybe_unused]] const sf::Vector2f mousePosView,
+                [[maybe_unused]] const sf::Vector2i mousePosWindow) override {}
 };
-
-#endif

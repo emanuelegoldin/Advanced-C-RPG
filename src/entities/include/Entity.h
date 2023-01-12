@@ -1,5 +1,4 @@
-#ifndef ENTITY_H
-#define ENTITY_H
+#pragma once
 
 #include "Animation.h"
 #include "Config.h"
@@ -31,7 +30,7 @@ class Entity {
            [[maybe_unused]] const ResourceLoader& loader);
     virtual ~Entity() = default;
 
-    //TODO add real health value
+    // TODO add real health value
     uint16_t health = 100;
 
     virtual void setHealth(uint16_t newHealth);
@@ -63,5 +62,3 @@ class Entity {
     virtual uint32_t getInitiative();
     virtual uint32_t receiveDamage(uint32_t damage_value);
 };
-
-#endif

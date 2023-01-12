@@ -1,5 +1,4 @@
-#ifndef PLAYER_H
-#define PLAYER_H
+#pragma once
 
 #include <cstdint>
 #include <functional>
@@ -9,7 +8,6 @@
 #include "CollidableEntity.h"
 #include "CombatResult.h"
 #include "Inventory.h"
-
 
 class Player : public CollidableEntity {
   public:
@@ -46,5 +44,3 @@ class Player : public CollidableEntity {
 
     CombatResult performCombatAction(Entity& target);
 };
-
-#endif

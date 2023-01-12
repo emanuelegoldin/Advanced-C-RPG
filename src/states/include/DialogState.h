@@ -1,5 +1,4 @@
-#ifndef DIALOGSTATE_H
-#define DIALOGSTATE_H
+#pragma once
 
 #include "DialogBox.h"
 #include "State.h"
@@ -18,5 +17,3 @@ class DialogState : public State {
     void render(sf::RenderTarget& target) override;
     void handleEvent(const sf::Event& event, sf::Time dTime) override;
 };
-
-#endif

@@ -1,6 +1,3 @@
-#ifndef STATESTATUS_H
-#define STATESTATUS_H
+#pragma once
 
 enum class StateStatus { Running, Paused, Finished, AddState };
-
-#endif

@@ -1,5 +1,4 @@
-#ifndef COMBATSTATE_H
-#define COMBATSTATE_H
+#pragma once
 
 #include "Player.h"
 #include "State.h"
@@ -51,5 +50,3 @@ class CombatState : public State {
     void handleEvent(const sf::Event& event, sf::Time dTime);
     void updateMousePositions(){};
 };
-
-#endif

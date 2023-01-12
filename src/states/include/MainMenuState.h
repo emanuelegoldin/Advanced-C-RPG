@@ -1,5 +1,4 @@
-#ifndef MAINMENUSTATE_H
-#define MAINMENUSTATE_H
+#pragma once
 
 #include <optional>
 
@@ -27,5 +26,3 @@ class MainMenuState : public State {
     void updateButtonStates();
     void handleButtonPress();
 };
-
-#endif

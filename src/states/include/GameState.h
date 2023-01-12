@@ -1,5 +1,4 @@
-#ifndef GAMESTATE_H
-#define GAMESTATE_H
+#pragma once
 
 #include <optional>
 
@@ -11,7 +10,6 @@
 #include "InventoryDialog.h"
 #include "ItemLoader.h"
 #include "enemies/Slime.h"
-
 
 class GameState : public State {
   private:
@@ -56,5 +54,3 @@ class GameState : public State {
     void showInventoryDialog(sf::RenderTarget& target);
     void hideInventoryDialog();
 };
-
-#endif

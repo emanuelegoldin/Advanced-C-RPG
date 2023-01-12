@@ -1,5 +1,4 @@
-#ifndef GAME_H
-#define GAME_H
+#pragma once
 
 #include <memory>
 #include <stack>
@@ -39,5 +38,3 @@ class Game {
     void updateDTime();
     void render();
 };
-
-#endif

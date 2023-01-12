@@ -1,5 +1,4 @@
-#ifndef BUTTON_H
-#define BUTTON_H
+#pragma once
 
 #include "UiComponent.h"
 
@@ -23,5 +22,3 @@ class Button : public UiComponent {
     bool isActive() override;
     void resetState() override;
 };
-
-#endif
