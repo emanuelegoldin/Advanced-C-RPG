@@ -6,6 +6,6 @@
 
 class Saveable {
   public:
-    virtual void saveTo(config::Config& target) const = 0;
-    virtual void loadFrom(const config::Config& config) const = 0;
+    virtual void saveTo(config::ConfigTable& target) const = 0;
+    virtual void loadFrom(const config::ConfigTable& config) = 0;
 };
