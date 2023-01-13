@@ -67,7 +67,11 @@
                 "thread": "cpp",
                 "cinttypes": "cpp",
                 "typeinfo": "cpp",
-                "variant": "cpp"
+                "variant": "cpp",
+                "any": "cpp",
+                "charconv": "cpp",
+                "valarray": "cpp",
+                "complex": "cpp"
         },
         "editor.codeActionsOnSave": {
                 "source.fixAll": true

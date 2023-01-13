@@ -1,10 +1,10 @@
 #pragma once
 
+#include "DialogBox.h"
 #include "Player.h"
+#include "Selection.h"
 #include "State.h"
 #include "enemies/Enemy.h"
-
-#include "CombatMenuState.h"
 
 class CombatState : public State {
   private:
@@ -25,10 +25,14 @@ class CombatState : public State {
     CombatOrder order_;
     bool player_starts_;
 
+    DialogBox feedback_dialog_;
+    Selection<sf::Text> combat_menu_;
     std::vector<std::unique_ptr<State>> combat_states_;
 
     sf::Vector2f player_starting_position_;
 
+    void initCombatMenu();
+    void initFeedbackDialog();
     void initBackgroundElements();
     void deinitBackgroundElements();
     void renderBackgroundElements(sf::RenderTarget& target);
@@ -38,6 +42,8 @@ class CombatState : public State {
     void evaluateBattleOrder();
     std::string performPlayerTurn();
     std::string performEnemyTurn();
+    void showFeedbackDialog(const std::string& message);
+    void showCombatMenu();
 
   public:
     CombatState(const StateConfig& config, Player& player, Enemy& enemy);

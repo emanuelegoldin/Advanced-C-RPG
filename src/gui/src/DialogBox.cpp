@@ -1,5 +1,15 @@
 #include "DialogBox.h"
 
+DialogBox::DialogBox() : background_(), text_() {
+    background_.setFillColor(sf::Color::White);
+    background_.setOutlineColor(sf::Color::Black);
+    background_.setOutlineThickness(5);
+
+    text_.setFillColor(sf::Color::White);
+    text_.setOutlineColor(sf::Color::Black);
+    text_.setOutlineThickness(5);
+}
+
 DialogBox::DialogBox(sf::Vector2f size, sf::Vector2f position, const sf::Font& font,
                      const std::string& text)
     : background_(size) {
@@ -28,11 +38,38 @@ void DialogBox::render(sf::RenderTarget& target) {
 }
 
 bool DialogBox::isActive() {
-    return false;
+    return show_on_screen_;
 };
 
-void DialogBox::resetState(){};
+void DialogBox::resetState() {}
+
+void DialogBox::handleEvent(const sf::Event& event) {
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Enter) {
+        show_on_screen_ = false;
+    }
+};
 
 void DialogBox::setMessage(const std::string& msg) {
     text_.setString(msg);
 };
+
+void DialogBox::setShow() {
+    show_on_screen_ = true;
+}
+
+void DialogBox::setPosition(const sf::Vector2f& position) {
+    background_.setPosition(position);
+    text_.setPosition({ position.x + background_.getGlobalBounds().width / 10.f,
+                        position.y + background_.getGlobalBounds().height / 5.f });
+}
+
+void DialogBox::setFont(const sf::Font& font) {
+    text_.setFont(font);
+}
+
+void DialogBox::setSize(const sf::Vector2f& size) {
+    sf::Vector2f scaled_size = { size.x * 0.9f, size.y * 0.25f };
+    background_.setSize(scaled_size);
+    sf::Vector2f padding = { size.x * 0.05f, size.y * 0.75f };
+    setPosition(padding);
+}
