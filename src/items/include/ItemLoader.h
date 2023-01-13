@@ -6,6 +6,9 @@
 #include "HealingPotion.h"
 #include "Weapon.h"
 #include "Item.h"
+#include "LegArmor.h"
+#include "HeadArmor.h"
+#include "BodyArmor.h"
 
 class ItemLoader {
 private:

@@ -9,7 +9,7 @@ public:
     HealingPotion(const config::ConfigTable &itemConfig, const ResourceLoader &loader);
     ~HealingPotion() override;
 
-    void useItem(Entity& entity) override;
+    void useItem(Player& player) override;
 };
 
 

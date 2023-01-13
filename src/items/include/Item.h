@@ -17,6 +17,7 @@
 #include "Config.h"
 #include "ResourceLoader.h"
 #include "Inventory.h"
+#include "Player.h"
 
 class Item {
 private:
@@ -24,7 +25,8 @@ private:
     const std::string description;
     const sf::Texture texture;
     const sf::IntRect textureArea;
-
+protected:
+    EquipmentSlot equipableToSlot;
 public:
     Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
     virtual ~Item();
@@ -32,7 +34,8 @@ public:
     sf::Sprite sprite;
 
     uint32_t getItemId() const;
-    virtual void useItem(Entity& targetEntity);
+    virtual void useItem(Player& player, Entity& targetEntity);
+    virtual void useItem(Player& player);
 };
 
 

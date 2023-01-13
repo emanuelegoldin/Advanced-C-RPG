@@ -27,6 +27,16 @@ private:
     inline static sf::Vector2f playerCharPadding = { 5, 5 };
     inline static sf::Vector2f firstItemPosition = { 168, 16 };
     inline static sf::Vector2f spacingBetweenCells = { 6, 6 };
+    inline static std::string inventoryCellIdPrefix = "INVENTORY_CELL_";
+    inline static std::string equipmentCellIdPrefix = "EQUIPMENT_CELL_";
+    inline static sf::Vector2f headArmorCellPosition = { 16, 16 };
+    inline static std::string headArmorCellId = equipmentCellIdPrefix + "ARMOR_HEAD";
+    inline static sf::Vector2f bodyArmorCellPosition = { 16, 54 };
+    inline static std::string bodyArmorCellId = equipmentCellIdPrefix + "ARMOR_BODY";
+    inline static sf::Vector2f legArmorCellPosition = { 16, 92 };
+    inline static std::string legArmorCellId = equipmentCellIdPrefix + "ARMOR_LEG";
+    inline static sf::Vector2f weaponCellPosition = { 112, 16 };
+    inline static std::string weaponCellId = equipmentCellIdPrefix + "WEAPON";
     inline static int numOfRows = 3;
     inline static int numOfCols = 6;
     inline static int cellWidth = 32;
@@ -43,10 +53,13 @@ public:
     void handleEvent(const sf::Event &event) override;
 
     void scaleInventoryUi(sf::Vector2f scaleVector);
-    void scaleUiChildren(sf::Vector2f scaleVector);
+    void scaleUiItemCells(sf::Vector2f scaleVector);
+    void scaleUiArmorCells(sf::Vector2f scaleVector);
     sf::Vector2f getScaleVector(const sf::RenderTarget &target);
     void updateItemCells();
+    void updateArmorCells();
 
+    void initArmorCells();
     void initItemCells();
 };
 

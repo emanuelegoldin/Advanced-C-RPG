@@ -48,3 +48,57 @@ description="Restores 15 MP"
 texture="assets/items/potions/Aqua.png"
 texture_area=[0, 0, 32, 32]
 type="MANA_POTION"
+
+[[items]]
+id=7
+name="Leather Leggings"
+description="A bit thight, but comfy. +1 Armor Points"
+texture="assets/items/equipment.png"
+texture_area=[32, 320, 32, 32]
+armor_protection=1
+type="LEG_ARMOR"
+
+[[items]]
+id=8
+name="Leather Helmet"
+description="Watch your head! +1 Armor Points"
+texture="assets/items/equipment.png"
+texture_area=[32, 256, 32, 32]
+armor_protection=1
+type="HEAD_ARMOR"
+
+[[items]]
+id=9
+name="Leather Vest"
+description="A stylish piece made of dead animals. +2 Armor Points"
+texture="assets/items/equipment.png"
+texture_area=[32, 288, 32, 32]
+armor_protection=2
+type="BODY_ARMOR"
+
+[[items]]
+id=10
+name="Iron Helmet"
+description="A simple iron helmet. +2 Armor Points"
+texture="assets/items/equipment.png"
+texture_area=[128, 256, 32, 32]
+armor_protection=1
+type="HEAD_ARMOR"
+
+[[items]]
+id=11
+name="Iron Breastplate"
+description="A simple iron breastplate. +3 Armor Points"
+texture="assets/items/equipment.png"
+texture_area=[128, 288, 32, 32]
+armor_protection=1
+type="BODY_ARMOR"
+
+[[items]]
+id=12
+name="Iron Leggings"
+description="Simple iron leggings. +2 Armor Points"
+texture="assets/items/equipment.png"
+texture_area=[128, 320, 32, 32]
+armor_protection=1
+type="LEG_ARMOR"

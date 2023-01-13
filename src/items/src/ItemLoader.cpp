@@ -23,6 +23,18 @@ ItemLoader::ItemLoader(const config::Config &initialValues, const ResourceLoader
             auto item = std::make_unique<Weapon>(table, loader);
             itemMap[item->getItemId()] = std::move(item);
         }
+        else if (itemTypeStr == "HEAD_ARMOR") {
+            auto item = std::make_unique<HeadArmor>(table, loader);
+            itemMap[item->getItemId()] = std::move(item);
+        }
+        else if (itemTypeStr == "BODY_ARMOR") {
+            auto item = std::make_unique<BodyArmor>(table, loader);
+            itemMap[item->getItemId()] = std::move(item);
+        }
+        else if (itemTypeStr == "LEG_ARMOR") {
+            auto item = std::make_unique<LegArmor>(table, loader);
+            itemMap[item->getItemId()] = std::move(item);
+        }
         else {
             throw std::logic_error("Item type is undefined");
         }
