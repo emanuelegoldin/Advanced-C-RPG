@@ -4,9 +4,10 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 
-using enum Player::CombatAction;
-
 template <typename ItemType> class Selection : public UiComponent {
+  public:
+    bool execute_secret_combo_ = false;
+
   private:
     sf::RectangleShape background_;
     sf::CircleShape cursor_;
@@ -19,7 +20,6 @@ template <typename ItemType> class Selection : public UiComponent {
     float CELL_WIDTH = 0.0;
     float CELL_HEIGHT = 0.0;
     bool show_on_screen_ = false;
-    Player::CombatAction selcected_action_ = Player::CombatAction::None;
 
     bool handleOtherKeys(const sf::Event::KeyEvent& event) {
         static uint32_t key_sequence_index = 0;
@@ -146,22 +146,16 @@ template <typename ItemType> class Selection : public UiComponent {
             } else if (event.key.code == sf::Keyboard::D) {
                 moveCursorRight();
             } else if (event.key.code == sf::Keyboard::Enter) {
-                selcected_action_ = getCurrentSelectedItem() == 0 ? Player::CombatAction::Fight
-                                                                  : Player::CombatAction::Run;
                 show_on_screen_ = false;
             }
             if (handleOtherKeys(event.key)) {
-                selcected_action_ = Player::CombatAction::None;
+                execute_secret_combo_ = true;
                 show_on_screen_ = false;
             }
         }
     }
 
     void setShow() { show_on_screen_ = true; }
-
-    [[nodiscard]] Player::CombatAction& getSelectedAction() { return selcected_action_; }
-
-    [[nodiscard]] Player::CombatAction getSelectedAction() const { return selcected_action_; }
 
     void setNumberOfElements(const int rows, const int cols) {
         rows_ = rows;

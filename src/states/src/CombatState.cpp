@@ -9,8 +9,10 @@ void CombatState::initCombatMenu() {
     combat_menu_.setNumberOfElements(1, 2);
     combat_menu_.addItem(
         { "Fight", state_config.loader.getFont(stateConfig("combat_menu"), { "font" }) });
+    combat_actions_[0] = Player::CombatAction::Fight;
     combat_menu_.addItem(
         { "Run", state_config.loader.getFont(stateConfig("combat_menu"), { "font" }) });
+    combat_actions_[1] = Player::CombatAction::Fight;
 };
 
 void CombatState::initFeedbackDialog() {
@@ -70,7 +72,9 @@ void CombatState::render(sf::RenderTarget& target) {
 void CombatState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
     if (combat_menu_.isActive()) {
         combat_menu_.handleEvent(event);
-        player_.setCombatAction(combat_menu_.getSelectedAction());
+        if (combat_menu_.execute_secret_combo_)
+            player_.setCombatAction(Player::CombatAction::None);
+        player_.setCombatAction(combat_actions_[combat_menu_.getCurrentSelectedItem()]);
     } else if (feedback_dialog_.isActive())
         feedback_dialog_.handleEvent(event);
 }

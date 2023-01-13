@@ -27,7 +27,7 @@ class CombatState : public State {
 
     DialogBox feedback_dialog_;
     Selection<sf::Text> combat_menu_;
-    std::vector<std::unique_ptr<State>> combat_states_;
+    std::unordered_map<int, Player::CombatAction> combat_actions_;
 
     sf::Vector2f player_starting_position_;
 

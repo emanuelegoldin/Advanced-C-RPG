@@ -20,7 +20,7 @@ DialogBox::DialogBox(sf::Vector2f size, sf::Vector2f position, const sf::Font& f
 
     text_.setFont(font);
     text_.setString(text);
-    text_.setCharacterSize(24);
+    text_.setCharacterSize(20);
     text_.setFillColor(sf::Color::White);
     text_.setOutlineColor(sf::Color::Black);
     text_.setOutlineThickness(5);
@@ -59,8 +59,10 @@ void DialogBox::setShow() {
 
 void DialogBox::setPosition(const sf::Vector2f& position) {
     background_.setPosition(position);
-    text_.setPosition({ position.x + background_.getGlobalBounds().width / 10.f,
-                        position.y + background_.getGlobalBounds().height / 5.f });
+    /* sf::Vector2f text_center = { text_.getGlobalBounds().width / 2.f,
+                                 text_.getGlobalBounds().height / 2.f };
+    text_.setOrigin(text_center); */
+    text_.setPosition(sf::Vector2f{ background_.getSize().x * 0.1f, background_.getPosition().y });
 }
 
 void DialogBox::setFont(const sf::Font& font) {
