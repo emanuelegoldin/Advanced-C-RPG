@@ -6,8 +6,8 @@
 #include "InventoryDialog.h"
 #include "Slime.h"
 
-GameState::GameState(const StateConfig& config)
-    : State(config), windowSize(window().getSize()), gameMap(itemLoader),
+GameState::GameState(const StateConfig& config, MusicService& musicService)
+    : State(config, musicService), windowSize(window().getSize()), gameMap(itemLoader),
       player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()) {
 
     window().setKeyRepeatEnabled(false);
@@ -19,6 +19,7 @@ GameState::GameState(const StateConfig& config)
                  entityConfig("slime"), loader(), view.getSize());
     initInventoryDialog();
     player.setPosition(gameMap.getPlayerSpawn());
+    musicService.setCurrentMusic(MusicType::OpenWorld1);
 }
 
 void GameState::initDeferredRender() {
@@ -71,7 +72,7 @@ void GameState::update(sf::Time dTime) {
 void GameState::checkForEnemyCollision() {
     for (auto& slime : gameMap.getSlimes()) {
         if (!slime->isDefeated() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            nextState = std::make_unique<CombatState>(state_config, player,
+            nextState = std::make_unique<CombatState>(state_config, musicService, player,
                                                       Slime(entityConfig("slime"), loader()));
             status = StateStatus::AddState;
             slime->setDefeated();
@@ -131,7 +132,7 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
                 showInventory = !showInventory;
             }
         } else if (event.key.code == sf::Keyboard::C) {
-            nextState = std::make_unique<CombatState>(state_config, player,
+            nextState = std::make_unique<CombatState>(state_config, musicService, player,
                                                       Slime(entityConfig("slime"), loader()));
             status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {

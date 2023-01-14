@@ -3,16 +3,16 @@
 #include "DialogState.h"
 
 void CombatState::initBackgroundElements() {
-    this->background.setFillColor(sf::Color::Cyan);
+    background.setFillColor(sf::Color::Cyan);
 
-    this->enemy.scaleSprite({ -3.f, 3.f });
-    this->enemy.setPosition({ this->background.getGlobalBounds().width * 0.85f,
-                              this->background.getGlobalBounds().height * 0.1f });
+    enemy.scaleSprite({ -3.f, 3.f });
+    enemy.setPosition(
+        { background.getGlobalBounds().width * 0.85f, background.getGlobalBounds().height * 0.1f });
 
     player_starting_position_ = player.getSprite().getPosition();
-    this->player.scaleSprite({ 5.f, 5.f });
-    this->player.setPosition({ this->background.getGlobalBounds().width * 0.25f,
-                               this->background.getGlobalBounds().height * 0.33f });
+    player.scaleSprite({ 5.f, 5.f });
+    player.setPosition({ background.getGlobalBounds().width * 0.25f,
+                         background.getGlobalBounds().height * 0.33f });
 }
 
 void CombatState::deinitBackgroundElements() {
@@ -20,12 +20,14 @@ void CombatState::deinitBackgroundElements() {
     player.setPosition(player_starting_position_.x, player_starting_position_.y);
 }
 
-CombatState::CombatState(const StateConfig& config, Player& player, Slime&& enemy)
-    : State(config), background(sf::Vector2f{ window().getSize() }), player(player),
+CombatState::CombatState(const StateConfig& config, MusicService& musicService, Player& player,
+                         Slime&& enemy)
+    : State(config, musicService), background(sf::Vector2f{ window().getSize() }), player(player),
       enemy(std::move(enemy)), combat_states{} {
     combat_states.emplace_back(
-        std::move(std::make_unique<CombatMenuState>(state_config, player, this->enemy)));
-    this->initBackgroundElements();
+        std::make_unique<CombatMenuState>(state_config, musicService, player, enemy));
+    initBackgroundElements();
+    musicService.setCurrentMusic(MusicType::Combat1);
 }
 
 CombatState::~CombatState() {}
@@ -61,6 +63,7 @@ void CombatState::handleEvent(const sf::Event& event, sf::Time dTime) {
 
             // reset player
             deinitBackgroundElements();
+            musicService.setCurrentMusic(MusicType::OpenWorld1);
         }
     } else if (top_state_status == StateStatus::AddState) {
         combat_states.emplace_back(top_state->getNextState());
@@ -68,9 +71,9 @@ void CombatState::handleEvent(const sf::Event& event, sf::Time dTime) {
 }
 
 void CombatState::renderBackgroundElements(sf::RenderTarget& target) {
-    target.draw(this->background);
-    this->enemy.render(target);
-    this->player.render(target);
+    target.draw(background);
+    enemy.render(target);
+    player.render(target);
 }
 
 void CombatState::pause() {

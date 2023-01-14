@@ -17,7 +17,7 @@ class MainMenuState : public State {
     inline static const sf::Color background_color = sf::Color(211, 240, 217);
 
   public:
-    explicit MainMenuState(const StateConfig& config);
+    explicit MainMenuState(const StateConfig& config, MusicService& musicService);
     ~MainMenuState() override;
 
     void pause() override;

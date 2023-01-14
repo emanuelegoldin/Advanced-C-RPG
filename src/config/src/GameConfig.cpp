@@ -120,6 +120,7 @@ void GameConfig::initialize() {
     loadAdditionalConfig(entity_config_key);
     loadAdditionalConfig(map_config_key);
     loadAdditionalConfig(item_config_key);
+    loadAdditionalConfig(music_config_key);
 }
 
 void GameConfig::initializeWindowConfig() {

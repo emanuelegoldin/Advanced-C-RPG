@@ -23,7 +23,8 @@ class CombatMenuState : public State {
     void performAction(Action action);
 
   public:
-    explicit CombatMenuState(const StateConfig& config, Player& player, Slime& slime);
+    explicit CombatMenuState(const StateConfig& config, MusicService& musicService, Player& player,
+                             Slime& slime);
     virtual ~CombatMenuState();
 
     void pause() override;

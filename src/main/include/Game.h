@@ -17,7 +17,7 @@ class Game {
     config::GameConfig config_;
     ResourceLoader loader_;
     std::unique_ptr<sf::RenderWindow> window;
-    std::shared_ptr<MusicService> musicService;
+    MusicService musicService;
     sf::Event sfmlEvent;
 
     sf::Clock dTimeClock;
@@ -29,7 +29,6 @@ class Game {
 
     void initWindow();
     void initStates();
-    void initMusicService();
     void updateStateStack();
 
   public:

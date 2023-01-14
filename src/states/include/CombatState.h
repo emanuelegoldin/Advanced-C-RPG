@@ -20,7 +20,8 @@ class CombatState : public State {
     void renderBackgroundElements(sf::RenderTarget& target);
 
   public:
-    CombatState(const StateConfig& config, Player& player, Slime&& enemy);
+    CombatState(const StateConfig& config, MusicService& musicService, Player& player,
+                Slime&& enemy);
     virtual ~CombatState();
 
     void pause() override;

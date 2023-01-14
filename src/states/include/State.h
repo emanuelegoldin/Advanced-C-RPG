@@ -25,14 +25,14 @@ class State {
     StateConfig state_config;
     StateStatus status;
     std::unique_ptr<State> nextState;
-    std::shared_ptr<MusicService> musicService;
+    MusicService& musicService;
 
     sf::Vector2i mousePosScreen;
     sf::Vector2i mousePosWindow;
     sf::Vector2f mousePosView;
 
   public:
-    explicit State(const StateConfig& config, std::shared_ptr<MusicService>& musicService);
+    explicit State(const StateConfig& config, MusicService& musicService);
     virtual ~State();
 
     virtual void pause() = 0;

@@ -1,6 +1,6 @@
 #include "State.h"
 
-State::State(const StateConfig& config, std::shared_ptr<MusicService>& musicService)
+State::State(const StateConfig& config, MusicService& musicService)
     : state_config(config), status(StateStatus::Running), musicService(musicService) {
 }
 
