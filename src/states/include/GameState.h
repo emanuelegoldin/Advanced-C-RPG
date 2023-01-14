@@ -16,7 +16,7 @@
 
 class GameState : public State {
   private:
-    inline static const Save default_save{ "save" };
+    inline static const std::string default_save_name{ "save" };
 
   private:
     uint32_t combat_cooldown = 0;
@@ -35,6 +35,7 @@ class GameState : public State {
 
     std::unique_ptr<Slime> enemy;
 
+    const Save default_save;
     std::optional<Save> save_state;
 
     // Ui Elements
@@ -68,7 +69,8 @@ class GameState : public State {
     void showInventoryDialog(sf::RenderTarget& target);
     void hideInventoryDialog();
 
-    void loadSave(const Save& save = default_save);
+    void loadSave();
+    void loadSave(const Save& save);
     void save() const;
 };
 

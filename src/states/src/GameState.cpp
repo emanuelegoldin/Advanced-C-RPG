@@ -15,7 +15,9 @@
 
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()), gameMap(itemLoader),
-      player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()) {
+      player(entityConfig("player"), loader()),
+      itemLoader(itemConfig("items"), loader()), default_save{ gameConfig().rootPath() /
+                                                               default_save_name } {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -225,6 +227,10 @@ void GameState::showInventoryDialog(sf::RenderTarget& target) {
 
 void GameState::hideInventoryDialog() {
     this->ui_components[inventory_dialog]->resetState();
+}
+
+void GameState::loadSave() {
+    loadSave(default_save);
 }
 
 void GameState::loadSave(const Save& save) {
