@@ -19,6 +19,8 @@ class GameState : public State {
     inline static const Save default_save{ "save" };
 
   private:
+    uint32_t combat_cooldown = 0;
+
     bool showInventory = false;
     bool debugEnabled;
     sf::Vector2u windowSize;
@@ -45,6 +47,10 @@ class GameState : public State {
     void updateView();
     void checkForEnemyCollision();
     void interactWithItem();
+
+    void updateCombatCooldown();
+    void activateCombatCooldown();
+    bool isCombatCooldownActive() const;
 
   public:
     explicit GameState(const StateConfig& config);

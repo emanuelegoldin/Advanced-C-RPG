@@ -73,13 +73,20 @@ void GameState::update(sf::Time dTime) {
     for (auto& ui_component : this->ui_components) {
         ui_component.second->update(mousePosView, mousePosWindow);
     }
+
+    updateCombatCooldown();
 }
 
 void GameState::checkForEnemyCollision() {
+    if (isCombatCooldownActive()) {
+        return;
+    }
+
     for (auto& slime : gameMap.getSlimes()) {
         if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
             nextState = std::make_unique<CombatState>(state_config, player, *slime);
             status = StateStatus::AddState;
+            activateCombatCooldown();
         }
     }
 }
@@ -181,6 +188,18 @@ void GameState::interactWithItem() {
     for (const auto& interactedItem : interactedItems) {
         items.erase(std::remove(items.begin(), items.end(), interactedItem.get()), items.end());
     }
+}
+
+void GameState::updateCombatCooldown() {
+    combat_cooldown -= (isCombatCooldownActive() ? 1 : 0);
+}
+
+void GameState::activateCombatCooldown() {
+    combat_cooldown = 180; // 3 seconds on 60 fps
+}
+
+bool GameState::isCombatCooldownActive() const {
+    return combat_cooldown != 0;
 }
 
 void GameState::updateView() {
