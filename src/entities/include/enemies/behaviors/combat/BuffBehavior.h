@@ -18,6 +18,7 @@ class BuffBehavior : public CombatBehavior {
     BuffBehavior(const std::string& name, uint32_t initiative);
 
     CombatResult execute(Entity& source, Entity& target) override;
+    void onCombatEnd(Entity& source) override;
     bool isFinished(uint32_t execution_count) override;
     void reset() override;
 };
