@@ -11,6 +11,7 @@
 #include "GameConfig.h"
 #include "ResourceLoader.h"
 
+#include "MusicService.h"
 #include "StateStatusEnum.h"
 
 struct StateConfig {
@@ -24,13 +25,14 @@ class State {
     StateConfig state_config;
     StateStatus status;
     std::unique_ptr<State> nextState;
+    std::shared_ptr<MusicService> musicService;
 
     sf::Vector2i mousePosScreen;
     sf::Vector2i mousePosWindow;
     sf::Vector2f mousePosView;
 
   public:
-    explicit State(const StateConfig& config);
+    explicit State(const StateConfig& config, std::shared_ptr<MusicService>& musicService);
     virtual ~State();
 
     virtual void pause() = 0;
@@ -51,6 +53,7 @@ class State {
     const config::Config& entityConfig(const std::string& entity_name) const;
     const config::Config& mapConfig(const std::string& map_name) const;
     const config::Config& itemConfig(const std::string& items) const;
+    const config::Config& musicConfig(const std::string& music_name) const;
     const ResourceLoader& loader() const;
 };
 
