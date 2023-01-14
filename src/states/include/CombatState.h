@@ -29,6 +29,7 @@ class CombatState : public State {
     std::vector<std::unique_ptr<State>> combat_states_;
 
     sf::Vector2f player_starting_position_;
+    sf::Vector2f enemy_starting_position_;
 
     void initBackgroundElements();
     void deinitBackgroundElements();
