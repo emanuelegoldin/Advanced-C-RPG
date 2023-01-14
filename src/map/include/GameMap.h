@@ -19,11 +19,12 @@
 #include "TileSet.h"
 #include "enemies/Slime.h"
 
-
 #include "Config.h"
 #include "ItemLoader.h"
 
-class GameMap {
+#include "Saveable.h"
+
+class GameMap : public Saveable {
   private:
     int gridSize;
     unsigned maxTileIndex;
@@ -73,6 +74,9 @@ class GameMap {
     static bool isLeftCollision(const sf::FloatRect& tileHitboxBounds,
                                 const sf::FloatRect& playerBounds);
 
+    void loadEntities(const config::ConfigTable& config);
+    void loadItems(const config::ConfigTable& config);
+
   public:
     GameMap(const ItemLoader& itemLoader);
 
@@ -89,6 +93,9 @@ class GameMap {
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
+
+    void saveTo(config::ConfigTable& target) const override;
+    void loadFrom(const config::ConfigTable& config) override;
 };
 
 #endif
