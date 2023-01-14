@@ -7,8 +7,7 @@
 Player::Player() : CollidableEntity() {}
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {
-}
+    : CollidableEntity(initialValues, loader) {}
 
 void Player::update(sf::Time dTime) {
     if (this->isIdle()) {
@@ -110,4 +109,21 @@ bool Player::isIdle() const {
 
 Inventory& Player::getInventory() {
     return this->inventory;
+}
+
+void Player::saveTo(config::ConfigTable& table) const {
+    Entity::saveTo(table);
+    table.set({ "orientation_right" }, orientationIsRight);
+    inventory.saveTo(table);
+}
+
+void Player::loadFrom(const config::ConfigTable& table) {
+    Entity::loadFrom(table);
+    inventory.loadFrom(table);
+
+    orientationIsRight = table.value<bool>({ "orientation_right" });
+    if (!orientationIsRight) {
+        sprite.setOrigin({ 0, 0 });
+        sprite.scale({ -1, 1 });
+    }
 }

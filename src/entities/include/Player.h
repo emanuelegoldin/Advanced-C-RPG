@@ -10,7 +10,6 @@
 #include "CombatResult.h"
 #include "Inventory.h"
 
-
 class Player : public CollidableEntity {
   public:
     enum class CombatAction : uint32_t { None, Fight, Run };
@@ -45,6 +44,9 @@ class Player : public CollidableEntity {
     std::pair<uint32_t, CombatAction> getCombatAction() const;
 
     CombatResult performCombatAction(Entity& target);
+
+    void saveTo(config::ConfigTable& table) const override;
+    void loadFrom(const config::ConfigTable& table) override;
 };
 
 #endif

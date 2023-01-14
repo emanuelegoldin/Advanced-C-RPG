@@ -13,8 +13,7 @@ uint32_t Inventory::addItemsToInventory(const uint32_t itemId, const uint32_t qu
     uint32_t newItemStackSize;
     if (items.find(itemId) == items.end()) {
         newItemStackSize = calcNewItemStackSizeAdd(0, quantity);
-    }
-    else {
+    } else {
         newItemStackSize = items[itemId] = calcNewItemStackSizeAdd(items[itemId], quantity);
     }
     items[itemId] = newItemStackSize;
@@ -24,24 +23,24 @@ uint32_t Inventory::addItemsToInventory(const uint32_t itemId, const uint32_t qu
 uint32_t Inventory::removeItemsFromInventory(const uint32_t itemId, const uint32_t quantity) {
     if (items.find(itemId) == items.end()) {
         return 0;
-    }
-    else {
+    } else {
         auto newStackSize = calcNewItemStackSizeSubtract(items[itemId], quantity);
         if (newStackSize == 0) {
             items.erase(itemId);
-        }
-        else {
+        } else {
             items[itemId] = newStackSize;
         }
         return newStackSize;
     }
 }
 
-uint32_t Inventory::calcNewItemStackSizeAdd(const uint32_t currentSize, const uint32_t quantityToAdd) {
+uint32_t Inventory::calcNewItemStackSizeAdd(const uint32_t currentSize,
+                                            const uint32_t quantityToAdd) {
     return std::clamp((currentSize + quantityToAdd), static_cast<uint32_t>(0), max_stack_size);
 }
 
-uint32_t Inventory::calcNewItemStackSizeSubtract(const uint32_t currentSize, const uint32_t quantityToSubtract) {
+uint32_t Inventory::calcNewItemStackSizeSubtract(const uint32_t currentSize,
+                                                 const uint32_t quantityToSubtract) {
     return std::clamp((currentSize - quantityToSubtract), static_cast<uint32_t>(0), max_stack_size);
 }
 
@@ -56,8 +55,47 @@ bool Inventory::canUseItem(uint32_t itemId) const {
 uint32_t Inventory::getItemQuantity(uint32_t itemId) const {
     if (items.find(itemId) == items.end()) {
         return 0;
-    }
-    else {
+    } else {
         return items.at(itemId);
+    }
+}
+
+void Inventory::saveTo(config::ConfigTable& config) const {
+    auto table = config.createTable({ "inventory" });
+
+    std::vector<uint32_t> item_ids;
+    std::vector<uint32_t> quantities;
+
+    for (auto [id, quantity] : items) {
+        item_ids.emplace_back(id);
+        quantities.emplace_back(quantity);
+    }
+
+    table.setArray({ "item_ids" }, item_ids.begin(), item_ids.end());
+    table.setArray({ "quantities" }, quantities.begin(), quantities.end());
+}
+
+void Inventory::loadFrom(const config::ConfigTable& config) {
+    auto optional_table = config.table({ "inventory" });
+
+    if (optional_table.has_value()) {
+        items.clear();
+        auto table = optional_table.value();
+
+        std::vector<uint32_t> item_ids;
+        std::vector<uint32_t> quantities;
+
+        using it_type = decltype(std::back_inserter(item_ids));
+
+        table.arrayValue<uint32_t, it_type>({ "item_ids" }, std::back_inserter(item_ids));
+        table.arrayValue<uint32_t, it_type>({ "quantities" }, std::back_inserter(quantities));
+
+        size_t size = std::min(item_ids.size(), quantities.size());
+        for (size_t i = 0; i < size; ++i) {
+            uint32_t id = item_ids[i];
+            uint32_t amount = quantities[i];
+
+            items[id] = amount;
+        }
     }
 }
