@@ -59,6 +59,9 @@ void MainMenuState::initButtons() {
     this->ui_components[start_button_id] =
         std::make_unique<Button>(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game",
                                  font, baseBtnColor, hoverBtnColor, activeBtnColor);
+    this->ui_components[continue_buttion_id] =
+        std::make_unique<Button>(sf::Vector2f(300.f, 300.f), sf::Vector2f(150.f, 50.f), "Continue",
+                                 font, baseBtnColor, hoverBtnColor, activeBtnColor);
     this->ui_components[quit_button_id] =
         std::make_unique<Button>(sf::Vector2f(400.f, 200.f), sf::Vector2f(150.f, 50.f), "Quit",
                                  font, baseBtnColor, hoverBtnColor, activeBtnColor);
@@ -73,11 +76,19 @@ void MainMenuState::updateButtonStates() {
 void MainMenuState::handleButtonPress() {
     auto& start_button = ui_components[start_button_id];
     auto& quit_button = ui_components[quit_button_id];
+    auto& continue_button = ui_components[continue_buttion_id];
+
     if (start_button != nullptr && start_button->isActive()) {
         nextState = std::make_unique<GameState>(state_config);
         status = StateStatus::AddState;
         start_button->resetState();
     } else if (quit_button != nullptr && quit_button->isActive()) {
         this->status = StateStatus::Finished;
+    } else if (continue_button != nullptr && continue_button->isActive()) {
+        std::unique_ptr<GameState> game_state = std::make_unique<GameState>(state_config);
+        game_state->loadSave();
+        nextState = std::move(game_state);
+        status = StateStatus::AddState;
+        continue_button->resetState();
     }
 }

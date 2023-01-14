@@ -11,6 +11,7 @@ class MainMenuState : public State {
     sf::RectangleShape background;
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
     inline static const std::string quit_button_id = "QUIT_BUTTON";
+    inline static const std::string continue_buttion_id = "CONTINUE_BUTTON";
     inline static const std::string start_button_id = "START_BUTTON";
 
   public:

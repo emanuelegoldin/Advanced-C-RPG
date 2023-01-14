@@ -12,8 +12,12 @@
 #include "ItemLoader.h"
 #include "enemies/Slime.h"
 
+#include "Save.h"
 
 class GameState : public State {
+  private:
+    inline static const Save default_save{ "save" };
+
   private:
     bool showInventory = false;
     bool debugEnabled;
@@ -28,6 +32,8 @@ class GameState : public State {
     sf::Sprite renderSprite;
 
     std::unique_ptr<Slime> enemy;
+
+    std::optional<Save> save_state;
 
     // Ui Elements
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
@@ -55,6 +61,9 @@ class GameState : public State {
     void initInventoryDialog();
     void showInventoryDialog(sf::RenderTarget& target);
     void hideInventoryDialog();
+
+    void loadSave(const Save& save = default_save);
+    void save() const;
 };
 
 #endif

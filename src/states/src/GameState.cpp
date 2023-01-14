@@ -1,10 +1,17 @@
+#include "GameState.h"
+
 #include <cmath>
 #include <filesystem>
 
+#include <fmt/core.h>
+
 #include "CombatState.h"
-#include "GameState.h"
+#include "DialogState.h"
 #include "InventoryDialog.h"
 #include "enemies/Slime.h"
+
+#include "Save.h"
+#include "Saveable.h"
 
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()), gameMap(itemLoader),
@@ -71,9 +78,8 @@ void GameState::update(sf::Time dTime) {
 void GameState::checkForEnemyCollision() {
     for (auto& slime : gameMap.getSlimes()) {
         if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            nextState = std::make_unique<CombatState>(state_config, player, *slime.get());
+            nextState = std::make_unique<CombatState>(state_config, player, *slime);
             status = StateStatus::AddState;
-            slime->setShowOnMap();
         }
     }
 }
@@ -134,6 +140,7 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             nextState = std::make_unique<CombatState>(state_config, player, *enemy);
             status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
+            save();
             status = StateStatus::Finished;
         }
     }
@@ -199,4 +206,21 @@ void GameState::showInventoryDialog(sf::RenderTarget& target) {
 
 void GameState::hideInventoryDialog() {
     this->ui_components[inventory_dialog]->resetState();
+}
+
+void GameState::loadSave(const Save& save) {
+    if (save.exists()) {
+        save.load(player, "player_savedata.toml");
+        save.load(gameMap, "gamemap_savedata.toml");
+    } else {
+        nextState = std::make_unique<DialogState>(
+            state_config, fmt::format("Failed to load save from '{}'", save.path().string()));
+        status = StateStatus::AddState;
+    }
+}
+
+void GameState::save() const {
+    const Save& save = save_state.value_or(default_save);
+    save.save(player, "player_savedata.toml");
+    save.save(gameMap, "gamemap_savedata.toml");
 }
