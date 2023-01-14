@@ -15,17 +15,19 @@
 #include <SFML/Window.hpp>
 
 #include "Config.h"
-#include "ResourceLoader.h"
 #include "Inventory.h"
+#include "ResourceLoader.h"
 
-class Item {
-private:
+#include "Saveable.h"
+
+class Item : public Saveable {
+  private:
     const uint32_t itemId;
     const std::string description;
     const sf::Texture texture;
     const sf::IntRect textureArea;
 
-public:
+  public:
     Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
     virtual ~Item();
 
@@ -33,7 +35,9 @@ public:
 
     uint32_t getItemId() const;
     virtual void useItem(Entity& targetEntity);
+
+    virtual void saveTo(config::ConfigTable& target) const override;
+    virtual void loadFrom(const config::ConfigTable& config) override;
 };
 
-
-#endif //ITEM_H
+#endif // ITEM_H
