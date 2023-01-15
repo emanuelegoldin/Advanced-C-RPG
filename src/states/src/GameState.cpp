@@ -136,6 +136,7 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
                                                       Slime(entityConfig("slime"), loader()));
             status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
+            musicService.setCurrentMusic(MusicType::MainMenu);
             status = StateStatus::Finished;
         }
     }
