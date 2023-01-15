@@ -1,0 +1,54 @@
+#include "enemies/Enemy.h"
+
+#include <fmt/core.h>
+
+Enemy::Enemy() : CollidableEntity() {}
+
+Enemy::Enemy(const config::Config& initialValues, const ResourceLoader& loader)
+    : CollidableEntity(initialValues, loader) {}
+
+bool Enemy::isInCombat() const {
+    return in_combat_;
+}
+
+void Enemy::setInCombat(bool in_combat) {
+    in_combat_ = in_combat;
+}
+
+bool Enemy::isDefeated() const {
+    return !isAlive();
+}
+
+bool Enemy::isOnMap() const {
+    return show_on_map_;
+}
+
+void Enemy::setShowOnMap() {
+    show_on_map_ = false;
+}
+
+void Enemy::startCombat() {
+    setInCombat(true);
+}
+
+void Enemy::finishCombat() {
+    setInCombat(false);
+}
+
+void Enemy::chooseCombatAction([[maybe_unused]] const Entity& player) {}
+
+const std::string& Enemy::getCombatActionName() const {
+    return Enemy::deafult_combat_action;
+}
+
+CombatResult Enemy::performCombatAction(Entity& target) {
+    uint32_t attack_value = getBaseAttackValue();
+    uint32_t dealt_damage = target.receiveDamage(attack_value);
+    return { .action_name = getCombatActionName(),
+             .action_result = fmt::format("The {} attacks with {} and inflicts {} damage.",
+                                          getName(), attack_value, dealt_damage) };
+}
+
+void Enemy::chooseWorldAction() {}
+
+void Enemy::performWorldAction() {}

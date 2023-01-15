@@ -4,7 +4,7 @@
 #include "CombatState.h"
 #include "GameState.h"
 #include "InventoryDialog.h"
-#include "Slime.h"
+#include "enemies/Slime.h"
 
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()), gameMap(itemLoader),
@@ -70,11 +70,10 @@ void GameState::update(sf::Time dTime) {
 
 void GameState::checkForEnemyCollision() {
     for (auto& slime : gameMap.getSlimes()) {
-        if (!slime->isDefeated() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            nextState = std::make_unique<CombatState>(state_config, player,
-                                                      Slime(entityConfig("slime"), loader()));
+        if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
+            nextState = std::make_unique<CombatState>(state_config, player, *slime.get());
             status = StateStatus::AddState;
-            slime->setDefeated();
+            slime->setShowOnMap();
         }
     }
 }
@@ -131,8 +130,8 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
                 showInventory = !showInventory;
             }
         } else if (event.key.code == sf::Keyboard::C) {
-            nextState = std::make_unique<CombatState>(state_config, player,
-                                                      Slime(entityConfig("slime"), loader()));
+            enemy.reset(new Slime(entityConfig("slime"), loader()));
+            nextState = std::make_unique<CombatState>(state_config, player, *enemy);
             status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
             status = StateStatus::Finished;

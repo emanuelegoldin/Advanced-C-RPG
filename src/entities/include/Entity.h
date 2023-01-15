@@ -1,11 +1,13 @@
-#ifndef ENTITY_H
-#define ENTITY_H
+#pragma once
 
 #include "Animation.h"
 #include "Config.h"
 #include "ResourceLoader.h"
 
 class Entity {
+  private:
+    bool is_alive_;
+
   protected:
     float movementSpeed;
     sf::FloatRect lastPosition;
@@ -15,13 +17,20 @@ class Entity {
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
     void updateAnimation(sf::Time dTime, const std::string& animation);
 
+  protected:
+    const std::string name;
+    uint32_t hp;
+    uint32_t base_attack_value;
+    uint32_t shield_score;
+    uint32_t base_initiative;
+
   public:
     Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
            [[maybe_unused]] const ResourceLoader& loader);
     virtual ~Entity() = default;
 
-    //TODO add real health value
+    // TODO add real health value
     uint16_t health = 100;
 
     virtual void setHealth(uint16_t newHealth);
@@ -40,6 +49,16 @@ class Entity {
     virtual void update(sf::Time dTime) = 0;
     virtual void render(sf::RenderTarget& target) const = 0;
     virtual void move(sf::Time dTime) = 0;
-};
 
-#endif
+    const std::string& getName() const;
+    uint32_t getHp() const;
+    uint32_t getBaseAttackValue() const;
+    uint32_t getShieldScore() const;
+    bool isAlive() const;
+
+    void setHp(uint32_t new_amount);
+    void setShieldScore(uint32_t new_amount);
+
+    virtual uint32_t getInitiative();
+    virtual uint32_t receiveDamage(uint32_t damage_value);
+};

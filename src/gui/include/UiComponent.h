@@ -1,5 +1,4 @@
-#ifndef UI_COMPONENT_H
-#define UI_COMPONENT_H
+#pragma once
 
 #include <cstdlib>
 #include <iostream>
@@ -14,8 +13,8 @@
 #include "Item.h"
 
 class UiComponent {
-private:
-protected:
+  private:
+  protected:
     struct compStringsWithLength {
         bool operator()(const std::string& a, const std::string& b) const {
             if (a.length() == b.length()) {
@@ -26,7 +25,7 @@ protected:
     };
     std::map<std::string, std::unique_ptr<UiComponent>, compStringsWithLength> children;
 
-public:
+  public:
     UiComponent();
     virtual ~UiComponent();
 
@@ -42,5 +41,3 @@ public:
     virtual void updateContainedItem(uint32_t itemId, const sf::Sprite& sprite, uint32_t quantity);
     virtual void handleEvent(const sf::Event& event);
 };
-
-#endif
