@@ -12,7 +12,9 @@ void Slime::render(sf::RenderTarget& target) const {
     target.draw(this->sprite);
 }
 
-void Slime::update([[maybe_unused]] sf::Time dtime) {}
+void Slime::update([[maybe_unused]] sf::Time dtime) {
+    updateAnimation(dtime, "idle");
+}
 
 void Slime::move([[maybe_unused]] sf::Time dTime) {}
 

@@ -61,6 +61,10 @@ void GameState::update(sf::Time dTime) {
     updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{ view });
     updateView();
     player.update(dTime);
+    for (auto& slime : gameMap.getSlimes()) {
+        if (slime->isOnMap())
+            slime->update(dTime);
+    }
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
     checkForEnemyCollision();
     for (auto& ui_component : this->ui_components) {

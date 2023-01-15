@@ -16,6 +16,7 @@ class Entity {
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
     void updateAnimation(sf::Time dTime, const std::string& animation);
+    void updateAnimationOnce(sf::Time dTime, const std::string& animation);
 
   protected:
     const std::string name;

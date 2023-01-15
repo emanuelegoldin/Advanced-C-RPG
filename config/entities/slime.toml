@@ -1,7 +1,7 @@
 [entity]
 movement_speed=100.0
 texture="assets/characters/slime.png"
-texture_area=[ 0, 0, 40, 40 ]
+texture_area=[ 8, 10, 145, 15 ]
 name="slime"
 hp=5
 attack=1
@@ -11,4 +11,14 @@ initiative=70
 [collidable_entity]
 hitbox_offset=[0, 0]
 hitbox_size=[15, 21]
+
+[animation]
+[animation.idle]
+sprite_width=16
+sprite_height=15
+offset_x=16
+offset_y=15
+number_of_sprites=4
+row=0
+frame_duration_seconds=0.15
 

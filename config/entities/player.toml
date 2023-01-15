@@ -1,8 +1,8 @@
 [entity]
 movement_speed=100.0
 texture="assets/characters/player.png"
-texture_area=[16, 21, 260, 140]
-name="plaryer"
+texture_area=[15, 20, 350, 170]
+name="player"
 hp=10
 attack=2
 shield=0
@@ -10,19 +10,34 @@ initiative=50
 
 [collidable_entity]
 hitbox_offset=[0, 0]
-hitbox_size=[15, 21]
+hitbox_size=[16, 20]
 
 
 # nested structure for animations - the '.' is the nesting symbol in toml
 [animation]
 [animation.idle]
+sprite_width=16
+sprite_height=22
+offset_x=32
+offset_y=22
 number_of_sprites=6
 row=0
 frame_duration_seconds=0.15
-padding=[3, 1]
 
 [animation.move]
+sprite_width=16
+sprite_height=25
+offset_x=32
+offset_y=22
 number_of_sprites=6
 row=1
 frame_duration_seconds=0.15
-padding=[3, 1]
+
+[animation.attack]
+sprite_width=35
+sprite_height=25
+offset_x=32
+offset_y=22
+number_of_sprites=4
+row=2
+frame_duration_seconds=0.18

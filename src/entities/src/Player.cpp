@@ -7,8 +7,7 @@
 Player::Player() : CollidableEntity() {}
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {
-}
+    : CollidableEntity(initialValues, loader) {}
 
 void Player::update(sf::Time dTime) {
     if (this->isIdle()) {
