@@ -19,6 +19,12 @@ template <typename ItemType> class Selection : public UiComponent {
     int size_ = 0;
     float CELL_WIDTH = 0.0;
     float CELL_HEIGHT = 0.0;
+    float rotation_;
+    float cursor_radius_scale_;
+    float outline_thickness_;
+    uint point_count_;
+    sf::Vector2f background_scale_;
+    sf::Vector2f cursor_scale_;
     bool show_on_screen_ = false;
 
     bool handleOtherKeys(const sf::Event::KeyEvent& event) {
@@ -59,16 +65,23 @@ template <typename ItemType> class Selection : public UiComponent {
 
   public:
     // Here size represent the window size
-    Selection(sf::Vector2f size)
+    Selection(sf::Vector2f size, [[maybe_unused]] const config::Config& initialValues)
         // Scale background
-        : background_({ size.x * .9f, size.y * .25f }), cursor_() {
+        : background_({ size.x * .9f, size.y * .25f }),
+          cursor_(), rows_{ initialValues.value<int>({ "configuration", "rows" }) }, columns_{
+              initialValues.value<int>({ "configuration", "cols" })
+          } {
         background_.setFillColor(sf::Color(110, 186, 116));
         background_.setOutlineColor(sf::Color::Black);
-        background_.setOutlineThickness(5);
+        background_.setOutlineThickness(
+            initialValues.value<int>({ "configuration", "outline_thickness" }));
         background_.move(size.x * 0.05f, size.y * 0.75f);
 
         cursor_.setPointCount(3);
         cursor_.rotate(90.f);
+        capacity_ = rows_ * columns_;
+        scaleCells();
+        scaleCursor();
     };
 
     ~Selection(){};
@@ -156,12 +169,4 @@ template <typename ItemType> class Selection : public UiComponent {
     }
 
     void setShow() { show_on_screen_ = true; }
-
-    void setNumberOfElements(const int rows, const int cols) {
-        rows_ = rows;
-        columns_ = cols;
-        capacity_ = rows * cols;
-        scaleCells();
-        scaleCursor();
-    }
 };

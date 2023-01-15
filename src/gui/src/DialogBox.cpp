@@ -1,32 +1,25 @@
 #include "DialogBox.h"
 
-DialogBox::DialogBox() : background_(), text_() {
+DialogBox::DialogBox(const config::Config& initialValues)
+    : background_(), text_(), scale_size_{ initialValues.value<sf::Vector2f>({ "scale", "size" }) },
+      scale_padding_{ initialValues.value<sf::Vector2f>({ "scale", "padding" }) },
+      scale_position_{ initialValues.value<sf::Vector2f>({ "scale", "position" }) },
+      outline_thickness_{ initialValues.value<float>({ "configuration", "outline" }) },
+      character_size_{ initialValues.value<uint>({ "configuration", "character_size" }) },
+      letter_spacing_{ initialValues.value<float>({ "configuration", "letter_spacing" }) },
+      line_spacing_{ initialValues.value<float>({ "configuration", "line_spacing" }) } {
     background_.setFillColor(sf::Color::White);
     background_.setOutlineColor(sf::Color::Black);
-    background_.setOutlineThickness(5);
+    background_.setOutlineThickness(outline_thickness_);
 
     text_.setFillColor(sf::Color::White);
     text_.setOutlineColor(sf::Color::Black);
-    text_.setOutlineThickness(5);
+    text_.setOutlineThickness(outline_thickness_);
+    text_.setCharacterSize(character_size_);
+    text_.setLetterSpacing(letter_spacing_);
+    text_.setLineSpacing(line_spacing_);
 }
 
-DialogBox::DialogBox(sf::Vector2f size, sf::Vector2f position, const sf::Font& font,
-                     const std::string& text)
-    : background_(size) {
-    background_.setPosition(position);
-    background_.setFillColor(sf::Color::White);
-    background_.setOutlineColor(sf::Color::Black);
-    background_.setOutlineThickness(5);
-
-    text_.setFont(font);
-    text_.setString(text);
-    text_.setCharacterSize(20);
-    text_.setFillColor(sf::Color::White);
-    text_.setOutlineColor(sf::Color::Black);
-    text_.setOutlineThickness(5);
-    text_.setPosition({ position.x + background_.getGlobalBounds().width / 10.f,
-                        position.y + background_.getGlobalBounds().height / 5.f });
-}
 DialogBox::~DialogBox() {}
 
 void DialogBox::update([[maybe_unused]] sf::Vector2f mousePosView,

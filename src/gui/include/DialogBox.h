@@ -10,13 +10,18 @@ class DialogBox : public UiComponent {
     sf::RectangleShape background_;
     sf::Text text_;
     bool show_on_screen_ = false;
+    sf::Vector2f scale_size_;
+    sf::Vector2f scale_padding_;
+    sf::Vector2f scale_position_;
+    float outline_thickness_;
+    uint character_size_;
+    float letter_spacing_;
+    float line_spacing_;
 
     void setPosition(const sf::Vector2f& position);
 
   public:
-    DialogBox();
-    DialogBox(sf::Vector2f size, sf::Vector2f position, const sf::Font& font,
-              const std::string& text = { "" });
+    DialogBox(const config::Config& initialValues);
     ~DialogBox();
 
     void setMessage(const std::string& msg);

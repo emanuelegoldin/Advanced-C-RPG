@@ -1,0 +1,10 @@
+[configuration]
+font="fonts/alagard.ttf"
+outline=5
+character_size=20
+letter_spacing=2.0
+line_spacing=1.5
+[scale]
+size=[0.9, 0.25]
+padding=[0.05, 0.75]
+position=[0.1, 1.0]

@@ -5,19 +5,25 @@
 #include "CombatResult.h"
 
 void CombatState::initCombatMenu() {
-    // TODO: read rows, cols and items' name from toml.
-    combat_menu_.setNumberOfElements(1, 2);
-    combat_menu_.addItem(
-        { "Fight", state_config.loader.getFont(stateConfig("combat_menu"), { "font" }) });
+    auto combat_config = state_config.config.guiConfig("combat_menu");
+
+    const sf::Font& font = state_config.loader.getFont(combat_config, { "configuration", "font" });
+
+    auto items = combat_config.arrayOfTables({ "entries" });
+    for (auto& item : items) {
+        auto name = item.value<std::string>({ "name" });
+        combat_menu_.addItem({ name, font });
+    }
+
+    // TODO: better way to pair menu items with player action?
     combat_actions_[0] = Player::CombatAction::Fight;
-    combat_menu_.addItem(
-        { "Run", state_config.loader.getFont(stateConfig("combat_menu"), { "font" }) });
-    combat_actions_[1] = Player::CombatAction::Fight;
+    combat_actions_[1] = Player::CombatAction::Run;
 };
 
 void CombatState::initFeedbackDialog() {
     feedback_dialog_.setSize(static_cast<sf::Vector2f>(state_config.window.getSize()));
-    feedback_dialog_.setFont(state_config.loader.getFont(stateConfig("combat_menu"), { "font" }));
+    feedback_dialog_.setFont(
+        state_config.loader.getFont(guiConfig("combat_dialog"), { "configuration", "font" }));
 }
 
 void CombatState::initBackgroundElements() {
@@ -41,8 +47,9 @@ void CombatState::deinitBackgroundElements() {
 // TODO:    use state_config in initFeedbackDialog to set everything up.
 CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy)
     : State(config), background_(sf::Vector2f{ window().getSize() }), player_(player),
-      enemy_(enemy), order_{ CombatOrder::CombatStart }, feedback_dialog_(),
-      combat_menu_(static_cast<sf::Vector2f>(window().getSize())) {
+      enemy_(enemy), order_{ CombatOrder::CombatStart },
+      feedback_dialog_(guiConfig("combat_dialog")),
+      combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig("combat_menu")) {
     initBackgroundElements();
     initFeedbackDialog();
     initCombatMenu();
