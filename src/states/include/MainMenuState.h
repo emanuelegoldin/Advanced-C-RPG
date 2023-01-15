@@ -7,10 +7,13 @@
 
 class MainMenuState : public State {
   private:
-    sf::RectangleShape background;
+    sf::RectangleShape backgroundImage;
+    sf::RectangleShape backgroundColor;
+    sf::RectangleShape title;
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
     inline static const std::string quit_button_id = "QUIT_BUTTON";
     inline static const std::string start_button_id = "START_BUTTON";
+    inline static const sf::Color background_color = sf::Color(211, 240, 217);
 
   public:
     explicit MainMenuState(const StateConfig& config);
