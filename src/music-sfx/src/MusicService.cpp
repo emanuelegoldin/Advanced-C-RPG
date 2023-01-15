@@ -20,15 +20,8 @@ MusicService::MusicService(const config::Config& initialValues) {
 }
 
 void MusicService::setCurrentMusic(MusicType musicType) {
-    std::cout << " - " << std::endl;
-//    for ([[maybe_unused]]const auto& entry : musicTypeEnumStringMap) {
-//        std::cout << entry.second << std::endl;
-//    }
-//    std::cout << " - " << musicTypeEnumStringMap.at(musicType) << std::endl;
     currentMusic.stop();
-    std::basic_string<char>& filename = musicPathMap.at(musicType);
-    std::cout << " - " << filename << std::endl;
-    currentMusic.openFromFile(filename);
+    currentMusic.openFromFile(musicPathMap.at(musicType));
     currentMusic.play();
 }
 

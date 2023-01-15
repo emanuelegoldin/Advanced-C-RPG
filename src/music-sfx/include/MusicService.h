@@ -19,14 +19,6 @@ class MusicService {
         { "Combat2", MusicType::Combat2 }
     };
 
-//    std::unordered_map<MusicType, std::string> musicTypeEnumStringMap = {
-//        { MusicType::MainMenu, "MainMenu" },
-//        { MusicType::OpenWorld1, "OpenWorld1" },
-//        { MusicType::OpenWorld2, "OpenWorld2" },
-//        { MusicType::Combat1, "Combat1" },
-//        { MusicType::Combat2, "Combat2" }
-//    };
-
   public:
     MusicService(const config::Config& initialValues);
 
