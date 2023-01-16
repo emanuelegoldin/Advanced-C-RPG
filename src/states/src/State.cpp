@@ -1,7 +1,7 @@
 #include "State.h"
 
-State::State(const StateConfig& config, MusicService& musicService)
-    : state_config(config), status(StateStatus::Running), musicService(musicService) {
+State::State(const StateConfig& config, const AudioServices& audioServices)
+    : state_config(config), status(StateStatus::Running), audioServices(audioServices) {
 }
 
 State::~State() {}
@@ -35,7 +35,7 @@ const config::Config& State::itemConfig(const std::string& items) const {
 }
 
 const config::Config& State::musicConfig(const std::string& music_name) const {
-    return state_config.config.musicConfig(music_name);
+    return state_config.config.audioConfig(music_name);
 }
 
 const ResourceLoader& State::loader() const {

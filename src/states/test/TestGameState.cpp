@@ -20,7 +20,11 @@ TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
     const config::GameConfig config(sample_config_path.path());
     ResourceLoader loader{ config.rootPath() };
     const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
-    GameState state(state_config);
+    const config::Config soundConfig;
+    MusicService musicService(soundConfig);
+    SfxService sfxService(soundConfig);
+    AudioServices soundServices{musicService, sfxService};
+    GameState state(state_config, soundServices);
 
     REQUIRE_FALSE(state.paused());
 
@@ -43,7 +47,11 @@ TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
     const config::GameConfig config(sample_config_path.path());
     ResourceLoader loader{ config.rootPath() };
     const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
-    GameState state(state_config);
+    const config::Config soundConfig;
+    MusicService musicService(soundConfig);
+    SfxService sfxService(soundConfig);
+    AudioServices soundServices{musicService, sfxService};
+    GameState state(state_config, soundServices);
 
     const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
 
@@ -62,7 +70,11 @@ TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     const config::GameConfig config(sample_config_path.path());
     ResourceLoader loader{ config.rootPath() };
     const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
-    GameState state(state_config);
+    const config::Config soundConfig;
+    MusicService musicService(soundConfig);
+    SfxService sfxService(soundConfig);
+    AudioServices soundServices{musicService, sfxService};
+    GameState state(state_config, soundServices);
 
     const sf::Event w_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::W);
     const sf::Event a_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::A);

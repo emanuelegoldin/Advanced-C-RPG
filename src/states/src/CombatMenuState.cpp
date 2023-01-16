@@ -7,9 +7,9 @@ void CombatMenuState::initMenu() {
     this->menuItems.addItem({ "Run", font });
 }
 
-CombatMenuState::CombatMenuState(const StateConfig& config, MusicService& musicService,
+CombatMenuState::CombatMenuState(const StateConfig& config, const AudioServices& audioServices,
                                  Player& player, Slime& slime)
-    : State(config, musicService), menuItems(static_cast<sf::Vector2f>(window().getSize()), 1, 2),
+    : State(config, audioServices), menuItems(static_cast<sf::Vector2f>(window().getSize()), 1, 2),
       player_(player), slime_(slime), close_menu_(false) {
     window().setKeyRepeatEnabled(false);
     this->initMenu();
@@ -43,18 +43,18 @@ void CombatMenuState::performAction(Action action) {
         if (action == Action::FIGHT) {
             status = StateStatus::AddState;
             if (slime_.hp == 0 || --slime_.hp == 0) {
-                nextState = std::make_unique<DialogState>(state_config, musicService,
+                nextState = std::make_unique<DialogState>(state_config, audioServices,
                                                           "You defeated the enemy!");
                 close_menu_ = true;
             } else {
-                nextState = std::make_unique<DialogState>(state_config, musicService,
+                nextState = std::make_unique<DialogState>(state_config, audioServices,
                                                           "The enemy still has " +
                                                               std::to_string(slime_.hp) + " hp");
             }
         } else if (action == Action::RUN) {
             status = StateStatus::AddState;
             nextState =
-                std::make_unique<DialogState>(state_config, musicService, "Got away safely...");
+                std::make_unique<DialogState>(state_config, audioServices, "Got away safely...");
             close_menu_ = true;
         }
     }

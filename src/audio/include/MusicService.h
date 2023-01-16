@@ -19,9 +19,13 @@ class MusicService {
         { "Combat2", MusicType::Combat2 }
     };
 
-  public:
-    MusicService(const config::Config& initialValues);
+    void loadMusic(const config::Config& music_config);
 
+  public:
+    MusicService(const config::Config& music_config);
+
+    void startMusic();
+    void stopMusic();
     void setCurrentMusic(MusicType musicType);
     void setVolume(float volume);
 };

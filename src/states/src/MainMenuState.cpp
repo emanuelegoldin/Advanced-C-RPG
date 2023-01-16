@@ -3,8 +3,8 @@
 #include "Button.h"
 #include "GameState.h"
 
-MainMenuState::MainMenuState(const StateConfig& config, MusicService& musicService)
-    : State(config, musicService) {
+MainMenuState::MainMenuState(const StateConfig& config, const AudioServices& audioServices)
+    : State(config, audioServices) {
     window().setKeyRepeatEnabled(false);
     backgroundImage.setTexture(
         &loader().getTexture(stateConfig("main_menu").value<std::string>({ "background" })));
@@ -103,7 +103,7 @@ void MainMenuState::handleButtonPress() {
     auto& start_button = ui_components[start_button_id];
     auto& quit_button = ui_components[quit_button_id];
     if (start_button != nullptr && start_button->isActive()) {
-        nextState = std::make_unique<GameState>(state_config, musicService);
+        nextState = std::make_unique<GameState>(state_config, audioServices);
         status = StateStatus::AddState;
         start_button->resetState();
     } else if (quit_button != nullptr && quit_button->isActive()) {

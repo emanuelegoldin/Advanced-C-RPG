@@ -56,13 +56,13 @@ const Config& GameConfig::itemConfig(const std::string& items) const {
     return item_config.at(items);
 }
 
-const Config& GameConfig::musicConfig(const std::string& music_name) const {
-    const auto& music_config = musicConfig();
-    if (music_config.find(music_name) == music_config.end()) {
-        throw std::invalid_argument("Unable to find config for music '" + music_name + "'");
+const Config& GameConfig::audioConfig(const std::string& audio_name) const {
+    const auto& audio_config = audioConfig();
+    if (audio_config.find(audio_name) == audio_config.end()) {
+        throw std::invalid_argument("Unable to find config for audio '" + audio_name + "'");
     }
 
-    return music_config.at(music_name);
+    return audio_config.at(audio_name);
 }
 
 const std::unordered_map<std::string, Config>& GameConfig::entityConfig() const {
@@ -81,8 +81,8 @@ const std::unordered_map<std::string, Config>& GameConfig::itemConfig() const {
     return sub_config_.at(item_config_key);
 }
 
-const std::unordered_map<std::string, Config>& GameConfig::musicConfig() const {
-    return sub_config_.at(music_config_key);
+const std::unordered_map<std::string, Config>& GameConfig::audioConfig() const {
+    return sub_config_.at(audio_config_key);
 }
 
 GameWindowConfig& GameConfig::windowConfig() {
@@ -101,8 +101,8 @@ std::unordered_map<std::string, Config>& GameConfig::itemConfig() {
     return sub_config_.at(item_config_key);
 }
 
-std::unordered_map<std::string, Config>& GameConfig::musicConfig() {
-    return sub_config_.at(music_config_key);
+std::unordered_map<std::string, Config>& GameConfig::audioConfig() {
+    return sub_config_.at(audio_config_key);
 }
 
 const std::filesystem::path& GameConfig::rootPath() const {
@@ -120,7 +120,7 @@ void GameConfig::initialize() {
     loadAdditionalConfig(entity_config_key);
     loadAdditionalConfig(map_config_key);
     loadAdditionalConfig(item_config_key);
-    loadAdditionalConfig(music_config_key);
+    loadAdditionalConfig(audio_config_key);
 }
 
 void GameConfig::initializeWindowConfig() {

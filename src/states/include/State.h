@@ -11,6 +11,7 @@
 #include "GameConfig.h"
 #include "ResourceLoader.h"
 
+#include "AudioServices.h"
 #include "MusicService.h"
 #include "StateStatusEnum.h"
 
@@ -25,14 +26,14 @@ class State {
     StateConfig state_config;
     StateStatus status;
     std::unique_ptr<State> nextState;
-    MusicService& musicService;
+    AudioServices audioServices;
 
     sf::Vector2i mousePosScreen;
     sf::Vector2i mousePosWindow;
     sf::Vector2f mousePosView;
 
   public:
-    explicit State(const StateConfig& config, MusicService& musicService);
+    explicit State(const StateConfig& config, const AudioServices& audioServices);
     virtual ~State();
 
     virtual void pause() = 0;

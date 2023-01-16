@@ -13,7 +13,7 @@ void Game::initWindow() {
 }
 
 void Game::initStates() {
-    stateStack.push(std::make_unique<MainMenuState>(state_config_, musicService));
+    stateStack.push(std::make_unique<MainMenuState>(state_config_, soundServices));
 }
 
 Game::Game(const std::string& config_file)
@@ -22,8 +22,10 @@ Game::Game(const std::string& config_file)
           sf::VideoMode{ uint32_t(config_.windowConfig().width),
                          uint32_t(config_.windowConfig().height) },
           config_.windowConfig().title)),
-      musicService(config_.musicConfig("music")),
-      state_config_{ *window, config_, loader_ }{
+      musicService(config_.audioConfig("music")),
+      sfxService(config_.audioConfig("sfx")),
+      soundServices{ musicService, sfxService },
+      state_config_{ *window, config_, loader_ } {
     initWindow();
     initStates();
 }

@@ -38,7 +38,7 @@ class GameState : public State {
     void interactWithItem();
 
   public:
-    explicit GameState(const StateConfig& config, MusicService& musicService);
+    explicit GameState(const StateConfig& config, const AudioServices& audioServices);
 
     // Functions
     const Player& getPlayer() const;

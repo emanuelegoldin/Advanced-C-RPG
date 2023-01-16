@@ -20,14 +20,14 @@ void CombatState::deinitBackgroundElements() {
     player.setPosition(player_starting_position_.x, player_starting_position_.y);
 }
 
-CombatState::CombatState(const StateConfig& config, MusicService& musicService, Player& player,
-                         Slime&& enemy)
-    : State(config, musicService), background(sf::Vector2f{ window().getSize() }), player(player),
+CombatState::CombatState(const StateConfig& config, const AudioServices& audioServices,
+                         Player& player, Slime&& enemy)
+    : State(config, audioServices), background(sf::Vector2f{ window().getSize() }), player(player),
       enemy(std::move(enemy)), combat_states{} {
     combat_states.emplace_back(
-        std::make_unique<CombatMenuState>(state_config, musicService, player, enemy));
+        std::make_unique<CombatMenuState>(state_config, audioServices, player, enemy));
     initBackgroundElements();
-    musicService.setCurrentMusic(MusicType::Combat1);
+    audioServices.musicService.setCurrentMusic(MusicType::Combat1);
 }
 
 CombatState::~CombatState() {}
@@ -63,7 +63,7 @@ void CombatState::handleEvent(const sf::Event& event, sf::Time dTime) {
 
             // reset player
             deinitBackgroundElements();
-            musicService.setCurrentMusic(MusicType::OpenWorld1);
+            audioServices.musicService.setCurrentMusic(MusicType::OpenWorld1);
         }
     } else if (top_state_status == StateStatus::AddState) {
         combat_states.emplace_back(top_state->getNextState());

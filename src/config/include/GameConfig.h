@@ -29,18 +29,18 @@ class GameConfig {
     const Config& stateConfig(const std::string& state_name) const;
     const Config& mapConfig(const std::string& map_name) const;
     const Config& itemConfig(const std::string& items) const;
-    const Config& musicConfig(const std::string& music_name) const;
+    const Config& audioConfig(const std::string& audio_name) const;
     const std::unordered_map<std::string, Config>& entityConfig() const;
     const std::unordered_map<std::string, Config>& stateConfig() const;
     const std::unordered_map<std::string, Config>& mapConfig() const;
     const std::unordered_map<std::string, Config>& itemConfig() const;
-    const std::unordered_map<std::string, Config>& musicConfig() const;
+    const std::unordered_map<std::string, Config>& audioConfig() const;
 
     GameWindowConfig& windowConfig();
     std::unordered_map<std::string, Config>& entityConfig();
     std::unordered_map<std::string, Config>& stateConfig();
     std::unordered_map<std::string, Config>& itemConfig();
-    std::unordered_map<std::string, Config>& musicConfig();
+    std::unordered_map<std::string, Config>& audioConfig();
 
     const std::filesystem::path& rootPath() const;
 
@@ -51,7 +51,7 @@ class GameConfig {
     static inline const std::string entity_config_key{ "entity_config_dir" };
     static inline const std::string map_config_key{ "map_config_dir" };
     static inline const std::string item_config_key{ "item_config_dir" };
-    static inline const std::string music_config_key{ "music_config_dir" };
+    static inline const std::string audio_config_key{ "audio_config_dir" };
     static inline const std::string toml_file_suffix{ ".toml" };
 
   private:

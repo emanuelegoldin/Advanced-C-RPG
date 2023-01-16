@@ -9,7 +9,8 @@ class DialogState : public State {
     DialogBox dialog;
 
   public:
-    DialogState(const StateConfig& config, MusicService& musicService, const std::string& text);
+    DialogState(const StateConfig& config, const AudioServices& audioServices,
+                const std::string& text);
     virtual ~DialogState();
 
     void pause() override{};

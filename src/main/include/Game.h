@@ -4,12 +4,14 @@
 #include <memory>
 #include <stack>
 
+#include "AudioServices.h"
 #include "CombatMenuState.h"
 #include "CombatState.h"
 #include "GameConfig.h"
 #include "GameState.h"
 #include "MusicService.h"
 #include "ResourceLoader.h"
+#include "SfxService.h"
 
 class Game {
 
@@ -18,6 +20,8 @@ class Game {
     ResourceLoader loader_;
     std::unique_ptr<sf::RenderWindow> window;
     MusicService musicService;
+    SfxService sfxService;
+    AudioServices soundServices;
     sf::Event sfmlEvent;
 
     sf::Clock dTimeClock;
