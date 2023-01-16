@@ -10,10 +10,14 @@ Player::Player(const config::Config& initialValues, const ResourceLoader& loader
     : CollidableEntity(initialValues, loader) {}
 
 void Player::update(sf::Time dTime) {
-    if (this->isIdle()) {
-        updateAnimation(dTime, "idle");
-    } else {
+    if (isMoving()) {
         move(dTime);
+    } else if (isAttacking()) {
+        bool finished = updateAnimationOnce(dTime, "attack");
+        if (finished)
+            animation_ = Player::Animation::Idle;
+    } else {
+        updateAnimation(dTime, "idle");
     }
 }
 
@@ -75,6 +79,7 @@ CombatResult Player::performCombatAction(Entity& target) {
         case CombatAction::Fight: {
             uint32_t attack_damage = getBaseAttackValue();
             uint32_t direct_damage = target.receiveDamage(attack_damage);
+            setAttack();
             return { .action_name = "basic attack",
                      .action_result =
                          fmt::format("You swing your imaginary sword and inflict {} damage.",
@@ -90,6 +95,11 @@ CombatResult Player::performCombatAction(Entity& target) {
 
 void Player::setIdle() {
     moveDown = moveUp = moveLeft = moveRight = false;
+    animation_ = Player::Animation::Idle;
+}
+
+void Player::setAttack() {
+    animation_ = Player::Animation::Attack;
 }
 
 void Player::setCombatAction(CombatAction action) {
@@ -104,7 +114,15 @@ std::pair<uint32_t, Player::CombatAction> Player::getCombatAction() const {
 }
 
 bool Player::isIdle() const {
-    return !(moveLeft || moveUp || moveRight || moveDown);
+    return animation_ == Player::Animation::Idle;
+}
+
+bool Player::isAttacking() const {
+    return animation_ == Player::Animation::Attack;
+}
+
+bool Player::isMoving() const {
+    return moveDown || moveLeft || moveRight || moveUp;
 }
 
 Inventory& Player::getInventory() {

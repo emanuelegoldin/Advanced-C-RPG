@@ -16,9 +16,9 @@ hitbox_size=[15, 21]
 [animation.idle]
 sprite_width=16
 sprite_height=15
-offset_x=16
-offset_y=15
+offset_x=0
+offset_y=0
+between_sprite=16
 number_of_sprites=4
-row=0
 frame_duration_seconds=0.15
 

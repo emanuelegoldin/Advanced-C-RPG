@@ -15,7 +15,6 @@ void CombatState::initCombatMenu() {
         combat_menu_.addItem({ name, font });
     }
 
-    // TODO: better way to pair menu items with player action?
     combat_actions_[0] = Player::CombatAction::Fight;
     combat_actions_[1] = Player::CombatAction::Run;
 };
@@ -44,7 +43,6 @@ void CombatState::deinitBackgroundElements() {
     player_.setPosition(player_starting_position_.x, player_starting_position_.y);
 }
 
-// TODO:    use state_config in initFeedbackDialog to set everything up.
 CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy)
     : State(config), background_(sf::Vector2f{ window().getSize() }), player_(player),
       enemy_(enemy), order_{ CombatOrder::CombatStart },

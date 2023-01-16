@@ -7,9 +7,9 @@ Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_fr
     : target(target), offset{ animation_frames.value<int>({ "offset_x" }),
                               animation_frames.value<int>({ "offset_y" }) },
       sprite_area{ animation_frames.value<int>({ "sprite_width" }),
-                   animation_frames.value<int>({ "sprite_height" }) } {
+                   animation_frames.value<int>({ "sprite_height" }) },
+      between_sprite_{ animation_frames.value<int>({ "between_sprite" }) } {
     addFrames(animation_frames.value<int>({ "number_of_sprites" }),
-              animation_frames.value<int>({ "row" }),
               sf::seconds(animation_frames.value<float>({ "frame_duration_seconds" })));
 }
 
@@ -20,23 +20,18 @@ void Animation::addFrame(Frame&& frame) {
     this->length += frame.duration;
 }
 
-// padding(x,y) represent the space between two sprites
-// on the x and y axis respectively.
-// e.g. our player.png has 3 times the offset between two sprites
-// on the x axe for idle and move animation.
-void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration) {
+void Animation::addFrames(int numberOfSprites, sf::Time frameDuration) {
     for (int i = 0; i < numberOfSprites; i++) {
-        this->addFrame(
-            { sf::IntRect(i * (offset.x + sprite_area.x), row * (offset.y + sprite_area.y),
-                          sprite_area.x, sprite_area.y),
-              frameDuration });
+        this->addFrame({ sf::IntRect(offset.x + i * (between_sprite_ + sprite_area.x), offset.y,
+                                     sprite_area.x, sprite_area.y),
+                         frameDuration });
     }
 }
 
 void Animation::update(sf::Time elapsedTime) {
     totalProgress += elapsedTime;
     float progress = totalProgress.asSeconds();
-    for (auto&& frame : this->frames) {
+    for (auto& frame : frames) {
         progress -= frame.duration.asSeconds();
 
         if (progress <= 0.f) {
@@ -48,17 +43,18 @@ void Animation::update(sf::Time elapsedTime) {
     resetProgress();
 }
 
-void Animation::updateOnce(sf::Time elapsedTime) {
-    this->totalProgress += elapsedTime;
+bool Animation::updateOnce(sf::Time elapsedTime) {
+    totalProgress += elapsedTime;
     float progress = this->totalProgress.asSeconds();
-    for (auto&& frame : this->frames) {
+    for (auto& frame : frames) {
         progress -= frame.duration.asSeconds();
 
         if (progress <= 0.f) {
             target.setTextureRect(frame.rect);
-            return;
+            return false;
         }
     }
+    return true;
 }
 
 void Animation::resetProgress() {

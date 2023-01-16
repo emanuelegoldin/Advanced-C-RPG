@@ -1,7 +1,7 @@
 [entity]
 movement_speed=100.0
 texture="assets/characters/player.png"
-texture_area=[15, 20, 350, 170]
+texture_area=[5, 20, 350, 170]
 name="player"
 hp=10
 attack=2
@@ -18,26 +18,26 @@ hitbox_size=[16, 20]
 [animation.idle]
 sprite_width=16
 sprite_height=22
-offset_x=32
-offset_y=22
+offset_x=10
+offset_y=0
+between_sprite=32
 number_of_sprites=6
-row=0
 frame_duration_seconds=0.15
 
 [animation.move]
 sprite_width=16
 sprite_height=25
-offset_x=32
-offset_y=22
+offset_x=10
+offset_y=48
+between_sprite=32
 number_of_sprites=6
-row=1
 frame_duration_seconds=0.15
 
 [animation.attack]
-sprite_width=35
-sprite_height=25
-offset_x=32
-offset_y=22
+sprite_width=48
+sprite_height=40
+offset_x=0
+offset_y=96
+between_sprite=0
 number_of_sprites=4
-row=2
 frame_duration_seconds=0.18

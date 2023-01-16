@@ -12,14 +12,18 @@
 class Player : public CollidableEntity {
   public:
     enum class CombatAction : uint32_t { None, Fight, Run };
+    enum class Animation : uint32_t { None, Idle, Attack, Move };
 
   private:
     bool orientationIsRight = true;
     Inventory inventory;
     CombatAction combat_action_;
+    Animation animation_;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
     bool isIdle() const;
+    bool isAttacking() const;
+    bool isMoving() const;
     void initAnimations();
 
   public:
@@ -38,6 +42,7 @@ class Player : public CollidableEntity {
     Inventory& getInventory();
 
     void setIdle();
+    void setAttack();
 
     void setCombatAction(CombatAction action);
     std::pair<uint32_t, CombatAction> getCombatAction() const;

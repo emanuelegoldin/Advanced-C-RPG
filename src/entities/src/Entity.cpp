@@ -69,10 +69,11 @@ void Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
     }
 }
 
-void Entity::updateAnimationOnce(sf::Time dTime, const std::string& animation) {
+bool Entity::updateAnimationOnce(sf::Time dTime, const std::string& animation) {
     if (animations.contains(animation)) {
-        animations.at(animation).updateOnce(dTime);
+        return animations.at(animation).updateOnce(dTime);
     }
+    return false;
 }
 
 void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {
