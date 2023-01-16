@@ -1,5 +1,4 @@
-#ifndef ITEM_H
-#define ITEM_H
+#pragma once
 
 #include <cstdlib>
 #include <fstream>
@@ -39,5 +38,3 @@ class Item : public Saveable {
     virtual void saveTo(config::ConfigTable& target) const override;
     virtual void loadFrom(const config::ConfigTable& config) override;
 };
-
-#endif // ITEM_H

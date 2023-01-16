@@ -1,16 +1,15 @@
-#ifndef INVENTORYDIALOG_H
-#define INVENTORYDIALOG_H
+#pragma once
 
-
-#include "UiComponent.h"
 #include "Button.h"
 #include "ItemCell.h"
-#include "ResourceLoader.h"
 #include "ItemLoader.h"
 #include "Player.h"
+#include "ResourceLoader.h"
+#include "UiComponent.h"
+
 
 class InventoryDialog : public UiComponent {
-private:
+  private:
     enum class InventoryDialogState { Shown, Hidden };
     InventoryDialogState state = InventoryDialogState::Hidden;
     sf::RectangleShape mainFrame;
@@ -32,23 +31,22 @@ private:
     inline static int cellWidth = 32;
     inline static int cellHeight = 32;
 
-public:
-    InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, const ItemLoader& itemLoader, Player& player, const config::Config& initialValues, const ResourceLoader &loader);
+  public:
+    InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions, const ItemLoader& itemLoader,
+                    Player& player, const config::Config& initialValues,
+                    const ResourceLoader& loader);
     ~InventoryDialog() override;
 
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;
     bool isActive() override;
     void resetState() override;
-    void handleEvent(const sf::Event &event) override;
+    void handleEvent(const sf::Event& event) override;
 
     void scaleInventoryUi(sf::Vector2f scaleVector);
     void scaleUiChildren(sf::Vector2f scaleVector);
-    sf::Vector2f getScaleVector(const sf::RenderTarget &target);
+    sf::Vector2f getScaleVector(const sf::RenderTarget& target);
     void updateItemCells();
 
     void initItemCells();
 };
-
-
-#endif //INVENTORYDIALOG_H

@@ -1,5 +1,4 @@
-#ifndef PLAYER_H
-#define PLAYER_H
+#pragma once
 
 #include <cstdint>
 #include <functional>
@@ -48,5 +47,3 @@ class Player : public CollidableEntity {
     void saveTo(config::ConfigTable& table) const override;
     void loadFrom(const config::ConfigTable& table) override;
 };
-
-#endif

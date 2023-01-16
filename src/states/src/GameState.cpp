@@ -6,7 +6,6 @@
 #include <fmt/core.h>
 
 #include "CombatState.h"
-#include "DialogState.h"
 #include "InventoryDialog.h"
 #include "enemies/Slime.h"
 
@@ -238,9 +237,7 @@ void GameState::loadSave(const Save& save) {
         save.load(player, "player_savedata.toml");
         save.load(gameMap, "gamemap_savedata.toml");
     } else {
-        nextState = std::make_unique<DialogState>(
-            state_config, fmt::format("Failed to load save from '{}'", save.path().string()));
-        status = StateStatus::AddState;
+        std::cout << "Save at '" << save.path() << "' does not exist!" << std::endl;
     }
 }
 

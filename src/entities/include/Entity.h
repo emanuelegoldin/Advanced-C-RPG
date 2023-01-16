@@ -1,5 +1,4 @@
-#ifndef ENTITY_H
-#define ENTITY_H
+#pragma once
 
 #include "Animation.h"
 #include "Config.h"
@@ -65,5 +64,3 @@ class Entity : public Saveable {
     virtual void saveTo(config::ConfigTable& target) const override;
     virtual void loadFrom(const config::ConfigTable& config) override;
 };
-
-#endif

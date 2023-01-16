@@ -1,5 +1,4 @@
-#ifndef GAMESTATE_H
-#define GAMESTATE_H
+#pragma once
 
 #include <optional>
 
@@ -16,6 +15,7 @@
 
 class GameState : public State {
   private:
+    inline static const std::string inventory_dialog = "INVENTORY_DIALOG";
     inline static const std::string default_save_name{ "save" };
 
   private:
@@ -40,7 +40,6 @@ class GameState : public State {
 
     // Ui Elements
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
-    inline static const std::string inventory_dialog = "INVENTORY_DIALOG";
 
     // Functions
     void initDeferredRender();
@@ -73,5 +72,3 @@ class GameState : public State {
     void loadSave(const Save& save);
     void save() const;
 };
-
-#endif

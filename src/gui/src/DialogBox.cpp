@@ -1,25 +1,70 @@
 #include "DialogBox.h"
 
-DialogBox::DialogBox(const std::string& text, sf::Vector2f size, sf::Vector2f position,
-                     const sf::Font& font)
-    : background(size) {
-    this->background.setPosition(position);
-    this->background.setFillColor(sf::Color::White);
-    this->background.setOutlineColor(sf::Color::Black);
-    this->background.setOutlineThickness(5);
+DialogBox::DialogBox(const config::Config& initialValues)
+    : background_(), text_(), scale_size_{ initialValues.value<sf::Vector2f>({ "scale", "size" }) },
+      scale_padding_{ initialValues.value<sf::Vector2f>({ "scale", "padding" }) },
+      scale_position_{ initialValues.value<sf::Vector2f>({ "scale", "position" }) },
+      outline_thickness_{ initialValues.value<float>({ "configuration", "outline" }) },
+      character_size_{ initialValues.value<uint>({ "configuration", "character_size" }) },
+      letter_spacing_{ initialValues.value<float>({ "configuration", "letter_spacing" }) },
+      line_spacing_{ initialValues.value<float>({ "configuration", "line_spacing" }) } {
+    background_.setFillColor(sf::Color::White);
+    background_.setOutlineColor(sf::Color::Black);
+    background_.setOutlineThickness(outline_thickness_);
 
-    this->text.setFont(font);
-    this->text.setString(text);
-    this->text.setCharacterSize(24);
-    this->text.setFillColor(sf::Color::White);
-    this->text.setOutlineColor(sf::Color::Black);
-    this->text.setOutlineThickness(5);
-    this->text.setPosition({ position.x + this->background.getGlobalBounds().width / 10.f,
-                             position.y + this->background.getGlobalBounds().height / 5.f });
+    text_.setFillColor(sf::Color::White);
+    text_.setOutlineColor(sf::Color::Black);
+    text_.setOutlineThickness(outline_thickness_);
+    text_.setCharacterSize(character_size_);
+    text_.setLetterSpacing(letter_spacing_);
+    text_.setLineSpacing(line_spacing_);
 }
+
 DialogBox::~DialogBox() {}
 
+void DialogBox::update([[maybe_unused]] sf::Vector2f mousePosView,
+                       [[maybe_unused]] sf::Vector2i mousePosWindow){};
+
 void DialogBox::render(sf::RenderTarget& target) {
-    target.draw(this->background);
-    target.draw(this->text);
+    target.draw(background_);
+    target.draw(text_);
+}
+
+bool DialogBox::isActive() {
+    return show_on_screen_;
+};
+
+void DialogBox::resetState() {}
+
+void DialogBox::handleEvent(const sf::Event& event) {
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Enter) {
+        show_on_screen_ = false;
+    }
+};
+
+void DialogBox::setMessage(const std::string& msg) {
+    text_.setString(msg);
+};
+
+void DialogBox::setShow() {
+    show_on_screen_ = true;
+}
+
+void DialogBox::setPosition(const sf::Vector2f& position) {
+    background_.setPosition(position);
+    /* sf::Vector2f text_center = { text_.getGlobalBounds().width / 2.f,
+                                 text_.getGlobalBounds().height / 2.f };
+    text_.setOrigin(text_center); */
+    text_.setPosition(sf::Vector2f{ background_.getSize().x * 0.1f, background_.getPosition().y });
+}
+
+void DialogBox::setFont(const sf::Font& font) {
+    text_.setFont(font);
+}
+
+void DialogBox::setSize(const sf::Vector2f& size) {
+    sf::Vector2f scaled_size = { size.x * 0.9f, size.y * 0.25f };
+    background_.setSize(scaled_size);
+    sf::Vector2f padding = { size.x * 0.05f, size.y * 0.75f };
+    setPosition(padding);
 }

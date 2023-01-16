@@ -1,5 +1,4 @@
-#ifndef INVENTORY_H
-#define INVENTORY_H
+#pragma once
 
 #include "Entity.h"
 
@@ -28,5 +27,3 @@ class Inventory : public Saveable {
     void saveTo(config::ConfigTable& config) const override;
     void loadFrom(const config::ConfigTable& config) override;
 };
-
-#endif // INVENTORY_H

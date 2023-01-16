@@ -1,0 +1,10 @@
+[configuration]
+font="fonts/alagard.ttf"
+rows=1
+cols=2
+outline_thickness=5
+
+[[entries]]
+name="Fight"
+[[entries]]
+name="Run"

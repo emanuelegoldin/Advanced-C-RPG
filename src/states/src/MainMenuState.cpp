@@ -5,70 +5,104 @@
 
 MainMenuState::MainMenuState(const StateConfig& config) : State(config) {
     window().setKeyRepeatEnabled(false);
-    this->background.setSize(sf::Vector2f(window().getSize()));
-    this->background.setFillColor(sf::Color::White);
-    this->initButtons();
+    backgroundImage.setTexture(&loader().getTexture(stateConfig("main_menu").value<std::string>({ "background" })));
+    auto windowSize = sf::Vector2f(window().getSize());
+    auto backgroundImageSize = sf::Vector2f(backgroundImage.getTexture()->getSize());
+    backgroundColor.setFillColor(background_color);
+    backgroundColor.setSize(windowSize);
+    if (windowSize.x > windowSize.y) {
+        backgroundImage.setSize(sf::Vector2f(windowSize.x, backgroundImageSize.y * windowSize.x / backgroundImageSize.x));
+        backgroundImage.setPosition(0, -(backgroundImage.getSize().y-windowSize.y));
+    }
+    else {
+        backgroundImage.setSize(sf::Vector2f(backgroundImageSize.x * windowSize.y / backgroundImageSize.y, windowSize.y));
+    }
+    title.setTexture(&loader().getTexture(stateConfig("main_menu").value<std::string>({ "title" })));
+    auto titleImageSize = sf::Vector2f(title.getTexture()->getSize());
+    auto titleHeight = titleImageSize.y * (windowSize.x / titleImageSize.x);
+    title.setSize(sf::Vector2f(windowSize.x, titleHeight) * .6f);
+    title.setPosition((windowSize.x / 2) - title.getSize().x / 2, windowSize.y / 4);
+    initButtons();
 }
 
 MainMenuState::~MainMenuState() = default;
 
 void MainMenuState::pause() {
-    this->status = StateStatus::Paused;
-    this->background.setFillColor(sf::Color::Green);
+    status = StateStatus::Paused;
     std::cout << "MainMenuState paused!" << std::endl;
 }
 
 void MainMenuState::resume() {
-    this->status = StateStatus::Running;
-    this->background.setFillColor(sf::Color::White);
+    status = StateStatus::Running;
     std::cout << "MainMenuState resumed!" << std::endl;
 }
 
-void MainMenuState::update(sf::Time dTime) {
-    (void)dTime;
-    this->updateMousePositions(std::nullopt);
-    this->handleButtonPress();
+void MainMenuState::update([[maybe_unused]] sf::Time dTime) {
+    updateMousePositions(std::nullopt);
+    handleButtonPress();
 }
 
 void MainMenuState::render(sf::RenderTarget& target) {
-    target.draw(this->background);
-    for (auto& ui_component : this->ui_components) {
+    target.draw(backgroundColor);
+    target.draw(backgroundImage);
+    target.draw(title);
+    for (auto& ui_component : ui_components) {
         ui_component.second->renderSelfAndChildren(target);
     }
 }
 
-void MainMenuState::handleEvent(const sf::Event& event, sf::Time dTime) {
-    (void)dTime;
-    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
-        if (this->status != StateStatus::Paused) {
-            this->pause();
-        } else {
-            this->resume();
-        }
+void MainMenuState::handleEvent([[maybe_unused]] const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
+    updateButtonStates();
+    for (auto& child : ui_components) {
+        child.second->handleEvent(event);
     }
-    this->updateButtonStates();
 }
 
 void MainMenuState::initButtons() {
-    auto baseBtnColor = sf::Color(70, 70, 70, 200);
-    auto hoverBtnColor = sf::Color(150, 150, 150, 255);
-    auto activeBtnColor = sf::Color(20, 20, 20, 200);
-    const sf::Font& font =
-        loader().getFont(stateConfig("main_menu").value<std::string>({ "font" }));
+    auto baseBtnColor = sf::Color::White;
+    auto hoverBtnColor = sf::Color::White;
+    auto activeBtnColor = sf::Color::White;
+    auto &activeBtnTexture =
+            loader().getTexture(stateConfig("main_menu").value<std::string>({ "button_pressed" }));
+    auto &hoverBtnTexture =
+            loader().getTexture(stateConfig("main_menu").value<std::string>({ "button_hover" }));
+    auto &baseBtnTexture =
+            loader().getTexture(stateConfig("main_menu").value<std::string>({ "button_unpressed" }));
 
-    this->ui_components[start_button_id] =
-        std::make_unique<Button>(sf::Vector2f(200.f, 200.f), sf::Vector2f(150.f, 50.f), "New Game",
-                                 font, baseBtnColor, hoverBtnColor, activeBtnColor);
-    this->ui_components[continue_buttion_id] =
-        std::make_unique<Button>(sf::Vector2f(300.f, 300.f), sf::Vector2f(150.f, 50.f), "Continue",
-                                 font, baseBtnColor, hoverBtnColor, activeBtnColor);
-    this->ui_components[quit_button_id] =
-        std::make_unique<Button>(sf::Vector2f(400.f, 200.f), sf::Vector2f(150.f, 50.f), "Quit",
-                                 font, baseBtnColor, hoverBtnColor, activeBtnColor);
+    const sf::Font& font =
+            loader().getFont(stateConfig("main_menu").value<std::string>({ "font" }));
+
+    auto firstButtonPosition = title.getPosition() + title.getSize() / 2.f;
+    auto buttonWidth = title.getSize().x / 2;
+    auto buttonHeight = buttonWidth / 3.f;
+    firstButtonPosition.x -= buttonWidth / 2;
+    firstButtonPosition.y += title.getSize().y + static_cast<float>(buttonHeight);
+
+    ui_components[start_button_id] =
+        std::make_unique<Button>(sf::Vector2f(firstButtonPosition), sf::Vector2f(floor(buttonWidth), floor(buttonHeight)), "New Game",
+                                 font, baseBtnColor, hoverBtnColor, activeBtnColor,
+                                 baseBtnTexture,
+                                 hoverBtnTexture,
+                                 activeBtnTexture
+                                 );
+    ui_components[continue_buttion_id] = 
+        std::make_unique<Button>(sf::Vector2f(firstButtonPosition.x, firstButtonPosition.y + buttonHeight + 10), sf::Vector2f(floor(buttonWidth), floor(buttonHeight)), "Continue",
+                                 font, baseBtnColor, hoverBtnColor, activeBtnColor,
+                                 baseBtnTexture,
+                                 hoverBtnTexture,
+                                 activeBtnTexture
+                                 );
+    ui_components[quit_button_id] =
+        std::make_unique<Button>(sf::Vector2f(firstButtonPosition.x, firstButtonPosition.y + 2 * buttonHeight + 20), sf::Vector2f(floor(buttonWidth), floor(buttonHeight)), "Quit",
+                                 font, baseBtnColor, hoverBtnColor, activeBtnColor,
+                                 baseBtnTexture,
+                                 hoverBtnTexture,
+                                 activeBtnTexture
+                                 );
 }
 
 void MainMenuState::updateButtonStates() {
-    for (auto& ui_component : this->ui_components) {
+    for (auto& ui_component : ui_components) {
         ui_component.second->update(mousePosView, mousePosWindow);
     }
 }

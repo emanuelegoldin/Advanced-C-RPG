@@ -1,5 +1,4 @@
-#ifndef GAMEMAP_H
-#define GAMEMAP_H
+#pragma once
 
 #include <cmath>
 #include <filesystem>
@@ -97,5 +96,3 @@ class GameMap : public Saveable {
     void saveTo(config::ConfigTable& target) const override;
     void loadFrom(const config::ConfigTable& config) override;
 };
-
-#endif

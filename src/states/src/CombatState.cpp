@@ -2,10 +2,28 @@
 
 #include <fmt/core.h>
 
-#include "CombatMenuState.h"
-#include "DialogState.h"
-
 #include "CombatResult.h"
+
+void CombatState::initCombatMenu() {
+    auto combat_config = state_config.config.guiConfig("combat_menu");
+
+    const sf::Font& font = state_config.loader.getFont(combat_config, { "configuration", "font" });
+
+    auto items = combat_config.arrayOfTables({ "entries" });
+    for (auto& item : items) {
+        auto name = item.value<std::string>({ "name" });
+        combat_menu_.addItem({ name, font });
+    }
+
+    combat_actions_[0] = Player::CombatAction::Fight;
+    combat_actions_[1] = Player::CombatAction::Run;
+};
+
+void CombatState::initFeedbackDialog() {
+    feedback_dialog_.setSize(static_cast<sf::Vector2f>(state_config.window.getSize()));
+    feedback_dialog_.setFont(
+        state_config.loader.getFont(guiConfig("combat_dialog"), { "configuration", "font" }));
+}
 
 void CombatState::initBackgroundElements() {
     background_.setFillColor(sf::Color::Cyan);
@@ -31,8 +49,12 @@ void CombatState::deinitBackgroundElements() {
 
 CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy)
     : State(config), background_(sf::Vector2f{ window().getSize() }), player_(player),
-      enemy_(enemy), order_{ CombatOrder::CombatStart } {
+      enemy_(enemy), order_{ CombatOrder::CombatStart },
+      feedback_dialog_(guiConfig("combat_dialog")),
+      combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig("combat_menu")) {
     initBackgroundElements();
+    initFeedbackDialog();
+    initCombatMenu();
     player_.setIdle();
     enemy_.startCombat();
 }
@@ -40,7 +62,7 @@ CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy
 CombatState::~CombatState() {}
 
 void CombatState::update(sf::Time dTime) {
-    if (combat_states_.empty()) {
+    if (!(feedback_dialog_.isActive() || combat_menu_.isActive())) {
         advanceState();
     }
 
@@ -51,34 +73,29 @@ void CombatState::update(sf::Time dTime) {
 void CombatState::render(sf::RenderTarget& target) {
     renderBackgroundElements(target);
 
-    for (auto& elem : combat_states_) {
-        elem->render(target);
-    }
+    if (combat_menu_.isActive()) {
+        combat_menu_.render(target);
+    } else if (feedback_dialog_.isActive())
+        feedback_dialog_.render(target);
 }
-void CombatState::handleEvent(const sf::Event& event, sf::Time dTime) {
-    if (combat_states_.empty()) {
-        return;
-    }
-
-    auto& top_state = combat_states_.back();
-    top_state->handleEvent(event, dTime);
-
-    StateStatus top_state_status = top_state->getStatus();
-
-    if (top_state_status == StateStatus::Finished) {
-        combat_states_.pop_back();
-    }
+void CombatState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
+    if (combat_menu_.isActive()) {
+        combat_menu_.handleEvent(event);
+        if (combat_menu_.execute_secret_combo_)
+            player_.setCombatAction(Player::CombatAction::None);
+        player_.setCombatAction(combat_actions_[combat_menu_.getCurrentSelectedItem()]);
+    } else if (feedback_dialog_.isActive())
+        feedback_dialog_.handleEvent(event);
 }
 
 void CombatState::advanceState() {
     switch (order_) {
         case CombatOrder::CombatStart:
-            combat_states_.emplace_back(std::make_unique<DialogState>(
-                state_config, fmt::format("You encounter {}.", enemy_.getName())));
+            showFeedbackDialog(fmt::format("You encounter {}.", enemy_.getName()));
             order_ = CombatOrder::PlayerChooseAction;
             break;
         case CombatOrder::PlayerChooseAction:
-            combat_states_.emplace_back(std::make_unique<CombatMenuState>(state_config, player_));
+            showCombatMenu();
             order_ = CombatOrder::ShowBattleOrder;
             break;
         case CombatOrder::ShowBattleOrder:
@@ -117,7 +134,7 @@ CombatState::CombatOrder CombatState::performTurn(uint32_t turn) {
     bool player_turn = (turn == 0 && player_starts_) || (turn == 1 && !player_starts_);
 
     std::string msg = (player_turn) ? performPlayerTurn() : performEnemyTurn();
-    combat_states_.emplace_back(std::make_unique<DialogState>(state_config, msg));
+    showFeedbackDialog(msg);
 
     if (player_turn) {
         auto [initiative, action] = player_.getCombatAction();
@@ -144,7 +161,7 @@ void CombatState::showBattleState() {
                           enemy_.getName());
     }
 
-    combat_states_.emplace_back(std::make_unique<DialogState>(state_config, msg));
+    showFeedbackDialog(msg);
 }
 
 void CombatState::evaluateBattleOrder() {
@@ -157,7 +174,7 @@ void CombatState::evaluateBattleOrder() {
     std::string msg = fmt::format(
         "Plyer initiative {}\nEnemy performs {} with initiative {}\n{} starts", player_initiative,
         enemy_action_name, enemy_initiative, ((player_starts_) ? "Player" : enemy_.getName()));
-    combat_states_.emplace_back(std::make_unique<DialogState>(state_config, msg));
+    showFeedbackDialog(msg);
 }
 
 std::string CombatState::performPlayerTurn() {
@@ -171,10 +188,19 @@ std::string CombatState::performEnemyTurn() {
                        result.action_result);
 }
 
+void CombatState::showFeedbackDialog(const std::string& message) {
+    feedback_dialog_.setMessage(message);
+    feedback_dialog_.setShow();
+}
+
 void CombatState::renderBackgroundElements(sf::RenderTarget& target) {
     target.draw(this->background_);
     enemy_.render(target);
     player_.render(target);
+}
+
+void CombatState::showCombatMenu() {
+    combat_menu_.setShow();
 }
 
 void CombatState::pause() {

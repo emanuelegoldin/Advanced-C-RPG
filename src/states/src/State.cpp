@@ -32,6 +32,10 @@ const config::Config& State::itemConfig(const std::string& items) const {
     return state_config.config.itemConfig(items);
 }
 
+const config::Config& State::guiConfig(const std::string& gui) const {
+    return state_config.config.guiConfig(gui);
+}
+
 const ResourceLoader& State::loader() const {
     return state_config.loader;
 }
