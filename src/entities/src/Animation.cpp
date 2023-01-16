@@ -29,18 +29,9 @@ void Animation::addFrames(int numberOfSprites, sf::Time frameDuration) {
 }
 
 void Animation::update(sf::Time elapsedTime) {
-    totalProgress += elapsedTime;
-    float progress = totalProgress.asSeconds();
-    for (auto& frame : frames) {
-        progress -= frame.duration.asSeconds();
-
-        if (progress <= 0.f) {
-            target.setTextureRect(frame.rect);
-            return;
-        }
-    }
-
-    resetProgress();
+    auto finished = updateOnce(elapsedTime);
+    if (finished)
+        resetProgress();
 }
 
 bool Animation::updateOnce(sf::Time elapsedTime) {
