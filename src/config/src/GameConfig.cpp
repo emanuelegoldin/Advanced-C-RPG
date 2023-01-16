@@ -65,6 +65,15 @@ const Config& GameConfig::audioConfig(const std::string& audio_name) const {
     return audio_config.at(audio_name);
 }
 
+const Config& GameConfig::guiConfig(const std::string& gui) const {
+    const auto& gui_config = guiConfig();
+    if (gui_config.find(gui) == gui_config.end()) {
+        throw std::invalid_argument("Unable to find config for gui component '" + gui + "'");
+    }
+
+    return gui_config.at(gui);
+}
+
 const std::unordered_map<std::string, Config>& GameConfig::entityConfig() const {
     return sub_config_.at(entity_config_key);
 }
@@ -83,6 +92,10 @@ const std::unordered_map<std::string, Config>& GameConfig::itemConfig() const {
 
 const std::unordered_map<std::string, Config>& GameConfig::audioConfig() const {
     return sub_config_.at(audio_config_key);
+}
+
+const std::unordered_map<std::string, Config>& GameConfig::guiConfig() const {
+    return sub_config_.at(gui_config_key);
 }
 
 GameWindowConfig& GameConfig::windowConfig() {
@@ -105,6 +118,10 @@ std::unordered_map<std::string, Config>& GameConfig::audioConfig() {
     return sub_config_.at(audio_config_key);
 }
 
+std::unordered_map<std::string, Config>& GameConfig::guiConfig() {
+    return sub_config_.at(gui_config_key);
+}
+
 const std::filesystem::path& GameConfig::rootPath() const {
     return root_path_;
 }
@@ -121,6 +138,7 @@ void GameConfig::initialize() {
     loadAdditionalConfig(map_config_key);
     loadAdditionalConfig(item_config_key);
     loadAdditionalConfig(audio_config_key);
+    loadAdditionalConfig(gui_config_key);
 }
 
 void GameConfig::initializeWindowConfig() {

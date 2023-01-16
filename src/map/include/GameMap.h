@@ -1,5 +1,4 @@
-#ifndef GAMEMAP_H
-#define GAMEMAP_H
+#pragma once
 
 #include <cmath>
 #include <filesystem>
@@ -15,9 +14,9 @@
 #include "Map.h"
 #include "Player.h"
 #include "ResourcePath.h"
-#include "Slime.h"
 #include "TileMap.h"
 #include "TileSet.h"
+#include "enemies/Slime.h"
 
 #include "Config.h"
 #include "ItemLoader.h"
@@ -89,5 +88,3 @@ class GameMap {
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
 };
-
-#endif

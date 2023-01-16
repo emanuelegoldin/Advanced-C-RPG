@@ -1,8 +1,8 @@
-#ifndef LAYEROBJECT_H
-#define LAYEROBJECT_H
+#pragma once
 
-#include <SFML/Graphics.hpp>
 #include "rapidjson/document.h"
+#include <SFML/Graphics.hpp>
+
 
 class LayerObject {
   private:
@@ -35,5 +35,3 @@ class LayerObject {
 
     [[nodiscard]] sf::FloatRect getBounds() const;
 };
-
-#endif

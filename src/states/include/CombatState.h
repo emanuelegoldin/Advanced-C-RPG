@@ -1,27 +1,53 @@
-#ifndef COMBATSTATE_H
-#define COMBATSTATE_H
+#pragma once
 
+#include "DialogBox.h"
 #include "Player.h"
-#include "Slime.h"
+#include "Selection.h"
 #include "State.h"
+#include "enemies/Enemy.h"
 
 class CombatState : public State {
   private:
-    sf::RectangleShape background;
-    Player player;
-    Slime enemy;
+    enum class CombatOrder {
+        CombatStart,
+        PlayerChooseAction,
+        ShowBattleOrder,
+        PerformAction1,
+        PerformAction2,
+        EvaluateCombatState,
+        CombatEnd
+    };
 
-    std::vector<std::unique_ptr<State>> combat_states;
+  private:
+    sf::RectangleShape background_;
+    Player& player_;
+    Enemy& enemy_;
+    CombatOrder order_;
+    bool player_starts_;
+
+    DialogBox feedback_dialog_;
+    Selection<sf::Text> combat_menu_;
+    std::unordered_map<int, Player::CombatAction> combat_actions_;
 
     sf::Vector2f player_starting_position_;
 
+    void initCombatMenu();
+    void initFeedbackDialog();
     void initBackgroundElements();
     void deinitBackgroundElements();
     void renderBackgroundElements(sf::RenderTarget& target);
+    void advanceState();
+    CombatOrder performTurn(uint32_t turn);
+    void showBattleState();
+    void evaluateBattleOrder();
+    std::string performPlayerTurn();
+    std::string performEnemyTurn();
+    void showFeedbackDialog(const std::string& message);
+    void showCombatMenu();
 
   public:
     CombatState(const StateConfig& config, const AudioServices& audioServices, Player& player,
-                Slime&& enemy);
+                Enemy& enemy);
     virtual ~CombatState();
 
     void pause() override;
@@ -31,5 +57,3 @@ class CombatState : public State {
     void handleEvent(const sf::Event& event, sf::Time dTime);
     void updateMousePositions(){};
 };
-
-#endif

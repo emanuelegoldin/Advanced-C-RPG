@@ -1,5 +1,4 @@
-#ifndef GAMESTATE_H
-#define GAMESTATE_H
+#pragma once
 
 #include <optional>
 
@@ -7,12 +6,13 @@
 #include "GameMap.h"
 #include "Player.h"
 #include "State.h"
-#include "ItemLoader.h"
+
 #include "InventoryDialog.h"
+#include "ItemLoader.h"
+#include "enemies/Slime.h"
 
 class GameState : public State {
   private:
-
     bool showInventory = false;
     bool debugEnabled;
     sf::Vector2u windowSize;
@@ -25,6 +25,8 @@ class GameState : public State {
     sf::View view;
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
+
+    std::unique_ptr<Slime> enemy;
 
     // Ui Elements
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
@@ -53,5 +55,3 @@ class GameState : public State {
     void showInventoryDialog(sf::RenderTarget& target);
     void hideInventoryDialog();
 };
-
-#endif
