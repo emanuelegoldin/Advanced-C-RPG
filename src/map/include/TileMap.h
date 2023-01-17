@@ -1,5 +1,4 @@
-#ifndef TILEMAP_H
-#define TILEMAP_H
+#pragma once
 
 #include <filesystem>
 #include <vector>
@@ -15,7 +14,7 @@ class TileMap : public sf::Transformable {
 
     bool load(const TileSet& tileSet, const Layer& layer,
               const std::filesystem::path& tileset_path);
-    void render(sf::RenderTarget &target, sf::Vector2i viewGridPosition) const;
+    void render(sf::RenderTarget& target, sf::Vector2i viewGridPosition) const;
 
   private:
     std::vector<sf::VertexArray> mapTilesVertices;
@@ -26,5 +25,3 @@ class TileMap : public sf::Transformable {
     std::vector<unsigned int>
     calculateMapTileRenderIndices(const sf::Vector2i& viewGridPosition) const;
 };
-
-#endif

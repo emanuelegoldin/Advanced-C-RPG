@@ -1,5 +1,8 @@
 #include "Player.h"
+
 #include <cmath>
+
+#include <fmt/core.h>
 
 Player::Player() : CollidableEntity() {}
 
@@ -56,6 +59,49 @@ void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
     updateAnimation(dTime, "move");
+}
+
+CombatResult Player::performCombatAction(Entity& target) {
+    auto [initiative, action] = getCombatAction();
+    switch (action) {
+        case CombatAction::None: {
+            uint32_t direct_damage = target.receiveDamage(100);
+            return { .action_name = "lazing around",
+                     .action_result =
+                         fmt::format("Daringly you start to power-nap in front of the "
+                                     "{}....\n....zzz.....\nNothing beats "
+                                     "a good rest you inflict {} damage.",
+                                     target.getName(), direct_damage, target.getName()) };
+        }
+        case CombatAction::Fight: {
+            uint32_t attack_damage = getBaseAttackValue();
+            uint32_t direct_damage = target.receiveDamage(attack_damage);
+            return { .action_name = "basic attack",
+                     .action_result =
+                         fmt::format("You swing your imaginary sword and inflict {} damage.",
+                                     direct_damage, target.getName(), target.getHp()) };
+        }
+        default: {
+            return { .action_name = "run",
+                     .action_result =
+                         fmt::format("You run away from the imposing {}.", target.getName()) };
+        }
+    }
+}
+
+void Player::setIdle() {
+    moveDown = moveUp = moveLeft = moveRight = false;
+}
+
+void Player::setCombatAction(CombatAction action) {
+    combat_action_ = action;
+}
+
+std::pair<uint32_t, Player::CombatAction> Player::getCombatAction() const {
+    uint32_t initiative = (combat_action_ == CombatAction::None)  ? 1
+                          : (combat_action_ == CombatAction::Run) ? 99
+                                                                  : 50;
+    return std::make_pair(initiative, combat_action_);
 }
 
 bool Player::isIdle() const {

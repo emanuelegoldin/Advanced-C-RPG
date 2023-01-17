@@ -1,5 +1,4 @@
-#ifndef ITEMCELL_H
-#define ITEMCELL_H
+#pragma once
 
 
 #include "UiComponent.h"
@@ -33,6 +32,3 @@ public:
     uint32_t getContainedItemId() override;
     void updateContainedItem(uint32_t itemId, const sf::Sprite& sprite, uint32_t quantity) override;
 };
-
-
-#endif

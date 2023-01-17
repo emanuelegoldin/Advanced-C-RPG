@@ -1,0 +1,40 @@
+#include "enemies/BehavioralEnemy.h"
+
+BehavioralEnemy::BehavioralEnemy() : Enemy() {}
+
+BehavioralEnemy::BehavioralEnemy(const config::Config& initialValues, const ResourceLoader& loader)
+    : Enemy(initialValues, loader) {}
+
+void BehavioralEnemy::finishCombat() {
+    combat_behaviors.reset();
+}
+
+void BehavioralEnemy::chooseCombatAction(const Entity& target) {
+    CombatContext context{ .source = *this, .target = target };
+    combat_behaviors.chooseAction(context);
+}
+
+uint32_t BehavioralEnemy::getInitiative() {
+    CombatBehavior& behavior = combat_behaviors.currentAction().value();
+    return behavior.getInitiative();
+}
+
+const std::string& BehavioralEnemy::getCombatActionName() const {
+    CombatBehavior& behavior = combat_behaviors.currentAction().value();
+    return behavior.getActionName();
+}
+
+CombatResult BehavioralEnemy::performCombatAction(Entity& target) {
+    CombatBehavior& behavior = combat_behaviors.currentAction().value();
+    return behavior.execute(*this, target);
+}
+
+void BehavioralEnemy::chooseWorldAction() {
+    WorldContext context;
+    world_behaviors.chooseAction(context);
+}
+
+void BehavioralEnemy::performWorldAction() {
+    WorldBehavior& behavior = world_behaviors.currentAction().value();
+    (void)behavior;
+}

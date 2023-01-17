@@ -1,10 +1,8 @@
-#ifndef GAME_H
-#define GAME_H
+#pragma once
 
 #include <memory>
 #include <stack>
 
-#include "CombatMenuState.h"
 #include "CombatState.h"
 #include "GameConfig.h"
 #include "GameState.h"
@@ -39,5 +37,3 @@ class Game {
     void updateDTime();
     void render();
 };
-
-#endif

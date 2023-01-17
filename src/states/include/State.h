@@ -1,5 +1,4 @@
-#ifndef STATE_H
-#define STATE_H
+#pragma once
 
 #include <optional>
 
@@ -51,7 +50,6 @@ class State {
     const config::Config& entityConfig(const std::string& entity_name) const;
     const config::Config& mapConfig(const std::string& map_name) const;
     const config::Config& itemConfig(const std::string& items) const;
+    const config::Config& guiConfig(const std::string& gui) const;
     const ResourceLoader& loader() const;
 };
-
-#endif

@@ -1,109 +1,172 @@
-#ifndef SELECTION_H
-#define SELECTION_H
+#pragma once
 
 #include "UiComponent.h"
 #include <SFML/Graphics.hpp>
 #include <iostream>
 
-template <class T> class Selection : public UiComponent {
+template <typename ItemType> class Selection : public UiComponent {
+  public:
+    bool execute_secret_combo_ = false;
+
   private:
-    sf::RectangleShape background;
-    sf::CircleShape cursor;
-    std::pair<int, int> cursorPosition = { 0, 0 };
-    std::vector<T> items;
-    int rows = 0;
-    int columns = 0;
-    int capacity = 0;
-    int size = 0;
+    sf::RectangleShape background_;
+    sf::CircleShape cursor_;
+    std::pair<int, int> cursorPosition_ = { 0, 0 };
+    std::vector<ItemType> items_;
+    int rows_ = 0;
+    int columns_ = 0;
+    int capacity_ = 0;
+    int size_ = 0;
     float CELL_WIDTH = 0.0;
     float CELL_HEIGHT = 0.0;
+    float rotation_;
+    float cursor_radius_scale_;
+    float outline_thickness_;
+    uint point_count_;
+    sf::Vector2f background_scale_;
+    sf::Vector2f cursor_scale_;
+    bool show_on_screen_ = false;
+
+    bool handleOtherKeys(const sf::Event::KeyEvent& event) {
+        static uint32_t key_sequence_index = 0;
+        constexpr std::array<sf::Keyboard::Key, 10> key_sequence{
+            sf::Keyboard::Up,   sf::Keyboard::Up,    sf::Keyboard::Down, sf::Keyboard::Down,
+            sf::Keyboard::Left, sf::Keyboard::Right, sf::Keyboard::Left, sf::Keyboard::Right,
+            sf::Keyboard::B,    sf::Keyboard::A
+        };
+
+        if (event.code == key_sequence[key_sequence_index]) {
+            if (++key_sequence_index == key_sequence.size()) {
+                key_sequence_index = 0;
+                return true;
+            }
+        } else {
+            key_sequence_index = 0;
+        }
+
+        return false;
+    }
+
+    void scaleCells() {
+        CELL_WIDTH = background_.getSize().x / columns_;
+        CELL_HEIGHT = background_.getSize().y / rows_;
+    }
+
+    void scaleCursor() {
+        cursor_.setRadius((background_.getSize().y / rows_) * .25f);
+        setCursorPosition();
+    }
+
+    void setCursorPosition() {
+        cursor_.setPosition(background_.getPosition().x + CELL_WIDTH * .20f,
+                            background_.getPosition().y + CELL_HEIGHT * .5f -
+                                cursor_.getGlobalBounds().height * .5f);
+    }
 
   public:
     // Here size represent the window size
-    Selection(sf::Vector2f size, int rows, int columns)
+    Selection(sf::Vector2f size, [[maybe_unused]] const config::Config& initialValues)
         // Scale background
-        : background({ size.x * .9f, size.y * .25f }), cursor((size.y / rows) * .25f * .25f, 3),
-          rows(rows), columns(columns), capacity(rows * columns),
-          // Scale MAX_WIDTH and MAX_HEIGHT
-          CELL_WIDTH(size.x * 0.9f / columns), CELL_HEIGHT(size.y * 0.25f / rows) {
-        this->background.setFillColor(sf::Color(110, 186, 116));
-        this->background.setOutlineColor(sf::Color::Black);
-        this->background.setOutlineThickness(5);
-        this->background.move(size.x * 0.05f, size.y * 0.75f);
+        : background_({ size.x * .9f, size.y * .25f }),
+          cursor_(), rows_{ initialValues.value<int>({ "configuration", "rows" }) }, columns_{
+              initialValues.value<int>({ "configuration", "cols" })
+          } {
+        background_.setFillColor(sf::Color(110, 186, 116));
+        background_.setOutlineColor(sf::Color::Black);
+        background_.setOutlineThickness(
+            initialValues.value<int>({ "configuration", "outline_thickness" }));
+        background_.move(size.x * 0.05f, size.y * 0.75f);
 
-        this->cursor.rotate(90.f);
-        this->cursor.setPosition(this->background.getPosition().x + this->CELL_WIDTH * .20f,
-                                 this->background.getPosition().y + this->CELL_HEIGHT * .5f -
-                                     this->cursor.getGlobalBounds().height * .5f);
+        cursor_.setPointCount(3);
+        cursor_.rotate(90.f);
+        capacity_ = rows_ * columns_;
+        scaleCells();
+        scaleCursor();
     };
 
     ~Selection(){};
 
     void render(sf::RenderTarget& target) override {
-        target.draw(this->background);
-        for (auto&& item : this->items) {
+        target.draw(background_);
+        for (auto& item : items_) {
             target.draw(item);
         }
-        target.draw(this->cursor);
+        target.draw(this->cursor_);
     }
 
-    void addItem(T&& item) {
-        if (this->size < this->capacity) {
-            this->size++;
-            this->items.push_back(std::move(item));
-            this->placeItem();
+    void addItem(ItemType&& item) {
+        if (size_ < capacity_) {
+            size_++;
+            items_.push_back(std::move(item));
+            placeItem();
         } else {
             throw std::length_error("Object is full.");
         };
     }
 
     void placeItem() {
-        sf::FloatRect r = this->items.back().getGlobalBounds();
-        this->items.back().setPosition(this->background.getPosition());
-        this->items.back().move(
-            this->CELL_WIDTH * (0.5f + (this->size - 1) % this->columns) - r.width / 2.f,
-            this->CELL_HEIGHT * (0.5f + (this->size - 1) / this->columns) - r.height / 2.f);
+        sf::FloatRect r = items_.back().getGlobalBounds();
+        items_.back().setPosition(background_.getPosition());
+        items_.back().move(CELL_WIDTH * (0.5f + (size_ - 1) % columns_) - r.width / 2.f,
+                           CELL_HEIGHT * (0.5f + (size_ - 1) / columns_) - r.height / 2.f);
     }
 
-    int getSize() { return this->size; };
+    int getSize() { return size_; };
 
     void moveCursorLeft() {
-        if (this->cursorPosition.second > 0) {
-            this->cursor.move(-this->CELL_WIDTH, 0.f);
-            this->cursorPosition.second--;
+        if (cursorPosition_.second > 0) {
+            cursor_.move(-CELL_WIDTH, 0.f);
+            cursorPosition_.second--;
         }
     }
 
     void moveCursorRight() {
-        if (this->cursorPosition.second < this->columns - 1) {
-            this->cursor.move(this->CELL_WIDTH, 0.f);
-            this->cursorPosition.second++;
+        if (cursorPosition_.second < columns_ - 1) {
+            cursor_.move(CELL_WIDTH, 0.f);
+            cursorPosition_.second++;
         }
     }
 
     void moveCursorUp() {
-        if (this->cursorPosition.first > 0) {
-            this->cursor.move(0.f, -this->CELL_HEIGHT);
-            this->cursorPosition.first--;
+        if (cursorPosition_.first > 0) {
+            cursor_.move(0.f, -CELL_HEIGHT);
+            cursorPosition_.first--;
         }
     }
 
     void moveCursorDown() {
-        if (this->cursorPosition.first < this->rows - 1) {
-            this->cursor.move(0.f, this->CELL_HEIGHT);
-            this->cursorPosition.first++;
+        if (cursorPosition_.first < rows_ - 1) {
+            cursor_.move(0.f, CELL_HEIGHT);
+            cursorPosition_.first++;
         }
     }
 
     int getCurrentSelectedItem() {
-        return this->cursorPosition.second + (this->columns * this->cursorPosition.first);
+        return cursorPosition_.second + (columns_ * cursorPosition_.first);
     }
 
-    bool isActive() override { return false; }
+    bool isActive() override { return show_on_screen_; }
 
     void resetState() override {}
 
-    void update([[maybe_unused]] const sf::Vector2f mousePosView, [[maybe_unused]] const sf::Vector2i mousePosWindow) override {}
-};
+    void update([[maybe_unused]] const sf::Vector2f mousePosView,
+                [[maybe_unused]] const sf::Vector2i mousePosWindow) override {}
 
-#endif
+    virtual void handleEvent(const sf::Event& event) override {
+        if (event.type == sf::Event::KeyPressed) {
+            if (event.key.code == sf::Keyboard::A) {
+                moveCursorLeft();
+            } else if (event.key.code == sf::Keyboard::D) {
+                moveCursorRight();
+            } else if (event.key.code == sf::Keyboard::Enter) {
+                show_on_screen_ = false;
+            }
+            if (handleOtherKeys(event.key)) {
+                execute_secret_combo_ = true;
+                show_on_screen_ = false;
+            }
+        }
+    }
+
+    void setShow() { show_on_screen_ = true; }
+};

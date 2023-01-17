@@ -1,5 +1,4 @@
-#ifndef ITEM_H
-#define ITEM_H
+#pragma once
 
 #include <cstdlib>
 #include <fstream>
@@ -15,12 +14,13 @@
 #include <SFML/Window.hpp>
 
 #include "Config.h"
-#include "ResourceLoader.h"
 #include "Inventory.h"
 #include "Player.h"
+#include "ResourceLoader.h"
+
 
 class Item {
-private:
+  private:
     const uint32_t itemId;
     const std::string description;
     const std::string effectDescription;
@@ -40,6 +40,3 @@ public:
     virtual void useItem(Player& player, Entity& targetEntity);
     virtual void useItem(Player& player);
 };
-
-
-#endif //ITEM_H

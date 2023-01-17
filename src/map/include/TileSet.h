@@ -1,5 +1,4 @@
-#ifndef TILESET_H
-#define TILESET_H
+#pragma once
 
 #include "rapidjson/document.h"
 
@@ -40,4 +39,3 @@ class TileSet {
     [[nodiscard]] int getTileWidth() const { return tileWidth; }
     [[nodiscard]] const std::string& getType() const { return type; }
 };
-#endif

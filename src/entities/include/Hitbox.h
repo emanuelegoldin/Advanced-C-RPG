@@ -1,5 +1,4 @@
-#ifndef HITBOX_H
-#define HITBOX_H
+#pragma once
 
 // SFML includes
 #include <SFML/Audio.hpp>
@@ -25,5 +24,3 @@ class Hitbox {
     void setPosition(const sf::Vector2f& position);
     void render(sf::RenderTarget& target);
 };
-
-#endif

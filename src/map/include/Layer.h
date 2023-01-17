@@ -1,5 +1,4 @@
-#ifndef LAYER_H
-#define LAYER_H
+#pragma once
 
 #include "LayerObject.h"
 #include "rapidjson/document.h"
@@ -38,5 +37,3 @@ class Layer {
     int getX() const { return x; }
     int getY() const { return y; }
 };
-
-#endif

@@ -1,5 +1,4 @@
-#ifndef TILESETMAP_H
-#define TILESETMAP_H
+#pragma once
 
 #include "rapidjson/document.h"
 
@@ -19,5 +18,3 @@ class TileSetMap {
     int getFirstGId() { return firstgid; }
     const std::string& getSource() { return source; }
 };
-
-#endif

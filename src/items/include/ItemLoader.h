@@ -1,24 +1,21 @@
-#ifndef ITEMLOADER_H
-#define ITEMLOADER_H
+#pragma once
 
-
-#include "ResourceLoader.h"
 #include "HealingPotion.h"
-#include "Weapon.h"
 #include "Item.h"
 #include "LegArmor.h"
 #include "HeadArmor.h"
 #include "BodyArmor.h"
+#include "ResourceLoader.h"
+#include "Weapon.h"
+
 
 class ItemLoader {
-private:
+  private:
     std::unordered_map<uint32_t, std::unique_ptr<Item>> itemMap;
-public:
+
+  public:
     ItemLoader(const config::Config& initialValues, const ResourceLoader& loader);
     ~ItemLoader();
 
     Item& loadItemFromId(uint32_t itemId) const;
 };
-
-
-#endif //ITEMLOADER_H
