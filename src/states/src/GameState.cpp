@@ -167,7 +167,7 @@ void GameState::interactWithItem() {
     std::vector<std::reference_wrapper<std::unique_ptr<Item>>> interactedItems;
     std::vector<std::unique_ptr<Item>>& items = gameMap.getItems();
     for (auto& item : items) {
-        if (item->sprite.getGlobalBounds().intersects(player.getGlobalBounds())) {
+        if (item->getSprite().getGlobalBounds().intersects(player.getGlobalBounds())) {
             player.getInventory().addItemsToInventory(item->getItemId(), 1);
             interactedItems.emplace_back(item);
         }

@@ -23,17 +23,20 @@ class Item {
 private:
     const uint32_t itemId;
     const std::string description;
+    const std::string effectDescription;
     const sf::Texture texture;
     const sf::IntRect textureArea;
+    sf::Sprite sprite;
 protected:
-    EquipmentSlot equipableToSlot;
+    EquipmentSlot equipmentSlot;
 public:
     Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
     virtual ~Item();
 
-    sf::Sprite sprite;
-
     uint32_t getItemId() const;
+    const std::string& getItemDescription() const;
+    const std::string& getItemEffectDescription() const;
+    sf::Sprite& getSprite();
     virtual void useItem(Player& player, Entity& targetEntity);
     virtual void useItem(Player& player);
 };

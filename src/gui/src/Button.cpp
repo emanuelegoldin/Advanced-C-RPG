@@ -5,7 +5,8 @@
 Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string& text,
                const sf::Font& font, sf::Color baseColor, sf::Color hoverColor,
                sf::Color activeColor, const sf::Texture& baseTexture, const sf::Texture& hoverTexture, const sf::Texture& activeTexture)
-    : UiComponent(), baseColor(baseColor), hoverColor(hoverColor), activeColor(activeColor), baseTexture(baseTexture), hoverTexture(hoverTexture), activeTexture(activeTexture) {
+    : UiComponent(), baseColor(baseColor), hoverColor(hoverColor), activeColor(activeColor), baseTexture(baseTexture), hoverTexture(hoverTexture), activeTexture(activeTexture)
+    {
     shape.setPosition(position);
     shape.setSize(dimensions);
 
@@ -14,16 +15,15 @@ Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string
     this->text.setFillColor(sf::Color::White);
     this->text.setCharacterSize(std::floor(shape.getSize().y * 0.3));
 
-    // Center text according to shape size
     this->text.setOrigin(
-        this->text.getGlobalBounds().width / 2.f + this->text.getLocalBounds().left,
-        this->text.getGlobalBounds().height / 2.f + this->text.getLocalBounds().top);
+            this->text.getGlobalBounds().width / 2.f + this->text.getLocalBounds().left,
+            this->text.getGlobalBounds().height / 2.f + this->text.getLocalBounds().top);
     this->text.setPosition(
-        shape.getPosition().x + (shape.getSize().x / 2.f),
-        shape.getPosition().y + (shape.getSize().y / 2.f));
+            shape.getPosition().x + (shape.getSize().x / 2.f),
+            shape.getPosition().y + (shape.getSize().y / 2.f));
 }
 
-Button::~Button() {}
+Button::~Button() = default;
 
 void Button::update([[maybe_unused]] const sf::Vector2f mousePosView, [[maybe_unused]] const sf::Vector2i mousePosWindow) {
     if (shape.getGlobalBounds().contains(sf::Vector2f(mousePosWindow))) {

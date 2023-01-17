@@ -12,15 +12,15 @@ class Button : public UiComponent {
     sf::Color baseColor;
     sf::Color hoverColor;
     sf::Color activeColor;
-    const sf::Texture& baseTexture;
-    const sf::Texture& hoverTexture;
-    const sf::Texture& activeTexture;
+    sf::Texture baseTexture;
+    sf::Texture hoverTexture;
+    sf::Texture activeTexture;
     bool hasBeenPressed = false;
 
   public:
     Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string& text,
            const sf::Font& font, sf::Color baseColor, sf::Color hoverColor, sf::Color activeColor, const sf::Texture& baseTexture, const sf::Texture& hoverTexture, const sf::Texture& activeTexture);
-    virtual ~Button();
+    ~Button() override;
 
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;

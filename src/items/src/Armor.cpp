@@ -5,10 +5,6 @@ Armor::Armor(const config::ConfigTable &itemConfig, const ResourceLoader &loader
 }
 
 void Armor::useItem([[maybe_unused]] Player& player) {
-    player.getInventory().equipItem(equipableToSlot, getItemId());
-    for (auto item : player.getInventory().getEquippedItems()) {
-        std::cout << int(item.first) << std::endl;
-        std::cout << item.second << std::endl;
-    }
+    player.getInventory().equipItem(equipmentSlot, getItemId());
     Item::useItem(player);
 }

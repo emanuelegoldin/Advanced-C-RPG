@@ -70,7 +70,7 @@ void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
             playerSpawn = { layerObject.getX(), layerObject.getY() };
         } else if (objectClass == "item") {
             Item item = itemLoader.loadItemFromId(layerObject.getItemId());
-            item.sprite.setPosition(layerObject.getX(), layerObject.getY());
+            item.getSprite().setPosition(layerObject.getX(), layerObject.getY());
             items.emplace_back(std::make_unique<Item>(item));
         } else if (objectClass == "enemy") {
             auto slime = std::make_unique<Slime>(slime_config, loader);
@@ -252,7 +252,7 @@ void GameMap::render(sf::RenderTarget& target) const {
         tileMapRender[i - 1].render(target, viewGridPosition);
     }
     for (const auto& item : items) {
-        target.draw(item->sprite);
+        target.draw(item->getSprite());
     }
     for (const auto& slime : slimes) {
         slime->render(target);
