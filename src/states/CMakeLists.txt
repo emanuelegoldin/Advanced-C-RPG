@@ -4,6 +4,7 @@ add_library(libstates OBJECT
     src/GameState.cpp
     src/CombatState.cpp
     src/SaveSelectionState.cpp
+    src/PauseMenuState.cpp
 )
 target_link_libraries(libstates INTERFACE compile_flags PUBLIC libconfig libpersistence libentities libitems libgui libbt libmap sfml-graphics fmt::fmt)
 target_include_directories(libstates PUBLIC include/)
