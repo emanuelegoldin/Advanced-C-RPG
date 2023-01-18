@@ -122,8 +122,11 @@ void Player::loadFrom(const config::ConfigTable& table) {
     inventory.loadFrom(table);
 
     orientationIsRight = table.value<bool>({ "orientation_right" });
+    sprite.setScale({ 1, 1 });
     if (!orientationIsRight) {
-        sprite.setOrigin({ 0, 0 });
+        sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
         sprite.scale({ -1, 1 });
+    } else {
+        sprite.setOrigin({ 0, 0 });
     }
 }
