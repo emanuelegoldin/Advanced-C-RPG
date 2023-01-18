@@ -8,11 +8,15 @@ DialogBox::DialogBox(const config::Config& initialValues)
       character_size_{ initialValues.value<uint>({ "configuration", "character_size" }) },
       letter_spacing_{ initialValues.value<float>({ "configuration", "letter_spacing" }) },
       line_spacing_{ initialValues.value<float>({ "configuration", "line_spacing" }) } {
+    int background_outline = initialValues.valueOrDefault<uint32_t>(
+        { "configuration", "background_outline" }, outline_thickness_);
     background_.setFillColor(sf::Color::White);
     background_.setOutlineColor(sf::Color::Black);
-    background_.setOutlineThickness(outline_thickness_);
+    background_.setOutlineThickness(background_outline);
 
-    text_.setFillColor(sf::Color::White);
+    sf::Color fill_color =
+        initialValues.valueOrDefault<sf::Color>({ "configuration", "color" }, sf::Color::White);
+    text_.setFillColor(fill_color);
     text_.setOutlineColor(sf::Color::Black);
     text_.setOutlineThickness(outline_thickness_);
     text_.setCharacterSize(character_size_);
@@ -55,7 +59,25 @@ void DialogBox::setPosition(const sf::Vector2f& position) {
     /* sf::Vector2f text_center = { text_.getGlobalBounds().width / 2.f,
                                  text_.getGlobalBounds().height / 2.f };
     text_.setOrigin(text_center); */
-    text_.setPosition(sf::Vector2f{ background_.getSize().x * 0.1f, background_.getPosition().y });
+    text_.setPosition(sf::Vector2f{ background_.getSize().x * 0.1f + background_.getPosition().x,
+                                    background_.getPosition().y });
+}
+
+void DialogBox::scaleToText() {
+    sf::FloatRect extent = text_.getLocalBounds();
+    float text_indent = 0.1f;
+
+    sf::Vector2f old_background_size = background_.getSize();
+
+    sf::Vector2f text_size{ (extent.width + extent.left), (extent.height + extent.top) };
+    float scaling_factor = (1.0f - 2 * text_indent);
+    background_.setSize({ text_size.x / scaling_factor, text_size.y / scaling_factor });
+
+    sf::Vector2f position{
+        background_.getPosition().x + (old_background_size.x - background_.getSize().x),
+        background_.getPosition().y + (old_background_size.y - background_.getSize().y)
+    };
+    setPosition(position);
 }
 
 void DialogBox::setFont(const sf::Font& font) {

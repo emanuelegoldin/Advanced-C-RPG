@@ -17,8 +17,9 @@
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()), gameMap(itemLoader),
       player(entityConfig("player"), loader()),
-      itemLoader(itemConfig("items"), loader()), pause_result_{ PauseMenuAction::Continue,
-                                                                std::nullopt } {
+      itemLoader(itemConfig("items"), loader()), message_dialog_{ DialogBox(stateConfig("game")),
+                                                                  sf::seconds(10.0f) },
+      pause_result_{ PauseMenuAction::Continue, std::nullopt } {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -27,6 +28,7 @@ GameState::GameState(const StateConfig& config)
     gameMap.init(state_config.config.rootPath(),
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
                  entityConfig("slime"), loader(), view.getSize());
+    initMessageDialog();
     initInventoryDialog();
     player.setPosition(gameMap.getPlayerSpawn());
 }
@@ -44,6 +46,14 @@ void GameState::initView() {
     view.setCenter(
         sf::Vector2f(static_cast<float>(windowSize.x) / 2, static_cast<float>(windowSize.y) / 2));
     view.zoom(0.5f);
+}
+
+void GameState::initMessageDialog() {
+    auto& dialog = message_dialog_.content();
+    dialog.setFont(
+        loader().getFont(stateConfig("game").value<std::string>({ "configuration", "font" })));
+    dialog.setSize({ windowSize.x * 0.2f, windowSize.y * 0.15f });
+    dialog.setPosition({ windowSize.x * 0.8f, windowSize.y * 0.025f });
 }
 
 void GameState::initInventoryDialog() {
@@ -74,9 +84,11 @@ void GameState::update(sf::Time dTime) {
     player.update(dTime);
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
     checkForEnemyCollision();
+
     for (auto& ui_component : this->ui_components) {
         ui_component.second->update(mousePosView, mousePosWindow);
     }
+    message_dialog_.update(mousePosView, mousePosWindow);
 
     updateCombatCooldown();
 }
@@ -110,6 +122,8 @@ void GameState::render(sf::RenderTarget& target) {
     }
 
     renderTexture.setView(window().getDefaultView());
+
+    message_dialog_.render(renderTexture);
 
     // Draw renderTexture on target
     renderTexture.display();
@@ -173,10 +187,16 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
     for (auto& child : ui_components) {
         child.second->handleEvent(event);
     }
+
+    message_dialog_.handleEvent(event);
 }
 
 void GameState::showMessage(const std::string& message) {
-    std::cout << message << std::endl;
+    auto& dialog = message_dialog_.content();
+    dialog.setMessage(message);
+    dialog.scaleToText();
+    dialog.setShow();
+    message_dialog_.restartTimer();
 }
 
 void GameState::showPauseMenu() {

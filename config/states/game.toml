@@ -1,1 +1,16 @@
 map="map_0"
+
+# configuration for the message box
+[configuration]
+font="fonts/alagard.ttf"
+outline=0
+background_outline=2
+character_size=18
+letter_spacing=1.5
+line_spacing=1.5
+color=[0, 0, 0]
+
+[scale]
+size=[0.2, 0.1]
+padding=[0.05, 0.75]
+position=[0.8, 0.1]

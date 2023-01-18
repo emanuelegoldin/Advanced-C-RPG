@@ -12,6 +12,7 @@
 #include "DialogBox.h"
 #include "InventoryDialog.h"
 #include "ItemLoader.h"
+#include "TimedUi.h"
 #include "enemies/Slime.h"
 
 #include "Save.h"
@@ -35,6 +36,8 @@ class GameState : public State {
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
 
+    TimedUi<DialogBox> message_dialog_;
+
     std::unique_ptr<Slime> enemy;
 
     PauseMenuResult pause_result_;
@@ -49,6 +52,7 @@ class GameState : public State {
     void checkForEnemyCollision();
     void interactWithItem();
 
+    void initMessageDialog();
     void showMessage(const std::string& message);
 
     void showPauseMenu();
