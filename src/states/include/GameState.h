@@ -5,8 +5,11 @@
 #include "Config.h"
 #include "GameMap.h"
 #include "Player.h"
+
+#include "PauseMenuState.h"
 #include "State.h"
 
+#include "DialogBox.h"
 #include "InventoryDialog.h"
 #include "ItemLoader.h"
 #include "enemies/Slime.h"
@@ -16,7 +19,6 @@
 class GameState : public State {
   private:
     inline static const std::string inventory_dialog = "INVENTORY_DIALOG";
-    inline static const std::string default_save_name{ "save" };
 
   private:
     uint32_t combat_cooldown = 0;
@@ -35,8 +37,7 @@ class GameState : public State {
 
     std::unique_ptr<Slime> enemy;
 
-    const Save default_save;
-    std::optional<Save> save_state;
+    PauseMenuResult pause_result_;
 
     // Ui Elements
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
@@ -47,6 +48,11 @@ class GameState : public State {
     void updateView();
     void checkForEnemyCollision();
     void interactWithItem();
+
+    void showMessage(const std::string& message);
+
+    void showPauseMenu();
+    void handlePauseMenuResult();
 
     void updateCombatCooldown();
     void activateCombatCooldown();
@@ -68,7 +74,6 @@ class GameState : public State {
     void showInventoryDialog(sf::RenderTarget& target);
     void hideInventoryDialog();
 
-    void loadSave();
     void loadSave(const Save& save);
-    void save() const;
+    void save(const Save& save);
 };

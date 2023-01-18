@@ -2,11 +2,13 @@
 
 #include <cmath>
 #include <filesystem>
+#include <iostream>
 
 #include <fmt/core.h>
 
 #include "CombatState.h"
 #include "InventoryDialog.h"
+#include "PauseMenuState.h"
 #include "enemies/Slime.h"
 
 #include "Save.h"
@@ -15,8 +17,8 @@
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()), gameMap(itemLoader),
       player(entityConfig("player"), loader()),
-      itemLoader(itemConfig("items"), loader()), default_save{ gameConfig().rootPath() /
-                                                               default_save_name } {
+      itemLoader(itemConfig("items"), loader()), pause_result_{ PauseMenuAction::Continue,
+                                                                std::nullopt } {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -63,6 +65,7 @@ void GameState::pause() {
 void GameState::resume() {
     status = StateStatus::Running;
     std::cout << "GameState resumed!" << std::endl;
+    handlePauseMenuResult();
 }
 
 void GameState::update(sf::Time dTime) {
@@ -122,11 +125,7 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
     (void)dTime;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::Escape) {
-            if (getStatus() != StateStatus::Paused) {
-                pause();
-            } else {
-                resume();
-            }
+            showPauseMenu();
         } else if (event.key.code == sf::Keyboard::F1) {
             debugEnabled = !debugEnabled;
         } else if (event.key.code == sf::Keyboard::A) {
@@ -148,7 +147,6 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             nextState = std::make_unique<CombatState>(state_config, player, *enemy);
             status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
-            save();
             status = StateStatus::Finished;
         }
     }
@@ -174,6 +172,26 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
     }
     for (auto& child : ui_components) {
         child.second->handleEvent(event);
+    }
+}
+
+void GameState::showMessage(const std::string& message) {
+    std::cout << message << std::endl;
+}
+
+void GameState::showPauseMenu() {
+    nextState =
+        std::make_unique<PauseMenuState>(state_config, renderTexture.getTexture(), pause_result_);
+    status = StateStatus::AddState;
+}
+
+void GameState::handlePauseMenuResult() {
+    switch (pause_result_.action) {
+        case PauseMenuAction::Save: save(pause_result_.target_save.value()); break;
+        case PauseMenuAction::Load: loadSave(pause_result_.target_save.value()); break;
+        case PauseMenuAction::Quit: status = StateStatus::Finished;
+        case PauseMenuAction::Continue:
+        default: break;
     }
 }
 
@@ -228,21 +246,18 @@ void GameState::hideInventoryDialog() {
     this->ui_components[inventory_dialog]->resetState();
 }
 
-void GameState::loadSave() {
-    loadSave(default_save);
-}
-
 void GameState::loadSave(const Save& save) {
     if (save.exists()) {
         save.load(player, "player_savedata.toml");
         save.load(gameMap, "gamemap_savedata.toml");
+        showMessage(fmt::format("Loaded save '{}'", save.path().filename().string()));
     } else {
-        std::cout << "Save at '" << save.path() << "' does not exist!" << std::endl;
+        showMessage(fmt::format("Save '{}' not found!", save.path().filename().string()));
     }
 }
 
-void GameState::save() const {
-    const Save& save = save_state.value_or(default_save);
+void GameState::save(const Save& save) {
     save.save(player, "player_savedata.toml");
     save.save(gameMap, "gamemap_savedata.toml");
+    showMessage(fmt::format("Saved to '{}'", save.path().filename().string()));
 }
