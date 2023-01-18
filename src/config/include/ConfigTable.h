@@ -140,6 +140,13 @@ template <> inline sf::Vector2i config::ConfigTable::value(const ConfigPath& pat
     return sf::Vector2i{ data[0], data[1] };
 }
 
+template <> inline sf::Color config::ConfigTable::value(const ConfigPath& path) const {
+    std::vector<uint8_t> data{};
+    arrayValue<uint8_t>(path, std::back_inserter(data));
+    uint8_t alpha = (data.size() >= 4) ? data[3] : 255;
+    return sf::Color{ data[0], data[1], data[2], alpha };
+}
+
 template <typename T>
 T config::ConfigTable::valueOrDefault(const ConfigPath& path, const T& default_value) const {
     auto optional_value = lookup<T>(path);
@@ -153,7 +160,7 @@ inline sf::IntRect config::ConfigTable::valueOrDefault(const ConfigPath& path,
     std::vector<int64_t> data{ default_value.left, default_value.top, default_value.width,
                                default_value.height };
     if (node.is_array()) {
-        arrayValue<int64_t>(path, std::back_inserter(data));
+        arrayValue<int64_t>(path, data.begin());
     }
     return sf::IntRect(data[0], data[1], data[2], data[3]);
 }
@@ -164,7 +171,7 @@ inline sf::Vector2f config::ConfigTable::valueOrDefault(const ConfigPath& path,
     auto node = resolvePath(path);
     std::vector<float> data{ default_value.x, default_value.y };
     if (node.is_array()) {
-        arrayValue<float>(path, std::back_inserter(data));
+        arrayValue<float>(path, data.begin());
     }
     return sf::Vector2f{ data[0], data[1] };
 }
@@ -175,9 +182,20 @@ inline sf::Vector2i config::ConfigTable::valueOrDefault(const ConfigPath& path,
     auto node = resolvePath(path);
     std::vector<int> data{ default_value.x, default_value.y };
     if (node.is_array()) {
-        arrayValue<int>(path, std::back_inserter(data));
+        arrayValue<int>(path, data.begin());
     }
     return sf::Vector2i{ data[0], data[1] };
+}
+
+template <>
+inline sf::Color config::ConfigTable::valueOrDefault(const ConfigPath& path,
+                                                     const sf::Color& default_value) const {
+    auto node = resolvePath(path);
+    std::vector<uint8_t> data{ default_value.r, default_value.g, default_value.b, default_value.a };
+    if (node.is_array()) {
+        arrayValue<uint8_t>(path, data.begin());
+    }
+    return sf::Color{ data[0], data[1], data[2], data[3] };
 }
 
 template <typename T, class OutputIt>
@@ -192,7 +210,8 @@ OutputIt config::ConfigTable::arrayValue(const ConfigPath& path, OutputIt out) c
     for (size_t i = 0; i < arr->size(); ++i) {
         std::optional<T> value = arr->at(i).value<T>();
         if (value.has_value()) {
-            (*out)++ = value.value();
+            (*out) = value.value();
+            ++out;
         }
     }
 
