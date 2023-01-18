@@ -30,7 +30,7 @@ void DialogBox::render(sf::RenderTarget& target) {
     target.draw(text_);
 }
 
-bool DialogBox::isActive() {
+bool DialogBox::isActive() const {
     return show_on_screen_;
 };
 

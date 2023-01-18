@@ -2,8 +2,9 @@
 
 #include <utility>
 
-ItemCell::ItemCell(sf::Vector2f position, sf::Vector2f dimensions, const uint32_t itemId, const uint32_t itemCount,
-                   const sf::Font& font) : UiComponent(), itemId(itemId) {
+ItemCell::ItemCell(sf::Vector2f position, sf::Vector2f dimensions, const uint32_t itemId,
+                   const uint32_t itemCount, const sf::Font& font)
+    : UiComponent(), itemId(itemId) {
     shape.setPosition(position);
     shape.setSize(dimensions);
     shape.setFillColor(sf::Color::Transparent);
@@ -32,10 +33,9 @@ void ItemCell::update([[maybe_unused]] sf::Vector2f mousePosView, sf::Vector2i m
         hasBeenPressed = false;
         shape.setOutlineColor(sf::Color::Transparent);
     }
-
 }
 
-void ItemCell::render(sf::RenderTarget &target) {
+void ItemCell::render(sf::RenderTarget& target) {
     target.draw(shape);
     target.draw(itemSprite);
     if (itemQuantity > 1) {
@@ -43,7 +43,7 @@ void ItemCell::render(sf::RenderTarget &target) {
     }
 }
 
-bool ItemCell::isActive() {
+bool ItemCell::isActive() const {
     return this->state == ItemCellState::Active;
 }
 
@@ -57,7 +57,10 @@ void ItemCell::scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition)
     shape.setScale(scaleVector);
     itemSprite.setScale(scaleVector);
     itemSprite.setPosition(shape.getPosition());
-    itemCountText.setPosition(shape.getGlobalBounds().left + shape.getGlobalBounds().width - itemCountText.getLocalBounds().width, shape.getGlobalBounds().top + shape.getGlobalBounds().height - itemCountText.getLocalBounds().height);
+    itemCountText.setPosition(shape.getGlobalBounds().left + shape.getGlobalBounds().width -
+                                  itemCountText.getLocalBounds().width,
+                              shape.getGlobalBounds().top + shape.getGlobalBounds().height -
+                                  itemCountText.getLocalBounds().height);
     if (scaleVector.x >= 1) {
         itemCountText.setCharacterSize(fontSize * static_cast<unsigned int>(scaleVector.x));
     }
@@ -68,15 +71,16 @@ uint32_t ItemCell::getContainedItemId() {
     return itemId;
 }
 
-void ItemCell::handleEvent(const sf::Event &event) {
+void ItemCell::handleEvent(const sf::Event& event) {
     shape.getGlobalBounds();
     if (state == ItemCellState::Hover) {
-        if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+        if (event.type == sf::Event::MouseButtonPressed &&
+            event.mouseButton.button == sf::Mouse::Left) {
             hasBeenPressed = true;
             shape.setOutlineColor(activeColor);
             shape.setOutlineThickness(2);
-        }
-        else if(event.type == sf::Event::MouseButtonReleased && event.mouseButton.button == sf::Mouse::Left && hasBeenPressed) {
+        } else if (event.type == sf::Event::MouseButtonReleased &&
+                   event.mouseButton.button == sf::Mouse::Left && hasBeenPressed) {
             state = ItemCellState::Active;
         }
     }

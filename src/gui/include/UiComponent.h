@@ -27,11 +27,12 @@ class UiComponent {
 
   public:
     UiComponent();
+    UiComponent(UiComponent&& other) = default;
     virtual ~UiComponent();
 
     virtual void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) = 0;
     virtual void render(sf::RenderTarget& target) = 0;
-    virtual bool isActive() = 0;
+    virtual bool isActive() const = 0;
     virtual void resetState() = 0;
 
     virtual void renderSelfAndChildren(sf::RenderTarget& target);

@@ -31,7 +31,7 @@ class DialogBox : public UiComponent {
 
     virtual void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     virtual void render(sf::RenderTarget& target) override;
-    virtual bool isActive() override;
+    virtual bool isActive() const override;
     virtual void resetState() override;
     virtual void handleEvent(const sf::Event& event) override;
 };
