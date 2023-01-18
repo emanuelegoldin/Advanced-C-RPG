@@ -7,7 +7,7 @@
 
 class Save {
   private:
-    const std::filesystem::path save_path_;
+    std::filesystem::path save_path_;
 
   public:
     explicit Save(const std::filesystem::path& save_path);
