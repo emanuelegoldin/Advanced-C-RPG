@@ -30,4 +30,10 @@ class Button : public UiComponent {
     bool isActive() const override;
     void resetState() override;
     void handleEvent(const sf::Event& event) override;
+
+    /**
+     * @brief Reset the button state such that another click can be performed right away.
+     *        Note that this method is only valid IFF the cursor still resides on the button.
+     */
+    void resetAfterPress();
 };

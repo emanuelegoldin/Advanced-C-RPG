@@ -76,3 +76,8 @@ void Button::handleEvent(const sf::Event& event) {
         }
     }
 }
+
+void Button::resetAfterPress() {
+    state = ButtonState::Hover;
+    hasBeenPressed = false;
+}

@@ -66,10 +66,10 @@ void SelectionDialog::handleEvent(const sf::Event& event) {
 
     if (prev_page_.isActive()) {
         changePage(-1);
-        prev_page_.resetState();
+        prev_page_.resetAfterPress();
     } else if (next_page_.isActive()) {
         changePage(+1);
-        next_page_.resetState();
+        next_page_.resetAfterPress();
     }
 
     // we need the index if an element is selected
