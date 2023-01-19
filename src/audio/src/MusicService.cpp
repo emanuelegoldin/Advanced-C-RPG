@@ -1,5 +1,4 @@
 #include "../include/MusicService.h"
-#include <iostream>
 
 MusicService::MusicService(const std::filesystem::path& root_path,
                            const config::Config& music_config) {
@@ -8,42 +7,42 @@ MusicService::MusicService(const std::filesystem::path& root_path,
     for (const auto& table : musicTable) {
         const std::string& typeString = table.value<std::string>({ "type" });
         const std::string& path = root_path / table.value<std::string>({ "path" });
-        musicPathMap.insert(
-            { musicTypeStringEnumMap.at(typeString), path });
+        musicPathMap.insert({ musicTypeStringEnumMap.at(typeString), path });
     }
 
-    if (!(currentMusic.openFromFile(musicPathMap.at(MusicType::MainMenu)))) {
-        std::cerr << "Could not load audio: " << musicPathMap.at(MusicType::MainMenu) << std::endl;
-    } else {
-        currentMusic.setLoop(true);
-        currentMusic.setVolume(10.0f);
-        currentMusic.play();
+    music.setLoop(true);
+    music.setVolume(10.0f);
+}
+
+void MusicService::playMusic() {
+    if (music.getStatus() != sf::SoundSource::Playing) {
+        music.play();
     }
 }
 
-void MusicService::startMusic() {
-    if (currentMusic.getStatus() != sf::SoundSource::Playing) {
-        currentMusic.play();
+void MusicService::playMusic(MusicType musicType) {
+    stopMusic();
+
+    if (musicPathMap.contains(musicType)) {
+        music.openFromFile(musicPathMap.at(musicType));
+        music.play();
+    }
+}
+
+void MusicService::pauseMusic() {
+    if (music.getStatus() == sf::SoundSource::Playing) {
+        music.pause();
     }
 }
 
 void MusicService::stopMusic() {
-    if (currentMusic.getStatus() == sf::SoundSource::Playing) {
-        currentMusic.stop();
-    }
-}
-
-void MusicService::setCurrentMusic(MusicType musicType) {
-    stopMusic();
-
-    if (musicPathMap.contains(musicType)) {
-        currentMusic.openFromFile(musicPathMap.at(musicType));
-        currentMusic.play();
+    if (music.getStatus() == sf::SoundSource::Playing) {
+        music.stop();
     }
 }
 
 void MusicService::setVolume(float volume) {
-    if (currentMusic.getDuration() != sf::Time::Zero) {
-        currentMusic.setVolume(volume);
+    if (music.getDuration() != sf::Time::Zero) {
+        music.setVolume(volume);
     }
 }

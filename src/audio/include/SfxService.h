@@ -15,7 +15,9 @@ class SfxService {
 
     std::optional<std::reference_wrapper<sf::SoundBuffer>>
     getSfxBuffer(const std::string& sfxName);
+    void playBackgroundSfx();
     void playBackgroundSfx(const std::string& sfxName);
+    void stopBackgroundSfx();
 };
 
 #endif

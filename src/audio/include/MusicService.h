@@ -8,7 +8,7 @@
 
 class MusicService {
   private:
-    sf::Music currentMusic;
+    sf::Music music;
     std::unordered_map<MusicType, std::string> musicPathMap;
 
     std::unordered_map<std::string, MusicType> musicTypeStringEnumMap = {
@@ -22,9 +22,10 @@ class MusicService {
   public:
     MusicService(const std::filesystem::path& root_path, const config::Config& music_config);
 
-    void startMusic();
+    void playMusic();
+    void playMusic(MusicType musicType);
+    void pauseMusic();
     void stopMusic();
-    void setCurrentMusic(MusicType musicType);
     void setVolume(float volume);
 };
 

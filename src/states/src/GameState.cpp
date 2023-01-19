@@ -7,7 +7,8 @@
 #include "enemies/Slime.h"
 
 GameState::GameState(const StateConfig& config, const AudioServices& audioServices)
-    : State(config, audioServices), windowSize(window().getSize()), gameMap(itemLoader),
+    : State(config, audioServices), windowSize(window().getSize()),
+      gameMap(itemLoader, audioServices),
       player(entityConfig("player"), loader(), audioServices.sfxService),
       itemLoader(itemConfig("items"), loader()) {
 
@@ -17,10 +18,15 @@ GameState::GameState(const StateConfig& config, const AudioServices& audioServic
     initView();
     gameMap.init(state_config.config.rootPath(),
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
-                 entityConfig("slime"), loader(), view.getSize(), audioServices.sfxService);
+                 entityConfig("slime"), loader(), view.getSize());
     initInventoryDialog();
     player.setPosition(gameMap.getPlayerSpawn());
-    audioServices.musicService.setCurrentMusic(MusicType::OpenWorld1);
+
+    if (player.getPosition().y > gameMap.getZoneSplitTop()) {
+        audioServices.musicService.playMusic(MusicType::OpenWorld1);
+    } else {
+        audioServices.musicService.playMusic(MusicType::OpenWorld2);
+    }
 }
 
 void GameState::initDeferredRender() {
@@ -56,6 +62,12 @@ void GameState::pause() {
 
 void GameState::resume() {
     status = StateStatus::Running;
+    if (player.getPosition().y > gameMap.getZoneSplitTop()) {
+        audioServices.musicService.playMusic(MusicType::OpenWorld1);
+        audioServices.sfxService.playBackgroundSfx("birds_loop");
+    } else {
+        audioServices.musicService.playMusic(MusicType::OpenWorld2);
+    }
     std::cout << "GameState resumed!" << std::endl;
 }
 
@@ -68,6 +80,8 @@ void GameState::update(sf::Time dTime) {
     for (auto& ui_component : this->ui_components) {
         ui_component.second->update(mousePosView, mousePosWindow);
     }
+    gameMap.updateAudio({ player.getLastPosition().left, player.getLastPosition().top },
+                        player.getPosition());
 }
 
 void GameState::checkForEnemyCollision() {
@@ -138,7 +152,6 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
                 }
             }
         } else if (event.key.code == sf::Keyboard::Q) {
-            audioServices.musicService.setCurrentMusic(MusicType::MainMenu);
             status = StateStatus::Finished;
         }
     }

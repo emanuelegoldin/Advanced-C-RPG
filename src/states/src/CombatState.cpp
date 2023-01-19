@@ -53,7 +53,8 @@ CombatState::CombatState(const StateConfig& config, const AudioServices& audioSe
     initCombatMenu();
     player_.setIdle();
     enemy_.startCombat();
-    audioServices.musicService.setCurrentMusic(MusicType::Combat1);
+
+    audioServices.musicService.playMusic(MusicType::Combat1);
 }
 
 CombatState::~CombatState() {}
@@ -117,7 +118,6 @@ void CombatState::advanceState() {
             status = StateStatus::Finished;
             // reset player
             deinitBackgroundElements();
-            audioServices.musicService.setCurrentMusic(MusicType::OpenWorld1);
             enemy_.finishCombat();
             break;
     }
@@ -206,5 +206,7 @@ void CombatState::pause() {
 }
 
 void CombatState::resume() {
+    audioServices.musicService.playMusic(MusicType::Combat1);
+    audioServices.sfxService.stopBackgroundSfx();
     status = StateStatus::Running;
 }

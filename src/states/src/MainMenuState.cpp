@@ -27,6 +27,8 @@ MainMenuState::MainMenuState(const StateConfig& config, const AudioServices& aud
     title.setSize(sf::Vector2f(windowSize.x, titleHeight) * .6f);
     title.setPosition((windowSize.x / 2) - title.getSize().x / 2, windowSize.y / 4);
     initButtons();
+
+    audioServices.musicService.playMusic(MusicType::MainMenu);
 }
 
 MainMenuState::~MainMenuState() = default;
@@ -38,6 +40,8 @@ void MainMenuState::pause() {
 
 void MainMenuState::resume() {
     status = StateStatus::Running;
+    audioServices.musicService.playMusic(MusicType::MainMenu);
+    audioServices.sfxService.stopBackgroundSfx();
     std::cout << "MainMenuState resumed!" << std::endl;
 }
 

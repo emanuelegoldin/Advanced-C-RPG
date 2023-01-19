@@ -24,6 +24,12 @@ SfxService::getSfxBuffer(const std::string& sfxName) {
     return soundBuffers.at(sfxName);
 }
 
+void SfxService::playBackgroundSfx() {
+    if (backgroundSfx.getStatus() != sf::SoundSource::Playing) {
+        backgroundSfx.play();
+    }
+}
+
 void SfxService::playBackgroundSfx(const std::string& sfxName) {
     if (soundBuffers.contains(sfxName)) {
         if (backgroundSfx.getStatus() == sf::SoundSource::Playing) {
@@ -36,4 +42,8 @@ void SfxService::playBackgroundSfx(const std::string& sfxName) {
     } else {
         std::cerr << "could not find sfx " << sfxName << std::endl;
     }
+}
+
+void SfxService::stopBackgroundSfx() {
+    backgroundSfx.stop();
 }

@@ -1,10 +1,11 @@
 #include "GameMap.h"
 
-GameMap::GameMap(const ItemLoader& itemLoader) : itemLoader(itemLoader) {}
+GameMap::GameMap(const ItemLoader& itemLoader, const AudioServices& audioServices)
+    : audioServices(audioServices), itemLoader(itemLoader) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const config::Config& slime_config, const ResourceLoader& loader,
-                   sf::Vector2f viewSize, SfxService sfxService) {
+                   sf::Vector2f viewSize) {
     // Set standard player spawn. Will be overridden by spawn object defined in the map.
     playerSpawn = { 32.f, 64.f };
 
@@ -43,9 +44,13 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         } else if (layer.getType() == "objectgroup") {
-            parseMapObjects(layer.getLayerObjects(), slime_config, loader, sfxService);
+            parseMapObjects(layer.getLayerObjects(), slime_config, loader,
+                            audioServices.sfxService);
         }
     }
+
+    // Parse zone split value
+    zoneSplitTop = static_cast<float>(gridSize) * map_config.value<int>({ "zone_split_top" });
 }
 
 void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
@@ -235,6 +240,10 @@ sf::Vector2f GameMap::getPlayerSpawn() const {
     return playerSpawn;
 }
 
+float GameMap::getZoneSplitTop() const {
+    return zoneSplitTop;
+}
+
 std::vector<std::unique_ptr<Item>>& GameMap::getItems() {
     return items;
 }
@@ -246,6 +255,16 @@ std::vector<std::unique_ptr<Slime>>& GameMap::getSlimes() {
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);
+}
+
+void GameMap::updateAudio(sf::Vector2f lastPosition, sf::Vector2f currentPosition) {
+    if (lastPosition.y < zoneSplitTop && currentPosition.y > zoneSplitTop) {
+        audioServices.musicService.playMusic(MusicType::OpenWorld1);
+        audioServices.sfxService.playBackgroundSfx("birds_loop");
+    } else if (lastPosition.y > zoneSplitTop && currentPosition.y < zoneSplitTop) {
+        audioServices.musicService.playMusic(MusicType::OpenWorld2);
+        audioServices.sfxService.stopBackgroundSfx();
+    }
 }
 
 void GameMap::render(sf::RenderTarget& target) const {

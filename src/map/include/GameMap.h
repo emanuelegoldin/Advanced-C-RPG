@@ -17,6 +17,7 @@
 #include "TileMap.h"
 #include "TileSet.h"
 #include "enemies/Slime.h"
+#include "AudioServices.h"
 
 #include "Config.h"
 #include "ItemLoader.h"
@@ -24,6 +25,7 @@
 class GameMap {
   private:
     int gridSize;
+    float zoneSplitTop;
     unsigned maxTileIndex;
     sf::Vector2u worldSize;
     sf::Vector2u worldGridSize;
@@ -36,6 +38,9 @@ class GameMap {
     std::vector<TileMap> tileMapRender;
     std::vector<Layer> layers;
     std::unordered_map<int, Hitbox> tileHitboxes;
+
+    AudioServices audioServices;
+    sf::Sound sfx;
 
     const ItemLoader& itemLoader;
     std::vector<std::unique_ptr<Slime>> slimes;
@@ -73,19 +78,21 @@ class GameMap {
                                 const sf::FloatRect& playerBounds);
 
   public:
-    GameMap(const ItemLoader& itemLoader);
+    GameMap(const ItemLoader& itemLoader, const AudioServices& audioServices);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
               const config::Config& slime_config, const ResourceLoader& loader,
-              sf::Vector2f viewSize, SfxService sfxService);
+              sf::Vector2f viewSize);
 
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
+    float getZoneSplitTop() const;
     std::vector<std::unique_ptr<Slime>>& getSlimes();
     std::vector<std::unique_ptr<Item>>& getItems();
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
+    void updateAudio(sf::Vector2f lastPosition, sf::Vector2f currentPosition);
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
 };
