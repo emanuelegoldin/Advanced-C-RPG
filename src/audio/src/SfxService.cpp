@@ -14,17 +14,13 @@ SfxService::SfxService(const config::Config& sfx_config) {
     }
 }
 
-void SfxService::playSfx(const std::string& sfxName) {
-    if (soundBuffers.contains(sfxName)) {
-        if (currentSfx.getStatus() == sf::SoundSource::Playing) {
-            currentSfx.stop();
-        }
-
-        currentSfx.setBuffer(soundBuffers.at(sfxName));
-        currentSfx.play();
-    } else {
-        std::cerr << "could not find sfx " << sfxName << std::endl;
+std::optional<std::reference_wrapper<sf::SoundBuffer>>
+SfxService::getSfxBuffer(const std::string& sfxName) {
+    if (!soundBuffers.contains(sfxName)) {
+        return std::nullopt;
     }
+
+    return soundBuffers.at(sfxName);
 }
 
 void SfxService::playBackgroundSfx(const std::string& sfxName) {

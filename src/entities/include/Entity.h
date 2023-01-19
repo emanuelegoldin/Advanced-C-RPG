@@ -3,6 +3,7 @@
 #include "Animation.h"
 #include "Config.h"
 #include "ResourceLoader.h"
+#include "SfxService.h"
 
 class Entity {
   private:
@@ -13,9 +14,12 @@ class Entity {
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
     std::unordered_map<std::string, Animation> animations;
+    SfxService& sfxService;
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
-    void updateAnimation(sf::Time dTime, const std::string& animation);
+    void updateAnimation(
+        sf::Time dTime, const std::string& animation,
+        std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer = std::nullopt);
 
   protected:
     const std::string name;
@@ -25,10 +29,10 @@ class Entity {
     uint32_t base_initiative;
 
   public:
-    Entity();
+//    Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
-           [[maybe_unused]] const ResourceLoader& loader);
-    virtual ~Entity() = default;
+           [[maybe_unused]] const ResourceLoader& loader, SfxService& sfxService);
+//    virtual ~Entity() = default;
 
     // TODO add real health value
     uint16_t health = 100;

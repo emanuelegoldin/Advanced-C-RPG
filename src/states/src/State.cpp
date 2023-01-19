@@ -34,8 +34,8 @@ const config::Config& State::itemConfig(const std::string& items) const {
     return state_config.config.itemConfig(items);
 }
 
-const config::Config& State::musicConfig(const std::string& music_name) const {
-    return state_config.config.audioConfig(music_name);
+const config::Config& State::audioConfig(const std::string& audio_name) const {
+    return state_config.config.audioConfig(audio_name);
 }
 
 const config::Config& State::guiConfig(const std::string& gui) const {

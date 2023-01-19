@@ -7,16 +7,15 @@
 
 class SfxService {
   private:
-    sf::Sound currentSfx;
     sf::Sound backgroundSfx;
     std::unordered_map<std::string, sf::SoundBuffer> soundBuffers;
 
   public:
     SfxService(const config::Config& sfx_config);
 
-    void playSfx(const std::string& sfxName);
+    std::optional<std::reference_wrapper<sf::SoundBuffer>>
+    getSfxBuffer(const std::string& sfxName);
     void playBackgroundSfx(const std::string& sfxName);
-
 };
 
 #endif

@@ -1,9 +1,10 @@
 #include "enemies/BehavioralEnemy.h"
 
-BehavioralEnemy::BehavioralEnemy() : Enemy() {}
+// BehavioralEnemy::BehavioralEnemy() : Enemy() {}
 
-BehavioralEnemy::BehavioralEnemy(const config::Config& initialValues, const ResourceLoader& loader)
-    : Enemy(initialValues, loader) {}
+BehavioralEnemy::BehavioralEnemy(const config::Config& initialValues, const ResourceLoader& loader,
+                                 SfxService& sfxService)
+    : Enemy(initialValues, loader, sfxService) {}
 
 void BehavioralEnemy::finishCombat() {
     combat_behaviors.reset();

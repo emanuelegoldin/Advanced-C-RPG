@@ -1,14 +1,15 @@
 #include "Player.h"
+#include "SfxService.h"
 
 #include <cmath>
 
 #include <fmt/core.h>
 
-Player::Player() : CollidableEntity() {}
+// Player::Player() : CollidableEntity() {}
 
-Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {
-}
+Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
+               SfxService& sfxService)
+    : CollidableEntity(initialValues, loader, sfxService) {}
 
 void Player::update(sf::Time dTime) {
     if (this->isIdle()) {
@@ -58,7 +59,7 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
-    updateAnimation(dTime, "move");
+    updateAnimation(dTime, "move", sfxService.getSfxBuffer("human_step_stone_1"));
 }
 
 CombatResult Player::performCombatAction(Entity& target) {

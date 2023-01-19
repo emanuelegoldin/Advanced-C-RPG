@@ -20,8 +20,9 @@ class Enemy : public CollidableEntity {
     void setInCombat(bool in_combat);
 
   public:
-    Enemy();
-    Enemy(const config::Config& initialValues, const ResourceLoader& loader);
+    //    Enemy();
+    Enemy(const config::Config& initialValues, const ResourceLoader& loader,
+          SfxService& sfxService);
 
     bool isInCombat() const;
     bool isDefeated() const;

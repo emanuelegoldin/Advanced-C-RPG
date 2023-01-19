@@ -2,10 +2,11 @@
 
 #include <fmt/core.h>
 
-Enemy::Enemy() : CollidableEntity() {}
+// Enemy::Enemy() : CollidableEntity() {}
 
-Enemy::Enemy(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {}
+Enemy::Enemy(const config::Config& initialValues, const ResourceLoader& loader,
+             SfxService& sfxService)
+    : CollidableEntity(initialValues, loader, sfxService) {}
 
 bool Enemy::isInCombat() const {
     return in_combat_;

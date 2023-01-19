@@ -11,9 +11,9 @@ class CollidableEntity : public Entity {
     Hitbox hitbox;
 
   public:
-    CollidableEntity();
+//    CollidableEntity();
     CollidableEntity([[maybe_unused]] const config::Config& initialValues,
-                     [[maybe_unused]] const ResourceLoader& loader);
+                     [[maybe_unused]] const ResourceLoader& loader, SfxService& sfxService);
 
     void initHitbox(sf::Vector2f position, sf::Vector2f offset, sf::Vector2f size);
     void renderHitbox(sf::RenderTarget& target);

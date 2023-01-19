@@ -1,7 +1,14 @@
 #include "Animation.h"
 #include <iostream>
 
+Animation::~Animation() {}
+
 Animation::Animation(sf::Sprite& target) : target(target) {}
+
+Animation::Animation(sf::Sprite& target, int sfxOffset) : Animation(target) {
+    this->sfxOffset = sfxOffset;
+    this->currentSfxOffset = sfxOffset;
+}
 
 Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_frames)
     : target(target) {
@@ -12,7 +19,11 @@ Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_fr
               sf::Vector2i(padding[0], padding[1]));
 }
 
-Animation::~Animation() {}
+Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_frames, int sfxOffset)
+    : Animation(target, animation_frames) {
+    this->sfxOffset = sfxOffset;
+    this->currentSfxOffset = sfxOffset;
+}
 
 void Animation::addFrame(Frame&& frame) {
     this->frames.emplace_back(std::move(frame));
@@ -32,7 +43,8 @@ void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration,
     }
 }
 
-void Animation::update(sf::Time elapsedTime) {
+void Animation::update(sf::Time elapsedTime,
+                       std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer) {
     this->totalProgress += elapsedTime;
     float progress = this->totalProgress.asSeconds();
     for (auto&& frame : this->frames) {
@@ -40,6 +52,17 @@ void Animation::update(sf::Time elapsedTime) {
 
         if (progress <= 0.f) {
             target.setTextureRect(frame.rect);
+
+            if (soundBuffer.has_value()) {
+                if (currentSfxOffset == 0) {
+                    sfx.setBuffer(soundBuffer.value());
+                    sfx.play();
+                    currentSfxOffset = sfxOffset;
+                } else {
+                    currentSfxOffset--;
+                }
+            }
+
             return;
         }
     }

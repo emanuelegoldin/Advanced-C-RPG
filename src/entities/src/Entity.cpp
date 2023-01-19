@@ -1,13 +1,15 @@
 #include "Entity.h"
 
-Entity::Entity() : name{ "no name" } {
-    movementSpeed = 0.f;
-}
+// Entity::Entity() : name{ "no name" } {
+//     movementSpeed = 0.f;
+// }
 
-Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader)
+Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
+               SfxService& sfxService)
     : is_alive_(true), movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
                                initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
+      sfxService(sfxService),
       name{ initialValues.value<std::string>({ "entity", "name" }) },
       hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
       base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
@@ -63,9 +65,11 @@ float Entity::rotation() const {
 void Entity::scaleSprite(sf::Vector2f scale) {
     sprite.scale(scale);
 }
-void Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
+
+void Entity::updateAnimation(sf::Time dTime, const std::string& animation,
+                             std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer) {
     if (animations.contains(animation)) {
-        animations.at(animation).update(dTime);
+        animations.at(animation).update(dTime, soundBuffer);
     }
 }
 

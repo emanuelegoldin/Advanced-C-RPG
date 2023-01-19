@@ -23,8 +23,9 @@ class Player : public CollidableEntity {
     void initAnimations();
 
   public:
-    Player();
-    Player(const config::Config& initialValues, const ResourceLoader& loader);
+    //    Player();
+    Player(const config::Config& initialValues, const ResourceLoader& loader,
+           SfxService& sfxService);
 
     bool moveRight = false;
     bool moveLeft = false;
