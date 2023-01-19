@@ -86,12 +86,12 @@ struct SlimeCombatAi : CombatBehavior {
         { 0.4f, Route::NormalAttack }
     };
 
-    const std::unordered_map<Route, uint32_t> behavior_choices_;
+    const std::array<uint32_t, 6> behavior_choices_;
     std::mt19937 gen_;
     std::uniform_real_distribution<float> dist_;
 
   public:
-    SlimeCombatAi(std::unordered_map<Route, uint32_t> behavior_routes)
+    SlimeCombatAi(std::array<uint32_t, 6> behavior_routes)
         : CombatBehavior(), behavior_choices_{ behavior_routes }, gen_(std::random_device()()),
           dist_(0.0, 1.0) {}
 
@@ -102,14 +102,14 @@ struct SlimeCombatAi : CombatBehavior {
 
     uint32_t nextIndex(const CombatContext& info) override {
         if (info.target.getHp() == 1) {
-            return behavior_choices_.at(Route::Munch);
+            return behavior_choices_[uint32_t(Route::Munch)];
         } else if (info.source.getHp() <= 2) {
-            return behavior_choices_.at(Route::Struggle);
+            return behavior_choices_[uint32_t(Route::Struggle)];
         }
 
         float random = dist_(gen_);
         Route route = chooseRandom(behavior_probability_, random);
-        return behavior_choices_.at(route);
+        return behavior_choices_[uint32_t(route)];
     }
 };
 
@@ -144,10 +144,13 @@ std::unique_ptr<Node<CombatBehavior, CombatContext>> generateCombatBehavior() {
     Munch munch{ "munch", 10 };
 
     // create root behavior
-    std::unordered_map<SlimeCombatAi::Route, uint32_t> behavior_indices{
-        { SlimeCombatAi::Route::Struggle, 0 },     { SlimeCombatAi::Route::AbsorbAndDestroy, 1 },
-        { SlimeCombatAi::Route::Rest, 2 },         { SlimeCombatAi::Route::StrongAttack, 3 },
-        { SlimeCombatAi::Route::NormalAttack, 4 }, { SlimeCombatAi::Route::Munch, 5 }
+    std::array<uint32_t, 6> behavior_indices{
+        0, // struggle index
+        1, // absorg and destroy index
+        2, // rest index
+        3, // strong attack index
+        4, // normal attack index
+        5  // munch index
     };
     SlimeCombatAi root_behavior{ behavior_indices };
     auto root = toCombatNode(root_behavior);
