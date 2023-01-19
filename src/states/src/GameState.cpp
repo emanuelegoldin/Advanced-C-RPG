@@ -8,7 +8,8 @@
 
 GameState::GameState(const StateConfig& config, const AudioServices& audioServices)
     : State(config, audioServices), windowSize(window().getSize()), gameMap(itemLoader),
-      player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()) {
+      player(entityConfig("player"), loader(), audioServices.sfxService),
+      itemLoader(itemConfig("items"), loader()) {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -16,7 +17,7 @@ GameState::GameState(const StateConfig& config, const AudioServices& audioServic
     initView();
     gameMap.init(state_config.config.rootPath(),
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
-                 entityConfig("slime"), loader(), view.getSize());
+                 entityConfig("slime"), loader(), view.getSize(), audioServices.sfxService);
     initInventoryDialog();
     player.setPosition(gameMap.getPlayerSpawn());
     audioServices.musicService.setCurrentMusic(MusicType::OpenWorld1);
@@ -130,11 +131,12 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
         } else if (event.key.code == sf::Keyboard::I || event.key.code == sf::Keyboard::Tab) {
             if (status != StateStatus::Paused) {
                 showInventory = !showInventory;
+                if (showInventory) {
+                    playSfx("chest_open_1");
+                } else {
+                    playSfx("chest_close_1");
+                }
             }
-        } else if (event.key.code == sf::Keyboard::C) {
-            enemy.reset(new Slime(entityConfig("slime"), loader()));
-            nextState = std::make_unique<CombatState>(state_config, audioServices, player, *enemy);
-            status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
             audioServices.musicService.setCurrentMusic(MusicType::MainMenu);
             status = StateStatus::Finished;
@@ -170,12 +172,21 @@ void GameState::interactWithItem() {
     std::vector<std::unique_ptr<Item>>& items = gameMap.getItems();
     for (auto& item : items) {
         if (item->sprite.getGlobalBounds().intersects(player.getGlobalBounds())) {
+            playSfx("sack_open_1");
             player.getInventory().addItemsToInventory(item->getItemId(), 1);
             interactedItems.emplace_back(item);
         }
     }
     for (const auto& interactedItem : interactedItems) {
         items.erase(std::remove(items.begin(), items.end(), interactedItem.get()), items.end());
+    }
+}
+
+void GameState::playSfx(const std::string& sfxName) {
+    auto buffer = audioServices.sfxService.getSfxBuffer(sfxName);
+    if (buffer.has_value()) {
+        sfx.setBuffer(buffer->get());
+        sfx.play();
     }
 }
 

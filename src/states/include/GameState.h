@@ -21,12 +21,11 @@ class GameState : public State {
     Player player;
     ItemLoader itemLoader;
     sf::Music music;
+    sf::Sound sfx;
 
     sf::View view;
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
-
-    std::unique_ptr<Slime> enemy;
 
     // Ui Elements
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
@@ -38,6 +37,7 @@ class GameState : public State {
     void updateView();
     void checkForEnemyCollision();
     void interactWithItem();
+    void playSfx(const std::string& sfxName);
 
   public:
     explicit GameState(const StateConfig& config, const AudioServices& audioServices);

@@ -11,7 +11,6 @@ class CollidableEntity : public Entity {
     Hitbox hitbox;
 
   public:
-//    CollidableEntity();
     CollidableEntity([[maybe_unused]] const config::Config& initialValues,
                      [[maybe_unused]] const ResourceLoader& loader, SfxService& sfxService);
 

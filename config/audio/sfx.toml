@@ -3,6 +3,30 @@ name="birds_loop"
 path="../assets/sfx/birds_loop.wav"
 
 [[sfx]]
+name="chest_close_1"
+path="../assets/sfx/chest_close_1.wav"
+
+[[sfx]]
+name="chest_close_2"
+path="../assets/sfx/chest_close_2.wav"
+
+[[sfx]]
+name="chest_close_3"
+path="../assets/sfx/chest_close_3.wav"
+
+[[sfx]]
+name="chest_open_1"
+path="../assets/sfx/chest_open_1.wav"
+
+[[sfx]]
+name="chest_open_2"
+path="../assets/sfx/chest_open_2.wav"
+
+[[sfx]]
+name="chest_open_3"
+path="../assets/sfx/chest_open_3.wav"
+
+[[sfx]]
 name="human_atk_sword_1"
 path="../assets/sfx/human_atk_sword_1.wav"
 
@@ -109,6 +133,18 @@ path="../assets/sfx/orc_walk_stone_2.wav"
 [[sfx]]
 name="orc_walk_stone_3"
 path="../assets/sfx/orc_walk_stone_3.wav"
+
+[[sfx]]
+name="sack_open_1"
+path="../assets/sfx/sack_open_1.wav"
+
+[[sfx]]
+name="sack_open_2"
+path="../assets/sfx/sack_open_2.wav"
+
+[[sfx]]
+name="sack_open_3"
+path="../assets/sfx/sack_open_3.wav"
 
 [[sfx]]
 name="water_1_loop"

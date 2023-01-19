@@ -17,6 +17,7 @@ SfxService::SfxService(const config::Config& sfx_config) {
 std::optional<std::reference_wrapper<sf::SoundBuffer>>
 SfxService::getSfxBuffer(const std::string& sfxName) {
     if (!soundBuffers.contains(sfxName)) {
+        std::cerr << "Could not find sfx " << sfxName << std::endl;
         return std::nullopt;
     }
 

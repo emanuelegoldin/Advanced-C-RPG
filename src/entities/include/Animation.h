@@ -29,9 +29,7 @@ class Animation {
 
   public:
     Animation(sf::Sprite& target);
-    Animation(sf::Sprite& target, int sfxOffset);
     Animation(sf::Sprite& target, const config::ConfigTable& animation_frames);
-    Animation(sf::Sprite& target, const config::ConfigTable& animation_frames, int sfxOffset);
     ~Animation();
     void addFrame(Frame&& frame);
     void addFrames(int numberOfSprites, int row, sf::Time frameDuration,

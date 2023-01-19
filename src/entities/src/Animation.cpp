@@ -5,11 +5,6 @@ Animation::~Animation() {}
 
 Animation::Animation(sf::Sprite& target) : target(target) {}
 
-Animation::Animation(sf::Sprite& target, int sfxOffset) : Animation(target) {
-    this->sfxOffset = sfxOffset;
-    this->currentSfxOffset = sfxOffset;
-}
-
 Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_frames)
     : target(target) {
     std::array<int, 2> padding{ animation_frames.arrayValue<int, 2>({ "padding" }) };
@@ -17,12 +12,8 @@ Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_fr
               animation_frames.value<int>({ "row" }),
               sf::seconds(animation_frames.value<float>({ "frame_duration_seconds" })),
               sf::Vector2i(padding[0], padding[1]));
-}
-
-Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_frames, int sfxOffset)
-    : Animation(target, animation_frames) {
-    this->sfxOffset = sfxOffset;
-    this->currentSfxOffset = sfxOffset;
+    sfxOffset = animation_frames.value<int>({ "sfxOffset" });
+    currentSfxOffset = animation_frames.value<int>({ "sfxInitialOffset" });
 }
 
 void Animation::addFrame(Frame&& frame) {
@@ -37,7 +28,7 @@ void Animation::addFrame(Frame&& frame) {
 void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration,
                           sf::Vector2i padding) {
     for (int i = 0; i < numberOfSprites; i++) {
-        this->addFrame(
+        addFrame(
             { sf::IntRect(i * padding.x * OFFSET_X, row * OFFSET_Y, SPRITE_WIDTH, SPRITE_HEIGHT),
               frameDuration });
     }
@@ -45,21 +36,23 @@ void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration,
 
 void Animation::update(sf::Time elapsedTime,
                        std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer) {
-    this->totalProgress += elapsedTime;
-    float progress = this->totalProgress.asSeconds();
-    for (auto&& frame : this->frames) {
+    totalProgress += elapsedTime;
+    float progress = totalProgress.asSeconds();
+    for (auto&& frame : frames) {
         progress -= frame.duration.asSeconds();
 
         if (progress <= 0.f) {
-            target.setTextureRect(frame.rect);
+            if (target.getTextureRect() != frame.rect) {
+                target.setTextureRect(frame.rect);
 
-            if (soundBuffer.has_value()) {
-                if (currentSfxOffset == 0) {
-                    sfx.setBuffer(soundBuffer.value());
-                    sfx.play();
-                    currentSfxOffset = sfxOffset;
-                } else {
-                    currentSfxOffset--;
+                if (soundBuffer.has_value()) {
+                    if (currentSfxOffset == 0) {
+                        sfx.setBuffer(soundBuffer.value());
+                        sfx.play();
+                        currentSfxOffset = sfxOffset;
+                    } else {
+                        currentSfxOffset--;
+                    }
                 }
             }
 
@@ -70,5 +63,5 @@ void Animation::update(sf::Time elapsedTime,
     // If progress remains positive --> we are at the last frame.
     // Reset the total progress after this iteration.
     target.setTextureRect(frames.back().rect);
-    this->totalProgress = sf::Time::Zero;
+    totalProgress = sf::Time::Zero;
 }

@@ -20,9 +20,13 @@ number_of_sprites=6
 row=0
 frame_duration_seconds=0.15
 padding=[3, 1]
+sfxOffset=0
+sfxInitialOffset=0
 
 [animation.move]
 number_of_sprites=6
 row=1
 frame_duration_seconds=0.15
 padding=[3, 1]
+sfxOffset=2
+sfxInitialOffset=1

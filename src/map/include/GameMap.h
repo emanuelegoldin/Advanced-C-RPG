@@ -44,7 +44,8 @@ class GameMap {
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
     void parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                         const config::Config& slime_config, const ResourceLoader& loader);
+                         const config::Config& slime_config, const ResourceLoader& loader,
+                         SfxService sfxService);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
                                                             sf::Vector2f currentPosition) const;
@@ -76,7 +77,7 @@ class GameMap {
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
               const config::Config& slime_config, const ResourceLoader& loader,
-              sf::Vector2f viewSize);
+              sf::Vector2f viewSize, SfxService sfxService);
 
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;

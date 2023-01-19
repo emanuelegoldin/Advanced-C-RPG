@@ -59,7 +59,9 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
-    updateAnimation(dTime, "move", sfxService.getSfxBuffer("human_step_stone_1"));
+    int animationNumber = rand() % 3 + 1;
+    updateAnimation(dTime, "move",
+                    sfxService.getSfxBuffer("human_step_stone_" + std::to_string(animationNumber)));
 }
 
 CombatResult Player::performCombatAction(Entity& target) {

@@ -4,7 +4,7 @@ GameMap::GameMap(const ItemLoader& itemLoader) : itemLoader(itemLoader) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const config::Config& slime_config, const ResourceLoader& loader,
-                   sf::Vector2f viewSize) {
+                   sf::Vector2f viewSize, SfxService sfxService) {
     // Set standard player spawn. Will be overridden by spawn object defined in the map.
     playerSpawn = { 32.f, 64.f };
 
@@ -43,7 +43,7 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         } else if (layer.getType() == "objectgroup") {
-            parseMapObjects(layer.getLayerObjects(), slime_config, loader);
+            parseMapObjects(layer.getLayerObjects(), slime_config, loader, sfxService);
         }
     }
 }
@@ -63,7 +63,8 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
 }
 
 void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                              const config::Config& slime_config, const ResourceLoader& loader) {
+                              const config::Config& slime_config, const ResourceLoader& loader,
+                              SfxService sfxService) {
     for (const LayerObject& layerObject : layerObjects) {
         const auto& objectClass = layerObject.getObjectClass();
         if (objectClass == "spawn") {
@@ -73,7 +74,7 @@ void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
             item.sprite.setPosition(layerObject.getX(), layerObject.getY());
             items.emplace_back(std::make_unique<Item>(item));
         } else if (objectClass == "enemy") {
-            auto slime = std::make_unique<Slime>(slime_config, loader);
+            auto slime = std::make_unique<Slime>(slime_config, loader, sfxService);
             slime->setPosition(layerObject.getX(), layerObject.getY());
             slimes.emplace_back(std::move(slime));
         }
