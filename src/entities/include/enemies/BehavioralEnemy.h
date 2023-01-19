@@ -16,7 +16,6 @@ class BehavioralEnemy : public Enemy {
     BehaviorTree<WorldBehavior, WorldContext> world_behaviors;
 
   public:
-    //    BehavioralEnemy();
     BehavioralEnemy(const config::Config& initialValues, const ResourceLoader& loader,
                     SfxService& sfxService);
 
