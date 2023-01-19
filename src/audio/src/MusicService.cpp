@@ -1,17 +1,15 @@
 #include "../include/MusicService.h"
 #include <iostream>
 
-MusicService::MusicService(const config::Config& music_config) {
-    loadMusic(music_config);
-}
-
-void MusicService::loadMusic(const config::Config& music_config) {
+MusicService::MusicService(const std::filesystem::path& root_path,
+                           const config::Config& music_config) {
     const std::vector<config::ConfigTable> musicTable = music_config.arrayOfTables({ "music" });
 
     for (const auto& table : musicTable) {
         const std::string& typeString = table.value<std::string>({ "type" });
+        const std::string& path = root_path / table.value<std::string>({ "path" });
         musicPathMap.insert(
-            { musicTypeStringEnumMap.at(typeString), table.value<std::string>({ "path" }) });
+            { musicTypeStringEnumMap.at(typeString), path });
     }
 
     if (!(currentMusic.openFromFile(musicPathMap.at(MusicType::MainMenu)))) {

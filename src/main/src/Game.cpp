@@ -22,8 +22,8 @@ Game::Game(const std::string& config_file)
           sf::VideoMode{ uint32_t(config_.windowConfig().width),
                          uint32_t(config_.windowConfig().height) },
           config_.windowConfig().title)),
-      musicService(config_.audioConfig("music")),
-      sfxService(config_.audioConfig("sfx")),
+      musicService(config_.rootPath(), config_.audioConfig("music")),
+      sfxService(config_.rootPath(), config_.audioConfig("sfx")),
       soundServices{ musicService, sfxService },
       state_config_{ *window, config_, loader_ } {
     initWindow();

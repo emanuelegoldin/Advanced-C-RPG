@@ -19,10 +19,8 @@ class MusicService {
         { "Combat2", MusicType::Combat2 }
     };
 
-    void loadMusic(const config::Config& music_config);
-
   public:
-    MusicService(const config::Config& music_config);
+    MusicService(const std::filesystem::path& root_path, const config::Config& music_config);
 
     void startMusic();
     void stopMusic();

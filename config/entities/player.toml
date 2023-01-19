@@ -2,7 +2,7 @@
 movement_speed=100.0
 texture="assets/characters/player.png"
 texture_area=[16, 21, 260, 140]
-name="plaryer"
+name="player"
 hp=10
 attack=2
 shield=0

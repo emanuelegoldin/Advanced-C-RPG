@@ -11,7 +11,7 @@ class SfxService {
     std::unordered_map<std::string, sf::SoundBuffer> soundBuffers;
 
   public:
-    SfxService(const config::Config& sfx_config);
+    SfxService(const std::filesystem::path& root_path, const config::Config& sfx_config);
 
     std::optional<std::reference_wrapper<sf::SoundBuffer>>
     getSfxBuffer(const std::string& sfxName);
