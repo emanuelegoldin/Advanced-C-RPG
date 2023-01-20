@@ -13,7 +13,10 @@ void Slime::render(sf::RenderTarget& target) const {
 }
 
 void Slime::update([[maybe_unused]] sf::Time dtime) {
-    updateAnimation(dtime, "idle");
+    if (isDefeated())
+        updateAnimationOnce(dtime, "defeated");
+    else
+        updateAnimation(dtime, "idle");
 }
 
 void Slime::move([[maybe_unused]] sf::Time dTime) {}

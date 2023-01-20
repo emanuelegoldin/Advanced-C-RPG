@@ -24,7 +24,10 @@ class Player : public CollidableEntity {
     bool isIdle() const;
     bool isAttacking() const;
     bool isMoving() const;
-    void initAnimations();
+
+    static inline const std::string attack_animation_ = "attack";
+    static inline const std::string idle_animation_ = "idle";
+    static inline const std::string move_animation_ = "move";
 
   public:
     Player();

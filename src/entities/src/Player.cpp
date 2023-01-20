@@ -13,11 +13,11 @@ void Player::update(sf::Time dTime) {
     if (isMoving()) {
         move(dTime);
     } else if (isAttacking()) {
-        bool finished = updateAnimationOnce(dTime, "attack");
+        bool finished = updateAnimationOnce(dTime, attack_animation_);
         if (finished)
             animation_ = Player::Animation::Idle;
     } else {
-        updateAnimation(dTime, "idle");
+        updateAnimation(dTime, idle_animation_);
     }
 }
 
@@ -61,7 +61,7 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
-    updateAnimation(dTime, "move");
+    updateAnimation(dTime, move_animation_);
 }
 
 CombatResult Player::performCombatAction(Entity& target) {

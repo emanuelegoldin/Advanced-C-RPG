@@ -28,6 +28,7 @@ void Animation::addFrames(int numberOfSprites, sf::Time frameDuration) {
     }
 }
 
+// TODO: remove updateOnce; move logic into update.
 void Animation::update(sf::Time elapsedTime) {
     auto finished = updateOnce(elapsedTime);
     if (finished)
@@ -45,6 +46,7 @@ bool Animation::updateOnce(sf::Time elapsedTime) {
             return false;
         }
     }
+    resetProgress();
     return true;
 }
 
