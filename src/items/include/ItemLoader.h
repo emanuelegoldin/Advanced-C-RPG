@@ -1,7 +1,10 @@
 #pragma once
 
+#include "BodyArmor.h"
+#include "HeadArmor.h"
 #include "HealingPotion.h"
 #include "Item.h"
+#include "LegArmor.h"
 #include "ResourceLoader.h"
 #include "Weapon.h"
 

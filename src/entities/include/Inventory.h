@@ -1,12 +1,15 @@
 #pragma once
 
 #include "Entity.h"
+#include "EquipmentSlotEnum.h"
 
 class Inventory {
   private:
     // Key: Item ID; Value: Quantity
     std::unordered_map<uint32_t, uint32_t> items;
-    static inline uint32_t max_stack_size = 99;
+    static inline const uint32_t max_stack_size = 99;
+
+    std::unordered_map<EquipmentSlot, uint32_t> equipment;
 
     static uint32_t calcNewItemStackSizeAdd(uint32_t currentSize, uint32_t quantityToAdd);
     static uint32_t calcNewItemStackSizeSubtract(uint32_t currentSize, uint32_t quantityToSubtract);
@@ -19,4 +22,8 @@ class Inventory {
     bool canUseItem(uint32_t itemId) const;
     const std::unordered_map<uint32_t, uint32_t>& getAllItems() const;
     uint32_t getItemQuantity(uint32_t itemId) const;
+
+    uint32_t equipItem(EquipmentSlot equipmentSlot, uint32_t itemId);
+    uint32_t unequipItem(uint32_t itemId);
+    const std::unordered_map<EquipmentSlot, uint32_t>& getEquippedItems() const;
 };

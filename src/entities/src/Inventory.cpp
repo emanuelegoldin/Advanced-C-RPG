@@ -1,3 +1,4 @@
+#include <iostream>
 #include "Inventory.h"
 
 Inventory::Inventory() {
@@ -7,6 +8,12 @@ Inventory::Inventory() {
     addItemsToInventory(4, 102);
     addItemsToInventory(5, 2);
     addItemsToInventory(6, 3);
+    addItemsToInventory(7, 1);
+    addItemsToInventory(8, 1);
+    addItemsToInventory(9, 1);
+    addItemsToInventory(10, 1);
+    addItemsToInventory(11, 1);
+    addItemsToInventory(12, 1);
 };
 
 uint32_t Inventory::addItemsToInventory(const uint32_t itemId, const uint32_t quantity) {
@@ -60,4 +67,33 @@ uint32_t Inventory::getItemQuantity(uint32_t itemId) const {
     else {
         return items.at(itemId);
     }
+}
+
+uint32_t Inventory::equipItem(const EquipmentSlot equipmentSlot, const uint32_t itemId) {
+    if (canUseItem(itemId)) {
+        // Swap items if slot is already occupied
+        if (equipment[equipmentSlot] != 0) {
+            addItemsToInventory(equipment[equipmentSlot], 1);
+        }
+        equipment[equipmentSlot] = itemId;
+        return itemId;
+    }
+    else {
+        throw std::logic_error("Armor piece is not in player's inventory");
+    }
+}
+
+uint32_t Inventory::unequipItem(uint32_t itemId) {
+    for (auto equipmentItem : equipment) {
+        if (equipmentItem.second == itemId) {
+            equipment[equipmentItem.first] = 0;
+            addItemsToInventory(itemId, 1);
+            return itemId;
+        }
+    }
+    return 0;
+}
+
+const std::unordered_map<EquipmentSlot, uint32_t> &Inventory::getEquippedItems() const {
+    return equipment;
 }
