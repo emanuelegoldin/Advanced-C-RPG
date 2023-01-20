@@ -69,7 +69,7 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
 
 void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
                               const config::Config& slime_config, const ResourceLoader& loader,
-                              SfxService sfxService) {
+                              SfxService& sfxService) {
     for (const LayerObject& layerObject : layerObjects) {
         const auto& objectClass = layerObject.getObjectClass();
         if (objectClass == "spawn") {
@@ -240,10 +240,6 @@ sf::Vector2f GameMap::getPlayerSpawn() const {
     return playerSpawn;
 }
 
-float GameMap::getZoneSplitTop() const {
-    return zoneSplitTop;
-}
-
 std::vector<std::unique_ptr<Item>>& GameMap::getItems() {
     return items;
 }
@@ -257,14 +253,35 @@ void GameMap::updateViewGridPosition(const sf::View& view) {
                                     static_cast<int>(view.getCenter().y) / 16);
 }
 
-void GameMap::updateAudio(sf::Vector2f lastPosition, sf::Vector2f currentPosition) {
-    if (lastPosition.y < zoneSplitTop && currentPosition.y > zoneSplitTop) {
+void GameMap::updateAudio(sf::Vector2f position) {
+    if (isInZone1(position)) {
         audioServices.musicService.playMusic(MusicType::OpenWorld1);
         audioServices.sfxService.playBackgroundSfx("birds_loop");
-    } else if (lastPosition.y > zoneSplitTop && currentPosition.y < zoneSplitTop) {
+    } else {
         audioServices.musicService.playMusic(MusicType::OpenWorld2);
-        audioServices.sfxService.stopBackgroundSfx();
     }
+}
+
+void GameMap::updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPosition) {
+    if (!isInZone1(lastPosition) && isInZone1(currentPosition)) {
+        playZone1Audio();
+    } else if (isInZone1(lastPosition) && !isInZone1(currentPosition)) {
+        playZone2Audio();
+    }
+}
+
+void GameMap::playZone1Audio() {
+    audioServices.musicService.playMusic(MusicType::OpenWorld1);
+    audioServices.sfxService.playBackgroundSfx("birds_loop");
+}
+
+void GameMap::playZone2Audio() {
+    audioServices.musicService.playMusic(MusicType::OpenWorld2);
+    audioServices.sfxService.stopBackgroundSfx();
+}
+
+bool GameMap::isInZone1(sf::Vector2f position) {
+    return position.y > zoneSplitTop;
 }
 
 void GameMap::render(sf::RenderTarget& target) const {

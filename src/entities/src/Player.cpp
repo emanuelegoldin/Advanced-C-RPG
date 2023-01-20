@@ -60,8 +60,12 @@ void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
     int animationNumber = rand() % 3 + 1;
+    std::string stepType = "human_step_stone";
+    if (isInZone1) {
+        stepType = "human_step_grass";
+    }
     updateAnimation(dTime, "move",
-                    sfxService.getSfxBuffer("human_step_stone_" + std::to_string(animationNumber)));
+                    sfxService.getSfxBuffer(stepType + "_" + std::to_string(animationNumber)));
 }
 
 CombatResult Player::performCombatAction(Entity& target) {
@@ -69,6 +73,7 @@ CombatResult Player::performCombatAction(Entity& target) {
     switch (action) {
         case CombatAction::None: {
             uint32_t direct_damage = target.receiveDamage(100);
+            playSfx("sword_miss_1");
             return { .action_name = "lazing around",
                      .action_result =
                          fmt::format("Daringly you start to power-nap in front of the "
@@ -79,12 +84,14 @@ CombatResult Player::performCombatAction(Entity& target) {
         case CombatAction::Fight: {
             uint32_t attack_damage = getBaseAttackValue();
             uint32_t direct_damage = target.receiveDamage(attack_damage);
+            playSfx("sword_hit_2");
             return { .action_name = "basic attack",
                      .action_result =
                          fmt::format("You swing your imaginary sword and inflict {} damage.",
                                      direct_damage, target.getName(), target.getHp()) };
         }
         default: {
+            playSfx("human_dash_2");
             return { .action_name = "run",
                      .action_result =
                          fmt::format("You run away from the imposing {}.", target.getName()) };
@@ -94,6 +101,10 @@ CombatResult Player::performCombatAction(Entity& target) {
 
 void Player::setIdle() {
     moveDown = moveUp = moveLeft = moveRight = false;
+}
+
+void Player::setIsInZone1(bool newValue) {
+    isInZone1 = newValue;
 }
 
 void Player::setCombatAction(CombatAction action) {

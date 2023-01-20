@@ -15,6 +15,7 @@ class Player : public CollidableEntity {
 
   private:
     bool orientationIsRight = true;
+    bool isInZone1 = false;
     Inventory inventory;
     CombatAction combat_action_;
 
@@ -38,6 +39,7 @@ class Player : public CollidableEntity {
     Inventory& getInventory();
 
     void setIdle();
+    void setIsInZone1(bool newValue);
 
     void setCombatAction(CombatAction action);
     std::pair<uint32_t, CombatAction> getCombatAction() const;

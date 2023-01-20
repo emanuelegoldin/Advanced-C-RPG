@@ -50,7 +50,7 @@ class GameMap {
     void parseTileHitboxes(const std::string& tileSetJson);
     void parseMapObjects(const std::vector<LayerObject>& layerObjects,
                          const config::Config& slime_config, const ResourceLoader& loader,
-                         SfxService sfxService);
+                         SfxService& sfxService);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
                                                             sf::Vector2f currentPosition) const;
@@ -87,12 +87,15 @@ class GameMap {
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
-    float getZoneSplitTop() const;
     std::vector<std::unique_ptr<Slime>>& getSlimes();
     std::vector<std::unique_ptr<Item>>& getItems();
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
-    void updateAudio(sf::Vector2f lastPosition, sf::Vector2f currentPosition);
+    void updateAudio(sf::Vector2f position);
+    void updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPosition);
+    void playZone1Audio();
+    void playZone2Audio();
+    bool isInZone1(sf::Vector2f position);
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
 };

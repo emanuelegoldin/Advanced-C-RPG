@@ -27,6 +27,7 @@ const std::string& BehavioralEnemy::getCombatActionName() const {
 
 CombatResult BehavioralEnemy::performCombatAction(Entity& target) {
     CombatBehavior& behavior = combat_behaviors.currentAction().value();
+    playSfx("human_jump_1");
     return behavior.execute(*this, target);
 }
 

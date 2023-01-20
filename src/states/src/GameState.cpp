@@ -22,11 +22,7 @@ GameState::GameState(const StateConfig& config, const AudioServices& audioServic
     initInventoryDialog();
     player.setPosition(gameMap.getPlayerSpawn());
 
-    if (player.getPosition().y > gameMap.getZoneSplitTop()) {
-        audioServices.musicService.playMusic(MusicType::OpenWorld1);
-    } else {
-        audioServices.musicService.playMusic(MusicType::OpenWorld2);
-    }
+    gameMap.updateAudio(player.getPosition());
 }
 
 void GameState::initDeferredRender() {
@@ -62,12 +58,7 @@ void GameState::pause() {
 
 void GameState::resume() {
     status = StateStatus::Running;
-    if (player.getPosition().y > gameMap.getZoneSplitTop()) {
-        audioServices.musicService.playMusic(MusicType::OpenWorld1);
-        audioServices.sfxService.playBackgroundSfx("birds_loop");
-    } else {
-        audioServices.musicService.playMusic(MusicType::OpenWorld2);
-    }
+    gameMap.updateAudio(player.getPosition());
     std::cout << "GameState resumed!" << std::endl;
 }
 
@@ -80,8 +71,11 @@ void GameState::update(sf::Time dTime) {
     for (auto& ui_component : this->ui_components) {
         ui_component.second->update(mousePosView, mousePosWindow);
     }
-    gameMap.updateAudio({ player.getLastPosition().left, player.getLastPosition().top },
-                        player.getPosition());
+
+    // Updates for audio
+    gameMap.updateAudio(player.getPosition(),
+                        { player.getLastPosition().left, player.getLastPosition().top });
+    player.setIsInZone1(gameMap.isInZone1(player.getPosition()));
 }
 
 void GameState::checkForEnemyCollision() {

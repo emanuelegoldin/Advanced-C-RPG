@@ -15,11 +15,13 @@ class Entity {
     sf::Sprite sprite;
     std::unordered_map<std::string, Animation> animations;
     SfxService& sfxService;
+    sf::Sound sfx;
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
     void updateAnimation(
         sf::Time dTime, const std::string& animation,
         std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer = std::nullopt);
+    void playSfx(const std::string& sfxName);
 
   protected:
     const std::string name;

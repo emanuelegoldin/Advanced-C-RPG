@@ -1,4 +1,5 @@
 #include "Entity.h"
+#include <iostream>
 
 // Entity::Entity() : name{ "no name" } {
 //     movementSpeed = 0.f;
@@ -9,8 +10,7 @@ Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader
     : is_alive_(true), movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
                                initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
-      sfxService(sfxService),
-      name{ initialValues.value<std::string>({ "entity", "name" }) },
+      sfxService(sfxService), name{ initialValues.value<std::string>({ "entity", "name" }) },
       hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
       base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
       shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) }, base_initiative{
@@ -82,6 +82,16 @@ void Entity::loadAnimations(const std::optional<const config::ConfigTable>& anim
                 animations.insert({ name, Animation(sprite, it.table().value()) });
             }
         }
+    }
+}
+
+void Entity::playSfx(const std::string& sfxName) {
+    const auto& bufferOpt = sfxService.getSfxBuffer(sfxName);
+    if (bufferOpt.has_value()) {
+        sfx.setBuffer(bufferOpt.value());
+        sfx.play();
+    } else {
+        std::cerr << "could not find sfx " << sfxName << std::endl;
     }
 }
 

@@ -14,11 +14,12 @@ Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_fr
               sf::Vector2i(padding[0], padding[1]));
     sfxOffset = animation_frames.value<int>({ "sfxOffset" });
     currentSfxOffset = animation_frames.value<int>({ "sfxInitialOffset" });
+    sfx.setVolume(animation_frames.value<float>({ "sfxVolume" }));
 }
 
 void Animation::addFrame(Frame&& frame) {
-    this->frames.emplace_back(std::move(frame));
-    this->length += frame.duration;
+    frames.emplace_back(std::move(frame));
+    length += frame.duration;
 }
 
 // padding(x,y) represent the space between two sprites

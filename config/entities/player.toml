@@ -20,6 +20,7 @@ number_of_sprites=6
 row=0
 frame_duration_seconds=0.15
 padding=[3, 1]
+sfxVolume=0
 sfxOffset=0
 sfxInitialOffset=0
 
@@ -28,5 +29,6 @@ number_of_sprites=6
 row=1
 frame_duration_seconds=0.15
 padding=[3, 1]
+sfxVolume=60
 sfxOffset=2
 sfxInitialOffset=1
