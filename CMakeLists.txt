@@ -13,6 +13,8 @@ Include(FetchContent)
 
 # sfml
 find_package(SFML 2.5 COMPONENTS graphics audio window system REQUIRED)
+
+# RapidJSON
 find_package(RapidJSON REQUIRED)
 
 # tomlplusplus
