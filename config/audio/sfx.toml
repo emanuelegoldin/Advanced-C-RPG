@@ -51,6 +51,26 @@ name="human_damage_3"
 path="assets/sfx/human_damage_3.wav"
 
 [[sfx]]
+name="human_dash_1"
+path="assets/sfx/human_dash_1.wav"
+
+[[sfx]]
+name="human_dash_2"
+path="assets/sfx/human_dash_2.wav"
+
+[[sfx]]
+name="human_jump_1"
+path="assets/sfx/human_jump_1.wav"
+
+[[sfx]]
+name="human_jump_2"
+path="assets/sfx/human_jump_2.wav"
+
+[[sfx]]
+name="human_jump_3"
+path="assets/sfx/human_jump_3.wav"
+
+[[sfx]]
 name="human_special_atk_1"
 path="assets/sfx/human_special_atk_1.wav"
 
@@ -145,6 +165,30 @@ path="assets/sfx/sack_open_2.wav"
 [[sfx]]
 name="sack_open_3"
 path="assets/sfx/sack_open_3.wav"
+
+[[sfx]]
+name="sword_hit_1"
+path="assets/sfx/sword_hit_1.wav"
+
+[[sfx]]
+name="sword_hit_2"
+path="assets/sfx/sword_hit_2.wav"
+
+[[sfx]]
+name="sword_hit_3"
+path="assets/sfx/sword_hit_3.wav"
+
+[[sfx]]
+name="sword_miss_1"
+path="assets/sfx/sword_miss_1.wav"
+
+[[sfx]]
+name="sword_miss_2"
+path="assets/sfx/sword_miss_2.wav"
+
+[[sfx]]
+name="sword_miss_3"
+path="assets/sfx/sword_miss_3.wav"
 
 [[sfx]]
 name="water_1_loop"
