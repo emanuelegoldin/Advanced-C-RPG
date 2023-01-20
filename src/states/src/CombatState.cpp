@@ -51,6 +51,8 @@ CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy
     initBackgroundElements();
     initFeedbackDialog();
     initCombatMenu();
+    if (player_.getInventory().weaponIsEquipped())
+        loadEquippedWeapon();
     player_.setIdle();
     enemy_.startCombat();
 }
@@ -174,7 +176,7 @@ void CombatState::evaluateBattleOrder() {
 }
 
 std::string CombatState::performPlayerTurn() {
-    CombatResult result = player_.performCombatAction(enemy_);
+    CombatResult result = player_.performCombatAction(enemy_, equipment_modifier.damage_);
     return fmt::format("You use {}.\n{}", result.action_name, result.action_result);
 }
 
@@ -205,4 +207,14 @@ void CombatState::pause() {
 
 void CombatState::resume() {
     status = StateStatus::Running;
+}
+
+void CombatState::loadEquippedWeapon() {
+    auto weapon_id = player_.getInventory().getEquippedItems().at(EquipmentSlot::WeaponSlot);
+    auto items = itemConfig("items").arrayOfTables({ "items" });
+    for (auto& item : items) {
+        if (item.value<uint32_t>({ "id" }) == weapon_id) {
+            equipment_modifier.damage_ = item.value<int>({ "damage" });
+        }
+    }
 }

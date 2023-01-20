@@ -26,4 +26,7 @@ class Inventory {
     uint32_t equipItem(EquipmentSlot equipmentSlot, uint32_t itemId);
     uint32_t unequipItem(uint32_t itemId);
     const std::unordered_map<EquipmentSlot, uint32_t>& getEquippedItems() const;
+
+    bool weaponIsEquipped();
+    bool bodyArmorIsEquipped();
 };

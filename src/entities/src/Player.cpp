@@ -64,7 +64,7 @@ void Player::move(sf::Time dTime) {
     updateAnimation(dTime, move_animation_);
 }
 
-CombatResult Player::performCombatAction(Entity& target) {
+CombatResult Player::performCombatAction(Entity& target, std::optional<uint32_t> damage_modifier) {
     auto [initiative, action] = getCombatAction();
     switch (action) {
         case CombatAction::None: {
@@ -80,6 +80,7 @@ CombatResult Player::performCombatAction(Entity& target) {
             uint32_t attack_damage = getBaseAttackValue();
             uint32_t direct_damage = target.receiveDamage(attack_damage);
             setAttack();
+            direct_damage += damage_modifier.value_or(0);
             return { .action_name = "basic attack",
                      .action_result =
                          fmt::format("You swing your imaginary sword and inflict {} damage.",
