@@ -2,8 +2,8 @@
 
 #include <array>
 
-#include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
+#include <SFML/Graphics.hpp>
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -20,11 +20,14 @@ TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
     ResourceLoader loader{ config.rootPath() };
-    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
     MusicService musicService(config.rootPath(), config.audioConfig("music"));
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
-    AudioServices soundServices{musicService, sfxService};
-    GameState state(state_config, soundServices);
+    const StateResources state_config{ .musicService = musicService,
+                                       .sfxService = sfxService,
+                                       .window = dummy,
+                                       .config = config,
+                                       .loader = loader };
+    GameState state(state_config);
 
     REQUIRE_FALSE(state.paused());
 
@@ -46,11 +49,14 @@ TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
     ResourceLoader loader{ config.rootPath() };
-    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
     MusicService musicService(config.rootPath(), config.audioConfig("music"));
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
-    AudioServices soundServices{musicService, sfxService};
-    GameState state(state_config, soundServices);
+    const StateResources state_config{ .musicService = musicService,
+                                       .sfxService = sfxService,
+                                       .window = dummy,
+                                       .config = config,
+                                       .loader = loader };
+    GameState state(state_config);
 
     const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
 
@@ -68,11 +74,14 @@ TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
     ResourceLoader loader{ config.rootPath() };
-    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
     MusicService musicService(config.rootPath(), config.audioConfig("music"));
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
-    AudioServices soundServices{musicService, sfxService};
-    GameState state(state_config, soundServices);
+    const StateResources state_config{ .musicService = musicService,
+                                       .sfxService = sfxService,
+                                       .window = dummy,
+                                       .config = config,
+                                       .loader = loader };
+    GameState state(state_config);
 
     const sf::Event w_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::W);
     const sf::Event a_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::A);

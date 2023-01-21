@@ -20,11 +20,14 @@ TEST_CASE("MainMenuState: Pause/Resume game", "[MainMenuState]") {
     const ResourcePath sample_config_path{ "config/config.toml" };
     const config::GameConfig config(sample_config_path.path());
     ResourceLoader loader{ config.rootPath() };
-    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
     MusicService musicService(config.rootPath(), config.audioConfig("music"));
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
-    AudioServices soundServices{musicService, sfxService};
-    MainMenuState state(state_config, soundServices);
+    const StateResources state_config{ .musicService = musicService,
+                                       .sfxService = sfxService,
+                                       .window = dummy,
+                                       .config = config,
+                                       .loader = loader };
+    MainMenuState state(state_config);
 
     REQUIRE_FALSE(state.paused());
 
