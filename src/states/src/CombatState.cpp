@@ -38,6 +38,7 @@ void CombatState::initBackgroundElements() {
     background_.setTexture(background_texture_);
     background_.setScale(ScaleX, ScaleY);
 
+    enemy_starting_position_ = enemy_.getPosition();
     enemy_.scaleSprite({ -3.f, 3.f });
     enemy_.setPosition(
         { state_config.window.getSize().x * 0.85f, state_config.window.getSize().y * 0.55f });
@@ -50,7 +51,10 @@ void CombatState::initBackgroundElements() {
 
 void CombatState::deinitBackgroundElements() {
     player_.scaleSprite({ 1.f / 3.5f, 1.f / 3.5f });
-    player_.setPosition(player_starting_position_.x, player_starting_position_.y);
+    player_.setPosition(player_starting_position_);
+
+    enemy_.scaleSprite({ 1.0f / -3.f, 1.0f / 3.f });
+    enemy_.setPosition(enemy_starting_position_);
 }
 
 CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy)

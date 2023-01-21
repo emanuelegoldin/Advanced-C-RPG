@@ -18,7 +18,9 @@ InventoryDialog::InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions,
     inventoryGrid.setSize(sf::Vector2f(inventoryGrid.getTexture()->getSize()));
 
     playerRect.setPosition(
+
         sf::Vector2f(inventoryGrid.getGlobalBounds().top, inventoryGrid.getGlobalBounds().left) +
+
         player_char_position + player_char_padding);
     playerRect.setSize(player_char_size - 2.f * player_char_padding);
     playerRect.setTexture(playerSprite.getTexture());
@@ -175,9 +177,12 @@ void InventoryDialog::scaleUiItemCells(const sf::Vector2f scaleVector) {
             itemPos.x =
                 inventoryGrid.getGlobalBounds().left + first_item_position.x * scaleVector.x;
             itemPos.y = inventoryGrid.getGlobalBounds().top +
+
                         (first_item_position.y +
                          (static_cast<float>(cell_height) + spacing_between_cells.y) *
+
                              static_cast<float>(row_num)) *
+
                             scaleVector.y;
             row_num++;
             cell_num = 1;
@@ -211,7 +216,7 @@ void InventoryDialog::scaleUiItemInfoBox(const sf::Vector2f scaleVector) {
                        inventoryGridStartPos.y + inventoryGrid.getSize().y * scaleVector.y });
 }
 
-bool InventoryDialog::isActive() {
+bool InventoryDialog::isActive() const {
     return state == InventoryDialogState::Shown;
 }
 

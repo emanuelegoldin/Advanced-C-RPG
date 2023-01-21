@@ -18,7 +18,9 @@
 #include "Player.h"
 #include "ResourceLoader.h"
 
-class Item {
+#include "Saveable.h"
+
+class Item : public Saveable {
   private:
     const uint32_t itemId;
     const std::string description;
@@ -41,4 +43,7 @@ class Item {
     virtual void useItem(Player& player, Entity& targetEntity);
     virtual void useItem(Player& player);
     virtual void unequipped(Player& player);
+
+    virtual void saveTo(config::ConfigTable& target) const override;
+    virtual void loadFrom(const config::ConfigTable& config) override;
 };

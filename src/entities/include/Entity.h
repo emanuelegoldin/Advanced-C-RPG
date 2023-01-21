@@ -4,12 +4,11 @@
 #include "Config.h"
 #include "ResourceLoader.h"
 
-class Entity {
-  private:
-    bool is_alive_;
-    bool animate_ = true;
+#include "Saveable.h"
 
+class Entity : public Saveable {
   protected:
+    bool animate_ = true;
     float movementSpeed;
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
@@ -63,4 +62,7 @@ class Entity {
     void stopAnimation();
     void activeAnimation();
     bool isAnimationActive() const;
+
+    virtual void saveTo(config::ConfigTable& target) const override;
+    virtual void loadFrom(const config::ConfigTable& config) override;
 };

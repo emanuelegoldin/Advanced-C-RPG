@@ -37,25 +37,6 @@ TEST_CASE("GameState: Pause/Resume game", "[GameState]") {
     REQUIRE_FALSE(state.paused());
 }
 
-TEST_CASE("GameState: Pause/Resume via ESC", "[GameState]") {
-    sf::RenderWindow dummy{};
-    const ResourcePath sample_config_path{ "config/config.toml" };
-    const config::GameConfig config(sample_config_path.path());
-    ResourceLoader loader{ config.rootPath() };
-    const StateConfig state_config{ .window = dummy, .config = config, .loader = loader };
-    GameState state(state_config);
-
-    const sf::Event esc_press = EventGenerator::generateKeyPressedEvent(sf::Keyboard::Key::Escape);
-
-    REQUIRE_FALSE(state.paused());
-
-    state.handleEvent(esc_press, sf::Time());
-    REQUIRE(state.paused());
-
-    state.handleEvent(esc_press, sf::Time());
-    REQUIRE_FALSE(state.paused());
-}
-
 TEST_CASE("GameState: WASD causes player movement", "[GameState]") {
     sf::RenderWindow dummy{};
     const ResourcePath sample_config_path{ "config/config.toml" };

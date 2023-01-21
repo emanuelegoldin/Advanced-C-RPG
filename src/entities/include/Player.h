@@ -64,4 +64,7 @@ class Player : public CollidableEntity {
     virtual uint32_t receiveDamage(uint32_t damage_value) override;
     virtual bool isAlive() const override;
     uint32_t getCurrentHp() const;
+
+    void saveTo(config::ConfigTable& table) const override;
+    void loadFrom(const config::ConfigTable& table) override;
 };

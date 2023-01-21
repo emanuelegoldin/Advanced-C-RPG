@@ -94,3 +94,43 @@ uint32_t Inventory::unequipItem(uint32_t itemId) {
 const std::unordered_map<EquipmentSlot, uint32_t>& Inventory::getEquippedItems() const {
     return equipment;
 }
+
+void Inventory::saveTo(config::ConfigTable& config) const {
+    auto table = config.createTable({ "inventory" });
+
+    std::vector<uint32_t> item_ids;
+    std::vector<uint32_t> quantities;
+
+    for (auto [id, quantity] : items) {
+        item_ids.emplace_back(id);
+        quantities.emplace_back(quantity);
+    }
+
+    table.setArray({ "item_ids" }, item_ids.begin(), item_ids.end());
+    table.setArray({ "quantities" }, quantities.begin(), quantities.end());
+}
+
+void Inventory::loadFrom(const config::ConfigTable& config) {
+    auto optional_table = config.table({ "inventory" });
+
+    if (optional_table.has_value()) {
+        items.clear();
+        auto table = optional_table.value();
+
+        std::vector<uint32_t> item_ids;
+        std::vector<uint32_t> quantities;
+
+        using it_type = decltype(std::back_inserter(item_ids));
+
+        table.arrayValue<uint32_t, it_type>({ "item_ids" }, std::back_inserter(item_ids));
+        table.arrayValue<uint32_t, it_type>({ "quantities" }, std::back_inserter(quantities));
+
+        size_t size = std::min(item_ids.size(), quantities.size());
+        for (size_t i = 0; i < size; ++i) {
+            uint32_t id = item_ids[i];
+            uint32_t amount = quantities[i];
+
+            items[id] = amount;
+        }
+    }
+}

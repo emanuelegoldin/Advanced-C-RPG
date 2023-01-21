@@ -20,6 +20,13 @@ CombatResult BuffBehavior::execute(Entity& source, [[maybe_unused]] Entity& targ
     return { .action_name = getActionName(), .action_result = buildActionMessage(source) };
 }
 
+void BuffBehavior::onCombatEnd(Entity& source) {
+    // reset temporary shield on combat end if the combat ended on this action
+    if (!is_permanent_shield && count == 1) {
+        source.setShieldScore(source.getShieldScore() - shield_amount);
+    }
+}
+
 bool BuffBehavior::isFinished(uint32_t execution_count) {
     uint32_t duration = (shield_amount > 0 && !is_permanent_shield) ? 2 : 1;
     return execution_count >= duration;

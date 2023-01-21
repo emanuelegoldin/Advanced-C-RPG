@@ -1,13 +1,13 @@
 #pragma once
 
 #include "Button.h"
+#include "InventoryItemInfoBox.h"
 #include "ItemCell.h"
 #include "ItemLoader.h"
 #include "Player.h"
 #include "ResourceLoader.h"
 #include "UiComponent.h"
 
-#include "InventoryItemInfoBox.h"
 
 class InventoryDialog : public UiComponent {
   private:
@@ -57,7 +57,7 @@ class InventoryDialog : public UiComponent {
 
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;
-    bool isActive() override;
+    bool isActive() const override;
     void resetState() override;
     void handleEvent(const sf::Event& event) override;
 

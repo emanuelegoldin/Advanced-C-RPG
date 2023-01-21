@@ -20,6 +20,7 @@ class DialogBox : public UiComponent {
 
   public:
     DialogBox(const config::Config& initialValues);
+    DialogBox(DialogBox&& other) = default;
     ~DialogBox();
 
     void setMessage(const std::string& msg);
@@ -31,10 +32,12 @@ class DialogBox : public UiComponent {
     void setTexture(const sf::Texture& texture);
     float getWidth() const;
     float getHeight() const;
+    void setPosition(const sf::Vector2f& position);
+    void scaleToText();
 
     virtual void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     virtual void render(sf::RenderTarget& target) override;
-    virtual bool isActive() override;
+    virtual bool isActive() const override;
     virtual void resetState() override;
     virtual void handleEvent(const sf::Event& event) override;
     virtual void scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) override;

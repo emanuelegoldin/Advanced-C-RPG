@@ -31,6 +31,7 @@ class CombatState : public State {
     std::unordered_map<int, Player::CombatAction> combat_actions_;
 
     sf::Vector2f player_starting_position_;
+    sf::Vector2f enemy_starting_position_;
 
     void initCombatMenu();
     void initFeedbackDialog();

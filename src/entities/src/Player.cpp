@@ -131,6 +131,26 @@ Inventory& Player::getInventory() {
     return this->inventory;
 }
 
+void Player::saveTo(config::ConfigTable& table) const {
+    Entity::saveTo(table);
+    table.set({ "orientation_right" }, orientationIsRight);
+    inventory.saveTo(table);
+}
+
+void Player::loadFrom(const config::ConfigTable& table) {
+    Entity::loadFrom(table);
+    inventory.loadFrom(table);
+
+    orientationIsRight = table.value<bool>({ "orientation_right" });
+    sprite.setScale({ 1, 1 });
+    if (!orientationIsRight) {
+        sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
+        sprite.scale({ -1, 1 });
+    } else {
+        sprite.setOrigin({ 0, 0 });
+    }
+}
+
 void Player::incrementHp(uint32_t increment) {
     hp += increment;
 }

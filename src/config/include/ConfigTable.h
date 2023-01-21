@@ -65,12 +65,14 @@ class ConfigTable {
     template <typename T> T value(const ConfigPath& path) const;
     template <typename T> T valueOrDefault(const ConfigPath& path, const T& default_value) const;
 
-    template <typename T, size_t size> std::array<T, size> arrayValue(const ConfigPath& path) const;
-    template <typename T, size_t size>
-    std::array<T, size> arrayValueOrDefault(const ConfigPath& path,
-                                            const std::array<T, size>& default_value) const;
+    template <typename T, class OutputIt>
+    OutputIt arrayValue(const ConfigPath& path, OutputIt out) const;
 
     template <typename T> void set(const ConfigPath& path, T&& value);
+    template <class InputIt> void setArray(const ConfigPath& path, InputIt first, InputIt last);
+
+    ConfigTable createTable(const ConfigPath& path);
+    void createArrayOfTables(const ConfigPath& path, size_t num_entries);
 
     std::optional<const ConfigTable> table(const ConfigPath& path) const;
     std::optional<ConfigTable> table(const ConfigPath& path);
@@ -121,13 +123,28 @@ template <typename T> T config::ConfigTable::value(const ConfigPath& path) const
 }
 
 template <> inline sf::IntRect config::ConfigTable::value(const ConfigPath& path) const {
-    std::array<int64_t, 4> data = arrayValue<int64_t, 4>(path);
+    std::vector<int64_t> data{};
+    arrayValue<int64_t>(path, std::back_inserter(data));
     return sf::IntRect(data[0], data[1], data[2], data[3]);
 }
 
 template <> inline sf::Vector2f config::ConfigTable::value(const ConfigPath& path) const {
-    std::array<float, 2> data{ arrayValue<float, 2>(path) };
+    std::vector<float> data{};
+    arrayValue<float>(path, std::back_inserter(data));
     return sf::Vector2f{ data[0], data[1] };
+}
+
+template <> inline sf::Vector2i config::ConfigTable::value(const ConfigPath& path) const {
+    std::vector<int> data{};
+    arrayValue<int>(path, std::back_inserter(data));
+    return sf::Vector2i{ data[0], data[1] };
+}
+
+template <> inline sf::Color config::ConfigTable::value(const ConfigPath& path) const {
+    std::vector<uint8_t> data{};
+    arrayValue<uint8_t>(path, std::back_inserter(data));
+    uint8_t alpha = (data.size() >= 4) ? data[3] : 255;
+    return sf::Color{ data[0], data[1], data[2], alpha };
 }
 
 template <typename T>
@@ -139,66 +156,92 @@ T config::ConfigTable::valueOrDefault(const ConfigPath& path, const T& default_v
 template <>
 inline sf::IntRect config::ConfigTable::valueOrDefault(const ConfigPath& path,
                                                        const sf::IntRect& default_value) const {
-    std::array<int64_t, 4> default_array{ default_value.left, default_value.top,
-                                          default_value.width, default_value.height };
-    std::array<int64_t, 4> data = arrayValueOrDefault<int64_t, 4>(path, default_array);
+    auto node = resolvePath(path);
+    std::vector<int64_t> data{ default_value.left, default_value.top, default_value.width,
+                               default_value.height };
+    if (node.is_array()) {
+        arrayValue<int64_t>(path, data.begin());
+    }
     return sf::IntRect(data[0], data[1], data[2], data[3]);
 }
 
 template <>
 inline sf::Vector2f config::ConfigTable::valueOrDefault(const ConfigPath& path,
                                                         const sf::Vector2f& default_value) const {
-    std::array<float, 2> default_array{ default_value.x, default_value.y };
-    std::array<float, 2> data{ arrayValueOrDefault<float, 2>(path, default_array) };
+    auto node = resolvePath(path);
+    std::vector<float> data{ default_value.x, default_value.y };
+    if (node.is_array()) {
+        arrayValue<float>(path, data.begin());
+    }
     return sf::Vector2f{ data[0], data[1] };
 }
 
-template <typename T, size_t size>
-std::array<T, size> config::ConfigTable::arrayValue(const ConfigPath& path) const {
+template <>
+inline sf::Vector2i config::ConfigTable::valueOrDefault(const ConfigPath& path,
+                                                        const sf::Vector2i& default_value) const {
+    auto node = resolvePath(path);
+    std::vector<int> data{ default_value.x, default_value.y };
+    if (node.is_array()) {
+        arrayValue<int>(path, data.begin());
+    }
+    return sf::Vector2i{ data[0], data[1] };
+}
+
+template <>
+inline sf::Color config::ConfigTable::valueOrDefault(const ConfigPath& path,
+                                                     const sf::Color& default_value) const {
+    auto node = resolvePath(path);
+    std::vector<uint8_t> data{ default_value.r, default_value.g, default_value.b, default_value.a };
+    if (node.is_array()) {
+        arrayValue<uint8_t>(path, data.begin());
+    }
+    return sf::Color{ data[0], data[1], data[2], data[3] };
+}
+
+template <typename T, class OutputIt>
+OutputIt config::ConfigTable::arrayValue(const ConfigPath& path, OutputIt out) const {
     auto node = resolvePath(path);
     const toml::array* arr = node.as_array();
-    std::array<T, size> result;
 
-    if (arr == nullptr || arr->size() != result.size()) {
-        throw std::invalid_argument("Path '" + toTomlPath(path) + "' doesn't contain " +
-                                    std::to_string(size) + " values");
+    if (arr == nullptr) {
+        throw std::invalid_argument("Path '" + toTomlPath(path) + "' is not an array");
     }
 
     for (size_t i = 0; i < arr->size(); ++i) {
         std::optional<T> value = arr->at(i).value<T>();
         if (value.has_value()) {
-            result[i] = value.value();
+            (*out) = value.value();
+            ++out;
         }
     }
 
-    return result;
-}
-
-template <typename T, size_t size>
-std::array<T, size>
-config::ConfigTable::arrayValueOrDefault(const ConfigPath& path,
-                                         const std::array<T, size>& default_value) const {
-    auto node = resolvePath(path);
-    const toml::array* arr = node.as_array();
-
-    if (arr == nullptr || arr->size() != size) {
-        return default_value;
-    } else {
-        std::array<T, size> result;
-
-        for (size_t i = 0; i < arr->size(); ++i) {
-            std::optional<T> value = arr->at(i).value<T>();
-            if (value.has_value()) {
-                result[i] = value.value();
-            }
-        }
-
-        return result;
-    }
+    return out;
 }
 
 template <typename T> void config::ConfigTable::set(const ConfigPath& path, T&& value) {
     source_.insert_or_assign(toTomlPath(path), value);
+}
+
+template <> inline void config::ConfigTable::set(const ConfigPath& path, sf::Vector2f&& value) {
+    set(path, toml::array{ value.x, value.y });
+}
+
+template <class InputIt>
+void config::ConfigTable::setArray(const ConfigPath& path, InputIt first, InputIt last) {
+    toml::array arr{};
+    arr.insert(arr.end(), first, last);
+    set(path, arr);
+}
+
+inline config::ConfigTable config::ConfigTable::createTable(const ConfigPath& path) {
+    set(path, toml::table{});
+    return table(path).value();
+}
+
+inline void config::ConfigTable::createArrayOfTables(const ConfigPath& path, size_t num_entries) {
+    toml::array arr{};
+    arr.insert(arr.begin(), num_entries, toml::table{});
+    set(path, arr);
 }
 
 inline std::optional<const config::ConfigTable>
