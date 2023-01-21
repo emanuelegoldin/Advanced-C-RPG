@@ -3,7 +3,6 @@
 #include <memory>
 #include <stack>
 
-#include "AudioServices.h"
 #include "CombatState.h"
 #include "GameConfig.h"
 #include "GameState.h"
@@ -19,7 +18,6 @@ class Game {
     std::unique_ptr<sf::RenderWindow> window;
     MusicService musicService;
     SfxService sfxService;
-    AudioServices soundServices;
     sf::Event sfmlEvent;
 
     sf::Clock dTimeClock;
@@ -27,7 +25,7 @@ class Game {
 
     std::stack<std::unique_ptr<State>> stateStack;
 
-    const StateConfig state_config_;
+    const StateResources state_resources_;
 
     void initWindow();
     void initStates();

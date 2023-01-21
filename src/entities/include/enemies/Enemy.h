@@ -21,7 +21,7 @@ class Enemy : public CollidableEntity {
 
   public:
     Enemy(const config::Config& initialValues, const ResourceLoader& loader,
-          SfxService& sfxService);
+          const SfxService& sfxService);
 
     bool isInCombat() const;
     bool isDefeated() const;

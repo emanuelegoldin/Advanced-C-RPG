@@ -25,7 +25,7 @@ class Player : public CollidableEntity {
 
   public:
     Player(const config::Config& initialValues, const ResourceLoader& loader,
-           SfxService& sfxService);
+           const SfxService& sfxService);
 
     bool moveRight = false;
     bool moveLeft = false;

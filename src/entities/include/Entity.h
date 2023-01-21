@@ -14,13 +14,11 @@ class Entity {
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
     std::unordered_map<std::string, Animation> animations;
-    SfxService& sfxService;
+    const SfxService& sfxService;
     sf::Sound sfx;
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
-    void updateAnimation(
-        sf::Time dTime, const std::string& animation,
-        std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer = std::nullopt);
+    bool updateAnimation(sf::Time dTime, const std::string& animation);
     void playSfx(const std::string& sfxName);
 
   protected:
@@ -32,7 +30,7 @@ class Entity {
 
   public:
     Entity([[maybe_unused]] const config::Config& initialValues,
-           [[maybe_unused]] const ResourceLoader& loader, SfxService& sfxService);
+           [[maybe_unused]] const ResourceLoader& loader, const SfxService& sfxService);
     virtual ~Entity() = default;
 
     // TODO add real health value

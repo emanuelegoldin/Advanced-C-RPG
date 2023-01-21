@@ -40,7 +40,7 @@ class GameState : public State {
     void playSfx(const std::string& sfxName);
 
   public:
-    explicit GameState(const StateConfig& config, const AudioServices& audioServices);
+    explicit GameState(const StateResources& resources);
 
     // Functions
     const Player& getPlayer() const;

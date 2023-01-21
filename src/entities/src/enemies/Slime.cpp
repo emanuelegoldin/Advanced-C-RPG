@@ -4,7 +4,7 @@
 #include "enemies/behaviors/entity/SlimeBehavior.h"
 
 Slime::Slime(const config::Config& initialValues, const ResourceLoader& loader,
-             SfxService& sfxService)
+             const SfxService& sfxService)
     : BehavioralEnemy(initialValues, loader, sfxService) {
     initBehavior();
 }

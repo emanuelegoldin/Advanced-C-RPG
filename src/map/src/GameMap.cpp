@@ -1,7 +1,7 @@
 #include "GameMap.h"
 
-GameMap::GameMap(const ItemLoader& itemLoader, const AudioServices& audioServices)
-    : audioServices(audioServices), itemLoader(itemLoader) {}
+GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService)
+    : musicService(musicService), sfxService(sfxService), itemLoader(itemLoader) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const config::Config& slime_config, const ResourceLoader& loader,
@@ -44,8 +44,7 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         } else if (layer.getType() == "objectgroup") {
-            parseMapObjects(layer.getLayerObjects(), slime_config, loader,
-                            audioServices.sfxService);
+            parseMapObjects(layer.getLayerObjects(), slime_config, loader);
         }
     }
 
@@ -68,8 +67,7 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
 }
 
 void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                              const config::Config& slime_config, const ResourceLoader& loader,
-                              SfxService& sfxService) {
+                              const config::Config& slime_config, const ResourceLoader& loader) {
     for (const LayerObject& layerObject : layerObjects) {
         const auto& objectClass = layerObject.getObjectClass();
         if (objectClass == "spawn") {
@@ -255,10 +253,10 @@ void GameMap::updateViewGridPosition(const sf::View& view) {
 
 void GameMap::updateAudio(sf::Vector2f position) {
     if (isInZone1(position)) {
-        audioServices.musicService.playMusic(MusicType::OpenWorld1);
-        audioServices.sfxService.playBackgroundSfx("birds_loop");
+        musicService.playMusic(MusicType::OpenWorld1);
+        sfxService.playBackgroundSfx("birds_loop");
     } else {
-        audioServices.musicService.playMusic(MusicType::OpenWorld2);
+        musicService.playMusic(MusicType::OpenWorld2);
     }
 }
 
@@ -271,13 +269,13 @@ void GameMap::updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPositio
 }
 
 void GameMap::playZone1Audio() {
-    audioServices.musicService.playMusic(MusicType::OpenWorld1);
-    audioServices.sfxService.playBackgroundSfx("birds_loop");
+    musicService.playMusic(MusicType::OpenWorld1);
+    sfxService.playBackgroundSfx("birds_loop");
 }
 
 void GameMap::playZone2Audio() {
-    audioServices.musicService.playMusic(MusicType::OpenWorld2);
-    audioServices.sfxService.stopBackgroundSfx();
+    musicService.playMusic(MusicType::OpenWorld2);
+    sfxService.stopBackgroundSfx();
 }
 
 bool GameMap::isInZone1(sf::Vector2f position) {

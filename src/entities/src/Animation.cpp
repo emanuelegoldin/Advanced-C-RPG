@@ -1,8 +1,6 @@
 #include "Animation.h"
 #include <iostream>
 
-Animation::~Animation() {}
-
 Animation::Animation(sf::Sprite& target) : target(target) {}
 
 Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_frames)
@@ -16,6 +14,8 @@ Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_fr
     currentSfxOffset = animation_frames.value<int>({ "sfxInitialOffset" });
     sfx.setVolume(animation_frames.value<float>({ "sfxVolume" }));
 }
+
+Animation::~Animation() {}
 
 void Animation::addFrame(Frame&& frame) {
     frames.emplace_back(std::move(frame));
@@ -35,8 +35,7 @@ void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration,
     }
 }
 
-void Animation::update(sf::Time elapsedTime,
-                       std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer) {
+bool Animation::update(sf::Time elapsedTime) {
     totalProgress += elapsedTime;
     float progress = totalProgress.asSeconds();
     for (auto&& frame : frames) {
@@ -46,18 +45,15 @@ void Animation::update(sf::Time elapsedTime,
             if (target.getTextureRect() != frame.rect) {
                 target.setTextureRect(frame.rect);
 
-                if (soundBuffer.has_value()) {
-                    if (currentSfxOffset == 0) {
-                        sfx.setBuffer(soundBuffer.value());
-                        sfx.play();
-                        currentSfxOffset = sfxOffset;
-                    } else {
-                        currentSfxOffset--;
-                    }
+                if (currentSfxOffset == 0) {
+                    currentSfxOffset = sfxOffset;
+                    return true;
+                } else {
+                    currentSfxOffset--;
                 }
             }
 
-            return;
+            return false;
         }
     }
 
@@ -65,4 +61,5 @@ void Animation::update(sf::Time elapsedTime,
     // Reset the total progress after this iteration.
     target.setTextureRect(frames.back().rect);
     totalProgress = sf::Time::Zero;
+    return false;
 }

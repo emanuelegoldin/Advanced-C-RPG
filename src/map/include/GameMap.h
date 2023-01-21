@@ -17,7 +17,8 @@
 #include "TileMap.h"
 #include "TileSet.h"
 #include "enemies/Slime.h"
-#include "AudioServices.h"
+#include "MusicService.h"
+#include "SfxService.h"
 
 #include "Config.h"
 #include "ItemLoader.h"
@@ -39,8 +40,8 @@ class GameMap {
     std::vector<Layer> layers;
     std::unordered_map<int, Hitbox> tileHitboxes;
 
-    AudioServices audioServices;
-    sf::Sound sfx;
+    MusicService& musicService;
+    SfxService& sfxService;
 
     const ItemLoader& itemLoader;
     std::vector<std::unique_ptr<Slime>> slimes;
@@ -49,8 +50,7 @@ class GameMap {
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
     void parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                         const config::Config& slime_config, const ResourceLoader& loader,
-                         SfxService& sfxService);
+                         const config::Config& slime_config, const ResourceLoader& loader);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
                                                             sf::Vector2f currentPosition) const;
@@ -78,7 +78,7 @@ class GameMap {
                                 const sf::FloatRect& playerBounds);
 
   public:
-    GameMap(const ItemLoader& itemLoader, const AudioServices& audioServices);
+    GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
               const config::Config& slime_config, const ResourceLoader& loader,

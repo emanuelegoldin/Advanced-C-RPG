@@ -5,10 +5,8 @@
 
 #include <fmt/core.h>
 
-// Player::Player() : CollidableEntity() {}
-
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
-               SfxService& sfxService)
+               const SfxService& sfxService)
     : CollidableEntity(initialValues, loader, sfxService) {}
 
 void Player::update(sf::Time dTime) {
@@ -59,13 +57,19 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
-    int animationNumber = rand() % 3 + 1;
-    std::string stepType = "human_step_stone";
-    if (isInZone1) {
-        stepType = "human_step_grass";
+    if (updateAnimation(dTime, "move")) {
+        int animationNumber = rand() % 3 + 1;
+        std::string stepType = "human_step_stone";
+        if (isInZone1) {
+            stepType = "human_step_grass";
+        }
+        const auto& soundBuffer =
+            sfxService.getSfxBuffer(stepType + "_" + std::to_string(animationNumber));
+        if (soundBuffer.has_value()) {
+            sfx.setBuffer(soundBuffer->get());
+            sfx.play();
+        }
     }
-    updateAnimation(dTime, "move",
-                    sfxService.getSfxBuffer(stepType + "_" + std::to_string(animationNumber)));
 }
 
 CombatResult Player::performCombatAction(Entity& target) {

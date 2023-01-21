@@ -1,12 +1,8 @@
 #include "Entity.h"
 #include <iostream>
 
-// Entity::Entity() : name{ "no name" } {
-//     movementSpeed = 0.f;
-// }
-
 Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
-               SfxService& sfxService)
+               const SfxService& sfxService)
     : is_alive_(true), movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
                                initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
@@ -66,11 +62,11 @@ void Entity::scaleSprite(sf::Vector2f scale) {
     sprite.scale(scale);
 }
 
-void Entity::updateAnimation(sf::Time dTime, const std::string& animation,
-                             std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer) {
+bool Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
     if (animations.contains(animation)) {
-        animations.at(animation).update(dTime, soundBuffer);
+        return animations.at(animation).update(dTime);
     }
+    return false;
 }
 
 void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {

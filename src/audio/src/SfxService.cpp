@@ -14,14 +14,16 @@ SfxService::SfxService(const std::filesystem::path& root_path, const config::Con
     }
 }
 
-std::optional<std::reference_wrapper<sf::SoundBuffer>>
-SfxService::getSfxBuffer(const std::string& sfxName) {
+std::optional<std::reference_wrapper<const sf::SoundBuffer>>
+SfxService::getSfxBuffer(const std::string& sfxName) const {
     if (!soundBuffers.contains(sfxName)) {
         std::cerr << "Could not find sfx " << sfxName << std::endl;
         return std::nullopt;
     }
 
-    return soundBuffers.at(sfxName);
+    const sf::SoundBuffer& pos = soundBuffers.find(sfxName)->second;
+    return pos;
+
 }
 
 void SfxService::playBackgroundSfx() {

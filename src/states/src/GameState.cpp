@@ -6,17 +6,17 @@
 #include "InventoryDialog.h"
 #include "enemies/Slime.h"
 
-GameState::GameState(const StateConfig& config, const AudioServices& audioServices)
-    : State(config, audioServices), windowSize(window().getSize()),
-      gameMap(itemLoader, audioServices),
-      player(entityConfig("player"), loader(), audioServices.sfxService),
+GameState::GameState(const StateResources& resources)
+    : State(resources), windowSize(window().getSize()),
+      gameMap(itemLoader, resources.musicService, resources.sfxService),
+      player(entityConfig("player"), loader(), resources.sfxService),
       itemLoader(itemConfig("items"), loader()) {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
     initDeferredRender();
     initView();
-    gameMap.init(state_config.config.rootPath(),
+    gameMap.init(resources.config.rootPath(),
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
                  entityConfig("slime"), loader(), view.getSize());
     initInventoryDialog();
@@ -82,7 +82,7 @@ void GameState::checkForEnemyCollision() {
     for (auto& slime : gameMap.getSlimes()) {
         if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
             nextState =
-                std::make_unique<CombatState>(state_config, audioServices, player, *slime.get());
+                std::make_unique<CombatState>(resources, player, *slime.get());
             status = StateStatus::AddState;
             slime->setShowOnMap();
         }
@@ -190,7 +190,7 @@ void GameState::interactWithItem() {
 }
 
 void GameState::playSfx(const std::string& sfxName) {
-    auto buffer = audioServices.sfxService.getSfxBuffer(sfxName);
+    auto buffer = resources.sfxService.getSfxBuffer(sfxName);
     if (buffer.has_value()) {
         sfx.setBuffer(buffer->get());
         sfx.play();

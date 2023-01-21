@@ -13,7 +13,7 @@ void Game::initWindow() {
 }
 
 void Game::initStates() {
-    stateStack.push(std::make_unique<MainMenuState>(state_config_, soundServices));
+    stateStack.push(std::make_unique<MainMenuState>(state_resources_));
 }
 
 Game::Game(const std::string& config_file)
@@ -23,9 +23,9 @@ Game::Game(const std::string& config_file)
                          uint32_t(config_.windowConfig().height) },
           config_.windowConfig().title)),
       musicService(config_.rootPath(), config_.audioConfig("music")),
-      sfxService(config_.rootPath(), config_.audioConfig("sfx")),
-      soundServices{ musicService, sfxService },
-      state_config_{ *window, config_, loader_ } {
+      sfxService(config_.rootPath(), config_.audioConfig("sfx")), state_resources_{
+          musicService, sfxService, *window, config_, loader_
+      } {
     initWindow();
     initStates();
 }

@@ -3,8 +3,8 @@
 #include "Button.h"
 #include "GameState.h"
 
-MainMenuState::MainMenuState(const StateConfig& config, const AudioServices& audioServices)
-    : State(config, audioServices) {
+MainMenuState::MainMenuState(const StateResources& resources)
+    : State(resources) {
     window().setKeyRepeatEnabled(false);
     backgroundImage.setTexture(
         &loader().getTexture(stateConfig("main_menu").value<std::string>({ "background" })));
@@ -28,7 +28,7 @@ MainMenuState::MainMenuState(const StateConfig& config, const AudioServices& aud
     title.setPosition((windowSize.x / 2) - title.getSize().x / 2, windowSize.y / 4);
     initButtons();
 
-    audioServices.musicService.playMusic(MusicType::MainMenu);
+    resources.musicService.playMusic(MusicType::MainMenu);
 }
 
 MainMenuState::~MainMenuState() = default;
@@ -40,8 +40,8 @@ void MainMenuState::pause() {
 
 void MainMenuState::resume() {
     status = StateStatus::Running;
-    audioServices.musicService.playMusic(MusicType::MainMenu);
-    audioServices.sfxService.stopBackgroundSfx();
+    resources.musicService.playMusic(MusicType::MainMenu);
+    resources.sfxService.stopBackgroundSfx();
     std::cout << "MainMenuState resumed!" << std::endl;
 }
 
@@ -107,7 +107,7 @@ void MainMenuState::handleButtonPress() {
     auto& start_button = ui_components[start_button_id];
     auto& quit_button = ui_components[quit_button_id];
     if (start_button != nullptr && start_button->isActive()) {
-        nextState = std::make_unique<GameState>(state_config, audioServices);
+        nextState = std::make_unique<GameState>(resources);
         status = StateStatus::AddState;
         start_button->resetState();
     } else if (quit_button != nullptr && quit_button->isActive()) {

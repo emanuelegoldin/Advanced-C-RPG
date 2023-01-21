@@ -3,7 +3,7 @@
 // BehavioralEnemy::BehavioralEnemy() : Enemy() {}
 
 BehavioralEnemy::BehavioralEnemy(const config::Config& initialValues, const ResourceLoader& loader,
-                                 SfxService& sfxService)
+                                 const SfxService& sfxService)
     : Enemy(initialValues, loader, sfxService) {}
 
 void BehavioralEnemy::finishCombat() {

@@ -1,12 +1,8 @@
 #include "CollidableEntity.h"
 
-//CollidableEntity::CollidableEntity() {
-//    hitbox = Hitbox();
-//}
-
 CollidableEntity::CollidableEntity([[maybe_unused]] const config::Config& initialValues,
                                    [[maybe_unused]] const ResourceLoader& loader,
-                                   SfxService& sfxService)
+                                   const SfxService& sfxService)
     : Entity(initialValues, loader, sfxService),
       hitbox(getPosition(),
              initialValues.value<sf::Vector2f>({ "collidable_entity", "hitbox_offset" }),

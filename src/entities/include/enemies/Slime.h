@@ -7,7 +7,7 @@
 class Slime : public BehavioralEnemy {
   public:
     Slime(const config::Config& initialValues, const ResourceLoader& loader,
-          SfxService& sfxService);
+          const SfxService& sfxService);
 
     void update(sf::Time dtime) override;
     void render(sf::RenderTarget& target) const override;

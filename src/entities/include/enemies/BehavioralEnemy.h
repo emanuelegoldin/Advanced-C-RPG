@@ -17,7 +17,7 @@ class BehavioralEnemy : public Enemy {
 
   public:
     BehavioralEnemy(const config::Config& initialValues, const ResourceLoader& loader,
-                    SfxService& sfxService);
+                    const SfxService& sfxService);
 
     void finishCombat() override;
 

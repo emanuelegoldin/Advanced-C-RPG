@@ -10,11 +10,13 @@
 #include "GameConfig.h"
 #include "ResourceLoader.h"
 
-#include "AudioServices.h"
 #include "MusicService.h"
+#include "SfxService.h"
 #include "StateStatusEnum.h"
 
-struct StateConfig {
+struct StateResources {
+    MusicService& musicService;
+    SfxService& sfxService;
     sf::RenderWindow& window;
     const config::GameConfig& config;
     const ResourceLoader& loader;
@@ -22,17 +24,16 @@ struct StateConfig {
 
 class State {
   protected:
-    StateConfig state_config;
+    StateResources resources;
     StateStatus status;
     std::unique_ptr<State> nextState;
-    AudioServices audioServices;
 
     sf::Vector2i mousePosScreen;
     sf::Vector2i mousePosWindow;
     sf::Vector2f mousePosView;
 
   public:
-    explicit State(const StateConfig& config, const AudioServices& audioServices);
+    explicit State(const StateResources& resources);
     virtual ~State();
 
     virtual void pause() = 0;

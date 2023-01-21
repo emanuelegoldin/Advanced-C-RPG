@@ -13,8 +13,8 @@ class SfxService {
   public:
     SfxService(const std::filesystem::path& root_path, const config::Config& sfx_config);
 
-    std::optional<std::reference_wrapper<sf::SoundBuffer>>
-    getSfxBuffer(const std::string& sfxName);
+    std::optional<std::reference_wrapper<const sf::SoundBuffer>>
+    getSfxBuffer(const std::string& sfxName) const;
     void playBackgroundSfx();
     void playBackgroundSfx(const std::string& sfxName);
     void stopBackgroundSfx();

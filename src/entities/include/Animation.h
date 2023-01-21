@@ -34,6 +34,5 @@ class Animation {
     void addFrame(Frame&& frame);
     void addFrames(int numberOfSprites, int row, sf::Time frameDuration,
                    sf::Vector2i padding = sf::Vector2i(1, 1));
-    void update(sf::Time elapsedTime,
-                std::optional<std::reference_wrapper<sf::SoundBuffer>> soundBuffer = std::nullopt);
+    bool update(sf::Time elapsedTime);
 };
