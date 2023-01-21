@@ -18,7 +18,6 @@
 #include "Player.h"
 #include "ResourceLoader.h"
 
-
 class Item {
   private:
     const uint32_t itemId;
@@ -41,4 +40,5 @@ class Item {
     sf::Sprite& getSprite();
     virtual void useItem(Player& player, Entity& targetEntity);
     virtual void useItem(Player& player);
+    virtual void unequipped(Player& player);
 };

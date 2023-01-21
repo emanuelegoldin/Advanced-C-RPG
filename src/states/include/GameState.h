@@ -7,9 +7,11 @@
 #include "Player.h"
 #include "State.h"
 
+#include "DialogBox.h"
 #include "InventoryDialog.h"
 #include "ItemLoader.h"
 #include "enemies/Slime.h"
+
 
 class GameState : public State {
   private:
@@ -26,6 +28,7 @@ class GameState : public State {
     sf::Sprite renderSprite;
 
     std::unique_ptr<Slime> enemy;
+    DialogBox stats_dialog_;
 
     // Ui Elements
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
@@ -37,6 +40,8 @@ class GameState : public State {
     void updateView();
     void checkForEnemyCollision();
     void interactWithItem();
+    void initStatsDialog();
+    void showStatsDialog(sf::RenderTarget& target);
 
   public:
     explicit GameState(const StateConfig& config);

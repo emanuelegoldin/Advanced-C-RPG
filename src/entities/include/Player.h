@@ -50,5 +50,12 @@ class Player : public CollidableEntity {
     void setCombatAction(CombatAction action);
     std::pair<uint32_t, CombatAction> getCombatAction() const;
 
-    CombatResult performCombatAction(Entity& target, std::optional<uint32_t> damage_modifier);
+    CombatResult performCombatAction(Entity& target);
+
+    void incrementHp(uint32_t increment);
+    void decrementHp(uint32_t decrement);
+    void incrementShieldScore(uint32_t increment);
+    void decrementShieldScore(uint32_t decrement);
+    void incrementBaseAttackValue(uint32_t increment);
+    void decrementBaseAttackValue(uint32_t decrement);
 };

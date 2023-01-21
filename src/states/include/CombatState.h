@@ -5,10 +5,6 @@
 #include "Selection.h"
 #include "State.h"
 #include "enemies/Enemy.h"
-struct EquipmentModifier {
-    uint32_t damage_ = 0;
-    uint32_t armor_ = 0;
-};
 
 class CombatState : public State {
   private:
@@ -21,8 +17,6 @@ class CombatState : public State {
         EvaluateCombatState,
         CombatEnd
     };
-
-    EquipmentModifier equipment_modifier;
 
   private:
     sf::Sprite background_;
@@ -51,7 +45,6 @@ class CombatState : public State {
     std::string performEnemyTurn();
     void showFeedbackDialog(const std::string& message);
     void showCombatMenu();
-    void loadEquippedWeapon();
 
   public:
     CombatState(const StateConfig& config, Player& player, Enemy& enemy);

@@ -58,13 +58,31 @@ void DialogBox::setPosition(const sf::Vector2f& position) {
     text_.setPosition(sf::Vector2f{ background_.getSize().x * 0.1f, background_.getPosition().y });
 }
 
+void DialogBox::moveText(const sf::Vector2f& move) {
+    text_.move(move);
+}
+
+void DialogBox::setTexture(const sf::Texture& texture) {
+    background_.setTexture(&texture);
+}
+
 void DialogBox::setFont(const sf::Font& font) {
     text_.setFont(font);
 }
 
 void DialogBox::setSize(const sf::Vector2f& size) {
-    sf::Vector2f scaled_size = { size.x * 0.9f, size.y * 0.25f };
-    background_.setSize(scaled_size);
-    sf::Vector2f padding = { size.x * 0.05f, size.y * 0.75f };
-    setPosition(padding);
+    background_.setSize(size);
+}
+
+void DialogBox::scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) {
+    background_.setScale(scaleVector);
+    background_.move(newPosition);
+    text_.move(newPosition);
+}
+
+float DialogBox::getWidth() const {
+    return background_.getGlobalBounds().width;
+}
+float DialogBox::getHeight() const {
+    return background_.getGlobalBounds().height;
 }

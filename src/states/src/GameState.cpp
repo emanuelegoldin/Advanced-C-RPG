@@ -5,10 +5,12 @@
 #include "GameState.h"
 #include "InventoryDialog.h"
 #include "enemies/Slime.h"
+#include <fmt/core.h>
 
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()), gameMap(itemLoader),
-      player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()) {
+      player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()),
+      stats_dialog_(guiConfig("stats_dialog")) {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -18,6 +20,7 @@ GameState::GameState(const StateConfig& config)
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
                  entityConfig("slime"), loader(), view.getSize());
     initInventoryDialog();
+    initStatsDialog();
     player.setPosition(gameMap.getPlayerSpawn());
 }
 
@@ -41,6 +44,18 @@ void GameState::initInventoryDialog() {
         sf::Vector2f(0, 0),
         sf::Vector2f(static_cast<float>(windowSize.x), static_cast<float>(windowSize.y)),
         itemLoader, player, stateConfig("inventory"), loader());
+}
+
+void GameState::initStatsDialog() {
+    sf::Vector2f window_size = static_cast<sf::Vector2f>(state_config.window.getSize());
+    stats_dialog_.setSize(window_size);
+    stats_dialog_.setTexture(state_config.loader.getTexture(
+        guiConfig("stats_dialog").value<std::string>({ "configuration", "texture" })));
+    stats_dialog_.setFont(
+        state_config.loader.getFont(guiConfig("stats_dialog"), { "configuration", "font" }));
+    stats_dialog_.scaleByVector(sf::Vector2f{ 0.88f, 0.25f },
+                                sf::Vector2f{ window_size.x * 0.06f, window_size.y * 0.70f });
+    stats_dialog_.moveText({ stats_dialog_.getWidth() * 0.1f, stats_dialog_.getHeight() * 0.1f });
 }
 
 void GameState::pause() {
@@ -103,6 +118,7 @@ void GameState::render(sf::RenderTarget& target) {
     target.draw(renderSprite);
     if (showInventory) {
         showInventoryDialog(target);
+        showStatsDialog(target);
     } else {
         hideInventoryDialog();
     }
@@ -199,6 +215,13 @@ const Player& GameState::getPlayer() const {
 
 void GameState::showInventoryDialog(sf::RenderTarget& target) {
     this->ui_components[inventory_dialog]->renderSelfAndChildren(target);
+}
+
+void GameState::showStatsDialog(sf::RenderTarget& target) {
+    stats_dialog_.setMessage(fmt::format("HP: {}\nAttack: {}\nInitiative: {}\nShield: {} ",
+                                         player.getHp(), player.getBaseAttackValue(),
+                                         player.getInitiative(), player.getShieldScore()));
+    stats_dialog_.render(target);
 }
 
 void GameState::hideInventoryDialog() {

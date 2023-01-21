@@ -94,11 +94,3 @@ uint32_t Inventory::unequipItem(uint32_t itemId) {
 const std::unordered_map<EquipmentSlot, uint32_t>& Inventory::getEquippedItems() const {
     return equipment;
 }
-
-bool Inventory::weaponIsEquipped() {
-    return equipment[EquipmentSlot::WeaponSlot] != 0;
-}
-
-bool Inventory::bodyArmorIsEquipped() {
-    return equipment[EquipmentSlot::BodyArmorSlot] != 0;
-}

@@ -18,8 +18,6 @@ class DialogBox : public UiComponent {
     float letter_spacing_;
     float line_spacing_;
 
-    void setPosition(const sf::Vector2f& position);
-
   public:
     DialogBox(const config::Config& initialValues);
     ~DialogBox();
@@ -28,10 +26,16 @@ class DialogBox : public UiComponent {
     void setShow();
     void setFont(const sf::Font& font);
     void setSize(const sf::Vector2f& size);
+    void setPosition(const sf::Vector2f& position);
+    void moveText(const sf::Vector2f& move);
+    void setTexture(const sf::Texture& texture);
+    float getWidth() const;
+    float getHeight() const;
 
     virtual void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     virtual void render(sf::RenderTarget& target) override;
     virtual bool isActive() override;
     virtual void resetState() override;
     virtual void handleEvent(const sf::Event& event) override;
+    virtual void scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) override;
 };
