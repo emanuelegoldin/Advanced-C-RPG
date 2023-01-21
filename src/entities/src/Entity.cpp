@@ -5,7 +5,7 @@ Entity::Entity() : name{ "no name" } {
 }
 
 Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader)
-    : is_alive_(true), movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
+    : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
                                initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
       name{ initialValues.value<std::string>({ "entity", "name" }) },
@@ -125,4 +125,20 @@ uint32_t Entity::receiveDamage(uint32_t damage_value) {
     uint32_t direct_damage = damage_value - getShieldScore();
     hp = (hp >= direct_damage) ? hp - direct_damage : 0;
     return direct_damage;
+}
+
+void Entity::saveTo(config::ConfigTable& target) const {
+    target.set({ "hp" }, hp);
+    target.set({ "attack" }, base_attack_value);
+    target.set({ "shield" }, shield_score);
+    target.set({ "initiative" }, base_initiative);
+    target.set({ "position" }, getPosition());
+}
+
+void Entity::loadFrom(const config::ConfigTable& config) {
+    hp = config.value<decltype(hp)>({ "hp" });
+    base_attack_value = config.value<decltype(base_attack_value)>({ "attack" });
+    shield_score = config.value<decltype(shield_score)>({ "shield" });
+    base_initiative = config.value<decltype(base_initiative)>({ "initiative" });
+    setPosition(config.value<sf::Vector2f>({ "position" }));
 }

@@ -43,4 +43,7 @@ class Player : public CollidableEntity {
     std::pair<uint32_t, CombatAction> getCombatAction() const;
 
     CombatResult performCombatAction(Entity& target);
+
+    void saveTo(config::ConfigTable& table) const override;
+    void loadFrom(const config::ConfigTable& table) override;
 };

@@ -1,14 +1,25 @@
+#include "GameState.h"
+
 #include <cmath>
 #include <filesystem>
+#include <iostream>
+
+#include <fmt/core.h>
 
 #include "CombatState.h"
-#include "GameState.h"
 #include "InventoryDialog.h"
+#include "PauseMenuState.h"
 #include "enemies/Slime.h"
+
+#include "Save.h"
+#include "Saveable.h"
 
 GameState::GameState(const StateConfig& config)
     : State(config), windowSize(window().getSize()), gameMap(itemLoader),
-      player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()) {
+      player(entityConfig("player"), loader()),
+      itemLoader(itemConfig("items"), loader()), message_dialog_{ DialogBox(stateConfig("game")),
+                                                                  sf::seconds(10.0f) },
+      pause_result_{ PauseMenuAction::Continue, std::nullopt } {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -17,6 +28,7 @@ GameState::GameState(const StateConfig& config)
     gameMap.init(state_config.config.rootPath(),
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
                  entityConfig("slime"), loader(), view.getSize());
+    initMessageDialog();
     initInventoryDialog();
     player.setPosition(gameMap.getPlayerSpawn());
 }
@@ -34,6 +46,14 @@ void GameState::initView() {
     view.setCenter(
         sf::Vector2f(static_cast<float>(windowSize.x) / 2, static_cast<float>(windowSize.y) / 2));
     view.zoom(0.5f);
+}
+
+void GameState::initMessageDialog() {
+    auto& dialog = message_dialog_.content();
+    dialog.setFont(
+        loader().getFont(stateConfig("game").value<std::string>({ "configuration", "font" })));
+    dialog.setSize({ windowSize.x * 0.2f, windowSize.y * 0.15f });
+    dialog.setPosition({ windowSize.x * 0.8f, windowSize.y * 0.025f });
 }
 
 void GameState::initInventoryDialog() {
@@ -55,6 +75,7 @@ void GameState::pause() {
 void GameState::resume() {
     status = StateStatus::Running;
     std::cout << "GameState resumed!" << std::endl;
+    handlePauseMenuResult();
 }
 
 void GameState::update(sf::Time dTime) {
@@ -63,17 +84,25 @@ void GameState::update(sf::Time dTime) {
     player.update(dTime);
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
     checkForEnemyCollision();
+
     for (auto& ui_component : this->ui_components) {
         ui_component.second->update(mousePosView, mousePosWindow);
     }
+    message_dialog_.update(mousePosView, mousePosWindow);
+
+    updateCombatCooldown();
 }
 
 void GameState::checkForEnemyCollision() {
+    if (isCombatCooldownActive()) {
+        return;
+    }
+
     for (auto& slime : gameMap.getSlimes()) {
         if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            nextState = std::make_unique<CombatState>(state_config, player, *slime.get());
+            nextState = std::make_unique<CombatState>(state_config, player, *slime);
             status = StateStatus::AddState;
-            slime->setShowOnMap();
+            activateCombatCooldown();
         }
     }
 }
@@ -94,6 +123,8 @@ void GameState::render(sf::RenderTarget& target) {
 
     renderTexture.setView(window().getDefaultView());
 
+    message_dialog_.render(renderTexture);
+
     // Draw renderTexture on target
     renderTexture.display();
     target.draw(renderSprite);
@@ -108,11 +139,7 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
     (void)dTime;
     if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::Escape) {
-            if (getStatus() != StateStatus::Paused) {
-                pause();
-            } else {
-                resume();
-            }
+            showPauseMenu();
         } else if (event.key.code == sf::Keyboard::F1) {
             debugEnabled = !debugEnabled;
         } else if (event.key.code == sf::Keyboard::A) {
@@ -160,6 +187,32 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
     for (auto& child : ui_components) {
         child.second->handleEvent(event);
     }
+
+    message_dialog_.handleEvent(event);
+}
+
+void GameState::showMessage(const std::string& message) {
+    auto& dialog = message_dialog_.content();
+    dialog.setMessage(message);
+    dialog.scaleToText();
+    dialog.setShow();
+    message_dialog_.restartTimer();
+}
+
+void GameState::showPauseMenu() {
+    nextState =
+        std::make_unique<PauseMenuState>(state_config, renderTexture.getTexture(), pause_result_);
+    status = StateStatus::AddState;
+}
+
+void GameState::handlePauseMenuResult() {
+    switch (pause_result_.action) {
+        case PauseMenuAction::Save: save(pause_result_.target_save.value()); break;
+        case PauseMenuAction::Load: loadSave(pause_result_.target_save.value()); break;
+        case PauseMenuAction::Quit: status = StateStatus::Finished;
+        case PauseMenuAction::Continue:
+        default: break;
+    }
 }
 
 void GameState::interactWithItem() {
@@ -174,6 +227,18 @@ void GameState::interactWithItem() {
     for (const auto& interactedItem : interactedItems) {
         items.erase(std::remove(items.begin(), items.end(), interactedItem.get()), items.end());
     }
+}
+
+void GameState::updateCombatCooldown() {
+    combat_cooldown -= (isCombatCooldownActive() ? 1 : 0);
+}
+
+void GameState::activateCombatCooldown() {
+    combat_cooldown = 180; // 3 seconds on 60 fps
+}
+
+bool GameState::isCombatCooldownActive() const {
+    return combat_cooldown != 0;
 }
 
 void GameState::updateView() {
@@ -199,4 +264,20 @@ void GameState::showInventoryDialog(sf::RenderTarget& target) {
 
 void GameState::hideInventoryDialog() {
     this->ui_components[inventory_dialog]->resetState();
+}
+
+void GameState::loadSave(const Save& save) {
+    if (save.exists()) {
+        save.load(player, "player_savedata.toml");
+        save.load(gameMap, "gamemap_savedata.toml");
+        showMessage(fmt::format("Loaded save '{}'", save.path().filename().string()));
+    } else {
+        showMessage(fmt::format("Save '{}' not found!", save.path().filename().string()));
+    }
+}
+
+void GameState::save(const Save& save) {
+    save.save(player, "player_savedata.toml");
+    save.save(gameMap, "gamemap_savedata.toml");
+    showMessage(fmt::format("Saved to '{}'", save.path().filename().string()));
 }

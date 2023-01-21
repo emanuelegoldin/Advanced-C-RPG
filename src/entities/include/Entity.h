@@ -4,10 +4,9 @@
 #include "Config.h"
 #include "ResourceLoader.h"
 
-class Entity {
-  private:
-    bool is_alive_;
+#include "Saveable.h"
 
+class Entity : public Saveable {
   protected:
     float movementSpeed;
     sf::FloatRect lastPosition;
@@ -61,4 +60,7 @@ class Entity {
 
     virtual uint32_t getInitiative();
     virtual uint32_t receiveDamage(uint32_t damage_value);
+
+    virtual void saveTo(config::ConfigTable& target) const override;
+    virtual void loadFrom(const config::ConfigTable& config) override;
 };
