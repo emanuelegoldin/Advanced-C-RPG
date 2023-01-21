@@ -69,9 +69,13 @@ void Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
     }
 }
 
-bool Entity::updateAnimationOnce(sf::Time dTime, const std::string& animation) {
+bool Entity::updateAnimationOnce(sf::Time dTime, const std::string& animation,
+                                 bool is_final_animation) {
     if (animations.contains(animation)) {
-        return animations.at(animation).updateOnce(dTime);
+        bool is_terminated_ = animations.at(animation).updateOnce(dTime);
+        if (is_final_animation && is_terminated_)
+            animate_ = false;
+        return is_terminated_;
     }
     return false;
 }
@@ -128,4 +132,16 @@ uint32_t Entity::receiveDamage(uint32_t damage_value) {
     uint32_t direct_damage = damage_value - getShieldScore();
     hp = (hp >= direct_damage) ? hp - direct_damage : 0;
     return direct_damage;
+}
+
+void Entity::stopAnimation() {
+    animate_ = false;
+}
+
+void Entity::activeAnimation() {
+    animate_ = true;
+}
+
+bool Entity::isAnimationActive() const {
+    return animate_;
 }

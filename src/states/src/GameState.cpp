@@ -218,9 +218,9 @@ void GameState::showInventoryDialog(sf::RenderTarget& target) {
 }
 
 void GameState::showStatsDialog(sf::RenderTarget& target) {
-    stats_dialog_.setMessage(fmt::format("HP: {}\nAttack: {}\nInitiative: {}\nShield: {} ",
-                                         player.getHp(), player.getBaseAttackValue(),
-                                         player.getInitiative(), player.getShieldScore()));
+    stats_dialog_.setMessage(fmt::format(
+        "HP: {}/{}\nAttack: {}\nInitiative: {}\nShield: {} ", player.getCurrentHp(), player.getHp(),
+        player.getBaseAttackValue(), player.getInitiative(), player.getShieldScore()));
     stats_dialog_.render(target);
 }
 

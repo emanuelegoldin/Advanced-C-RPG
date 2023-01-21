@@ -7,6 +7,7 @@
 class Entity {
   private:
     bool is_alive_;
+    bool animate_ = true;
 
   protected:
     float movementSpeed;
@@ -16,7 +17,8 @@ class Entity {
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
     void updateAnimation(sf::Time dTime, const std::string& animation);
-    bool updateAnimationOnce(sf::Time dTime, const std::string& animation);
+    bool updateAnimationOnce(sf::Time dTime, const std::string& animation,
+                             bool is_final_animation = false);
 
   protected:
     const std::string name;
@@ -51,11 +53,14 @@ class Entity {
     uint32_t getHp() const;
     uint32_t getBaseAttackValue() const;
     uint32_t getShieldScore() const;
-    bool isAlive() const;
+    virtual bool isAlive() const;
 
     void setHp(uint32_t new_amount);
     void setShieldScore(uint32_t new_amount);
 
     virtual uint32_t getInitiative();
     virtual uint32_t receiveDamage(uint32_t damage_value);
+    void stopAnimation();
+    void activeAnimation();
+    bool isAnimationActive() const;
 };

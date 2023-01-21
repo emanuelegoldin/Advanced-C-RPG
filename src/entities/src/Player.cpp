@@ -7,7 +7,9 @@
 Player::Player() : CollidableEntity() {}
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {}
+    : CollidableEntity(initialValues, loader) {
+    current_hp_ = hp;
+}
 
 void Player::update(sf::Time dTime) {
     if (isMoving()) {
@@ -151,4 +153,29 @@ void Player::incrementBaseAttackValue(uint32_t increment) {
 
 void Player::decrementBaseAttackValue(uint32_t decrement) {
     base_attack_value -= decrement;
+}
+
+void Player::heal(uint32_t healing_factor) {
+    current_hp_ = std::min(current_hp_ + healing_factor, hp);
+}
+
+bool Player::canHeal() const {
+    return current_hp_ < hp;
+}
+
+uint32_t Player::receiveDamage(uint32_t damage_value) {
+    if (damage_value < getShieldScore()) {
+        return 0;
+    }
+    uint32_t direct_damage = damage_value - getShieldScore();
+    current_hp_ = (current_hp_ >= direct_damage) ? current_hp_ - direct_damage : 0;
+    return direct_damage;
+}
+
+bool Player::isAlive() const {
+    return current_hp_ > 0;
+}
+
+uint32_t Player::getCurrentHp() const {
+    return current_hp_;
 }

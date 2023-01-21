@@ -12,11 +12,13 @@ void Slime::render(sf::RenderTarget& target) const {
     target.draw(this->sprite);
 }
 
-void Slime::update([[maybe_unused]] sf::Time dtime) {
-    if (isDefeated())
-        updateAnimationOnce(dtime, "defeated");
-    else
-        updateAnimation(dtime, "idle");
+void Slime::update(sf::Time dtime) {
+    if (isAnimationActive()) {
+        if (isDefeated())
+            updateAnimationOnce(dtime, "defeated", true);
+        else
+            updateAnimation(dtime, "idle");
+    }
 }
 
 void Slime::move([[maybe_unused]] sf::Time dTime) {}

@@ -161,7 +161,7 @@ void CombatState::showBattleState() {
     if (enemy_.isAlive() && player_.isAlive()) {
         msg = fmt::format("The fight continues.\nYou have {} hp left.\nYour enemy the mighty "
                           "{} has {} hp left.",
-                          player_.getHp(), enemy_.getName(), enemy_.getHp());
+                          player_.getCurrentHp(), enemy_.getName(), enemy_.getHp());
     } else if (enemy_.isAlive()) {
         msg = fmt::format("Game over, you were no match for the wrath\n of the mighty {}.",
                           enemy_.getName());

@@ -19,6 +19,7 @@ class Player : public CollidableEntity {
     Inventory inventory;
     CombatAction combat_action_;
     Animation animation_;
+    uint32_t current_hp_;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
     bool isIdle() const;
@@ -58,4 +59,9 @@ class Player : public CollidableEntity {
     void decrementShieldScore(uint32_t decrement);
     void incrementBaseAttackValue(uint32_t increment);
     void decrementBaseAttackValue(uint32_t decrement);
+    void heal(uint32_t healing_factor);
+    bool canHeal() const;
+    virtual uint32_t receiveDamage(uint32_t damage_value) override;
+    virtual bool isAlive() const override;
+    uint32_t getCurrentHp() const;
 };
