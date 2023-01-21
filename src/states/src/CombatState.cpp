@@ -17,14 +17,19 @@ void CombatState::initCombatMenu() {
 
     combat_actions_[0] = Player::CombatAction::Fight;
     combat_actions_[1] = Player::CombatAction::Run;
+
+    combat_menu_.setTexture(state_config.loader.getTexture(
+        combat_config.value<std::string>({ "configuration", "texture" })));
 };
 
 void CombatState::initFeedbackDialog() {
     sf::Vector2f window_size = static_cast<sf::Vector2f>(state_config.window.getSize());
     feedback_dialog_.setSize({ window_size.x * 0.9f, window_size.y * 0.25f });
-    feedback_dialog_.setPosition({ window_size.x * 0.05f, window_size.y * 0.75f });
+    feedback_dialog_.setPosition({ window_size.x * 0.05f, window_size.y * 0.73f });
     feedback_dialog_.setFont(
         state_config.loader.getFont(guiConfig("combat_dialog"), { "configuration", "font" }));
+    feedback_dialog_.setTexture(state_config.loader.getTexture(
+        guiConfig("combat_dialog").value<std::string>({ "configuration", "texture" })));
 }
 
 void CombatState::initBackgroundElements() {

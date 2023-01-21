@@ -4,7 +4,7 @@ outline=5
 character_size=17
 letter_spacing=2.0
 line_spacing=1.5
-texture="assets/inventory/stats_dialog.png"
+texture="assets/inventory/dialog.png"
 [scale]
 size=[0.9, 0.25]
 padding=[0.05, 0.75]

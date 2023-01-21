@@ -56,11 +56,8 @@ void DialogBox::setShow() {
 
 void DialogBox::setPosition(const sf::Vector2f& position) {
     background_.setPosition(position);
-    /* sf::Vector2f text_center = { text_.getGlobalBounds().width / 2.f,
-                                 text_.getGlobalBounds().height / 2.f };
-    text_.setOrigin(text_center); */
-    text_.setPosition(sf::Vector2f{ background_.getSize().x * 0.1f + background_.getPosition().x,
-                                    background_.getPosition().y });
+    text_.setPosition(sf::Vector2f{ background_.getSize().x * 0.05f + background_.getPosition().x,
+                                    background_.getSize().y * 0.1f + background_.getPosition().y });
 }
 
 void DialogBox::scaleToText() {

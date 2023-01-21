@@ -73,10 +73,9 @@ template <typename ItemType> class Selection : public UiComponent {
     Selection(sf::Vector2f size, size_t rows, size_t cols, int outline_thickness)
         : background_({ size.x * .9f, size.y * .25f }),
           cursor_(), rows_{ static_cast<int>(rows) }, columns_{ static_cast<int>(cols) } {
-        background_.setFillColor(sf::Color(110, 186, 116));
         background_.setOutlineColor(sf::Color::Black);
         background_.setOutlineThickness(outline_thickness);
-        background_.move(size.x * 0.05f, size.y * 0.75f);
+        background_.move(size.x * 0.05f, size.y * 0.73f);
 
         cursor_.setPointCount(3);
         cursor_.rotate(90.f);
@@ -170,4 +169,6 @@ template <typename ItemType> class Selection : public UiComponent {
     }
 
     void setShow() { show_on_screen_ = true; }
+
+    void setTexture(const sf::Texture& texture) { background_.setTexture(&texture); }
 };

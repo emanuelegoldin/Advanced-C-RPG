@@ -27,7 +27,6 @@ class DialogBox : public UiComponent {
     void setShow();
     void setFont(const sf::Font& font);
     void setSize(const sf::Vector2f& size);
-    void setPosition(const sf::Vector2f& position);
     void moveText(const sf::Vector2f& move);
     void setTexture(const sf::Texture& texture);
     float getWidth() const;

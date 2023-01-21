@@ -36,10 +36,10 @@ class GameState : public State {
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
 
+    DialogBox stats_dialog_;
     TimedUi<DialogBox> message_dialog_;
 
     std::unique_ptr<Slime> enemy;
-    DialogBox stats_dialog_;
 
     PauseMenuResult pause_result_;
 
