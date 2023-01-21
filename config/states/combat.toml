@@ -1,0 +1,3 @@
+font="fonts/alagard.ttf"
+texture="assets/combat/background/castle_background_01.png"
+texture_area=[0, 0, 800, 600]

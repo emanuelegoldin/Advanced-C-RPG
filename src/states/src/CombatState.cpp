@@ -26,26 +26,36 @@ void CombatState::initFeedbackDialog() {
 }
 
 void CombatState::initBackgroundElements() {
-    background_.setFillColor(sf::Color::Cyan);
+    auto TextureSize = background_texture_.getSize(); // Get size of texture.
+    auto WindowSize = state_config.window.getSize();  // Get size of window.
+
+    float ScaleX = (float)WindowSize.x / TextureSize.x;
+    float ScaleY = (float)WindowSize.y / TextureSize.y; // Calculate scale.
+
+    background_.setTexture(background_texture_);
+    background_.setScale(ScaleX, ScaleY);
 
     enemy_.scaleSprite({ -3.f, 3.f });
-    enemy_.setPosition({ this->background_.getGlobalBounds().width * 0.85f,
-                         this->background_.getGlobalBounds().height * 0.1f });
+    enemy_.setPosition(
+        { state_config.window.getSize().x * 0.85f, state_config.window.getSize().y * 0.55f });
 
     player_starting_position_ = player_.getSprite().getPosition();
-    player_.scaleSprite({ 5.f, 5.f });
-    player_.setPosition({ this->background_.getGlobalBounds().width * 0.25f,
-                          this->background_.getGlobalBounds().height * 0.33f });
+    player_.scaleSprite({ 3.5f, 3.5f });
+    player_.setPosition(
+        { state_config.window.getSize().x * 0.1f, state_config.window.getSize().y * 0.55f });
 }
 
 void CombatState::deinitBackgroundElements() {
-    player_.scaleSprite({ 1.0f / 5.0f, 1.0f / 5.0f });
+    player_.scaleSprite({ 1.f / 3.5f, 1.f / 3.5f });
     player_.setPosition(player_starting_position_.x, player_starting_position_.y);
 }
 
 CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy)
-    : State(config), background_(sf::Vector2f{ window().getSize() }), player_(player),
-      enemy_(enemy), order_{ CombatOrder::CombatStart },
+    : State(config), background_(),
+      background_texture_(state_config.loader.getTexture(
+          stateConfig("combat").value<std::string>({ "texture" }),
+          stateConfig("combat").value<sf::IntRect>({ "texture_area" }))),
+      player_(player), enemy_(enemy), order_{ CombatOrder::CombatStart },
       feedback_dialog_(guiConfig("combat_dialog")),
       combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig("combat_menu")) {
     initBackgroundElements();

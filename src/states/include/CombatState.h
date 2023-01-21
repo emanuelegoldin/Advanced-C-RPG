@@ -25,7 +25,8 @@ class CombatState : public State {
     EquipmentModifier equipment_modifier;
 
   private:
-    sf::RectangleShape background_;
+    sf::Sprite background_;
+    sf::Texture background_texture_;
     Player& player_;
     Enemy& enemy_;
     CombatOrder order_;
