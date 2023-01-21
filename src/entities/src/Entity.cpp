@@ -11,8 +11,9 @@ Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader
       name{ initialValues.value<std::string>({ "entity", "name" }) },
       hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
       base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
-      shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) }, base_initiative{
-          initialValues.value<uint32_t>({ "entity", "initiative" })
+      shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) },
+      base_initiative{ initialValues.value<uint32_t>({ "entity", "initiative" }) }, experience{
+          initialValues.value<uint32_t>({ "entity", "exp" })
       } {
     loadAnimations(initialValues.table({ "animation" }));
 }
@@ -122,6 +123,10 @@ void Entity::setShieldScore(uint32_t new_amount) {
 
 uint32_t Entity::getInitiative() {
     return base_initiative;
+}
+
+uint32_t Entity::getExperience() const {
+    return experience;
 }
 
 uint32_t Entity::receiveDamage(uint32_t damage_value) {

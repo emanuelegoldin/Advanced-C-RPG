@@ -25,6 +25,7 @@ class Entity : public Saveable {
     uint32_t base_attack_value;
     uint32_t shield_score;
     uint32_t base_initiative;
+    uint32_t experience;
 
   public:
     Entity();
@@ -58,6 +59,7 @@ class Entity : public Saveable {
     void setShieldScore(uint32_t new_amount);
 
     virtual uint32_t getInitiative();
+    virtual uint32_t getExperience() const;
     virtual uint32_t receiveDamage(uint32_t damage_value);
     void stopAnimation();
     void activeAnimation();

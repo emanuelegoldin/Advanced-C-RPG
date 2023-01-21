@@ -7,9 +7,10 @@
 Player::Player() : CollidableEntity() {}
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader) {
-    current_hp_ = hp;
-}
+    : CollidableEntity(initialValues, loader),
+      current_hp_(hp), level_{ initialValues.value<uint32_t>({ "entity", "level" }) },
+      experience_until_nex_level_{ initialValues.value<uint32_t>(
+          { "entity", "exp_until_next_lvl" }) } {}
 
 void Player::update(sf::Time dTime) {
     if (isMoving()) {
@@ -198,4 +199,28 @@ bool Player::isAlive() const {
 
 uint32_t Player::getCurrentHp() const {
     return current_hp_;
+}
+
+void Player::gainExpPoints(uint32_t exp_points) {
+    experience += exp_points;
+    if (experience >= experience_until_nex_level_)
+        levelUp();
+};
+
+void Player::levelUp() {
+    level_++;
+    experience_until_nex_level_ = std::floor(std::pow(2, 1 + level_ / 3));
+    experience = 0;
+    hp += 5;
+    // Heal when leveling up
+    current_hp_ = hp;
+    base_initiative--;
+}
+
+uint32_t Player::getLevel() const {
+    return level_;
+}
+
+uint32_t Player::getExpUntilNextLevel() const {
+    return experience_until_nex_level_;
 }

@@ -20,6 +20,9 @@ class Player : public CollidableEntity {
     CombatAction combat_action_;
     Animation animation_;
     uint32_t current_hp_;
+    uint32_t level_;
+    uint32_t experience_;
+    uint32_t experience_until_nex_level_;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
     bool isIdle() const;
@@ -29,6 +32,8 @@ class Player : public CollidableEntity {
     static inline const std::string attack_animation_ = "attack";
     static inline const std::string idle_animation_ = "idle";
     static inline const std::string move_animation_ = "move";
+
+    void levelUp();
 
   public:
     Player();
@@ -67,4 +72,7 @@ class Player : public CollidableEntity {
 
     void saveTo(config::ConfigTable& table) const override;
     void loadFrom(const config::ConfigTable& table) override;
+    void gainExpPoints(uint32_t exp_points);
+    uint32_t getLevel() const;
+    uint32_t getExpUntilNextLevel() const;
 };

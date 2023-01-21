@@ -7,6 +7,7 @@ hp=5
 attack=1
 shield=0
 initiative=70
+exp=1
 
 [collidable_entity]
 hitbox_offset=[0, 0]

@@ -282,9 +282,14 @@ void GameState::showInventoryDialog(sf::RenderTarget& target) {
 }
 
 void GameState::showStatsDialog(sf::RenderTarget& target) {
-    stats_dialog_.setMessage(fmt::format(
-        "HP: {}/{}\nAttack: {}\nInitiative: {}\nShield: {} ", player.getCurrentHp(), player.getHp(),
-        player.getBaseAttackValue(), player.getInitiative(), player.getShieldScore()));
+    stats_dialog_.setMessage(fmt::format("Level: {:d}    HP: {:d}/{:d}\n"
+                                         "Exp:{:d}/{:d}  Attack: {:d}\n"
+                                         "               Initiative: {:d}\n"
+                                         "               Shield: {:d}",
+                                         player.getLevel(), player.getCurrentHp(), player.getHp(),
+                                         player.getExperience(), player.getExpUntilNextLevel(),
+                                         player.getBaseAttackValue(), player.getInitiative(),
+                                         player.getShieldScore()));
     stats_dialog_.render(target);
 }
 

@@ -177,6 +177,7 @@ void CombatState::showBattleState() {
     } else {
         msg = fmt::format("Victory, you prevail against the {} and continue\n your quest.",
                           enemy_.getName());
+        player_.gainExpPoints(enemy_.getExperience());
     }
 
     showFeedbackDialog(msg);
