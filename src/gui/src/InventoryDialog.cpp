@@ -83,53 +83,30 @@ void InventoryDialog::updateItemCells() {
     // reset empty cells
     for (int i = static_cast<int>(player.getInventory().getAllItems().size()) + 1; i < num_of_cols * num_of_rows; ++i) {
         auto &itemCell = children[inventory_cell_id_prefix + std::to_string(i)];
-        itemCell->updateContainedItem(0, sf::Sprite(), 0);
+        itemCell->updateContainedItem(Inventory::no_item, sf::Sprite(), 0);
     }
 }
 
 void InventoryDialog::updateArmorCells() {
+    updateArmorCell(EquipmentSlot::HeadArmorSlot, head_armor_cell_id);
+    updateArmorCell(EquipmentSlot::BodyArmorSlot, body_armor_cell_id);
+    updateArmorCell(EquipmentSlot::LegArmorSlot, leg_armor_cell_id);
+    updateArmorCell(EquipmentSlot::WeaponSlot, weapon_cell_id);
+}
+
+void InventoryDialog::updateArmorCell(EquipmentSlot target_slot, const std::string& target_cell_id) {
     auto &equippedItems = player.getInventory().getEquippedItems();
-    if (equippedItems.find(EquipmentSlot::HeadArmorSlot) != equippedItems.end()) {
-        auto &headArmorCell = children[head_armor_cell_id];
-        if (equippedItems.at(EquipmentSlot::HeadArmorSlot) != 0) {
-            auto &headArmorItem = itemLoader.loadItemFromId(equippedItems.at(EquipmentSlot::HeadArmorSlot));
-            headArmorCell->updateContainedItem(headArmorItem.getItemId(), headArmorItem.getSprite(), 1);
-        }
-        else {
-            headArmorCell->updateContainedItem(0, sf::Sprite(), 0);
-        }
-    }
-    if (equippedItems.find(EquipmentSlot::BodyArmorSlot) != equippedItems.end()) {
-        auto &bodyArmorCell = children[body_armor_cell_id];
-        if (equippedItems.at(EquipmentSlot::BodyArmorSlot) != 0) {
-            auto &bodyArmorItem = itemLoader.loadItemFromId(equippedItems.at(EquipmentSlot::BodyArmorSlot));
-            bodyArmorCell->updateContainedItem(bodyArmorItem.getItemId(), bodyArmorItem.getSprite(), 1);
-        }
-        else {
-            bodyArmorCell->updateContainedItem(0, sf::Sprite(), 0);
-        }
-    }
-    if (equippedItems.find(EquipmentSlot::LegArmorSlot) != equippedItems.end()) {
-        auto &legArmorCell = children[leg_armor_cell_id];
-        if (equippedItems.at(EquipmentSlot::LegArmorSlot) != 0) {
-            auto &legArmorItem = itemLoader.loadItemFromId(equippedItems.at(EquipmentSlot::LegArmorSlot));
-            legArmorCell->updateContainedItem(legArmorItem.getItemId(), legArmorItem.getSprite(), 1);
-        }
-        else {
-            legArmorCell->updateContainedItem(0, sf::Sprite(), 0);
-        }
-    }
-    if (equippedItems.find(EquipmentSlot::WeaponSlot) != equippedItems.end()) {
-        auto &weaponCell = children[weapon_cell_id];
-        if (equippedItems.at(EquipmentSlot::WeaponSlot) != 0) {
-            auto &weaponItem = itemLoader.loadItemFromId(equippedItems.at(EquipmentSlot::WeaponSlot));
-            weaponCell->updateContainedItem(weaponItem.getItemId(), weaponItem.getSprite(), 1);
-        }
-        else {
-            weaponCell->updateContainedItem(0, sf::Sprite(), 0);
+    if (equippedItems.find(target_slot) != equippedItems.end()) {
+        auto &cell = children[target_cell_id];
+        if (equippedItems.at(target_slot) != Inventory::no_item) {
+            auto &item = itemLoader.loadItemFromId(equippedItems.at(target_slot));
+            cell->updateContainedItem(item.getItemId(), item.getSprite(), 1);
+        } else {
+            cell->updateContainedItem(Inventory::no_item, sf::Sprite(), 0);
         }
     }
 }
+
 
 void InventoryDialog::scaleInventoryUi(sf::Vector2f scaleVector) {
     inventoryGrid.setScale(scaleVector);
@@ -211,7 +188,7 @@ void InventoryDialog::handleEvent(const sf::Event& event) {
                 active_item_cell = child.first;
             }
             auto containedItemId = child.second->getContainedItemId();
-            if (containedItemId != 0) {
+            if (containedItemId != Inventory::no_item) {
                 active_item_cell = child.first;
                 auto &item = itemLoader.loadItemFromId(child.second->getContainedItemId());
                 if (itemInfoBox->getContainedItemId() != item.getItemId()) {

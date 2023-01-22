@@ -67,6 +67,7 @@ class InventoryDialog : public UiComponent {
     sf::Vector2f getScaleVector(const sf::RenderTarget &target);
     void updateItemCells();
     void updateArmorCells();
+    void updateArmorCell(EquipmentSlot target_slot, const std::string& target_cell_id);
 
     void initArmorCells();
     void initItemCells();
