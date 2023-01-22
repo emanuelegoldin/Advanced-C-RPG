@@ -192,7 +192,7 @@ void InventoryDialog::handleEvent(const sf::Event& event) {
                 active_item_cell = child.first;
                 auto &item = itemLoader.loadItemFromId(child.second->getContainedItemId());
                 if (itemInfoBox->getContainedItemId() != item.getItemId()) {
-                    itemInfoBox->showItemInfo(item.getItemId(), sf::Sprite(item.getSprite()),
+                    itemInfoBox->showItemInfo(item.getItemId(), item.getSprite(),
                                               sf::Vector2f(static_cast<float>(cell_width),
                                                            static_cast<float>(cell_height)), item.getItemDescription(),
                                               item.getItemEffectDescription());
