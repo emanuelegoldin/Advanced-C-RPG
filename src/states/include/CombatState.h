@@ -1,11 +1,12 @@
 #pragma once
 
 #include "Animation.h"
+#include "CombatMenu.h"
 #include "DialogBox.h"
 #include "Player.h"
-#include "Selection.h"
 #include "State.h"
 #include "enemies/Enemy.h"
+
 
 class CombatState : public State {
   private:
@@ -32,7 +33,7 @@ class CombatState : public State {
     bool player_starts_;
 
     DialogBox feedback_dialog_;
-    Selection<sf::Text> combat_menu_;
+    CombatMenu<sf::Text> combat_menu_;
     std::unordered_map<int, Player::CombatAction> combat_actions_;
 
     Animation background_animation_;
