@@ -13,6 +13,20 @@ Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_fr
               sf::seconds(animation_frames.value<float>({ "frame_duration_seconds" })));
 }
 
+Animation::Animation(sf::Sprite& target, std::optional<const config::ConfigTable> optional_table)
+    : Animation(target) {
+    if (optional_table.has_value()) {
+        auto animation_config = optional_table.value().begin().table().value();
+        offset = { animation_config.value<int>({ "offset_x" }),
+                   animation_config.value<int>({ "offset_y" }) };
+        sprite_area = { animation_config.value<int>({ "sprite_width" }),
+                        animation_config.value<int>({ "sprite_height" }) };
+        between_sprite_ = animation_config.value<int>({ "between_sprite" });
+        addFrames(animation_config.value<int>({ "number_of_sprites" }),
+                  sf::seconds(animation_config.value<float>({ "frame_duration_seconds" })));
+    }
+}
+
 Animation::~Animation() {}
 
 void Animation::addFrame(Frame&& frame) {

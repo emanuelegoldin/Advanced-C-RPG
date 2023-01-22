@@ -5,7 +5,7 @@
 #include "CombatResult.h"
 
 void CombatState::initCombatMenu() {
-    auto combat_config = state_config.config.guiConfig("combat_menu");
+    auto combat_config = state_config.config.guiConfig(menu_config_file);
 
     const sf::Font& font = state_config.loader.getFont(combat_config, { "configuration", "font" });
 
@@ -27,21 +27,21 @@ void CombatState::initFeedbackDialog() {
     feedback_dialog_.setSize({ window_size.x * 0.9f, window_size.y * 0.25f });
     feedback_dialog_.setPosition({ window_size.x * 0.05f, window_size.y * 0.73f });
     feedback_dialog_.setFont(
-        state_config.loader.getFont(guiConfig("combat_dialog"), { "configuration", "font" }));
+        state_config.loader.getFont(guiConfig(dialog_config_file), { "configuration", "font" }));
     feedback_dialog_.setTexture(state_config.loader.getTexture(
-        guiConfig("combat_dialog").value<std::string>({ "configuration", "texture" })));
+        guiConfig(dialog_config_file).value<std::string>({ "configuration", "texture" })));
 }
 
 void CombatState::initBackgroundElements() {
     // Resize to fit screen.
-    auto TextureSize = background_texture_.getSize(); // Get size of texture.
-    auto WindowSize = state_config.window.getSize();  // Get size of window.
+    /* auto texture_size = background_texture_.getSize();
+    auto window_size = state_config.window.getSize();
 
-    float ScaleX = (float)WindowSize.x / TextureSize.x;
-    float ScaleY = (float)WindowSize.y / TextureSize.y; // Calculate scale.
+    float ScaleX = (float)window_size.x / texture_size.x;
+    float ScaleY = (float)window_size.y / texture_size.y; */
 
     background_.setTexture(background_texture_);
-    background_.setScale(ScaleX, ScaleY);
+    /* background_.setScale(ScaleX, ScaleY); */
 
     enemy_starting_position_ = enemy_.getPosition();
     enemy_.scaleSprite({ -3.f, 3.f });
@@ -65,11 +65,12 @@ void CombatState::deinitBackgroundElements() {
 CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy)
     : State(config), background_(),
       background_texture_(state_config.loader.getTexture(
-          stateConfig("combat").value<std::string>({ "texture" }),
-          stateConfig("combat").value<sf::IntRect>({ "texture_area" }))),
+          stateConfig(state_config_file).value<std::string>({ "background", "texture" }),
+          stateConfig(state_config_file).value<sf::IntRect>({ "background", "texture_area" }))),
       player_(player), enemy_(enemy), order_{ CombatOrder::CombatStart },
-      feedback_dialog_(guiConfig("combat_dialog")),
-      combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig("combat_menu")) {
+      feedback_dialog_(guiConfig(dialog_config_file)),
+      combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig(menu_config_file)),
+      background_animation_(background_, stateConfig(state_config_file).table({ "animation" })) {
     initBackgroundElements();
     initFeedbackDialog();
     initCombatMenu();
@@ -86,6 +87,7 @@ void CombatState::update(sf::Time dTime) {
 
     player_.update(dTime);
     enemy_.update(dTime);
+    background_animation_.update(dTime);
 }
 
 void CombatState::render(sf::RenderTarget& target) {
@@ -213,7 +215,7 @@ void CombatState::showFeedbackDialog(const std::string& message) {
 }
 
 void CombatState::renderBackgroundElements(sf::RenderTarget& target) {
-    target.draw(this->background_);
+    target.draw(background_);
     enemy_.render(target);
     player_.render(target);
 }

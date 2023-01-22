@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Animation.h"
 #include "DialogBox.h"
 #include "Player.h"
 #include "Selection.h"
@@ -8,6 +9,10 @@
 
 class CombatState : public State {
   private:
+    inline static const std::string state_config_file = "combat";
+    inline static const std::string menu_config_file = "combat_menu";
+    inline static const std::string dialog_config_file = "combat_dialog";
+
     enum class CombatOrder {
         CombatStart,
         PlayerChooseAction,
@@ -30,6 +35,8 @@ class CombatState : public State {
     Selection<sf::Text> combat_menu_;
     std::unordered_map<int, Player::CombatAction> combat_actions_;
 
+    Animation background_animation_;
+
     sf::Vector2f player_starting_position_;
     sf::Vector2f enemy_starting_position_;
 
@@ -46,6 +53,7 @@ class CombatState : public State {
     std::string performEnemyTurn();
     void showFeedbackDialog(const std::string& message);
     void showCombatMenu();
+    void initBackgroundAnimation(const config::ConfigTable& table);
 
   public:
     CombatState(const StateConfig& config, Player& player, Enemy& enemy);

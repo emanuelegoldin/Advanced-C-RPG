@@ -25,6 +25,7 @@ class Animation {
   public:
     Animation(sf::Sprite& target);
     Animation(sf::Sprite& target, const config::ConfigTable& animation_frames);
+    Animation(sf::Sprite& target, std::optional<const config::ConfigTable> optional_table);
     ~Animation();
     void addFrame(Frame&& frame);
     void addFrames(int numberOfSprites, sf::Time frameDuration);
