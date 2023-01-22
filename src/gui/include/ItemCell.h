@@ -11,7 +11,7 @@ class ItemCell : public UiComponent {
     uint32_t itemQuantity = 0;
     sf::Sprite itemSprite;
     sf::Text itemCountText;
-    sf::Texture itemSelectTexture;
+    const sf::Texture& itemSelectTexture;
     const sf::Color hoverColor = sf::Color(0,0,0,50);
     const sf::Color activeColor = sf::Color(128, 0, 0);
     bool hasBeenPressed = false;

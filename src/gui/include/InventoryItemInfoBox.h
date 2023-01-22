@@ -12,7 +12,7 @@ private:
     sf::Text itemDescriptionTextElem;
     sf::Text itemEffectDescriptionTextElem;
     sf::RectangleShape itemInfoGrid;
-    sf::Font font;
+    const sf::Font& font;
     sf::Vector2f itemScaleVector;
 
     inline static const sf::Vector2f item_sprite_position = { 19, 19 };
