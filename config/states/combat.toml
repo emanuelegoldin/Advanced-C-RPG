@@ -13,3 +13,6 @@ offset_y=0
 between_sprite=0
 number_of_sprites=11
 frame_duration_seconds=0.15
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0

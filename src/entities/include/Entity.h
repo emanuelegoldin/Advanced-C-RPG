@@ -18,9 +18,9 @@ class Entity : public Saveable {
     sf::Sound sfx;
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
-    bool updateAnimation(sf::Time dTime, const std::string& animation);
-    bool updateAnimationOnce(sf::Time dTime, const std::string& animation,
-                             bool is_final_animation = false);
+    std::pair<bool, bool> updateAnimation(sf::Time dTime, const std::string& animation);
+    std::pair<bool, bool> updateAnimationOnce(sf::Time dTime, const std::string& animation,
+                                              bool is_final_animation = false);
     void playSfx(const std::string& sfxName);
 
   protected:

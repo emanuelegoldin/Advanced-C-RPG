@@ -22,6 +22,9 @@ offset_y=0
 between_sprite=16
 number_of_sprites=4
 frame_duration_seconds=0.15
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0
 
 [animation.defeated]
 sprite_width=16
@@ -31,4 +34,7 @@ offset_y=120
 between_sprite=16
 number_of_sprites=5
 frame_duration_seconds=0.15
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0
 

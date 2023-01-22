@@ -1,4 +1,5 @@
 #include "Entity.h"
+#include <fmt/core.h>
 #include <iostream>
 
 Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
@@ -63,22 +64,24 @@ void Entity::scaleSprite(sf::Vector2f scale) {
     sprite.scale(scale);
 }
 
-bool Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
+std::pair<bool, bool> Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
     if (animations.contains(animation)) {
         return animations.at(animation).update(dTime);
     }
-    return false;
+    throw std::logic_error(
+        fmt::format("Animation {}s does not exist for entity {}.", animation, getName()));
 }
 
-bool Entity::updateAnimationOnce(sf::Time dTime, const std::string& animation,
-                                 bool is_final_animation) {
+std::pair<bool, bool> Entity::updateAnimationOnce(sf::Time dTime, const std::string& animation,
+                                                  bool is_final_animation) {
     if (animations.contains(animation)) {
-        bool is_terminated_ = animations.at(animation).updateOnce(dTime);
-        if (is_final_animation && is_terminated_)
+        auto p = animations.at(animation).updateOnce(dTime);
+        if (is_final_animation && p.first)
             animate_ = false;
-        return is_terminated_;
+        return p;
     }
-    return false;
+    throw std::logic_error(
+        fmt::format("Animation {}s does not exist for entity {}.", animation, getName()));
 }
 
 void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {

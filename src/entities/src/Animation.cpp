@@ -71,6 +71,7 @@ std::pair<bool, bool> Animation::updateOnce(sf::Time elapsedTime) {
                 } else {
                     currentSfxOffset--;
                 }
+                return std::pair<bool, bool>({ animation_finished, sound });
             }
         }
     }

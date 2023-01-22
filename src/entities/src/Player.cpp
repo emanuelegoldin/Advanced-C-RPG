@@ -16,8 +16,8 @@ void Player::update(sf::Time dTime) {
     if (isMoving()) {
         move(dTime);
     } else if (isAttacking()) {
-        bool finished = updateAnimationOnce(dTime, attack_animation_);
-        if (finished)
+        auto [animation_finished, sound] = updateAnimationOnce(dTime, attack_animation_);
+        if (animation_finished)
             animation_ = Player::Animation::Idle;
     } else {
         updateAnimation(dTime, idle_animation_);
@@ -64,7 +64,7 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
-    if (updateAnimation(dTime, move_animation_)) {
+    if (updateAnimation(dTime, move_animation_).second) {
         int animationNumber = rand() % 3 + 1;
         std::string stepType = "human_step_stone";
         if (isInZone1) {

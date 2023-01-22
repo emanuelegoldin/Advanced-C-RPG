@@ -70,12 +70,12 @@ void GameState::initInventoryDialog() {
 }
 
 void GameState::initStatsDialog() {
-    sf::Vector2f window_size = static_cast<sf::Vector2f>(state_config.window.getSize());
+    sf::Vector2f window_size = static_cast<sf::Vector2f>(resources.window.getSize());
     stats_dialog_.setSize(window_size);
-    stats_dialog_.setTexture(state_config.loader.getTexture(
+    stats_dialog_.setTexture(resources.loader.getTexture(
         guiConfig("stats_dialog").value<std::string>({ "configuration", "texture" })));
     stats_dialog_.setFont(
-        state_config.loader.getFont(guiConfig("stats_dialog"), { "configuration", "font" }));
+        resources.loader.getFont(guiConfig("stats_dialog"), { "configuration", "font" }));
     stats_dialog_.scaleByVector(sf::Vector2f{ 0.88f, 0.25f },
                                 sf::Vector2f{ window_size.x * 0.06f, window_size.y * 0.70f });
     stats_dialog_.moveText({ stats_dialog_.getWidth() * 0.1f, stats_dialog_.getHeight() * 0.1f });
