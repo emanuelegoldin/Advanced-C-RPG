@@ -1,5 +1,6 @@
 #pragma once
 
+#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 
@@ -22,6 +23,10 @@ class Animation {
 
     void resetProgress();
 
+    sf::Sound sfx;
+    int sfxOffset = 0;
+    int currentSfxOffset = 0;
+
   public:
     Animation(sf::Sprite& target);
     Animation(sf::Sprite& target, const config::ConfigTable& animation_frames);
@@ -29,6 +34,6 @@ class Animation {
     ~Animation();
     void addFrame(Frame&& frame);
     void addFrames(int numberOfSprites, sf::Time frameDuration);
-    void update(sf::Time elapsedTime);
+    bool update(sf::Time elapsedTime);
     bool updateOnce(sf::Time elapsedTime);
 };

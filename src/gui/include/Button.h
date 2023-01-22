@@ -11,9 +11,9 @@ class Button : public UiComponent {
     sf::Color baseColor;
     sf::Color hoverColor;
     sf::Color activeColor;
-    sf::Texture baseTexture;
-    sf::Texture hoverTexture;
-    sf::Texture activeTexture;
+    const sf::Texture& baseTexture;
+    const sf::Texture& hoverTexture;
+    const sf::Texture& activeTexture;
     bool hasBeenPressed = false;
 
   public:
@@ -23,7 +23,7 @@ class Button : public UiComponent {
            const sf::Texture& activeTexture);
     Button(const Button& other) = default;
     Button(Button&& other) = default;
-    ~Button() override;
+    virtual ~Button();
 
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;

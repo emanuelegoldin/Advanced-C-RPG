@@ -3,6 +3,7 @@
 #include "Animation.h"
 #include "Config.h"
 #include "ResourceLoader.h"
+#include "SfxService.h"
 
 #include "Saveable.h"
 
@@ -13,11 +14,14 @@ class Entity : public Saveable {
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
     std::unordered_map<std::string, Animation> animations;
+    const SfxService& sfxService;
+    sf::Sound sfx;
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
-    void updateAnimation(sf::Time dTime, const std::string& animation);
+    bool updateAnimation(sf::Time dTime, const std::string& animation);
     bool updateAnimationOnce(sf::Time dTime, const std::string& animation,
                              bool is_final_animation = false);
+    void playSfx(const std::string& sfxName);
 
   protected:
     const std::string name;
@@ -28,9 +32,8 @@ class Entity : public Saveable {
     uint32_t experience;
 
   public:
-    Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
-           [[maybe_unused]] const ResourceLoader& loader);
+           [[maybe_unused]] const ResourceLoader& loader, const SfxService& sfxService);
     virtual ~Entity() = default;
 
     virtual sf::Vector2f getPosition() const;

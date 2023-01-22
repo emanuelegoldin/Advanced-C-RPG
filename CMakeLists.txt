@@ -13,6 +13,8 @@ Include(FetchContent)
 
 # sfml
 find_package(SFML 2.5 COMPONENTS graphics audio window system REQUIRED)
+
+# RapidJSON
 find_package(RapidJSON REQUIRED)
 
 # tomlplusplus
@@ -67,6 +69,7 @@ add_subdirectory(src/config)
 add_subdirectory(src/persistence)
 add_subdirectory(src/items)
 add_subdirectory(src/behaviors)
+add_subdirectory(src/audio)
 add_subdirectory(src/entities)
 add_subdirectory(src/map)
 add_subdirectory(src/gui)

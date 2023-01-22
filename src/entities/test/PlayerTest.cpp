@@ -5,23 +5,34 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+#include "GameConfig.h"
+#include "MusicService.h"
+#include "ResourcePath.h"
 #include <Player.h>
 
 TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
-    Player player;
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
+    Player player(config.entityConfig("player"), loader, sfxService);
 
     REQUIRE_FALSE(player.moveDown);
     REQUIRE_FALSE(player.moveUp);
     REQUIRE_FALSE(player.moveLeft);
     REQUIRE_FALSE(player.moveRight);
 
-    REQUIRE(player.getSprite().getTexture() == nullptr);
+    REQUIRE(player.getSprite().getTexture() != nullptr);
     REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
     REQUIRE(player.rotation() == 0);
 }
 
 TEST_CASE("Player: Move changes getPosition", "[Player]") {
-    Player player;
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
+    Player player(config.entityConfig("player"), loader, sfxService);
 
     const sf::Vector2f start_position(0.0f, 0.0f);
     const float expected_movement_speed = 100.0f;
@@ -41,7 +52,11 @@ TEST_CASE("Player: Move changes getPosition", "[Player]") {
 }
 
 TEST_CASE("Player: update changes the velocity", "[Player]") {
-    Player player;
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
+    Player player(config.entityConfig("player"), loader, sfxService);
     player.setMovementSpeed(1.0f);
 
     REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
@@ -72,7 +87,11 @@ TEST_CASE("Player: update changes the velocity", "[Player]") {
 }
 
 TEST_CASE("Player: Velocity stays 0 when moving in opposite directions", "[Player]") {
-    Player player;
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
+    Player player(config.entityConfig("player"), loader, sfxService);
     player.setMovementSpeed(1.0f);
 
     REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
@@ -92,7 +111,11 @@ TEST_CASE("Player: Velocity stays 0 when moving in opposite directions", "[Playe
 
 TEST_CASE("Player: updateVelocity changes the velocity correctly for diagonal movement",
           "[Player]") {
-    Player player;
+    const ResourcePath sample_config_path{ "config/config.toml" };
+    const config::GameConfig config(sample_config_path.path());
+    ResourceLoader loader{ config.rootPath() };
+    SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
+    Player player(config.entityConfig("player"), loader, sfxService);
     player.setMovementSpeed(10.0f);
 
     player.moveUp = player.moveRight = true;

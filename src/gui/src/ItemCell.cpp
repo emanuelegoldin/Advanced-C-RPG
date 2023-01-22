@@ -3,7 +3,6 @@
 ItemCell::ItemCell(sf::Vector2f position, sf::Vector2f dimensions, const uint32_t itemId,
                    const uint32_t itemCount, const sf::Texture& itemSelectTexture,
                    const sf::Font& font)
-
     : UiComponent(), itemId(itemId), itemSelectTexture(itemSelectTexture) {
     shape.setPosition(position);
     shape.setSize(dimensions);

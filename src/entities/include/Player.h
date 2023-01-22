@@ -16,6 +16,7 @@ class Player : public CollidableEntity {
 
   private:
     bool orientationIsRight = true;
+    bool isInZone1 = false;
     Inventory inventory;
     CombatAction combat_action_;
     Animation animation_;
@@ -35,8 +36,8 @@ class Player : public CollidableEntity {
     void levelUp();
 
   public:
-    Player();
-    Player(const config::Config& initialValues, const ResourceLoader& loader);
+    Player(const config::Config& initialValues, const ResourceLoader& loader,
+           const SfxService& sfxService);
 
     bool moveRight = false;
     bool moveLeft = false;
@@ -51,6 +52,7 @@ class Player : public CollidableEntity {
 
     void setIdle();
     void setAttack();
+    void setIsInZone1(bool newValue);
 
     void setCombatAction(CombatAction action);
     std::pair<uint32_t, CombatAction> getCombatAction() const;

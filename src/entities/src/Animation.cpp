@@ -11,6 +11,9 @@ Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_fr
       between_sprite_{ animation_frames.value<int>({ "between_sprite" }) } {
     addFrames(animation_frames.value<int>({ "number_of_sprites" }),
               sf::seconds(animation_frames.value<float>({ "frame_duration_seconds" })));
+    sfxOffset = animation_frames.value<int>({ "sfxOffset" });
+    currentSfxOffset = animation_frames.value<int>({ "sfxInitialOffset" });
+    sfx.setVolume(animation_frames.value<float>({ "sfxVolume" }));
 }
 
 Animation::Animation(sf::Sprite& target, std::optional<const config::ConfigTable> optional_table)
@@ -30,38 +33,50 @@ Animation::Animation(sf::Sprite& target, std::optional<const config::ConfigTable
 Animation::~Animation() {}
 
 void Animation::addFrame(Frame&& frame) {
-    this->frames.emplace_back(std::move(frame));
-    this->length += frame.duration;
+    frames.emplace_back(std::move(frame));
+    length += frame.duration;
 }
 
 void Animation::addFrames(int numberOfSprites, sf::Time frameDuration) {
     for (int i = 0; i < numberOfSprites; i++) {
-        this->addFrame({ sf::IntRect(offset.x + i * (between_sprite_ + sprite_area.x), offset.y,
-                                     sprite_area.x, sprite_area.y),
-                         frameDuration });
+        addFrame({ sf::IntRect(offset.x + i * (between_sprite_ + sprite_area.x), offset.y,
+                               sprite_area.x, sprite_area.y),
+                   frameDuration });
     }
 }
 
 // TODO: remove updateOnce; move logic into update.
-void Animation::update(sf::Time elapsedTime) {
-    auto finished = updateOnce(elapsedTime);
-    if (finished)
+std::pair<bool, bool> Animation::update(sf::Time elapsedTime) {
+    auto p = updateOnce(elapsedTime);
+    if (p.first)
         resetProgress();
+    return p;
 }
 
-bool Animation::updateOnce(sf::Time elapsedTime) {
+std::pair<bool, bool> Animation::updateOnce(sf::Time elapsedTime) {
+    bool sound = false;
+    bool animation_finished = false;
     totalProgress += elapsedTime;
     float progress = this->totalProgress.asSeconds();
     for (auto& frame : frames) {
         progress -= frame.duration.asSeconds();
 
         if (progress <= 0.f) {
-            target.setTextureRect(frame.rect);
-            return false;
+            if (target.getTextureRect() != frame.rect) {
+                target.setTextureRect(frame.rect);
+
+                if (currentSfxOffset == 0) {
+                    currentSfxOffset = sfxOffset;
+                    sound = true;
+                } else {
+                    currentSfxOffset--;
+                }
+            }
         }
     }
     resetProgress();
-    return true;
+    animation_finished = true;
+    return std::pair<bool, bool>({ animation_finished, sound });
 }
 
 void Animation::resetProgress() {

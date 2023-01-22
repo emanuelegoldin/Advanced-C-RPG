@@ -21,7 +21,7 @@ class MainMenuState : public State {
     std::optional<Save> continue_save_;
 
   public:
-    explicit MainMenuState(const StateConfig& config);
+    explicit MainMenuState(const StateResources& resources);
     ~MainMenuState() override;
 
     void pause() override;

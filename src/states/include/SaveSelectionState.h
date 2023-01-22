@@ -29,7 +29,7 @@ class SaveSelectionState : public State {
     static inline const std::string save_prefix{ "save" };
 
   public:
-    explicit SaveSelectionState(const StateConfig& config,
+    explicit SaveSelectionState(const StateResources& resources,
                                 const SaveSelectionBackground& background,
                                 std::optional<Save>& target_save, SelectionMode mode);
 

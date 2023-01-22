@@ -5,7 +5,6 @@
 #include "EquipmentSlotEnum.h"
 #include "Saveable.h"
 
-
 class Inventory : public Saveable {
   private:
     // Key: Item ID; Value: Quantity
@@ -19,6 +18,8 @@ class Inventory : public Saveable {
 
   public:
     Inventory();
+
+    static inline const uint32_t no_item = 0;
 
     uint32_t addItemsToInventory(uint32_t itemId, uint32_t quantity);
     uint32_t removeItemsFromInventory(uint32_t itemId, uint32_t quantity);

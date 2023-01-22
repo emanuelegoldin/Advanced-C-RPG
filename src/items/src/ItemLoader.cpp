@@ -6,7 +6,8 @@ ItemLoader::ItemLoader(const config::Config& initialValues, const ResourceLoader
     for (const auto& table : items) {
         auto itemTypeStr = table.value<std::string>({ "type" });
         if (itemTypeStr == "HEALING_POTION") {
-            auto item = std::make_unique<HealingPotion>(table, loader);
+            auto healingPower = table.value<uint32_t>({ "healing_power" });
+            auto item = std::make_unique<HealingPotion>(table, loader, healingPower);
             itemMap[item->getItemId()] = std::move(item);
         } else if (itemTypeStr == "STAMINA_POTION") {
             // TODO: replace with StaminaPotion class
@@ -17,7 +18,8 @@ ItemLoader::ItemLoader(const config::Config& initialValues, const ResourceLoader
             auto item = std::make_unique<Item>(table, loader);
             itemMap[item->getItemId()] = std::move(item);
         } else if (itemTypeStr == "WEAPON") {
-            auto item = std::make_unique<Weapon>(table, loader);
+            auto damage = table.value<uint32_t>({ "damage" });
+            auto item = std::make_unique<Weapon>(table, loader, damage);
             itemMap[item->getItemId()] = std::move(item);
         } else if (itemTypeStr == "HEAD_ARMOR") {
             auto item = std::make_unique<HeadArmor>(table, loader);

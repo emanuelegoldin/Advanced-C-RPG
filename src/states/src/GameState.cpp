@@ -15,9 +15,11 @@
 #include "Save.h"
 #include "Saveable.h"
 
-GameState::GameState(const StateConfig& config)
-    : State(config), windowSize(window().getSize()), gameMap(itemLoader),
-      player(entityConfig("player"), loader()), itemLoader(itemConfig("items"), loader()),
+GameState::GameState(const StateResources& resources)
+    : State(resources), windowSize(window().getSize()),
+      gameMap(itemLoader, resources.musicService, resources.sfxService),
+      player(entityConfig("player"), loader(), resources.sfxService),
+      itemLoader(itemConfig("items"), loader()),
       stats_dialog_(guiConfig("stats_dialog")), message_dialog_{ DialogBox(stateConfig("game")),
                                                                  sf::seconds(10.0f) },
       pause_result_{ PauseMenuAction::Continue, std::nullopt } {
@@ -26,13 +28,15 @@ GameState::GameState(const StateConfig& config)
     debugEnabled = false;
     initDeferredRender();
     initView();
-    gameMap.init(state_config.config.rootPath(),
+    gameMap.init(resources.config.rootPath(),
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
                  entityConfig("slime"), loader(), view.getSize());
     initMessageDialog();
     initInventoryDialog();
     initStatsDialog();
     player.setPosition(gameMap.getPlayerSpawn());
+
+    gameMap.updateAudio(player.getPosition());
 }
 
 void GameState::initDeferredRender() {
@@ -88,6 +92,7 @@ void GameState::pause() {
 
 void GameState::resume() {
     status = StateStatus::Running;
+    gameMap.updateAudio(player.getPosition());
     std::cout << "GameState resumed!" << std::endl;
     handlePauseMenuResult();
 }
@@ -109,6 +114,11 @@ void GameState::update(sf::Time dTime) {
     message_dialog_.update(mousePosView, mousePosWindow);
 
     updateCombatCooldown();
+
+    // Updates for audio
+    gameMap.updateAudio(player.getPosition(),
+                        { player.getLastPosition().left, player.getLastPosition().top });
+    player.setIsInZone1(gameMap.isInZone1(player.getPosition()));
 }
 
 void GameState::checkForEnemyCollision() {
@@ -118,7 +128,7 @@ void GameState::checkForEnemyCollision() {
 
     for (auto& slime : gameMap.getSlimes()) {
         if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            nextState = std::make_unique<CombatState>(state_config, player, *slime);
+            nextState = std::make_unique<CombatState>(resources, player, *slime);
             status = StateStatus::AddState;
             activateCombatCooldown();
         }
@@ -174,11 +184,12 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
         } else if (event.key.code == sf::Keyboard::I || event.key.code == sf::Keyboard::Tab) {
             if (status != StateStatus::Paused) {
                 showInventory = !showInventory;
+                if (showInventory) {
+                    playSfx("chest_open_1");
+                } else {
+                    playSfx("chest_close_1");
+                }
             }
-        } else if (event.key.code == sf::Keyboard::C) {
-            enemy.reset(new Slime(entityConfig("slime"), loader()));
-            nextState = std::make_unique<CombatState>(state_config, player, *enemy);
-            status = StateStatus::AddState;
         } else if (event.key.code == sf::Keyboard::Q) {
             status = StateStatus::Finished;
         }
@@ -220,7 +231,7 @@ void GameState::showMessage(const std::string& message) {
 
 void GameState::showPauseMenu() {
     nextState =
-        std::make_unique<PauseMenuState>(state_config, renderTexture.getTexture(), pause_result_);
+        std::make_unique<PauseMenuState>(resources, renderTexture.getTexture(), pause_result_);
     status = StateStatus::AddState;
 }
 
@@ -239,12 +250,21 @@ void GameState::interactWithItem() {
     std::vector<std::unique_ptr<Item>>& items = gameMap.getItems();
     for (auto& item : items) {
         if (item->getSprite().getGlobalBounds().intersects(player.getGlobalBounds())) {
+            playSfx("sack_open_1");
             player.getInventory().addItemsToInventory(item->getItemId(), 1);
             interactedItems.emplace_back(item);
         }
     }
     for (const auto& interactedItem : interactedItems) {
         items.erase(std::remove(items.begin(), items.end(), interactedItem.get()), items.end());
+    }
+}
+
+void GameState::playSfx(const std::string& sfxName) {
+    auto buffer = resources.sfxService.getSfxBuffer(sfxName);
+    if (buffer.has_value()) {
+        sfx.setBuffer(buffer->get());
+        sfx.play();
     }
 }
 

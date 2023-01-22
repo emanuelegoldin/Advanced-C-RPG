@@ -3,8 +3,9 @@
 #include "Node.h"
 #include "enemies/behaviors/entity/SlimeBehavior.h"
 
-Slime::Slime(const config::Config& initialValues, const ResourceLoader& loader)
-    : BehavioralEnemy(initialValues, loader) {
+Slime::Slime(const config::Config& initialValues, const ResourceLoader& loader,
+             const SfxService& sfxService)
+    : BehavioralEnemy(initialValues, loader, sfxService) {
     initBehavior();
 }
 

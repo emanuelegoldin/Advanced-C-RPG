@@ -1,6 +1,8 @@
 #include "State.h"
 
-State::State(const StateConfig& config) : state_config(config), status(StateStatus::Running) {}
+State::State(const StateResources& resources)
+    : resources(resources), status(StateStatus::Running) {
+}
 
 State::~State() {}
 
@@ -9,35 +11,39 @@ bool State::paused() const {
 }
 
 sf::RenderWindow& State::window() {
-    return state_config.window;
+    return resources.window;
 }
 
 const config::GameConfig& State::gameConfig() const {
-    return state_config.config;
+    return resources.config;
 }
 
 const config::Config& State::stateConfig(const std::string& state_name) const {
-    return state_config.config.stateConfig(state_name);
+    return resources.config.stateConfig(state_name);
 }
 
 const config::Config& State::entityConfig(const std::string& entity_name) const {
-    return state_config.config.entityConfig(entity_name);
+    return resources.config.entityConfig(entity_name);
 }
 
 const config::Config& State::mapConfig(const std::string& map_name) const {
-    return state_config.config.mapConfig(map_name);
+    return resources.config.mapConfig(map_name);
 }
 
 const config::Config& State::itemConfig(const std::string& items) const {
-    return state_config.config.itemConfig(items);
+    return resources.config.itemConfig(items);
+}
+
+const config::Config& State::audioConfig(const std::string& audio_name) const {
+    return resources.config.audioConfig(audio_name);
 }
 
 const config::Config& State::guiConfig(const std::string& gui) const {
-    return state_config.config.guiConfig(gui);
+    return resources.config.guiConfig(gui);
 }
 
 const ResourceLoader& State::loader() const {
-    return state_config.loader;
+    return resources.loader;
 }
 
 void State::updateMousePositions(std::optional<std::reference_wrapper<sf::View>> viewOptional) {

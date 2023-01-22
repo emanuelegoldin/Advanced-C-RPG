@@ -10,7 +10,8 @@ static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
 
 /*-- GameMap implemenation --*/
 
-GameMap::GameMap(const ItemLoader& itemLoader) : itemLoader(itemLoader) {}
+GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService)
+    : musicService(musicService), sfxService(sfxService), itemLoader(itemLoader) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const config::Config& slime_config, const ResourceLoader& loader,
@@ -56,6 +57,9 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
             parseMapObjects(layer.getLayerObjects(), slime_config, loader);
         }
     }
+
+    // Parse zone split value
+    zoneSplitTop = static_cast<float>(gridSize) * map_config.value<int>({ "zone_split_top" });
 }
 
 void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
@@ -83,7 +87,7 @@ void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
             item.getSprite().setPosition(layerObject.getX(), layerObject.getY());
             items.emplace_back(std::make_unique<Item>(item));
         } else if (objectClass == "enemy") {
-            auto slime = std::make_unique<Slime>(slime_config, loader);
+            auto slime = std::make_unique<Slime>(slime_config, loader, sfxService);
             slime->setPosition(layerObject.getX(), layerObject.getY());
             slimes.emplace_back(std::move(slime));
         }
@@ -255,6 +259,37 @@ std::vector<std::unique_ptr<Slime>>& GameMap::getSlimes() {
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);
+}
+
+void GameMap::updateAudio(sf::Vector2f position) {
+    if (isInZone1(position)) {
+        musicService.playMusic(MusicType::OpenWorld1);
+        sfxService.playBackgroundSfx("birds_loop");
+    } else {
+        musicService.playMusic(MusicType::OpenWorld2);
+    }
+}
+
+void GameMap::updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPosition) {
+    if (!isInZone1(lastPosition) && isInZone1(currentPosition)) {
+        playZone1Audio();
+    } else if (isInZone1(lastPosition) && !isInZone1(currentPosition)) {
+        playZone2Audio();
+    }
+}
+
+void GameMap::playZone1Audio() {
+    musicService.playMusic(MusicType::OpenWorld1);
+    sfxService.playBackgroundSfx("birds_loop");
+}
+
+void GameMap::playZone2Audio() {
+    musicService.playMusic(MusicType::OpenWorld2);
+    sfxService.stopBackgroundSfx();
+}
+
+bool GameMap::isInZone1(sf::Vector2f position) {
+    return position.y > zoneSplitTop;
 }
 
 void GameMap::render(sf::RenderTarget& target) const {

@@ -31,6 +31,8 @@ class GameState : public State {
     GameMap gameMap;
     Player player;
     ItemLoader itemLoader;
+    sf::Music music;
+    sf::Sound sfx;
 
     sf::View view;
     sf::RenderTexture renderTexture;
@@ -38,8 +40,6 @@ class GameState : public State {
 
     DialogBox stats_dialog_;
     TimedUi<DialogBox> message_dialog_;
-
-    std::unique_ptr<Slime> enemy;
 
     PauseMenuResult pause_result_;
 
@@ -54,6 +54,7 @@ class GameState : public State {
     void interactWithItem();
     void initStatsDialog();
     void showStatsDialog(sf::RenderTarget& target);
+    void playSfx(const std::string& sfxName);
 
     void initMessageDialog();
     void showMessage(const std::string& message);
@@ -66,7 +67,7 @@ class GameState : public State {
     bool isCombatCooldownActive() const;
 
   public:
-    explicit GameState(const StateConfig& config);
+    explicit GameState(const StateResources& resources);
 
     // Functions
     const Player& getPlayer() const;

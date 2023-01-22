@@ -1,13 +1,13 @@
 #include "Player.h"
+#include "SfxService.h"
 
 #include <cmath>
 
 #include <fmt/core.h>
 
-Player::Player() : CollidableEntity() {}
-
-Player::Player(const config::Config& initialValues, const ResourceLoader& loader)
-    : CollidableEntity(initialValues, loader),
+Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
+               const SfxService& sfxService)
+    : CollidableEntity(initialValues, loader, sfxService),
       current_hp_(hp), level_{ initialValues.value<uint32_t>({ "entity", "level" }) },
       experience_until_nex_level_{ initialValues.value<uint32_t>(
           { "entity", "exp_until_next_lvl" }) } {}
@@ -64,7 +64,19 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
-    updateAnimation(dTime, move_animation_);
+    if (updateAnimation(dTime, move_animation_)) {
+        int animationNumber = rand() % 3 + 1;
+        std::string stepType = "human_step_stone";
+        if (isInZone1) {
+            stepType = "human_step_grass";
+        }
+        const auto& soundBuffer =
+            sfxService.getSfxBuffer(stepType + "_" + std::to_string(animationNumber));
+        if (soundBuffer.has_value()) {
+            sfx.setBuffer(soundBuffer->get());
+            sfx.play();
+        }
+    }
 }
 
 CombatResult Player::performCombatAction(Entity& target) {
@@ -72,6 +84,7 @@ CombatResult Player::performCombatAction(Entity& target) {
     switch (action) {
         case CombatAction::None: {
             uint32_t direct_damage = target.receiveDamage(100);
+            playSfx("sword_miss_1");
             return { .action_name = "lazing around",
                      .action_result =
                          fmt::format("Daringly you start to power-nap in front of the "
@@ -83,12 +96,14 @@ CombatResult Player::performCombatAction(Entity& target) {
             uint32_t attack_damage = getBaseAttackValue();
             uint32_t direct_damage = target.receiveDamage(attack_damage);
             setAttack();
+            playSfx("sword_hit_2");
             return { .action_name = "basic attack",
                      .action_result =
                          fmt::format("You swing your imaginary sword and inflict {} damage.",
                                      direct_damage, target.getName(), target.getHp()) };
         }
         default: {
+            playSfx("human_dash_2");
             return { .action_name = "run",
                      .action_result =
                          fmt::format("You run away from the imposing {}.", target.getName()) };
@@ -103,6 +118,10 @@ void Player::setIdle() {
 
 void Player::setAttack() {
     animation_ = Player::Animation::Attack;
+}
+
+void Player::setIsInZone1(bool newValue) {
+    isInZone1 = newValue;
 }
 
 void Player::setCombatAction(CombatAction action) {

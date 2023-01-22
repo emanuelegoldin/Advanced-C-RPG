@@ -6,7 +6,9 @@
 #include "CombatState.h"
 #include "GameConfig.h"
 #include "GameState.h"
+#include "MusicService.h"
 #include "ResourceLoader.h"
+#include "SfxService.h"
 
 class Game {
 
@@ -14,6 +16,8 @@ class Game {
     config::GameConfig config_;
     ResourceLoader loader_;
     std::unique_ptr<sf::RenderWindow> window;
+    MusicService musicService;
+    SfxService sfxService;
     sf::Event sfmlEvent;
 
     sf::Clock dTimeClock;
@@ -21,7 +25,7 @@ class Game {
 
     std::stack<std::unique_ptr<State>> stateStack;
 
-    const StateConfig state_config_;
+    const StateResources state_resources_;
 
     void initWindow();
     void initStates();
