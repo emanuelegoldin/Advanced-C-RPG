@@ -17,8 +17,9 @@
 #include "Inventory.h"
 #include "ResourceLoader.h"
 
+#include "Saveable.h"
 
-class Item {
+class Item : public Saveable {
   private:
     const uint32_t itemId;
     const std::string description;
@@ -33,4 +34,7 @@ class Item {
 
     uint32_t getItemId() const;
     virtual void useItem(Entity& targetEntity);
+
+    virtual void saveTo(config::ConfigTable& target) const override;
+    virtual void loadFrom(const config::ConfigTable& config) override;
 };

@@ -2,6 +2,7 @@
 
 #include "Button.h"
 #include "GameState.h"
+#include "SaveSelectionState.h"
 
 MainMenuState::MainMenuState(const StateResources& resources)
     : State(resources) {
@@ -43,6 +44,10 @@ void MainMenuState::resume() {
     resources.musicService.playMusic(MusicType::MainMenu);
     resources.sfxService.stopBackgroundSfx();
     std::cout << "MainMenuState resumed!" << std::endl;
+
+    if (isSaveSelected()) {
+        startGameWithSave();
+    }
 }
 
 void MainMenuState::update([[maybe_unused]] sf::Time dTime) {
@@ -91,8 +96,12 @@ void MainMenuState::initButtons() {
         sf::Vector2f(firstButtonPosition), sf::Vector2f(floor(buttonWidth), floor(buttonHeight)),
         "New Game", font, baseBtnColor, hoverBtnColor, activeBtnColor, baseBtnTexture,
         hoverBtnTexture, activeBtnTexture);
-    ui_components[quit_button_id] = std::make_unique<Button>(
+    ui_components[continue_buttion_id] = std::make_unique<Button>(
         sf::Vector2f(firstButtonPosition.x, firstButtonPosition.y + buttonHeight + 10),
+        sf::Vector2f(floor(buttonWidth), floor(buttonHeight)), "Continue", font, baseBtnColor,
+        hoverBtnColor, activeBtnColor, baseBtnTexture, hoverBtnTexture, activeBtnTexture);
+    ui_components[quit_button_id] = std::make_unique<Button>(
+        sf::Vector2f(firstButtonPosition.x, firstButtonPosition.y + 2 * buttonHeight + 20),
         sf::Vector2f(floor(buttonWidth), floor(buttonHeight)), "Quit", font, baseBtnColor,
         hoverBtnColor, activeBtnColor, baseBtnTexture, hoverBtnTexture, activeBtnTexture);
 }
@@ -106,11 +115,45 @@ void MainMenuState::updateButtonStates() {
 void MainMenuState::handleButtonPress() {
     auto& start_button = ui_components[start_button_id];
     auto& quit_button = ui_components[quit_button_id];
+    auto& continue_button = ui_components[continue_buttion_id];
+
     if (start_button != nullptr && start_button->isActive()) {
         nextState = std::make_unique<GameState>(resources);
         status = StateStatus::AddState;
         start_button->resetState();
     } else if (quit_button != nullptr && quit_button->isActive()) {
-        status = StateStatus::Finished;
+        this->status = StateStatus::Finished;
+    } else if (continue_button != nullptr && continue_button->isActive()) {
+        showSaveSelection();
+        continue_button->resetState();
     }
+}
+
+bool MainMenuState::isSaveSelected() const {
+    return continue_save_.has_value();
+}
+
+void MainMenuState::showSaveSelection() {
+    // create background texture
+    sf::RenderTexture render_texture;
+    render_texture.create(window().getSize().x, window().getSize().y);
+    render_texture.draw(backgroundColor);
+    render_texture.draw(backgroundImage);
+    render_texture.display();
+
+    SaveSelectionBackground background{ .texture = render_texture.getTexture(),
+                                        .fill_color = sf::Color::White };
+
+    nextState = std::make_unique<SaveSelectionState>(state_config, background, continue_save_,
+                                                     SaveSelectionState::SelectionMode::Load);
+    status = StateStatus::AddState;
+}
+
+void MainMenuState::startGameWithSave() {
+    std::unique_ptr<GameState> game = std::make_unique<GameState>(state_config);
+    game->loadSave(continue_save_.value());
+    continue_save_.reset();
+
+    nextState = std::move(game);
+    status = StateStatus::AddState;
 }

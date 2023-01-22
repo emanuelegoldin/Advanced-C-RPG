@@ -1,0 +1,4 @@
+font="fonts/alagard.ttf"
+button_pressed="assets/menu/button_pressed.png"
+button_hover="assets/menu/button_hover.png"
+button_unpressed="assets/menu/button_unpressed.png"

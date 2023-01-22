@@ -13,7 +13,7 @@ add_library(libentities OBJECT
     src/enemies/behaviors/entity/SlimeBehavior.cpp
     src/Inventory.cpp
 )
-target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt libaudio libbt PRIVATE libconfig)
+target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt libaudio libbt libpersistence PRIVATE libconfig)
 target_include_directories(libentities PUBLIC include/)
 
 add_executable(test-entities test/PlayerTest.cpp)

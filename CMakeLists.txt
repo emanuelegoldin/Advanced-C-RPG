@@ -66,6 +66,7 @@ set(CMAKE_TEST_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/test)
 
 # components (Note: order is important)
 add_subdirectory(src/config)
+add_subdirectory(src/persistence)
 add_subdirectory(src/items)
 add_subdirectory(src/behaviors)
 add_subdirectory(src/audio)

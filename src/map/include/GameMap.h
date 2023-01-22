@@ -23,7 +23,9 @@
 #include "Config.h"
 #include "ItemLoader.h"
 
-class GameMap {
+#include "Saveable.h"
+
+class GameMap : public Saveable {
   private:
     int gridSize;
     float zoneSplitTop;
@@ -77,6 +79,9 @@ class GameMap {
     static bool isLeftCollision(const sf::FloatRect& tileHitboxBounds,
                                 const sf::FloatRect& playerBounds);
 
+    void loadEntities(const config::ConfigTable& config);
+    void loadItems(const config::ConfigTable& config);
+
   public:
     GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService);
 
@@ -98,4 +103,7 @@ class GameMap {
     bool isInZone1(sf::Vector2f position);
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
+
+    void saveTo(config::ConfigTable& target) const override;
+    void loadFrom(const config::ConfigTable& config) override;
 };

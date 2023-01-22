@@ -1,5 +1,5 @@
-add_library(libgui OBJECT src/Button.cpp src/DialogBox.cpp src/UiComponent.cpp src/InventoryDialog.cpp src/ItemCell.cpp)
-target_link_libraries(libgui INTERFACE compile_flags PUBLIC sfml-graphics PRIVATE libconfig libaudio libentities libitems)
+add_library(libgui OBJECT src/Button.cpp src/DialogBox.cpp src/UiComponent.cpp src/InventoryDialog.cpp src/ItemCell.cpp src/SelectionDialog.cpp)
+target_link_libraries(libgui INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt PRIVATE libconfig libaudio libentities libitems)
 target_include_directories(libgui PUBLIC include/)
 
 add_executable(test-gui test/ButtonTest.cpp)

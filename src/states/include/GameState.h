@@ -5,14 +5,25 @@
 #include "Config.h"
 #include "GameMap.h"
 #include "Player.h"
+
+#include "PauseMenuState.h"
 #include "State.h"
 
+#include "DialogBox.h"
 #include "InventoryDialog.h"
 #include "ItemLoader.h"
+#include "TimedUi.h"
 #include "enemies/Slime.h"
+
+#include "Save.h"
 
 class GameState : public State {
   private:
+    inline static const std::string inventory_dialog = "INVENTORY_DIALOG";
+
+  private:
+    uint32_t combat_cooldown = 0;
+
     bool showInventory = false;
     bool debugEnabled;
     sf::Vector2u windowSize;
@@ -27,9 +38,12 @@ class GameState : public State {
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
 
+    TimedUi<DialogBox> message_dialog_;
+
+    PauseMenuResult pause_result_;
+
     // Ui Elements
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
-    inline static const std::string inventory_dialog = "INVENTORY_DIALOG";
 
     // Functions
     void initDeferredRender();
@@ -38,6 +52,16 @@ class GameState : public State {
     void checkForEnemyCollision();
     void interactWithItem();
     void playSfx(const std::string& sfxName);
+
+    void initMessageDialog();
+    void showMessage(const std::string& message);
+
+    void showPauseMenu();
+    void handlePauseMenuResult();
+
+    void updateCombatCooldown();
+    void activateCombatCooldown();
+    bool isCombatCooldownActive() const;
 
   public:
     explicit GameState(const StateResources& resources);
@@ -54,4 +78,7 @@ class GameState : public State {
     void initInventoryDialog();
     void showInventoryDialog(sf::RenderTarget& target);
     void hideInventoryDialog();
+
+    void loadSave(const Save& save);
+    void save(const Save& save);
 };

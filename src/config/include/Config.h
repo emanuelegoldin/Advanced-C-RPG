@@ -31,10 +31,8 @@ class Config {
     template <typename T> T value(const ConfigPath& path) const;
     template <typename T> T valueOrDefault(const ConfigPath& path, const T& default_value) const;
 
-    template <typename T, size_t size> std::array<T, size> arrayValue(const ConfigPath& path) const;
-    template <typename T, size_t size>
-    std::array<T, size> arrayValueOrDefault(const ConfigPath& path,
-                                            const std::array<T, size>& default_value) const;
+    template <typename T, class OutputIt>
+    OutputIt arrayValue(const ConfigPath& path, OutputIt out) const;
 
     template <typename T> void set(const ConfigPath& path, T&& value);
 
@@ -43,6 +41,10 @@ class Config {
 
     const std::vector<ConfigTable> arrayOfTables(const ConfigPath& path) const;
     std::vector<ConfigTable> arrayOfTables(const ConfigPath& path);
+
+    friend std::ostream& operator<<(std::ostream& os, const config::Config& config) {
+        return (os << config.table_);
+    }
 
   private:
     toml::table table_;
@@ -83,15 +85,9 @@ inline T config::Config::valueOrDefault(const ConfigPath& path, const T& default
     return root_.valueOrDefault(path, default_value);
 }
 
-template <typename T, size_t size>
-inline std::array<T, size> config::Config::arrayValue(const ConfigPath& path) const {
-    return root_.template arrayValue<T, size>(path);
-}
-
-template <typename T, size_t size>
-std::array<T, size> inline config::Config::arrayValueOrDefault(
-    const ConfigPath& path, const std::array<T, size>& default_value) const {
-    return root_.arrayValueOrDefault(path, default_value);
+template <typename T, class OutputIt>
+OutputIt config::Config::arrayValue(const ConfigPath& path, OutputIt out) const {
+    return root_.template arrayValue<T, OutputIt>(path, out);
 }
 
 template <typename T> inline void config::Config::set(const ConfigPath& path, T&& value) {

@@ -1,5 +1,15 @@
 #include "GameMap.h"
 
+#include <fmt/core.h>
+
+/*-- Helper functions --*/
+
+template <class T>
+static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
+                           config::ConfigTable& target, const std::string& table_name);
+
+/*-- GameMap implemenation --*/
+
 GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService)
     : musicService(musicService), sfxService(sfxService), itemLoader(itemLoader) {}
 
@@ -329,4 +339,50 @@ void GameMap::renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGrid
 bool GameMap::isInsideWorldGrid(sf::Vector2i gridPosition) const {
     return gridPosition.x >= 0 && gridPosition.x < static_cast<int>(worldGridSize.x) &&
            gridPosition.y >= 0 && gridPosition.y < static_cast<int>(worldGridSize.y);
+}
+
+void GameMap::saveTo(config::ConfigTable& target) const {
+    saveAll(slimes, target, "entities");
+    saveAll(items, target, "items");
+}
+
+template <class T>
+static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
+                           config::ConfigTable& target, const std::string& table_name) {
+    target.createArrayOfTables({ table_name }, saveables.size());
+    std::vector<config::ConfigTable> tables = target.arrayOfTables({ table_name });
+
+    for (size_t i = 0; i < saveables.size(); ++i) {
+        const auto& saveable = saveables[i];
+        auto& table = tables[i];
+        saveable->saveTo(table);
+    }
+}
+
+void GameMap::loadFrom(const config::ConfigTable& config) {
+    loadEntities(config);
+    loadItems(config);
+}
+
+void GameMap::loadEntities(const config::ConfigTable& config) {
+    auto entitiy_entires = config.arrayOfTables({ "entities" });
+    size_t entity_load_count = std::min(entitiy_entires.size(), slimes.size());
+
+    for (size_t i = 0; i < entity_load_count; ++i) {
+        slimes[i]->loadFrom(entitiy_entires[i]);
+    }
+}
+
+void GameMap::loadItems(const config::ConfigTable& config) {
+    items.clear();
+    auto item_entries = config.arrayOfTables({ "items" });
+
+    for (size_t i = 0; i < item_entries.size(); ++i) {
+        const auto& item_config = item_entries[i];
+        uint32_t item_id = item_config.value<uint32_t>({ "id" });
+
+        std::unique_ptr<Item> item = std::make_unique<Item>(itemLoader.loadItemFromId(item_id));
+        item->loadFrom(item_config);
+        items.emplace_back(std::move(item));
+    }
 }

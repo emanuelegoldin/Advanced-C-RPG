@@ -7,6 +7,8 @@ BehavioralEnemy::BehavioralEnemy(const config::Config& initialValues, const Reso
     : Enemy(initialValues, loader, sfxService) {}
 
 void BehavioralEnemy::finishCombat() {
+    CombatBehavior& behavior = combat_behaviors.currentAction().value();
+    behavior.onCombatEnd(*this);
     combat_behaviors.reset();
 }
 

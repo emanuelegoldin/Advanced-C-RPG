@@ -28,6 +28,7 @@ void CombatState::initFeedbackDialog() {
 void CombatState::initBackgroundElements() {
     background_.setFillColor(sf::Color::Cyan);
 
+    enemy_starting_position_ = enemy_.getPosition();
     enemy_.scaleSprite({ -3.f, 3.f });
     enemy_.setPosition({ this->background_.getGlobalBounds().width * 0.85f,
                          this->background_.getGlobalBounds().height * 0.1f });
@@ -40,7 +41,10 @@ void CombatState::initBackgroundElements() {
 
 void CombatState::deinitBackgroundElements() {
     player_.scaleSprite({ 1.0f / 5.0f, 1.0f / 5.0f });
-    player_.setPosition(player_starting_position_.x, player_starting_position_.y);
+    player_.setPosition(player_starting_position_);
+
+    enemy_.scaleSprite({ 1.0f / -3.f, 1.0f / 3.f });
+    enemy_.setPosition(enemy_starting_position_);
 }
 
 CombatState::CombatState(const StateResources& resources, Player& player, Enemy& enemy)
