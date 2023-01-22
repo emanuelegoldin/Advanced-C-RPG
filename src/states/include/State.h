@@ -10,9 +10,13 @@
 #include "GameConfig.h"
 #include "ResourceLoader.h"
 
+#include "MusicService.h"
+#include "SfxService.h"
 #include "StateStatusEnum.h"
 
-struct StateConfig {
+struct StateResources {
+    MusicService& musicService;
+    SfxService& sfxService;
     sf::RenderWindow& window;
     const config::GameConfig& config;
     const ResourceLoader& loader;
@@ -20,7 +24,7 @@ struct StateConfig {
 
 class State {
   protected:
-    StateConfig state_config;
+    StateResources resources;
     StateStatus status;
     std::unique_ptr<State> nextState;
 
@@ -29,7 +33,7 @@ class State {
     sf::Vector2f mousePosView;
 
   public:
-    explicit State(const StateConfig& config);
+    explicit State(const StateResources& resources);
     virtual ~State();
 
     virtual void pause() = 0;
@@ -50,6 +54,7 @@ class State {
     const config::Config& entityConfig(const std::string& entity_name) const;
     const config::Config& mapConfig(const std::string& map_name) const;
     const config::Config& itemConfig(const std::string& items) const;
+    const config::Config& audioConfig(const std::string& audio_name) const;
     const config::Config& guiConfig(const std::string& gui) const;
     const ResourceLoader& loader() const;
 };

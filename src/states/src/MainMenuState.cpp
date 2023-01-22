@@ -4,7 +4,8 @@
 #include "GameState.h"
 #include "SaveSelectionState.h"
 
-MainMenuState::MainMenuState(const StateConfig& config) : State(config) {
+MainMenuState::MainMenuState(const StateResources& resources)
+    : State(resources) {
     window().setKeyRepeatEnabled(false);
     backgroundImage.setTexture(
         &loader().getTexture(stateConfig("main_menu").value<std::string>({ "background" })));
@@ -27,6 +28,8 @@ MainMenuState::MainMenuState(const StateConfig& config) : State(config) {
     title.setSize(sf::Vector2f(windowSize.x, titleHeight) * .6f);
     title.setPosition((windowSize.x / 2) - title.getSize().x / 2, windowSize.y / 4);
     initButtons();
+
+    resources.musicService.playMusic(MusicType::MainMenu);
 }
 
 MainMenuState::~MainMenuState() = default;
@@ -38,6 +41,8 @@ void MainMenuState::pause() {
 
 void MainMenuState::resume() {
     status = StateStatus::Running;
+    resources.musicService.playMusic(MusicType::MainMenu);
+    resources.sfxService.stopBackgroundSfx();
     std::cout << "MainMenuState resumed!" << std::endl;
 
     if (isSaveSelected()) {
@@ -113,7 +118,7 @@ void MainMenuState::handleButtonPress() {
     auto& continue_button = ui_components[continue_buttion_id];
 
     if (start_button != nullptr && start_button->isActive()) {
-        nextState = std::make_unique<GameState>(state_config);
+        nextState = std::make_unique<GameState>(resources);
         status = StateStatus::AddState;
         start_button->resetState();
     } else if (quit_button != nullptr && quit_button->isActive()) {
@@ -139,13 +144,13 @@ void MainMenuState::showSaveSelection() {
     SaveSelectionBackground background{ .texture = render_texture.getTexture(),
                                         .fill_color = sf::Color::White };
 
-    nextState = std::make_unique<SaveSelectionState>(state_config, background, continue_save_,
+    nextState = std::make_unique<SaveSelectionState>(resources, background, continue_save_,
                                                      SaveSelectionState::SelectionMode::Load);
     status = StateStatus::AddState;
 }
 
 void MainMenuState::startGameWithSave() {
-    std::unique_ptr<GameState> game = std::make_unique<GameState>(state_config);
+    std::unique_ptr<GameState> game = std::make_unique<GameState>(resources);
     game->loadSave(continue_save_.value());
     continue_save_.reset();
 

@@ -15,7 +15,7 @@ struct PauseMenuResult {
 
 class PauseMenuState : public State {
   public:
-    explicit PauseMenuState(const StateConfig& config, const sf::Texture& background,
+    explicit PauseMenuState(const StateResources& resources, const sf::Texture& background,
                             PauseMenuResult& output);
 
     void update(sf::Time dTime) override;

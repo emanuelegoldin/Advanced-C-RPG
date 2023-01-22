@@ -2,12 +2,12 @@
 
 #include <fmt/core.h>
 
-SaveSelectionState::SaveSelectionState(const StateConfig& config,
+SaveSelectionState::SaveSelectionState(const StateResources& resources,
                                        const SaveSelectionBackground& background,
                                        std::optional<Save>& target_save, SelectionMode mode)
-    : State(config), mode_{ mode }, available_saves_{ findSaves(gameConfig().rootPath()) },
+    : State(resources), mode_{ mode }, available_saves_{ findSaves(gameConfig().rootPath()) },
       save_{ target_save }, background_texture_{ background.texture },
-      background_{ static_cast<sf::Vector2f>(config.window.getSize()) }, dialog_{
+      background_{ static_cast<sf::Vector2f>(resources.window.getSize()) }, dialog_{
           window().getSize(), mode == SelectionMode::Save, stateConfig("save_selection"), loader()
       } {
     resetSave();

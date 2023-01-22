@@ -47,7 +47,7 @@ class CombatState : public State {
     void showCombatMenu();
 
   public:
-    CombatState(const StateConfig& config, Player& player, Enemy& enemy);
+    CombatState(const StateResources& resources, Player& player, Enemy& enemy);
     virtual ~CombatState();
 
     void pause() override;

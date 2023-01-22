@@ -5,9 +5,9 @@
 #include "CombatResult.h"
 
 void CombatState::initCombatMenu() {
-    auto combat_config = state_config.config.guiConfig("combat_menu");
+    auto combat_config = resources.config.guiConfig("combat_menu");
 
-    const sf::Font& font = state_config.loader.getFont(combat_config, { "configuration", "font" });
+    const sf::Font& font = resources.loader.getFont(combat_config, { "configuration", "font" });
 
     auto items = combat_config.arrayOfTables({ "entries" });
     for (auto& item : items) {
@@ -20,9 +20,9 @@ void CombatState::initCombatMenu() {
 };
 
 void CombatState::initFeedbackDialog() {
-    feedback_dialog_.setSize(static_cast<sf::Vector2f>(state_config.window.getSize()));
+    feedback_dialog_.setSize(static_cast<sf::Vector2f>(resources.window.getSize()));
     feedback_dialog_.setFont(
-        state_config.loader.getFont(guiConfig("combat_dialog"), { "configuration", "font" }));
+        resources.loader.getFont(guiConfig("combat_dialog"), { "configuration", "font" }));
 }
 
 void CombatState::initBackgroundElements() {
@@ -47,8 +47,8 @@ void CombatState::deinitBackgroundElements() {
     enemy_.setPosition(enemy_starting_position_);
 }
 
-CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy)
-    : State(config), background_(sf::Vector2f{ window().getSize() }), player_(player),
+CombatState::CombatState(const StateResources& resources, Player& player, Enemy& enemy)
+    : State(resources), background_(sf::Vector2f{ window().getSize() }), player_(player),
       enemy_(enemy), order_{ CombatOrder::CombatStart },
       feedback_dialog_(guiConfig("combat_dialog")),
       combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig("combat_menu")) {
@@ -57,6 +57,8 @@ CombatState::CombatState(const StateConfig& config, Player& player, Enemy& enemy
     initCombatMenu();
     player_.setIdle();
     enemy_.startCombat();
+
+    resources.musicService.playMusic(MusicType::Combat1);
 }
 
 CombatState::~CombatState() {}
@@ -208,5 +210,7 @@ void CombatState::pause() {
 }
 
 void CombatState::resume() {
+    resources.musicService.playMusic(MusicType::Combat1);
+    resources.sfxService.stopBackgroundSfx();
     status = StateStatus::Running;
 }

@@ -9,13 +9,16 @@ Animation::Animation(sf::Sprite& target, const config::ConfigTable& animation_fr
               animation_frames.value<int>({ "row" }),
               sf::seconds(animation_frames.value<float>({ "frame_duration_seconds" })),
               animation_frames.value<sf::Vector2i>({ "padding" }));
+    sfxOffset = animation_frames.value<int>({ "sfxOffset" });
+    currentSfxOffset = animation_frames.value<int>({ "sfxInitialOffset" });
+    sfx.setVolume(animation_frames.value<float>({ "sfxVolume" }));
 }
 
 Animation::~Animation() {}
 
 void Animation::addFrame(Frame&& frame) {
-    this->frames.emplace_back(std::move(frame));
-    this->length += frame.duration;
+    frames.emplace_back(std::move(frame));
+    length += frame.duration;
 }
 
 // padding(x,y) represent the space between two sprites
@@ -25,26 +28,37 @@ void Animation::addFrame(Frame&& frame) {
 void Animation::addFrames(int numberOfSprites, int row, sf::Time frameDuration,
                           sf::Vector2i padding) {
     for (int i = 0; i < numberOfSprites; i++) {
-        this->addFrame(
+        addFrame(
             { sf::IntRect(i * padding.x * OFFSET_X, row * OFFSET_Y, SPRITE_WIDTH, SPRITE_HEIGHT),
               frameDuration });
     }
 }
 
-void Animation::update(sf::Time elapsedTime) {
-    this->totalProgress += elapsedTime;
-    float progress = this->totalProgress.asSeconds();
-    for (auto&& frame : this->frames) {
+bool Animation::update(sf::Time elapsedTime) {
+    totalProgress += elapsedTime;
+    float progress = totalProgress.asSeconds();
+    for (auto&& frame : frames) {
         progress -= frame.duration.asSeconds();
 
         if (progress <= 0.f) {
-            target.setTextureRect(frame.rect);
-            return;
+            if (target.getTextureRect() != frame.rect) {
+                target.setTextureRect(frame.rect);
+
+                if (currentSfxOffset == 0) {
+                    currentSfxOffset = sfxOffset;
+                    return true;
+                } else {
+                    currentSfxOffset--;
+                }
+            }
+
+            return false;
         }
     }
 
     // If progress remains positive --> we are at the last frame.
     // Reset the total progress after this iteration.
     target.setTextureRect(frames.back().rect);
-    this->totalProgress = sf::Time::Zero;
+    totalProgress = sf::Time::Zero;
+    return false;
 }

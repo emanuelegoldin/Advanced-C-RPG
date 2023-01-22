@@ -8,12 +8,12 @@
 
 void Game::initWindow() {
     const config::GameWindowConfig& config = config_.windowConfig();
-    this->window->setFramerateLimit(config.frame_rate_limit);
-    this->window->setVerticalSyncEnabled(config.v_sync_enabled);
+    window->setFramerateLimit(config.frame_rate_limit);
+    window->setVerticalSyncEnabled(config.v_sync_enabled);
 }
 
 void Game::initStates() {
-    this->stateStack.push(std::make_unique<MainMenuState>(state_config_));
+    stateStack.push(std::make_unique<MainMenuState>(state_resources_));
 }
 
 Game::Game(const std::string& config_file)
@@ -22,29 +22,32 @@ Game::Game(const std::string& config_file)
           sf::VideoMode{ uint32_t(config_.windowConfig().width),
                          uint32_t(config_.windowConfig().height) },
           config_.windowConfig().title)),
-      state_config_{ *window, config_, loader_ } {
-    this->initWindow();
-    this->initStates();
+      musicService(config_.rootPath(), config_.audioConfig("music")),
+      sfxService(config_.rootPath(), config_.audioConfig("sfx")), state_resources_{
+          musicService, sfxService, *window, config_, loader_
+      } {
+    initWindow();
+    initStates();
 }
 
 Game::~Game() {}
 
 // Main game loop
 void Game::run() {
-    while (this->window->isOpen()) {
-        this->updateDTime();
-        this->update();
-        this->render();
+    while (window->isOpen()) {
+        updateDTime();
+        update();
+        render();
     }
 }
 
 void Game::update() {
-    this->updateSFMLEvents();
+    updateSFMLEvents();
 
-    if (!this->stateStack.empty()) {
+    if (!stateStack.empty()) {
         const auto& current_state = stateStack.top();
         if (current_state->getStatus() != StateStatus::Paused) {
-            current_state->update(this->dTime);
+            current_state->update(dTime);
         }
         StateStatus status = current_state->getStatus();
         switch (status) {
@@ -61,18 +64,18 @@ void Game::update() {
             default: break;
         }
     } else {
-        this->window->close();
+        window->close();
     }
 }
 
 // Check for SFML Events
 void Game::updateSFMLEvents() {
-    while (this->window->pollEvent(this->sfmlEvent)) {
-        if (this->sfmlEvent.type == sf::Event::Closed) {
-            this->window->close();
+    while (window->pollEvent(sfmlEvent)) {
+        if (sfmlEvent.type == sf::Event::Closed) {
+            window->close();
         } else {
-            if (!this->stateStack.empty()) {
-                this->stateStack.top()->handleEvent(this->sfmlEvent, this->dTime);
+            if (!stateStack.empty()) {
+                stateStack.top()->handleEvent(sfmlEvent, dTime);
             }
         }
     }
@@ -80,15 +83,15 @@ void Game::updateSFMLEvents() {
 
 // Update delta time
 void Game::updateDTime() {
-    this->dTime = this->dTimeClock.restart();
+    dTime = dTimeClock.restart();
 }
 
 void Game::render() {
-    this->window->clear();
+    window->clear();
 
-    if (!this->stateStack.empty()) {
-        this->stateStack.top()->render(*this->window);
+    if (!stateStack.empty()) {
+        stateStack.top()->render(*window);
     }
 
-    this->window->display();
+    window->display();
 }

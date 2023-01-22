@@ -1,14 +1,12 @@
 #include "Entity.h"
+#include <iostream>
 
-Entity::Entity() : name{ "no name" } {
-    movementSpeed = 0.f;
-}
-
-Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader)
+Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
+               const SfxService& sfxService)
     : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
                                initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
-      name{ initialValues.value<std::string>({ "entity", "name" }) },
+      sfxService(sfxService), name{ initialValues.value<std::string>({ "entity", "name" }) },
       hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
       base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
       shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) }, base_initiative{
@@ -63,10 +61,12 @@ float Entity::rotation() const {
 void Entity::scaleSprite(sf::Vector2f scale) {
     sprite.scale(scale);
 }
-void Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
+
+bool Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
     if (animations.contains(animation)) {
-        animations.at(animation).update(dTime);
+        return animations.at(animation).update(dTime);
     }
+    return false;
 }
 
 void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {
@@ -78,6 +78,16 @@ void Entity::loadAnimations(const std::optional<const config::ConfigTable>& anim
                 animations.insert({ name, Animation(sprite, it.table().value()) });
             }
         }
+    }
+}
+
+void Entity::playSfx(const std::string& sfxName) {
+    const auto& bufferOpt = sfxService.getSfxBuffer(sfxName);
+    if (bufferOpt.has_value()) {
+        sfx.setBuffer(bufferOpt.value());
+        sfx.play();
+    } else {
+        std::cerr << "could not find sfx " << sfxName << std::endl;
     }
 }
 
