@@ -30,6 +30,8 @@ const std::string& Item::getItemDescription() const {
 
 const std::string& Item::getItemEffectDescription() const {
     return effectDescription;
+}
+
 void Item::saveTo(config::ConfigTable& target) const {
     sf::Vector2f position = sprite.getPosition();
     target.set({ "id" }, itemId);

@@ -36,7 +36,7 @@ void InventoryItemInfoBox::render(sf::RenderTarget& target) {
     target.draw(itemEffectDescriptionTextElem);
     target.draw(itemSprite);
 }
-bool InventoryItemInfoBox::isActive() {
+bool InventoryItemInfoBox::isActive() const {
     return state == InventoryItemInfoBoxState::Shown;
 }
 void InventoryItemInfoBox::resetState() {

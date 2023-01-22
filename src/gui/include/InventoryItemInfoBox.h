@@ -27,7 +27,7 @@ public:
 
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     void render(sf::RenderTarget& target) override;
-    bool isActive() override;
+    bool isActive() const override;
     void resetState() override;
     void scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) override;
     uint32_t getContainedItemId() override;
