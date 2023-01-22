@@ -1,2 +1,3 @@
 map="assets/maps/TestMap.json"
 tileset_path="assets/tilesets/"
+zone_split_top=28

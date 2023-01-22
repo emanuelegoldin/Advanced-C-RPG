@@ -1,14 +1,12 @@
 #include "Entity.h"
+#include <iostream>
 
-Entity::Entity() : name{ "no name" } {
-    movementSpeed = 0.f;
-}
-
-Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader)
-    : is_alive_(true), movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
+Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
+               const SfxService& sfxService)
+    : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
       sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
                                initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
-      name{ initialValues.value<std::string>({ "entity", "name" }) },
+      sfxService(sfxService), name{ initialValues.value<std::string>({ "entity", "name" }) },
       hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
       base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
       shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) }, base_initiative{
@@ -63,10 +61,12 @@ float Entity::rotation() const {
 void Entity::scaleSprite(sf::Vector2f scale) {
     sprite.scale(scale);
 }
-void Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
+
+bool Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
     if (animations.contains(animation)) {
-        animations.at(animation).update(dTime);
+        return animations.at(animation).update(dTime);
     }
+    return false;
 }
 
 void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {
@@ -78,6 +78,16 @@ void Entity::loadAnimations(const std::optional<const config::ConfigTable>& anim
                 animations.insert({ name, Animation(sprite, it.table().value()) });
             }
         }
+    }
+}
+
+void Entity::playSfx(const std::string& sfxName) {
+    const auto& bufferOpt = sfxService.getSfxBuffer(sfxName);
+    if (bufferOpt.has_value()) {
+        sfx.setBuffer(bufferOpt.value());
+        sfx.play();
+    } else {
+        std::cerr << "could not find sfx " << sfxName << std::endl;
     }
 }
 
@@ -121,4 +131,20 @@ uint32_t Entity::receiveDamage(uint32_t damage_value) {
     uint32_t direct_damage = damage_value - getShieldScore();
     hp = (hp >= direct_damage) ? hp - direct_damage : 0;
     return direct_damage;
+}
+
+void Entity::saveTo(config::ConfigTable& target) const {
+    target.set({ "hp" }, hp);
+    target.set({ "attack" }, base_attack_value);
+    target.set({ "shield" }, shield_score);
+    target.set({ "initiative" }, base_initiative);
+    target.set({ "position" }, getPosition());
+}
+
+void Entity::loadFrom(const config::ConfigTable& config) {
+    hp = config.value<decltype(hp)>({ "hp" });
+    base_attack_value = config.value<decltype(base_attack_value)>({ "attack" });
+    shield_score = config.value<decltype(shield_score)>({ "shield" });
+    base_initiative = config.value<decltype(base_initiative)>({ "initiative" });
+    setPosition(config.value<sf::Vector2f>({ "position" }));
 }

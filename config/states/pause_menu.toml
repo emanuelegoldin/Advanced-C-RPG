@@ -1,0 +1,9 @@
+font="fonts/alagard.ttf"
+background="assets/menu/background.png"
+title="assets/menu/title.png"
+button_pressed="assets/menu/button_pressed.png"
+button_hover="assets/menu/button_hover.png"
+button_unpressed="assets/menu/button_unpressed.png"
+
+# button configurations
+button_size=[250, 100]

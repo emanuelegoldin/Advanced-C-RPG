@@ -17,13 +17,18 @@
 #include "TileMap.h"
 #include "TileSet.h"
 #include "enemies/Slime.h"
+#include "MusicService.h"
+#include "SfxService.h"
 
 #include "Config.h"
 #include "ItemLoader.h"
 
-class GameMap {
+#include "Saveable.h"
+
+class GameMap : public Saveable {
   private:
     int gridSize;
+    float zoneSplitTop;
     unsigned maxTileIndex;
     sf::Vector2u worldSize;
     sf::Vector2u worldGridSize;
@@ -36,6 +41,9 @@ class GameMap {
     std::vector<TileMap> tileMapRender;
     std::vector<Layer> layers;
     std::unordered_map<int, Hitbox> tileHitboxes;
+
+    MusicService& musicService;
+    SfxService& sfxService;
 
     const ItemLoader& itemLoader;
     std::vector<std::unique_ptr<Slime>> slimes;
@@ -71,8 +79,11 @@ class GameMap {
     static bool isLeftCollision(const sf::FloatRect& tileHitboxBounds,
                                 const sf::FloatRect& playerBounds);
 
+    void loadEntities(const config::ConfigTable& config);
+    void loadItems(const config::ConfigTable& config);
+
   public:
-    GameMap(const ItemLoader& itemLoader);
+    GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
               const config::Config& slime_config, const ResourceLoader& loader,
@@ -85,6 +96,14 @@ class GameMap {
     std::vector<std::unique_ptr<Item>>& getItems();
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
+    void updateAudio(sf::Vector2f position);
+    void updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPosition);
+    void playZone1Audio();
+    void playZone2Audio();
+    bool isInZone1(sf::Vector2f position);
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
+
+    void saveTo(config::ConfigTable& target) const override;
+    void loadFrom(const config::ConfigTable& config) override;
 };

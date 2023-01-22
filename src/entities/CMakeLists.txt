@@ -13,11 +13,11 @@ add_library(libentities OBJECT
     src/enemies/behaviors/entity/SlimeBehavior.cpp
     src/Inventory.cpp
 )
-target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt libbt PRIVATE libconfig)
+target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt libaudio libbt libpersistence PRIVATE libconfig)
 target_include_directories(libentities PUBLIC include/)
 
 add_executable(test-entities test/PlayerTest.cpp)
 set_target_properties(test-entities PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_TEST_OUTPUT_DIRECTORY})
 target_include_directories(test-entities PRIVATE include/)
-target_link_libraries(test-entities INTERFACE compile_flags PRIVATE libconfig libitems libentities libbt Catch2::Catch2WithMain)
+target_link_libraries(test-entities INTERFACE compile_flags PRIVATE libconfig libitems libentities libbt libaudio Catch2::Catch2WithMain)
 catch_discover_tests(test-entities)

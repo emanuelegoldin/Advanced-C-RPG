@@ -1,11 +1,14 @@
 #include "enemies/BehavioralEnemy.h"
 
-BehavioralEnemy::BehavioralEnemy() : Enemy() {}
+// BehavioralEnemy::BehavioralEnemy() : Enemy() {}
 
-BehavioralEnemy::BehavioralEnemy(const config::Config& initialValues, const ResourceLoader& loader)
-    : Enemy(initialValues, loader) {}
+BehavioralEnemy::BehavioralEnemy(const config::Config& initialValues, const ResourceLoader& loader,
+                                 const SfxService& sfxService)
+    : Enemy(initialValues, loader, sfxService) {}
 
 void BehavioralEnemy::finishCombat() {
+    CombatBehavior& behavior = combat_behaviors.currentAction().value();
+    behavior.onCombatEnd(*this);
     combat_behaviors.reset();
 }
 
@@ -26,6 +29,7 @@ const std::string& BehavioralEnemy::getCombatActionName() const {
 
 CombatResult BehavioralEnemy::performCombatAction(Entity& target) {
     CombatBehavior& behavior = combat_behaviors.currentAction().value();
+    playSfx("human_jump_1");
     return behavior.execute(*this, target);
 }
 

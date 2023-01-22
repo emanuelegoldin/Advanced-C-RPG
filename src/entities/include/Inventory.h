@@ -3,7 +3,11 @@
 #include "Entity.h"
 #include "EquipmentSlotEnum.h"
 
-class Inventory {
+#include "ConfigTable.h"
+
+#include "Saveable.h"
+
+class Inventory : public Saveable {
   private:
     // Key: Item ID; Value: Quantity
     std::unordered_map<uint32_t, uint32_t> items;
@@ -26,4 +30,7 @@ class Inventory {
     uint32_t equipItem(EquipmentSlot equipmentSlot, uint32_t itemId);
     uint32_t unequipItem(uint32_t itemId);
     const std::unordered_map<EquipmentSlot, uint32_t>& getEquippedItems() const;
+    
+    void saveTo(config::ConfigTable& config) const override;
+    void loadFrom(const config::ConfigTable& config) override;
 };

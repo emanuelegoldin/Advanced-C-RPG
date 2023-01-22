@@ -3,19 +3,22 @@
 #include "Animation.h"
 #include "Config.h"
 #include "ResourceLoader.h"
+#include "SfxService.h"
 
-class Entity {
-  private:
-    bool is_alive_;
+#include "Saveable.h"
 
+class Entity : public Saveable {
   protected:
     float movementSpeed;
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
     std::unordered_map<std::string, Animation> animations;
+    const SfxService& sfxService;
+    sf::Sound sfx;
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
-    void updateAnimation(sf::Time dTime, const std::string& animation);
+    bool updateAnimation(sf::Time dTime, const std::string& animation);
+    void playSfx(const std::string& sfxName);
 
   protected:
     const std::string name;
@@ -25,9 +28,8 @@ class Entity {
     uint32_t base_initiative;
 
   public:
-    Entity();
     Entity([[maybe_unused]] const config::Config& initialValues,
-           [[maybe_unused]] const ResourceLoader& loader);
+           [[maybe_unused]] const ResourceLoader& loader, const SfxService& sfxService);
     virtual ~Entity() = default;
 
     virtual sf::Vector2f getPosition() const;
@@ -57,4 +59,7 @@ class Entity {
 
     virtual uint32_t getInitiative();
     virtual uint32_t receiveDamage(uint32_t damage_value);
+
+    virtual void saveTo(config::ConfigTable& target) const override;
+    virtual void loadFrom(const config::ConfigTable& config) override;
 };

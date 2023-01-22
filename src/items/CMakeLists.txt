@@ -1,5 +1,5 @@
+target_link_libraries(libitems INTERFACE compile_flags PUBLIC libentities libconfig libpersistence fmt::fmt)
 add_library(libitems OBJECT src/Item.cpp src/ItemLoader.cpp src/HealingPotion.cpp src/Weapon.cpp src/Armor.cpp src/HeadArmor.cpp src/BodyArmor.cpp src/LegArmor.cpp)
-target_link_libraries(libitems INTERFACE compile_flags PUBLIC libentities libconfig)
 target_include_directories(libitems PUBLIC include/)
 
 add_executable(test-items test/ItemTest.cpp)

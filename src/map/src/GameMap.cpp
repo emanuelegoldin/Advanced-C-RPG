@@ -1,6 +1,17 @@
 #include "GameMap.h"
 
-GameMap::GameMap(const ItemLoader& itemLoader) : itemLoader(itemLoader) {}
+#include <fmt/core.h>
+
+/*-- Helper functions --*/
+
+template <class T>
+static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
+                           config::ConfigTable& target, const std::string& table_name);
+
+/*-- GameMap implemenation --*/
+
+GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService)
+    : musicService(musicService), sfxService(sfxService), itemLoader(itemLoader) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const config::Config& slime_config, const ResourceLoader& loader,
@@ -46,6 +57,9 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
             parseMapObjects(layer.getLayerObjects(), slime_config, loader);
         }
     }
+
+    // Parse zone split value
+    zoneSplitTop = static_cast<float>(gridSize) * map_config.value<int>({ "zone_split_top" });
 }
 
 void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
@@ -73,7 +87,7 @@ void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
             item.getSprite().setPosition(layerObject.getX(), layerObject.getY());
             items.emplace_back(std::make_unique<Item>(item));
         } else if (objectClass == "enemy") {
-            auto slime = std::make_unique<Slime>(slime_config, loader);
+            auto slime = std::make_unique<Slime>(slime_config, loader, sfxService);
             slime->setPosition(layerObject.getX(), layerObject.getY());
             slimes.emplace_back(std::move(slime));
         }
@@ -247,6 +261,37 @@ void GameMap::updateViewGridPosition(const sf::View& view) {
                                     static_cast<int>(view.getCenter().y) / 16);
 }
 
+void GameMap::updateAudio(sf::Vector2f position) {
+    if (isInZone1(position)) {
+        musicService.playMusic(MusicType::OpenWorld1);
+        sfxService.playBackgroundSfx("birds_loop");
+    } else {
+        musicService.playMusic(MusicType::OpenWorld2);
+    }
+}
+
+void GameMap::updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPosition) {
+    if (!isInZone1(lastPosition) && isInZone1(currentPosition)) {
+        playZone1Audio();
+    } else if (isInZone1(lastPosition) && !isInZone1(currentPosition)) {
+        playZone2Audio();
+    }
+}
+
+void GameMap::playZone1Audio() {
+    musicService.playMusic(MusicType::OpenWorld1);
+    sfxService.playBackgroundSfx("birds_loop");
+}
+
+void GameMap::playZone2Audio() {
+    musicService.playMusic(MusicType::OpenWorld2);
+    sfxService.stopBackgroundSfx();
+}
+
+bool GameMap::isInZone1(sf::Vector2f position) {
+    return position.y > zoneSplitTop;
+}
+
 void GameMap::render(sf::RenderTarget& target) const {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
         tileMapRender[i - 1].render(target, viewGridPosition);
@@ -294,4 +339,50 @@ void GameMap::renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGrid
 bool GameMap::isInsideWorldGrid(sf::Vector2i gridPosition) const {
     return gridPosition.x >= 0 && gridPosition.x < static_cast<int>(worldGridSize.x) &&
            gridPosition.y >= 0 && gridPosition.y < static_cast<int>(worldGridSize.y);
+}
+
+void GameMap::saveTo(config::ConfigTable& target) const {
+    saveAll(slimes, target, "entities");
+    saveAll(items, target, "items");
+}
+
+template <class T>
+static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
+                           config::ConfigTable& target, const std::string& table_name) {
+    target.createArrayOfTables({ table_name }, saveables.size());
+    std::vector<config::ConfigTable> tables = target.arrayOfTables({ table_name });
+
+    for (size_t i = 0; i < saveables.size(); ++i) {
+        const auto& saveable = saveables[i];
+        auto& table = tables[i];
+        saveable->saveTo(table);
+    }
+}
+
+void GameMap::loadFrom(const config::ConfigTable& config) {
+    loadEntities(config);
+    loadItems(config);
+}
+
+void GameMap::loadEntities(const config::ConfigTable& config) {
+    auto entitiy_entires = config.arrayOfTables({ "entities" });
+    size_t entity_load_count = std::min(entitiy_entires.size(), slimes.size());
+
+    for (size_t i = 0; i < entity_load_count; ++i) {
+        slimes[i]->loadFrom(entitiy_entires[i]);
+    }
+}
+
+void GameMap::loadItems(const config::ConfigTable& config) {
+    items.clear();
+    auto item_entries = config.arrayOfTables({ "items" });
+
+    for (size_t i = 0; i < item_entries.size(); ++i) {
+        const auto& item_config = item_entries[i];
+        uint32_t item_id = item_config.value<uint32_t>({ "id" });
+
+        std::unique_ptr<Item> item = std::make_unique<Item>(itemLoader.loadItemFromId(item_id));
+        item->loadFrom(item_config);
+        items.emplace_back(std::move(item));
+    }
 }

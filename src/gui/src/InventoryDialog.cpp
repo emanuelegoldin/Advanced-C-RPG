@@ -37,7 +37,7 @@ void InventoryDialog::update(const sf::Vector2f mousePosView, const sf::Vector2i
     }
 }
 
-void InventoryDialog::render(sf::RenderTarget &target) {
+void InventoryDialog::render(sf::RenderTarget& target) {
     state = InventoryDialogState::Shown;
     target.draw(mainFrame);
     target.draw(inventoryGrid);
@@ -178,7 +178,7 @@ void InventoryDialog::scaleUiItemInfoBox(const sf::Vector2f scaleVector) {
     );
 }
 
-bool InventoryDialog::isActive() {
+bool InventoryDialog::isActive() const {
     return state == InventoryDialogState::Shown;
 }
 

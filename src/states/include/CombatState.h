@@ -30,6 +30,7 @@ class CombatState : public State {
     std::unordered_map<int, Player::CombatAction> combat_actions_;
 
     sf::Vector2f player_starting_position_;
+    sf::Vector2f enemy_starting_position_;
 
     void initCombatMenu();
     void initFeedbackDialog();
@@ -46,7 +47,7 @@ class CombatState : public State {
     void showCombatMenu();
 
   public:
-    CombatState(const StateConfig& config, Player& player, Enemy& enemy);
+    CombatState(const StateResources& resources, Player& player, Enemy& enemy);
     virtual ~CombatState();
 
     void pause() override;
