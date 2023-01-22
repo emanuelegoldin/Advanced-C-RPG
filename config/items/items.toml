@@ -31,10 +31,11 @@ type="WEAPON"
 [[items]]
 id=4
 name="Healing potion"
-description="Restores 20 HP."
-effect_description="+20 HP"
+description="Restores 10 HP."
+effect_description="+10 HP"
 texture="assets/items/potions/Crimson.png"
 texture_area=[0, 0, 32, 32]
+healing_power=10
 type="HEALING_POTION"
 
 [[items]]

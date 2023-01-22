@@ -1,6 +1,6 @@
 #include "../include/Weapon.h"
 
-Weapon::Weapon(const config::ConfigTable &itemConfig, const ResourceLoader &loader) : Item(itemConfig, loader) {
+Weapon::Weapon(const config::ConfigTable &itemConfig, const ResourceLoader &loader, uint32_t damage) : Item(itemConfig, loader), damage(damage) {
 
 }
 

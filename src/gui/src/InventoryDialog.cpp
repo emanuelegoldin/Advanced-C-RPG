@@ -43,13 +43,13 @@ void InventoryDialog::render(sf::RenderTarget &target) {
     target.draw(inventoryGrid);
     playerRect.setTextureRect(playerSprite.getTextureRect());
     target.draw(playerRect);
-    itemInfoBox->render(target);
 
     auto scaleVector = getScaleVector(target);
     if (!isScaled) {
         scaleInventoryUi(scaleVector);
         isScaled = true;
     }
+    itemInfoBox->render(target);
 }
 
 void InventoryDialog::initArmorCells() {

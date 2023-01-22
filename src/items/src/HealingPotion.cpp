@@ -1,13 +1,12 @@
 #include "HealingPotion.h"
 
-HealingPotion::HealingPotion(const config::ConfigTable& itemConfig, const ResourceLoader& loader) : Item(itemConfig, loader) {
+HealingPotion::HealingPotion(const config::ConfigTable& itemConfig, const ResourceLoader& loader, uint32_t healing) : Item(itemConfig, loader), healing(healing) {
 
 }
 
 HealingPotion::~HealingPotion() = default;
 
 void HealingPotion::useItem(Player& player) {
-    //TODO replace with real entity functions
-    player.setHealth(player.health + 5);
+    player.setHp(player.getHp() + healing);
     Item::useItem(player);
 }

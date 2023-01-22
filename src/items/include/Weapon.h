@@ -4,8 +4,9 @@
 
 class Weapon : public Item {
   private:
+    uint32_t damage;
   public:
-    Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
+    Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader, uint32_t damage);
 
     void useItem(Player& player) override;
 };

@@ -30,10 +30,6 @@ class Entity {
            [[maybe_unused]] const ResourceLoader& loader);
     virtual ~Entity() = default;
 
-    // TODO add real health value
-    uint16_t health = 100;
-
-    virtual void setHealth(uint16_t newHealth);
     virtual sf::Vector2f getPosition() const;
     virtual void setPosition(float x, float y);
     virtual void setPosition(sf::Vector2f position);

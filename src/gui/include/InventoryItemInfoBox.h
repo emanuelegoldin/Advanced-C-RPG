@@ -18,7 +18,7 @@ private:
     inline static const sf::Vector2f item_sprite_position = { 19, 19 };
     inline static const sf::Vector2f item_sprite_size = { 36, 36 };
     inline static const sf::Vector2f item_description_position = { 76, 15 };
-    inline static const int font_size = 24;
+    inline static const int font_size = 18;
     inline static const int font_outline_thickness = 5;
     inline static const float font_letter_spacing = 1.3;
 
