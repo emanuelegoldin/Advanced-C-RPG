@@ -61,7 +61,7 @@ bool Inventory::canUseItem(uint32_t itemId) const {
 
 uint32_t Inventory::getItemQuantity(uint32_t itemId) const {
     if (items.find(itemId) == items.end()) {
-        return 0;
+        return no_item;
     } else {
         return items.at(itemId);
     }
@@ -70,7 +70,7 @@ uint32_t Inventory::getItemQuantity(uint32_t itemId) const {
 uint32_t Inventory::equipItem(const EquipmentSlot equipmentSlot, const uint32_t itemId) {
     if (canUseItem(itemId)) {
         // Swap items if slot is already occupied
-        if (equipment[equipmentSlot] != 0) {
+        if (equipment[equipmentSlot] != no_item) {
             addItemsToInventory(equipment[equipmentSlot], 1);
         }
         equipment[equipmentSlot] = itemId;
@@ -84,12 +84,12 @@ uint32_t Inventory::equipItem(const EquipmentSlot equipmentSlot, const uint32_t 
 uint32_t Inventory::unequipItem(uint32_t itemId) {
     for (auto equipmentItem : equipment) {
         if (equipmentItem.second == itemId) {
-            equipment[equipmentItem.first] = 0;
+            equipment[equipmentItem.first] = no_item;
             addItemsToInventory(itemId, 1);
             return itemId;
         }
     }
-    return 0;
+    return no_item;
 }
 
 const std::unordered_map<EquipmentSlot, uint32_t> &Inventory::getEquippedItems() const {

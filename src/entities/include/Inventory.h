@@ -12,6 +12,7 @@ class Inventory : public Saveable {
     // Key: Item ID; Value: Quantity
     std::unordered_map<uint32_t, uint32_t> items;
     static inline const uint32_t max_stack_size = 99;
+    static inline const uint32_t no_item = 0;
 
     std::unordered_map<EquipmentSlot, uint32_t> equipment;
 
