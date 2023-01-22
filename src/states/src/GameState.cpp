@@ -212,7 +212,7 @@ void GameState::showMessage(const std::string& message) {
 
 void GameState::showPauseMenu() {
     nextState =
-        std::make_unique<PauseMenuState>(state_config, renderTexture.getTexture(), pause_result_);
+        std::make_unique<PauseMenuState>(resources, renderTexture.getTexture(), pause_result_);
     status = StateStatus::AddState;
 }
 

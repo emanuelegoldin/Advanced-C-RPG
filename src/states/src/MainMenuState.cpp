@@ -144,13 +144,13 @@ void MainMenuState::showSaveSelection() {
     SaveSelectionBackground background{ .texture = render_texture.getTexture(),
                                         .fill_color = sf::Color::White };
 
-    nextState = std::make_unique<SaveSelectionState>(state_config, background, continue_save_,
+    nextState = std::make_unique<SaveSelectionState>(resources, background, continue_save_,
                                                      SaveSelectionState::SelectionMode::Load);
     status = StateStatus::AddState;
 }
 
 void MainMenuState::startGameWithSave() {
-    std::unique_ptr<GameState> game = std::make_unique<GameState>(state_config);
+    std::unique_ptr<GameState> game = std::make_unique<GameState>(resources);
     game->loadSave(continue_save_.value());
     continue_save_.reset();
 

@@ -4,9 +4,9 @@
 
 #include "SaveSelectionState.h"
 
-PauseMenuState::PauseMenuState(const StateConfig& config, const sf::Texture& background,
+PauseMenuState::PauseMenuState(const StateResources& resources, const sf::Texture& background,
                                PauseMenuResult& result)
-    : State(config), background_{ static_cast<sf::Vector2f>(config.window.getSize()) }, result_{
+    : State(resources), background_{ static_cast<sf::Vector2f>(resources.window.getSize()) }, result_{
           result
       } {
     background_.setTexture(&background);
@@ -98,7 +98,7 @@ void PauseMenuState::selectSave(PauseMenuAction action) {
                                         .fill_color = background_.getFillColor() };
 
     nextState =
-        std::make_unique<SaveSelectionState>(state_config, background, result_.target_save, mode);
+        std::make_unique<SaveSelectionState>(resources, background, result_.target_save, mode);
 }
 
 void PauseMenuState::quitGame() {
