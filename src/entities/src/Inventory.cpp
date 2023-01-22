@@ -108,6 +108,18 @@ void Inventory::saveTo(config::ConfigTable& config) const {
 
     table.setArray({ "item_ids" }, item_ids.begin(), item_ids.end());
     table.setArray({ "quantities" }, quantities.begin(), quantities.end());
+
+    auto equipment_table = config.createTable({ "equipment" });
+    std::vector<uint32_t> slot_ids;
+    item_ids.clear();
+
+    for (auto [slot_id, item_id] : equipment) {
+        slot_ids.emplace_back(static_cast<int>(slot_id));
+        item_ids.emplace_back(item_id);
+    }
+
+    equipment_table.setArray({ "slot_ids" }, slot_ids.begin(), slot_ids.end());
+    equipment_table.setArray({ "item_ids" }, item_ids.begin(), item_ids.end());
 }
 
 void Inventory::loadFrom(const config::ConfigTable& config) {
@@ -131,6 +143,27 @@ void Inventory::loadFrom(const config::ConfigTable& config) {
             uint32_t amount = quantities[i];
 
             items[id] = amount;
+        }
+    }
+    // Load equipped item
+    auto optional_equipment = config.table({ "equipment" });
+
+    if (optional_equipment.has_value()) {
+        auto table = optional_equipment.value();
+
+        std::vector<uint32_t> slot_ids;
+        std::vector<uint32_t> equipment_ids;
+
+        using it_type = decltype(std::back_inserter(equipment_ids));
+
+        table.arrayValue<uint32_t, it_type>({ "slot_ids" }, std::back_inserter(slot_ids));
+        table.arrayValue<uint32_t, it_type>({ "item_ids" }, std::back_inserter(equipment_ids));
+
+        size_t size = std::min(equipment_ids.size(), slot_ids.size());
+        for (size_t i = 0; i < size; ++i) {
+            uint32_t id = equipment_ids[i];
+            auto slot = static_cast<EquipmentSlot>(slot_ids[i]);
+            equipment[slot] = id;
         }
     }
 }

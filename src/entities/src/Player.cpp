@@ -135,6 +135,9 @@ Inventory& Player::getInventory() {
 void Player::saveTo(config::ConfigTable& table) const {
     Entity::saveTo(table);
     table.set({ "orientation_right" }, orientationIsRight);
+    table.set({ "experience" }, experience);
+    table.set({ "exp_until_next_lvl" }, experience_until_nex_level_);
+    table.set({ "level" }, level_);
     inventory.saveTo(table);
 }
 
@@ -150,6 +153,10 @@ void Player::loadFrom(const config::ConfigTable& table) {
     } else {
         sprite.setOrigin({ 0, 0 });
     }
+
+    level_ = table.value<uint32_t>({ "level" });
+    experience = table.value<uint32_t>({ "experience" });
+    experience_until_nex_level_ = table.value<uint32_t>({ "exp_until_next_lvl" });
 }
 
 void Player::incrementHp(uint32_t increment) {

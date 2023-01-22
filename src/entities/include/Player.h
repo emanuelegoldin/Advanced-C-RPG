@@ -21,7 +21,6 @@ class Player : public CollidableEntity {
     Animation animation_;
     uint32_t current_hp_;
     uint32_t level_;
-    uint32_t experience_;
     uint32_t experience_until_nex_level_;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
