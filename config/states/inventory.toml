@@ -1,3 +1,4 @@
 font="fonts/alagard.ttf"
 texture="assets/inventory/Inventory_style_custom.png"
-texture_area=[160, 544, 32, 32]
+item_select_texture="assets/inventory/Inventory_select.png"
+item_info_texture="assets/inventory/Inventory_item_info.png"

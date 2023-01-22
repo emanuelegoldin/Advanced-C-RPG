@@ -16,7 +16,6 @@ Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string
     this->text.setFillColor(sf::Color::White);
     this->text.setCharacterSize(std::floor(shape.getSize().y * 0.3));
 
-    // Center text according to shape size
     this->text.setOrigin(
         this->text.getGlobalBounds().width / 2.f + this->text.getLocalBounds().left,
         this->text.getGlobalBounds().height / 2.f + this->text.getLocalBounds().top);
@@ -24,7 +23,7 @@ Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string
                            shape.getPosition().y + (shape.getSize().y / 2.f));
 }
 
-Button::~Button() {}
+Button::~Button() = default;
 
 void Button::update([[maybe_unused]] const sf::Vector2f mousePosView,
                     [[maybe_unused]] const sf::Vector2i mousePosWindow) {

@@ -2,6 +2,9 @@
 
 #include "HealingPotion.h"
 #include "Item.h"
+#include "LegArmor.h"
+#include "HeadArmor.h"
+#include "BodyArmor.h"
 #include "ResourceLoader.h"
 #include "Weapon.h"
 
