@@ -5,6 +5,7 @@
 #include "MusicTypeEnum.h"
 
 #include <SFML/Audio.hpp>
+#include <unordered_map>
 
 class MusicService {
   private:

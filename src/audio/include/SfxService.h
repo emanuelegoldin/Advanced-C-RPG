@@ -4,6 +4,7 @@
 #include "Config.h"
 
 #include <SFML/Audio.hpp>
+#include <unordered_map>
 
 class SfxService {
   private:
