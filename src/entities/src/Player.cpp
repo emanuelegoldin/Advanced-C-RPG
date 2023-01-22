@@ -138,6 +138,7 @@ void Player::saveTo(config::ConfigTable& table) const {
     table.set({ "experience" }, experience);
     table.set({ "exp_until_next_lvl" }, experience_until_nex_level_);
     table.set({ "level" }, level_);
+    table.set({ "current_hp" }, level_);
     inventory.saveTo(table);
 }
 
@@ -157,6 +158,7 @@ void Player::loadFrom(const config::ConfigTable& table) {
     level_ = table.value<uint32_t>({ "level" });
     experience = table.value<uint32_t>({ "experience" });
     experience_until_nex_level_ = table.value<uint32_t>({ "exp_until_next_lvl" });
+    current_hp_ = table.value<uint32_t>({ "current_hp" });
 }
 
 void Player::incrementHp(uint32_t increment) {
