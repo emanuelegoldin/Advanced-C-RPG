@@ -45,29 +45,21 @@ void Animation::addFrames(int numberOfSprites, sf::Time frameDuration) {
     }
 }
 
-// TODO: remove updateOnce; move logic into update.
 std::pair<bool, bool> Animation::update(sf::Time elapsedTime) {
-    auto p = updateOnce(elapsedTime);
-    if (p.first)
-        resetProgress();
-    return p;
-}
-
-std::pair<bool, bool> Animation::updateOnce(sf::Time elapsedTime) {
-    bool sound = false;
     bool animation_finished = false;
+    bool sound = false;
     totalProgress += elapsedTime;
     float progress = this->totalProgress.asSeconds();
     for (auto& frame : frames) {
         progress -= frame.duration.asSeconds();
 
         if (progress <= 0.f) {
+            target.setTextureRect(frame.rect);
             if (target.getTextureRect() != frame.rect) {
-                target.setTextureRect(frame.rect);
-
                 if (currentSfxOffset == 0) {
                     currentSfxOffset = sfxOffset;
                     sound = true;
+                    return std::pair<bool, bool>({ animation_finished, sound });
                 } else {
                     currentSfxOffset--;
                 }

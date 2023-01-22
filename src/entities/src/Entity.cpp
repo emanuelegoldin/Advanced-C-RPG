@@ -75,7 +75,7 @@ std::pair<bool, bool> Entity::updateAnimation(sf::Time dTime, const std::string&
 std::pair<bool, bool> Entity::updateAnimationOnce(sf::Time dTime, const std::string& animation,
                                                   bool is_final_animation) {
     if (animations.contains(animation)) {
-        auto p = animations.at(animation).updateOnce(dTime);
+        auto p = animations.at(animation).update(dTime);
         if (is_final_animation && p.first)
             animate_ = false;
         return p;
