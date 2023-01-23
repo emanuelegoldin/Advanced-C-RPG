@@ -9,6 +9,7 @@
 
 class Entity : public Saveable {
   protected:
+    bool animate_ = true;
     float movementSpeed;
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
@@ -17,7 +18,7 @@ class Entity : public Saveable {
     sf::Sound sfx;
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
-    bool updateAnimation(sf::Time dTime, const std::string& animation);
+    AnimationResult updateAnimation(sf::Time dTime, const std::string& animation);
     void playSfx(const std::string& sfxName);
 
   protected:
@@ -26,6 +27,7 @@ class Entity : public Saveable {
     uint32_t base_attack_value;
     uint32_t shield_score;
     uint32_t base_initiative;
+    uint32_t experience;
 
   public:
     Entity([[maybe_unused]] const config::Config& initialValues,
@@ -52,13 +54,17 @@ class Entity : public Saveable {
     uint32_t getHp() const;
     uint32_t getBaseAttackValue() const;
     uint32_t getShieldScore() const;
-    bool isAlive() const;
+    virtual bool isAlive() const;
 
     void setHp(uint32_t new_amount);
     void setShieldScore(uint32_t new_amount);
 
     virtual uint32_t getInitiative();
+    virtual uint32_t getExperience() const;
     virtual uint32_t receiveDamage(uint32_t damage_value);
+    void disableAniamtion();
+    void activeAnimation();
+    bool isAnimationActive() const;
 
     virtual void saveTo(config::ConfigTable& target) const override;
     virtual void loadFrom(const config::ConfigTable& config) override;

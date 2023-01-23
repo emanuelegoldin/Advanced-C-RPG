@@ -10,6 +10,7 @@
 #include "InventoryDialog.h"
 #include "PauseMenuState.h"
 #include "enemies/Slime.h"
+#include <fmt/core.h>
 
 #include "Save.h"
 #include "Saveable.h"
@@ -18,8 +19,9 @@ GameState::GameState(const StateResources& resources)
     : State(resources), windowSize(window().getSize()),
       gameMap(itemLoader, resources.musicService, resources.sfxService),
       player(entityConfig("player"), loader(), resources.sfxService),
-      itemLoader(itemConfig("items"), loader()), message_dialog_{ DialogBox(stateConfig("game")),
-                                                                  sf::seconds(10.0f) },
+      itemLoader(itemConfig("items"), loader()),
+      stats_dialog_(guiConfig("stats_dialog")), message_dialog_{ DialogBox(stateConfig("game")),
+                                                                 sf::seconds(10.0f) },
       pause_result_{ PauseMenuAction::Continue, std::nullopt } {
 
     window().setKeyRepeatEnabled(false);
@@ -31,6 +33,7 @@ GameState::GameState(const StateResources& resources)
                  entityConfig("slime"), loader(), view.getSize());
     initMessageDialog();
     initInventoryDialog();
+    initStatsDialog();
     player.setPosition(gameMap.getPlayerSpawn());
 
     gameMap.updateAudio(player.getPosition());
@@ -66,6 +69,18 @@ void GameState::initInventoryDialog() {
         itemLoader, player, stateConfig("inventory"), loader());
 }
 
+void GameState::initStatsDialog() {
+    sf::Vector2f window_size = static_cast<sf::Vector2f>(resources.window.getSize());
+    stats_dialog_.setSize(window_size);
+    stats_dialog_.setTexture(resources.loader.getTexture(
+        guiConfig("stats_dialog").value<std::string>({ "configuration", "texture" })));
+    stats_dialog_.setFont(
+        resources.loader.getFont(guiConfig("stats_dialog"), { "configuration", "font" }));
+    stats_dialog_.scaleByVector(sf::Vector2f{ 0.88f, 0.25f },
+                                sf::Vector2f{ window_size.x * 0.06f, window_size.y * 0.70f });
+    stats_dialog_.moveText({ stats_dialog_.getWidth() * 0.1f, stats_dialog_.getHeight() * 0.1f });
+}
+
 void GameState::pause() {
     status = StateStatus::Paused;
     player.moveLeft = false;
@@ -86,6 +101,10 @@ void GameState::update(sf::Time dTime) {
     updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{ view });
     updateView();
     player.update(dTime);
+    for (auto& slime : gameMap.getSlimes()) {
+        if (slime->isOnMap())
+            slime->update(dTime);
+    }
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
     checkForEnemyCollision();
 
@@ -109,8 +128,7 @@ void GameState::checkForEnemyCollision() {
 
     for (auto& slime : gameMap.getSlimes()) {
         if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            nextState =
-                std::make_unique<CombatState>(resources, player, *slime);
+            nextState = std::make_unique<CombatState>(resources, player, *slime);
             status = StateStatus::AddState;
             activateCombatCooldown();
         }
@@ -140,6 +158,7 @@ void GameState::render(sf::RenderTarget& target) {
     target.draw(renderSprite);
     if (showInventory) {
         showInventoryDialog(target);
+        showStatsDialog(target);
     } else {
         hideInventoryDialog();
     }
@@ -280,6 +299,18 @@ const Player& GameState::getPlayer() const {
 
 void GameState::showInventoryDialog(sf::RenderTarget& target) {
     this->ui_components[inventory_dialog]->renderSelfAndChildren(target);
+}
+
+void GameState::showStatsDialog(sf::RenderTarget& target) {
+    stats_dialog_.setMessage(fmt::format("Level: {:d}    HP: {:d}/{:d}\n"
+                                         "Exp:{:d}/{:d}  Attack: {:d}\n"
+                                         "               Initiative: {:d}\n"
+                                         "               Shield: {:d}",
+                                         player.getLevel(), player.getCurrentHp(), player.getHp(),
+                                         player.getExperience(), player.getExpUntilNextLevel(),
+                                         player.getBaseAttackValue(), player.getInitiative(),
+                                         player.getShieldScore()));
+    stats_dialog_.render(target);
 }
 
 void GameState::hideInventoryDialog() {

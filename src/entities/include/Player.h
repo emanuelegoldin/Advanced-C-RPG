@@ -12,16 +12,30 @@
 class Player : public CollidableEntity {
   public:
     enum class CombatAction : uint32_t { None, Fight, Run };
+    enum class AnimationType : uint32_t { None, Idle, Attack, Move };
 
   private:
     bool orientationIsRight = true;
     bool isInZone1 = false;
     Inventory inventory;
     CombatAction combat_action_;
+    AnimationType animation_;
+    uint32_t current_hp_;
+    uint32_t level_;
+    uint32_t experience_until_next_level_;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
     bool isIdle() const;
-    void initAnimations();
+    bool isAttacking() const;
+    bool isMoving() const;
+
+    static inline const std::string attack_animation_ = "attack";
+    static inline const std::string idle_animation_ = "idle";
+    static inline const std::string move_animation_ = "move";
+
+    static inline const uint32_t level_up_hp_increment = 5;
+
+    void levelUp();
 
   public:
     Player(const config::Config& initialValues, const ResourceLoader& loader,
@@ -39,6 +53,7 @@ class Player : public CollidableEntity {
     Inventory& getInventory();
 
     void setIdle();
+    void setAttack();
     void setIsInZone1(bool newValue);
 
     void setCombatAction(CombatAction action);
@@ -46,6 +61,21 @@ class Player : public CollidableEntity {
 
     CombatResult performCombatAction(Entity& target);
 
+    void incrementHp(uint32_t increment);
+    void decrementHp(uint32_t decrement);
+    void incrementShieldScore(uint32_t increment);
+    void decrementShieldScore(uint32_t decrement);
+    void incrementBaseAttackValue(uint32_t increment);
+    void decrementBaseAttackValue(uint32_t decrement);
+    void heal(uint32_t healing_factor);
+    bool canHeal() const;
+    virtual uint32_t receiveDamage(uint32_t damage_value) override;
+    virtual bool isAlive() const override;
+    uint32_t getCurrentHp() const;
+
     void saveTo(config::ConfigTable& table) const override;
     void loadFrom(const config::ConfigTable& table) override;
+    void gainExpPoints(uint32_t exp_points);
+    uint32_t getLevel() const;
+    uint32_t getExpUntilNextLevel() const;
 };

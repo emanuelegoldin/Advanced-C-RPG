@@ -1,12 +1,13 @@
 #pragma once
 
-#include "UiComponent.h"
 #include "Button.h"
+#include "InventoryItemInfoBox.h"
 #include "ItemCell.h"
 #include "ItemLoader.h"
 #include "Player.h"
-#include "InventoryItemInfoBox.h"
 #include "ResourceLoader.h"
+#include "UiComponent.h"
+
 
 class InventoryDialog : public UiComponent {
   private:
@@ -64,7 +65,7 @@ class InventoryDialog : public UiComponent {
     void scaleUiItemCells(sf::Vector2f scaleVector);
     void scaleUiArmorCells(sf::Vector2f scaleVector);
     void scaleUiItemInfoBox(sf::Vector2f scaleVector);
-    sf::Vector2f getScaleVector(const sf::RenderTarget &target);
+    sf::Vector2f getScaleVector(const sf::RenderTarget& target);
     void updateItemCells();
     void updateArmorCells();
     void updateArmorCell(EquipmentSlot target_slot, const std::string& target_cell_id);

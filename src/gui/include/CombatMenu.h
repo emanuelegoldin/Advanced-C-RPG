@@ -4,7 +4,20 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 
-template <typename ItemType> class Selection : public UiComponent {
+template <class T>
+concept Renderable = requires(T a) {
+    std::same_as<sf::Drawable, T>;
+};
+
+template <class T>
+concept Movable = requires(T a) {
+    a.move({});
+    a.setPosition({});
+};
+
+template <typename ItemType>
+requires Movable<ItemType> && Renderable<ItemType>
+class CombatMenu : public UiComponent {
   public:
     bool execute_secret_combo_ = false;
 
@@ -64,19 +77,16 @@ template <typename ItemType> class Selection : public UiComponent {
 
   public:
     // Here size represent the window size
-    Selection(sf::Vector2f size, [[maybe_unused]] const config::Config& initialValues)
+    CombatMenu(sf::Vector2f size, [[maybe_unused]] const config::Config& initialValues)
         // Scale background
-        : Selection(size, initialValues.value<size_t>({ "configuration", "rows" }),
-                    initialValues.value<size_t>({ "configuration", "cols" }),
-                    initialValues.value<int>({ "configuration", "outline_thickness" })) {}
-
-    Selection(sf::Vector2f size, size_t rows, size_t cols, int outline_thickness)
         : background_({ size.x * .9f, size.y * .25f }),
-          cursor_(), rows_{ static_cast<int>(rows) }, columns_{ static_cast<int>(cols) } {
-        background_.setFillColor(sf::Color(110, 186, 116));
+          cursor_(), rows_{ initialValues.value<int>({ "configuration", "rows" }) }, columns_{
+              initialValues.value<int>({ "configuration", "cols" })
+          } {
         background_.setOutlineColor(sf::Color::Black);
-        background_.setOutlineThickness(outline_thickness);
-        background_.move(size.x * 0.05f, size.y * 0.75f);
+        background_.setOutlineThickness(
+            initialValues.value<int>({ "configuration", "outline_thickness" }));
+        background_.move(size.x * 0.05f, size.y * 0.73f);
 
         cursor_.setPointCount(3);
         cursor_.rotate(90.f);
@@ -85,14 +95,14 @@ template <typename ItemType> class Selection : public UiComponent {
         scaleCursor();
     }
 
-    ~Selection(){};
+    ~CombatMenu(){};
 
     void render(sf::RenderTarget& target) override {
         target.draw(background_);
         for (auto& item : items_) {
             target.draw(item);
         }
-        target.draw(this->cursor_);
+        target.draw(cursor_);
     }
 
     void addItem(ItemType&& item) {
@@ -170,4 +180,6 @@ template <typename ItemType> class Selection : public UiComponent {
     }
 
     void setShow() { show_on_screen_ = true; }
+
+    void setTexture(const sf::Texture& texture) { background_.setTexture(&texture); }
 };

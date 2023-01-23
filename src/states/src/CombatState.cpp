@@ -5,7 +5,7 @@
 #include "CombatResult.h"
 
 void CombatState::initCombatMenu() {
-    auto combat_config = resources.config.guiConfig("combat_menu");
+    auto combat_config = resources.config.guiConfig(menu_config_file);
 
     const sf::Font& font = resources.loader.getFont(combat_config, { "configuration", "font" });
 
@@ -17,30 +17,38 @@ void CombatState::initCombatMenu() {
 
     combat_actions_[0] = Player::CombatAction::Fight;
     combat_actions_[1] = Player::CombatAction::Run;
+
+    combat_menu_.setTexture(resources.loader.getTexture(
+        combat_config.value<std::string>({ "configuration", "texture" })));
 };
 
 void CombatState::initFeedbackDialog() {
-    feedback_dialog_.setSize(static_cast<sf::Vector2f>(resources.window.getSize()));
+    sf::Vector2f window_size = static_cast<sf::Vector2f>(resources.window.getSize());
+    feedback_dialog_.setSize({ window_size.x * 0.9f, window_size.y * 0.25f });
+    feedback_dialog_.setPosition({ window_size.x * 0.05f, window_size.y * 0.73f });
     feedback_dialog_.setFont(
-        resources.loader.getFont(guiConfig("combat_dialog"), { "configuration", "font" }));
+        resources.loader.getFont(guiConfig(dialog_config_file), { "configuration", "font" }));
+    feedback_dialog_.setTexture(resources.loader.getTexture(
+        guiConfig(dialog_config_file).value<std::string>({ "configuration", "texture" })));
 }
 
 void CombatState::initBackgroundElements() {
-    background_.setFillColor(sf::Color::Cyan);
+
+    background_.setTexture(background_texture_);
 
     enemy_starting_position_ = enemy_.getPosition();
     enemy_.scaleSprite({ -3.f, 3.f });
-    enemy_.setPosition({ this->background_.getGlobalBounds().width * 0.85f,
-                         this->background_.getGlobalBounds().height * 0.1f });
+    enemy_.setPosition(
+        { resources.window.getSize().x * 0.85f, resources.window.getSize().y * 0.55f });
 
     player_starting_position_ = player_.getSprite().getPosition();
-    player_.scaleSprite({ 5.f, 5.f });
-    player_.setPosition({ this->background_.getGlobalBounds().width * 0.25f,
-                          this->background_.getGlobalBounds().height * 0.33f });
+    player_.scaleSprite({ 3.5f, 3.5f });
+    player_.setPosition(
+        { resources.window.getSize().x * 0.1f, resources.window.getSize().y * 0.55f });
 }
 
 void CombatState::deinitBackgroundElements() {
-    player_.scaleSprite({ 1.0f / 5.0f, 1.0f / 5.0f });
+    player_.scaleSprite({ 1.f / 3.5f, 1.f / 3.5f });
     player_.setPosition(player_starting_position_);
 
     enemy_.scaleSprite({ 1.0f / -3.f, 1.0f / 3.f });
@@ -48,10 +56,14 @@ void CombatState::deinitBackgroundElements() {
 }
 
 CombatState::CombatState(const StateResources& resources, Player& player, Enemy& enemy)
-    : State(resources), background_(sf::Vector2f{ window().getSize() }), player_(player),
-      enemy_(enemy), order_{ CombatOrder::CombatStart },
-      feedback_dialog_(guiConfig("combat_dialog")),
-      combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig("combat_menu")) {
+    : State(resources), background_(),
+      background_texture_(resources.loader.getTexture(
+          stateConfig(state_config_file).value<std::string>({ "background", "texture" }),
+          stateConfig(state_config_file).value<sf::IntRect>({ "background", "texture_area" }))),
+      player_(player), enemy_(enemy), order_{ CombatOrder::CombatStart },
+      feedback_dialog_(guiConfig(dialog_config_file)),
+      combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig(menu_config_file)),
+      background_animation_(background_, stateConfig(state_config_file).table({ "animation" })) {
     initBackgroundElements();
     initFeedbackDialog();
     initCombatMenu();
@@ -70,6 +82,7 @@ void CombatState::update(sf::Time dTime) {
 
     player_.update(dTime);
     enemy_.update(dTime);
+    background_animation_.update(dTime);
 }
 
 void CombatState::render(sf::RenderTarget& target) {
@@ -154,13 +167,14 @@ void CombatState::showBattleState() {
     if (enemy_.isAlive() && player_.isAlive()) {
         msg = fmt::format("The fight continues.\nYou have {} hp left.\nYour enemy the mighty "
                           "{} has {} hp left.",
-                          player_.getHp(), enemy_.getName(), enemy_.getHp());
+                          player_.getCurrentHp(), enemy_.getName(), enemy_.getHp());
     } else if (enemy_.isAlive()) {
         msg = fmt::format("Game over, you were no match for the wrath\n of the mighty {}.",
                           enemy_.getName());
     } else {
         msg = fmt::format("Victory, you prevail against the {} and continue\n your quest.",
                           enemy_.getName());
+        player_.gainExpPoints(enemy_.getExperience());
     }
 
     showFeedbackDialog(msg);
@@ -196,7 +210,7 @@ void CombatState::showFeedbackDialog(const std::string& message) {
 }
 
 void CombatState::renderBackgroundElements(sf::RenderTarget& target) {
-    target.draw(this->background_);
+    target.draw(background_);
     enemy_.render(target);
     player_.render(target);
 }

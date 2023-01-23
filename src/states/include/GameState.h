@@ -38,6 +38,7 @@ class GameState : public State {
     sf::RenderTexture renderTexture;
     sf::Sprite renderSprite;
 
+    DialogBox stats_dialog_;
     TimedUi<DialogBox> message_dialog_;
 
     PauseMenuResult pause_result_;
@@ -51,6 +52,8 @@ class GameState : public State {
     void updateView();
     void checkForEnemyCollision();
     void interactWithItem();
+    void initStatsDialog();
+    void showStatsDialog(sf::RenderTarget& target);
     void playSfx(const std::string& sfxName);
 
     void initMessageDialog();

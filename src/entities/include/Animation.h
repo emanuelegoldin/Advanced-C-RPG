@@ -1,10 +1,5 @@
 #pragma once
 
-constexpr int SPRITE_WIDTH = 15;
-constexpr int SPRITE_HEIGHT = 21;
-constexpr int OFFSET_X = 16;
-constexpr int OFFSET_Y = 48;
-
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
@@ -16,12 +11,22 @@ struct Frame {
     sf::Time duration;
 };
 
+struct AnimationResult {
+    bool isAnimationTerminated;
+    bool reproduceSound;
+};
+
 class Animation {
   private:
     sf::Sprite& target;
     std::vector<Frame> frames = {};
     sf::Time length = sf::seconds(0.f);
     sf::Time totalProgress = sf::seconds(0.f);
+    sf::Vector2i offset = { 0, 0 };
+    sf::Vector2i sprite_area = { 0, 0 };
+    int between_sprite_ = 0;
+
+    void resetProgress();
 
     sf::Sound sfx;
     int sfxOffset = 0;
@@ -30,9 +35,9 @@ class Animation {
   public:
     Animation(sf::Sprite& target);
     Animation(sf::Sprite& target, const config::ConfigTable& animation_frames);
+    Animation(sf::Sprite& target, std::optional<const config::ConfigTable> optional_table);
     ~Animation();
     void addFrame(Frame&& frame);
-    void addFrames(int numberOfSprites, int row, sf::Time frameDuration,
-                   sf::Vector2i padding = sf::Vector2i(1, 1));
-    bool update(sf::Time elapsedTime);
+    void addFrames(int numberOfSprites, sf::Time frameDuration);
+    AnimationResult update(sf::Time elapsedTime);
 };

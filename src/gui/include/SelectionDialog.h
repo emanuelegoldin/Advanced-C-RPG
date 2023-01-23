@@ -9,7 +9,6 @@
 #include "ResourceLoader.h"
 
 #include "Button.h"
-#include "Selection.h"
 
 class SelectionDialog : public UiComponent {
   private:

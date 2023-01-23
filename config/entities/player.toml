@@ -1,34 +1,55 @@
 [entity]
 movement_speed=100.0
 texture="assets/characters/player.png"
-texture_area=[16, 21, 260, 140]
+texture_area=[5, 20, 350, 170]
 name="player"
 hp=10
 attack=2
 shield=0
 initiative=50
+exp=0
+exp_until_next_lvl=2
+level=1
 
 [collidable_entity]
 hitbox_offset=[0, 0]
-hitbox_size=[15, 21]
+hitbox_size=[16, 20]
 
 
 # nested structure for animations - the '.' is the nesting symbol in toml
 [animation]
 [animation.idle]
+sprite_width=16
+sprite_height=22
+offset_x=10
+offset_y=0
+between_sprite=32
 number_of_sprites=6
-row=0
 frame_duration_seconds=0.15
-padding=[3, 1]
 sfxVolume=0
 sfxOffset=0
 sfxInitialOffset=0
 
 [animation.move]
+sprite_width=16
+sprite_height=25
+offset_x=10
+offset_y=48
+between_sprite=32
 number_of_sprites=6
-row=1
 frame_duration_seconds=0.15
-padding=[3, 1]
 sfxVolume=60
 sfxOffset=2
 sfxInitialOffset=1
+
+[animation.attack]
+sprite_width=48
+sprite_height=40
+offset_x=0
+offset_y=96
+between_sprite=0
+number_of_sprites=4
+frame_duration_seconds=0.18
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0

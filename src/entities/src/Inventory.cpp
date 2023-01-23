@@ -1,5 +1,5 @@
-#include <iostream>
 #include "Inventory.h"
+#include <iostream>
 
 Inventory::Inventory() {
     addItemsToInventory(1, 1);
@@ -75,8 +75,7 @@ uint32_t Inventory::equipItem(const EquipmentSlot equipmentSlot, const uint32_t 
         }
         equipment[equipmentSlot] = itemId;
         return itemId;
-    }
-    else {
+    } else {
         throw std::logic_error("Armor piece is not in player's inventory");
     }
 }
@@ -92,46 +91,64 @@ uint32_t Inventory::unequipItem(uint32_t itemId) {
     return no_item;
 }
 
-const std::unordered_map<EquipmentSlot, uint32_t> &Inventory::getEquippedItems() const {
+const std::unordered_map<EquipmentSlot, uint32_t>& Inventory::getEquippedItems() const {
     return equipment;
 }
 
-void Inventory::saveTo(config::ConfigTable& config) const {
-    auto table = config.createTable({ "inventory" });
+template <typename K, typename V>
+void saveTable(config::ConfigTable& config, std::string table_name, std::string key_name,
+               std::string value_name, const std::unordered_map<K, V>& to_store) {
+    auto table = config.createTable({ table_name });
 
-    std::vector<uint32_t> item_ids;
-    std::vector<uint32_t> quantities;
+    std::vector<V> keys;
+    std::vector<V> values;
 
-    for (auto [id, quantity] : items) {
-        item_ids.emplace_back(id);
-        quantities.emplace_back(quantity);
+    for (auto [key, value] : to_store) {
+        keys.emplace_back(static_cast<V>(key));
+        values.emplace_back(value);
     }
 
-    table.setArray({ "item_ids" }, item_ids.begin(), item_ids.end());
-    table.setArray({ "quantities" }, quantities.begin(), quantities.end());
+    table.setArray({ key_name }, keys.begin(), keys.end());
+    table.setArray({ value_name }, values.begin(), values.end());
+}
+
+void Inventory::saveTo(config::ConfigTable& config) const {
+    saveTable<uint32_t, uint32_t>(config, "inventory", "item_ids", "quantities", items);
+    saveTable<EquipmentSlot, uint32_t>(config, "equipment", "slot_ids", "item_ids", equipment);
+}
+
+template <typename K, typename V>
+std::unordered_map<K, V> parse(const config::ConfigTable& table, const std::string& key_name,
+                               const std::string& value_name) {
+    std::unordered_map<K, V> result;
+    std::vector<V> keys;
+    std::vector<V> values;
+
+    using it_type = decltype(std::back_inserter(keys));
+
+    table.arrayValue<V, it_type>({ key_name }, std::back_inserter(keys));
+    table.arrayValue<V, it_type>({ value_name }, std::back_inserter(values));
+
+    size_t size = std::min(keys.size(), values.size());
+    for (size_t i = 0; i < size; ++i) {
+        result[static_cast<K>(keys[i])] = values[i];
+    }
+    return result;
 }
 
 void Inventory::loadFrom(const config::ConfigTable& config) {
-    auto optional_table = config.table({ "inventory" });
-
-    if (optional_table.has_value()) {
+    if (config.table({ "inventory" }).has_value()) {
         items.clear();
-        auto table = optional_table.value();
-
-        std::vector<uint32_t> item_ids;
-        std::vector<uint32_t> quantities;
-
-        using it_type = decltype(std::back_inserter(item_ids));
-
-        table.arrayValue<uint32_t, it_type>({ "item_ids" }, std::back_inserter(item_ids));
-        table.arrayValue<uint32_t, it_type>({ "quantities" }, std::back_inserter(quantities));
-
-        size_t size = std::min(item_ids.size(), quantities.size());
-        for (size_t i = 0; i < size; ++i) {
-            uint32_t id = item_ids[i];
-            uint32_t amount = quantities[i];
-
-            items[id] = amount;
-        }
+        items = parse<uint32_t, uint32_t>(config.table({ "inventory" }).value(), "item_ids",
+                                          "quantities");
     }
+
+    if (config.table({ "equipment" }).has_value()) {
+        equipment = parse<EquipmentSlot, uint32_t>(config.table({ "equipment" }).value(),
+                                                   "slot_ids", "item_ids");
+    }
+}
+
+bool Inventory::isEquipSlotOccupied(const EquipmentSlot slot) {
+    return equipment[slot] != 0;
 }

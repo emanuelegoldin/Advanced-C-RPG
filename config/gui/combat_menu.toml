@@ -3,6 +3,7 @@ font="fonts/alagard.ttf"
 rows=1
 cols=2
 outline_thickness=5
+texture="assets/inventory/dialog.png"
 
 [[entries]]
 name="Fight"

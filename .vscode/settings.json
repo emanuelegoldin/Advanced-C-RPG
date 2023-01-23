@@ -71,7 +71,10 @@
                 "any": "cpp",
                 "charconv": "cpp",
                 "valarray": "cpp",
-                "complex": "cpp"
+                "complex": "cpp",
+                "forward_list": "cpp",
+                "unordered_set": "cpp",
+                "typeindex": "cpp"
         },
         "editor.codeActionsOnSave": {
                 "source.fixAll": true

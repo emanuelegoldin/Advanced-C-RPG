@@ -3,14 +3,12 @@
 #include <fmt/core.h>
 
 Item::Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader)
-        : itemId(itemConfig.value<uint32_t>({"id"})),
-          description(itemConfig.value<std::string>({ "description" })),
-          effectDescription(itemConfig.value<std::string>({ "effect_description" })),
-          texture(loader.getTexture(itemConfig.value<std::string>({ "texture" }))),
-          textureArea(itemConfig.value<sf::IntRect>({ "texture_area" })),
-          sprite(sf::Sprite(texture)),
-          equipmentSlot(EquipmentSlot::None)
-    {
+    : itemId(itemConfig.value<uint32_t>({ "id" })),
+      description(itemConfig.value<std::string>({ "description" })),
+      effectDescription(itemConfig.value<std::string>({ "effect_description" })),
+      texture(loader.getTexture(itemConfig.value<std::string>({ "texture" }))),
+      textureArea(itemConfig.value<sf::IntRect>({ "texture_area" })), sprite(sf::Sprite(texture)),
+      equipmentSlot(EquipmentSlot::None) {
     sprite.setTextureRect(textureArea);
 }
 
@@ -55,4 +53,14 @@ void Item::loadFrom(const config::ConfigTable& config) {
     }
 
     sprite.setPosition(config.value<sf::Vector2f>({ "position" }));
+}
+
+void Item::unequip([[maybe_unused]] Player& player){};
+
+EquipmentSlot Item::getEquipmentSlot() const {
+    return equipmentSlot;
+}
+
+bool Item::isEquipable() const {
+    return equipmentSlot != EquipmentSlot::None;
 }

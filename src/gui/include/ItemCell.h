@@ -12,7 +12,7 @@ class ItemCell : public UiComponent {
     sf::Sprite itemSprite;
     sf::Text itemCountText;
     const sf::Texture& itemSelectTexture;
-    const sf::Color hoverColor = sf::Color(0,0,0,50);
+    const sf::Color hoverColor = sf::Color(0, 0, 0, 50);
     const sf::Color activeColor = sf::Color(128, 0, 0);
     bool hasBeenPressed = false;
     inline static const int fontSize = 14;

@@ -27,6 +27,10 @@ class DialogBox : public UiComponent {
     void setShow();
     void setFont(const sf::Font& font);
     void setSize(const sf::Vector2f& size);
+    void moveText(const sf::Vector2f& move);
+    void setTexture(const sf::Texture& texture);
+    float getWidth() const;
+    float getHeight() const;
     void setPosition(const sf::Vector2f& position);
     void scaleToText();
 
@@ -35,4 +39,5 @@ class DialogBox : public UiComponent {
     virtual bool isActive() const override;
     virtual void resetState() override;
     virtual void handleEvent(const sf::Event& event) override;
+    virtual void scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) override;
 };

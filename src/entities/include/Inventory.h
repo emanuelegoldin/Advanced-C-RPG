@@ -1,10 +1,8 @@
 #pragma once
 
+#include "ConfigTable.h"
 #include "Entity.h"
 #include "EquipmentSlotEnum.h"
-
-#include "ConfigTable.h"
-
 #include "Saveable.h"
 
 class Inventory : public Saveable {
@@ -32,7 +30,9 @@ class Inventory : public Saveable {
     uint32_t equipItem(EquipmentSlot equipmentSlot, uint32_t itemId);
     uint32_t unequipItem(uint32_t itemId);
     const std::unordered_map<EquipmentSlot, uint32_t>& getEquippedItems() const;
-    
+
+    bool isEquipSlotOccupied(const EquipmentSlot slot);
+
     void saveTo(config::ConfigTable& config) const override;
     void loadFrom(const config::ConfigTable& config) override;
 };

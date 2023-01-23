@@ -1,8 +1,9 @@
 #include "ItemCell.h"
 
-ItemCell::ItemCell(sf::Vector2f position, sf::Vector2f dimensions, const uint32_t itemId, const uint32_t itemCount,
-                   const sf::Texture& itemSelectTexture, const sf::Font& font)
-                   : UiComponent(), itemId(itemId), itemSelectTexture(itemSelectTexture) {
+ItemCell::ItemCell(sf::Vector2f position, sf::Vector2f dimensions, const uint32_t itemId,
+                   const uint32_t itemCount, const sf::Texture& itemSelectTexture,
+                   const sf::Font& font)
+    : UiComponent(), itemId(itemId), itemSelectTexture(itemSelectTexture) {
     shape.setPosition(position);
     shape.setSize(dimensions);
     shape.setOutlineThickness(2);
@@ -71,7 +72,7 @@ uint32_t ItemCell::getContainedItemId() {
     return itemId;
 }
 
-void ItemCell::handleEvent(const sf::Event &event) {
+void ItemCell::handleEvent(const sf::Event& event) {
     if (state == ItemCellState::Hover) {
         if (event.type == sf::Event::MouseButtonPressed &&
             event.mouseButton.button == sf::Mouse::Left) {
@@ -79,11 +80,11 @@ void ItemCell::handleEvent(const sf::Event &event) {
             shape.setOutlineColor(activeColor);
             shape.setOutlineThickness(2);
             shape.setTexture(&itemSelectTexture);
-            shape.setOutlineColor(sf::Color(0,0,0,0));
+            shape.setOutlineColor(sf::Color(0, 0, 0, 0));
             shape.setFillColor(sf::Color::White);
             state = ItemCellState::Active;
-        }
-        else if(event.type == sf::Event::MouseButtonReleased && event.mouseButton.button == sf::Mouse::Left && hasBeenPressed) {
+        } else if (event.type == sf::Event::MouseButtonReleased &&
+                   event.mouseButton.button == sf::Mouse::Left && hasBeenPressed) {
             state = ItemCellState::Active;
         }
     }

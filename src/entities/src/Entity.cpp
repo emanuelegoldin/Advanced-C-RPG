@@ -1,4 +1,5 @@
 #include "Entity.h"
+#include <fmt/core.h>
 #include <iostream>
 
 Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
@@ -9,8 +10,9 @@ Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader
       sfxService(sfxService), name{ initialValues.value<std::string>({ "entity", "name" }) },
       hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
       base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
-      shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) }, base_initiative{
-          initialValues.value<uint32_t>({ "entity", "initiative" })
+      shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) },
+      base_initiative{ initialValues.value<uint32_t>({ "entity", "initiative" }) }, experience{
+          initialValues.value<uint32_t>({ "entity", "exp" })
       } {
     loadAnimations(initialValues.table({ "animation" }));
 }
@@ -62,11 +64,12 @@ void Entity::scaleSprite(sf::Vector2f scale) {
     sprite.scale(scale);
 }
 
-bool Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
+AnimationResult Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
     if (animations.contains(animation)) {
         return animations.at(animation).update(dTime);
     }
-    return false;
+    throw std::logic_error(
+        fmt::format("Animation {}s does not exist for entity {}.", animation, getName()));
 }
 
 void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {
@@ -123,6 +126,10 @@ uint32_t Entity::getInitiative() {
     return base_initiative;
 }
 
+uint32_t Entity::getExperience() const {
+    return experience;
+}
+
 uint32_t Entity::receiveDamage(uint32_t damage_value) {
     if (damage_value < getShieldScore()) {
         return 0;
@@ -147,4 +154,16 @@ void Entity::loadFrom(const config::ConfigTable& config) {
     shield_score = config.value<decltype(shield_score)>({ "shield" });
     base_initiative = config.value<decltype(base_initiative)>({ "initiative" });
     setPosition(config.value<sf::Vector2f>({ "position" }));
+}
+
+void Entity::disableAniamtion() {
+    animate_ = false;
+}
+
+void Entity::activeAnimation() {
+    animate_ = true;
+}
+
+bool Entity::isAnimationActive() const {
+    return animate_;
 }
