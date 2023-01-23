@@ -35,5 +35,4 @@ class Animation {
     void addFrame(Frame&& frame);
     void addFrames(int numberOfSprites, sf::Time frameDuration);
     std::pair<bool, bool> update(sf::Time elapsedTime);
-    std::pair<bool, bool> updateOnce(sf::Time elapsedTime);
 };

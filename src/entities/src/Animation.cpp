@@ -54,8 +54,8 @@ std::pair<bool, bool> Animation::update(sf::Time elapsedTime) {
         progress -= frame.duration.asSeconds();
 
         if (progress <= 0.f) {
-            target.setTextureRect(frame.rect);
             if (target.getTextureRect() != frame.rect) {
+                target.setTextureRect(frame.rect);
                 if (currentSfxOffset == 0) {
                     currentSfxOffset = sfxOffset;
                     sound = true;
@@ -65,6 +65,7 @@ std::pair<bool, bool> Animation::update(sf::Time elapsedTime) {
                 }
                 return std::pair<bool, bool>({ animation_finished, sound });
             }
+            return std::pair<bool, bool>({ animation_finished, sound });
         }
     }
     resetProgress();
