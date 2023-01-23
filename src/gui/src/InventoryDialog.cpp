@@ -234,7 +234,7 @@ void InventoryDialog::handleEvent(const sf::Event& event) {
                             if (playerInventory.isEquipSlotOccupied(slot)) {
                                 auto& equipped = itemLoader.loadItemFromId(
                                     playerInventory.getEquippedItems().at(slot));
-                                equipped.unequipped(player);
+                                equipped.unequip(player);
                             }
                         }
                         item.useItem(player);
@@ -244,7 +244,7 @@ void InventoryDialog::handleEvent(const sf::Event& event) {
                 } else if (child.first.starts_with(equipment_cell_id_prefix)) {
                     if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::E) {
                         playerInventory.unequipItem(containedItemId);
-                        item.unequipped(player);
+                        item.unequip(player);
                         child.second->resetState();
                     }
                 }

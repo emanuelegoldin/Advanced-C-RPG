@@ -15,6 +15,6 @@ uint32_t Weapon::getDamage() {
     return damage;
 }
 
-void Weapon::unequipped(Player& player) {
+void Weapon::unequip(Player& player) {
     player.decrementBaseAttackValue(damage);
 }

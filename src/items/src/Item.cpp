@@ -55,7 +55,7 @@ void Item::loadFrom(const config::ConfigTable& config) {
     sprite.setPosition(config.value<sf::Vector2f>({ "position" }));
 }
 
-void Item::unequipped([[maybe_unused]] Player& player){};
+void Item::unequip([[maybe_unused]] Player& player){};
 
 EquipmentSlot Item::getEquipmentSlot() const {
     return equipmentSlot;
