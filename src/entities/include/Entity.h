@@ -18,9 +18,7 @@ class Entity : public Saveable {
     sf::Sound sfx;
 
     void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
-    std::pair<bool, bool> updateAnimation(sf::Time dTime, const std::string& animation);
-    std::pair<bool, bool> updateAnimationOnce(sf::Time dTime, const std::string& animation,
-                                              bool is_final_animation = false);
+    AnimationResult updateAnimation(sf::Time dTime, const std::string& animation);
     void playSfx(const std::string& sfxName);
 
   protected:
@@ -64,7 +62,7 @@ class Entity : public Saveable {
     virtual uint32_t getInitiative();
     virtual uint32_t getExperience() const;
     virtual uint32_t receiveDamage(uint32_t damage_value);
-    void stopAnimation();
+    void disableAniamtion();
     void activeAnimation();
     bool isAnimationActive() const;
 

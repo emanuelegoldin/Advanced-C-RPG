@@ -229,7 +229,16 @@ void InventoryDialog::handleEvent(const sf::Event& event) {
                 if (child.first.starts_with(inventory_cell_id_prefix)) {
                     if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::E &&
                         playerInventory.canUseItem(item.getItemId())) {
+                        if (item.isEquipable()) {
+                            auto slot = item.getEquipmentSlot();
+                            if (playerInventory.isEquipSlotOccupied(slot)) {
+                                auto& equipped = itemLoader.loadItemFromId(
+                                    playerInventory.getEquippedItems().at(slot));
+                                equipped.unequipped(player);
+                            }
+                        }
                         item.useItem(player);
+
                         child.second->resetState();
                     }
                 } else if (child.first.starts_with(equipment_cell_id_prefix)) {

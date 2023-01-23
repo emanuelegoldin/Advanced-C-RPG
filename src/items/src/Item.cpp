@@ -56,3 +56,11 @@ void Item::loadFrom(const config::ConfigTable& config) {
 }
 
 void Item::unequipped([[maybe_unused]] Player& player){};
+
+EquipmentSlot Item::getEquipmentSlot() const {
+    return equipmentSlot;
+}
+
+bool Item::isEquipable() const {
+    return equipmentSlot != EquipmentSlot::None;
+}

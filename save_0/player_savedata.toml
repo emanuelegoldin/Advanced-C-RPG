@@ -1,0 +1,18 @@
+attack = 2
+current_hp = 1
+exp_until_next_lvl = 2
+experience = 0
+hp = 10
+initiative = 50
+level = 1
+orientation_right = true
+position = [ 91.666702270507812, 112.0 ]
+shield = 0
+
+[equipment]
+item_ids = []
+slot_ids = []
+
+[inventory]
+item_ids = [ 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 ]
+quantities = [ 1, 1, 1, 1, 1, 1, 3, 2, 99, 1, 1, 1 ]

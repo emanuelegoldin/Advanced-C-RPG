@@ -46,4 +46,7 @@ class Item : public Saveable {
 
     virtual void saveTo(config::ConfigTable& target) const override;
     virtual void loadFrom(const config::ConfigTable& config) override;
+
+    [[nodiscard]] EquipmentSlot getEquipmentSlot() const;
+    bool isEquipable() const;
 };

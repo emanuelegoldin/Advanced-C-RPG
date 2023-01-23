@@ -45,9 +45,8 @@ void Animation::addFrames(int numberOfSprites, sf::Time frameDuration) {
     }
 }
 
-std::pair<bool, bool> Animation::update(sf::Time elapsedTime) {
-    bool animation_finished = false;
-    bool sound = false;
+AnimationResult Animation::update(sf::Time elapsedTime) {
+    AnimationResult result{ false, false };
     totalProgress += elapsedTime;
     float progress = this->totalProgress.asSeconds();
     for (auto& frame : frames) {
@@ -58,19 +57,19 @@ std::pair<bool, bool> Animation::update(sf::Time elapsedTime) {
                 target.setTextureRect(frame.rect);
                 if (currentSfxOffset == 0) {
                     currentSfxOffset = sfxOffset;
-                    sound = true;
-                    return std::pair<bool, bool>({ animation_finished, sound });
+                    result.reproduceSound = true;
+                    return result;
                 } else {
                     currentSfxOffset--;
                 }
-                return std::pair<bool, bool>({ animation_finished, sound });
+                return result;
             }
-            return std::pair<bool, bool>({ animation_finished, sound });
+            return result;
         }
     }
     resetProgress();
-    animation_finished = true;
-    return std::pair<bool, bool>({ animation_finished, sound });
+    result.isAnimationTerminated = true;
+    return result;
 }
 
 void Animation::resetProgress() {

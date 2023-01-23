@@ -1,7 +1,9 @@
 #include "../include/Weapon.h"
 
 Weapon::Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader, uint32_t damage)
-    : Item(itemConfig, loader), damage(damage) {}
+    : Item(itemConfig, loader), damage(damage) {
+    equipmentSlot = EquipmentSlot::WeaponSlot;
+}
 
 void Weapon::useItem(Player& player) {
     player.getInventory().equipItem(EquipmentSlot::WeaponSlot, getItemId());

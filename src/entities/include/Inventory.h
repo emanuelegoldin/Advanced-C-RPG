@@ -31,6 +31,8 @@ class Inventory : public Saveable {
     uint32_t unequipItem(uint32_t itemId);
     const std::unordered_map<EquipmentSlot, uint32_t>& getEquippedItems() const;
 
+    bool isEquipSlotOccupied(const EquipmentSlot slot);
+
     void saveTo(config::ConfigTable& config) const override;
     void loadFrom(const config::ConfigTable& config) override;
 };

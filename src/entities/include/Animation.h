@@ -11,6 +11,11 @@ struct Frame {
     sf::Time duration;
 };
 
+struct AnimationResult {
+    bool isAnimationTerminated;
+    bool reproduceSound;
+};
+
 class Animation {
   private:
     sf::Sprite& target;
@@ -34,5 +39,5 @@ class Animation {
     ~Animation();
     void addFrame(Frame&& frame);
     void addFrames(int numberOfSprites, sf::Time frameDuration);
-    std::pair<bool, bool> update(sf::Time elapsedTime);
+    AnimationResult update(sf::Time elapsedTime);
 };

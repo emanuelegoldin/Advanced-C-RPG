@@ -64,21 +64,9 @@ void Entity::scaleSprite(sf::Vector2f scale) {
     sprite.scale(scale);
 }
 
-std::pair<bool, bool> Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
+AnimationResult Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
     if (animations.contains(animation)) {
         return animations.at(animation).update(dTime);
-    }
-    throw std::logic_error(
-        fmt::format("Animation {}s does not exist for entity {}.", animation, getName()));
-}
-
-std::pair<bool, bool> Entity::updateAnimationOnce(sf::Time dTime, const std::string& animation,
-                                                  bool is_final_animation) {
-    if (animations.contains(animation)) {
-        auto p = animations.at(animation).update(dTime);
-        if (is_final_animation && p.first)
-            animate_ = false;
-        return p;
     }
     throw std::logic_error(
         fmt::format("Animation {}s does not exist for entity {}.", animation, getName()));
@@ -168,7 +156,7 @@ void Entity::loadFrom(const config::ConfigTable& config) {
     setPosition(config.value<sf::Vector2f>({ "position" }));
 }
 
-void Entity::stopAnimation() {
+void Entity::disableAniamtion() {
     animate_ = false;
 }
 
