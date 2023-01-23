@@ -56,7 +56,6 @@ class GameState : public State {
     void showStatsDialog(sf::RenderTarget& target);
     void playSfx(const std::string& sfxName);
 
-    void initMessageDialog();
     void showMessage(const std::string& message);
 
     void showPauseMenu();

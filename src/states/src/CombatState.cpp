@@ -23,11 +23,6 @@ void CombatState::initCombatMenu() {
 };
 
 void CombatState::initFeedbackDialog() {
-    sf::Vector2f window_size = static_cast<sf::Vector2f>(resources.window.getSize());
-    feedback_dialog_.setSize({ window_size.x * 0.9f, window_size.y * 0.25f });
-    feedback_dialog_.setPosition({ window_size.x * 0.05f, window_size.y * 0.73f });
-    feedback_dialog_.setFont(
-        resources.loader.getFont(guiConfig(dialog_config_file), { "configuration", "font" }));
     feedback_dialog_.setTexture(resources.loader.getTexture(
         guiConfig(dialog_config_file).value<std::string>({ "configuration", "texture" })));
 }
@@ -61,7 +56,10 @@ CombatState::CombatState(const StateResources& resources, Player& player, Enemy&
           stateConfig(state_config_file).value<std::string>({ "background", "texture" }),
           stateConfig(state_config_file).value<sf::IntRect>({ "background", "texture_area" }))),
       player_(player), enemy_(enemy), order_{ CombatOrder::CombatStart },
-      feedback_dialog_(guiConfig(dialog_config_file)),
+      feedback_dialog_(
+          static_cast<sf::Vector2f>(window().getSize()),
+          resources.loader.getFont(guiConfig(dialog_config_file), { "configuration", "font" }),
+          guiConfig(dialog_config_file)),
       combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig(menu_config_file)),
       background_animation_(background_, stateConfig(state_config_file).table({ "animation" })) {
     initBackgroundElements();

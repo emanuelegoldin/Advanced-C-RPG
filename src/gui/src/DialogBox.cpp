@@ -1,6 +1,7 @@
 #include "DialogBox.h"
 
-DialogBox::DialogBox(const config::Config& initialValues)
+DialogBox::DialogBox(const sf::Vector2f& windowSize, const sf::Font& font,
+                     const config::Config& initialValues)
     : background_(), text_(), scale_size_{ initialValues.value<sf::Vector2f>({ "scale", "size" }) },
       scale_padding_{ initialValues.value<sf::Vector2f>({ "scale", "padding" }) },
       scale_position_{ initialValues.value<sf::Vector2f>({ "scale", "position" }) },
@@ -13,6 +14,7 @@ DialogBox::DialogBox(const config::Config& initialValues)
     background_.setFillColor(sf::Color::White);
     background_.setOutlineColor(sf::Color::Black);
     background_.setOutlineThickness(background_outline);
+    setSize(windowSize);
 
     sf::Color fill_color =
         initialValues.valueOrDefault<sf::Color>({ "configuration", "color" }, sf::Color::White);
@@ -22,6 +24,9 @@ DialogBox::DialogBox(const config::Config& initialValues)
     text_.setCharacterSize(character_size_);
     text_.setLetterSpacing(letter_spacing_);
     text_.setLineSpacing(line_spacing_);
+    text_.setFont(font);
+
+    setRelativePosition(windowSize);
 }
 
 DialogBox::~DialogBox() {}
@@ -90,14 +95,22 @@ void DialogBox::setFont(const sf::Font& font) {
 }
 
 void DialogBox::setSize(const sf::Vector2f& size) {
-    background_.setSize(size);
+    background_.setSize({ size.x * scale_size_.x, size.y * scale_size_.y });
 }
 
-void DialogBox::scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) {
+void DialogBox::setRelativePosition(const sf::Vector2f& renderWindowSize) {
+    background_.setPosition(
+        { renderWindowSize.x * scale_position_.x, renderWindowSize.y * scale_position_.y });
+    text_.setPosition(
+        sf::Vector2f{ background_.getSize().x * scale_padding_.x + background_.getPosition().x,
+                      background_.getSize().y * scale_padding_.y + background_.getPosition().y });
+}
+
+/* void DialogBox::scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) {
     background_.setScale(scaleVector);
     background_.move(newPosition);
     text_.move(newPosition);
-}
+} */
 
 float DialogBox::getWidth() const {
     return background_.getGlobalBounds().width;

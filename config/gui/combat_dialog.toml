@@ -8,5 +8,5 @@ texture="assets/inventory/dialog.png"
 
 [scale]
 size=[0.9, 0.25]
-padding=[0.05, 0.75]
-position=[0.1, 1.0]
+padding=[0.05, 0.1]
+position=[0.05, 0.73]

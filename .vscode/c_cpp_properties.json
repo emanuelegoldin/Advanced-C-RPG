@@ -4,7 +4,9 @@
             "name": "default",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${workspaceFolder}/build/_deps/fmt-src/include"
+                "${workspaceFolder}/build/_deps/fmt-src/include",
+                "${workspaceFolder}/src/states/include",
+                "${workspaceFolder}/src/gui/include"
             ],
             "intelliSenseMode": "linux-gcc-x64",
             "compilerPath": "/usr/bin/gcc",
