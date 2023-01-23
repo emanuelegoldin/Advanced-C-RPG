@@ -122,6 +122,10 @@ void Inventory::saveTo(config::ConfigTable& config) const {
     equipment_table.setArray({ "item_ids" }, item_ids.begin(), item_ids.end());
 }
 
+template <typename K, typename V>
+std::unordered_map<K, V> parse(const config::ConfigTable& table, const std::string& key_name,
+                               const std::string& value_name) {}
+
 void Inventory::loadFrom(const config::ConfigTable& config) {
     auto optional_table = config.table({ "inventory" });
 
