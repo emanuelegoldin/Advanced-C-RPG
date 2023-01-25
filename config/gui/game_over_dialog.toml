@@ -1,6 +1,7 @@
 [configuration]
+text="Game Over"
 outline=5
-character_size=20
+character_size=40
 letter_spacing=2.0
 line_spacing=1.0
 dialog_texture="assets/inventory/dialog.png"

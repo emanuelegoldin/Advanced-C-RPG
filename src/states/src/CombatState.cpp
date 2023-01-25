@@ -3,6 +3,7 @@
 #include <fmt/core.h>
 
 #include "CombatResult.h"
+#include "GameOverState.h"
 
 void CombatState::initCombatMenu() {
     auto combat_config = resources.config.guiConfig(menu_config_file);
@@ -50,12 +51,13 @@ void CombatState::deinitBackgroundElements() {
     enemy_.setPosition(enemy_starting_position_);
 }
 
-CombatState::CombatState(const StateResources& resources, Player& player, Enemy& enemy)
+CombatState::CombatState(const StateResources& resources, Player& player, Enemy& enemy,
+                         PauseMenuResult& result)
     : State(resources), background_(),
       background_texture_(resources.loader.getTexture(
           stateConfig(state_config_file).value<std::string>({ "background", "texture" }),
           stateConfig(state_config_file).value<sf::IntRect>({ "background", "texture_area" }))),
-      player_(player), enemy_(enemy), order_{ CombatOrder::CombatStart },
+      player_(player), enemy_(enemy), order_{ CombatOrder::CombatStart }, result_(result),
       feedback_dialog_(
           static_cast<sf::Vector2f>(window().getSize()),
           resources.loader.getFont(guiConfig(dialog_config_file), { "configuration", "font" }),
@@ -69,12 +71,19 @@ CombatState::CombatState(const StateResources& resources, Player& player, Enemy&
     enemy_.startCombat();
 
     resources.musicService.playMusic(MusicType::Combat1);
+    renderTexture.create(window().getSize().x, window().getSize().y);
+
+    // By default, when we exit the battle we want to continue when we go back to
+    // GameState (GameState does not consume/clean previous pause_result_).
+    // Otherwise (e.g. GameOver) --> change action.
+    result_.action = PauseMenuAction::Continue;
 }
 
 CombatState::~CombatState() {}
 
 void CombatState::update(sf::Time dTime) {
-    if (!(feedback_dialog_.isActive() || combat_menu_.isActive())) {
+    if (status != StateStatus::Finished &&
+        !(feedback_dialog_.isActive() || combat_menu_.isActive())) {
         advanceState();
     }
 
@@ -131,6 +140,12 @@ void CombatState::advanceState() {
             break;
         case CombatOrder::CombatEnd:
             status = StateStatus::Finished;
+            if (game_over_) {
+                status = StateStatus::AddState;
+                nextState = std::make_unique<GameOverState>(resources, player_,
+                                                            renderTexture.getTexture(), result_);
+                // Add game over state.
+            }
             // reset player
             deinitBackgroundElements();
             enemy_.finishCombat();
@@ -169,6 +184,7 @@ void CombatState::showBattleState() {
     } else if (enemy_.isAlive()) {
         msg = fmt::format("Game over, you were no match for the wrath\n of the mighty {}.",
                           enemy_.getName());
+        game_over_ = true;
     } else {
         msg = fmt::format("Victory, you prevail against the {} and continue\n your quest.",
                           enemy_.getName());
@@ -225,4 +241,6 @@ void CombatState::resume() {
     resources.musicService.playMusic(MusicType::Combat1);
     resources.sfxService.stopBackgroundSfx();
     status = StateStatus::Running;
+    if (result_.action == PauseMenuAction::Load || result_.action == PauseMenuAction::Quit)
+        status = StateStatus::Finished;
 }

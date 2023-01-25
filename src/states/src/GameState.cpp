@@ -119,7 +119,7 @@ void GameState::checkForEnemyCollision() {
 
     for (auto& slime : gameMap.getSlimes()) {
         if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            nextState = std::make_unique<CombatState>(resources, player, *slime);
+            nextState = std::make_unique<CombatState>(resources, player, *slime, pause_result_);
             status = StateStatus::AddState;
             activateCombatCooldown();
         }

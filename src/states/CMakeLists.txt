@@ -1,6 +1,7 @@
 add_library(libstates OBJECT
     src/State.cpp
     src/MainMenuState.cpp
+    src/GameOverState.cpp
     src/GameState.cpp
     src/CombatState.cpp
     src/SaveSelectionState.cpp

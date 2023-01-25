@@ -1,6 +1,7 @@
 #include "GameOverState.h"
 #include "Button.h"
 #include "DialogBox.h"
+#include "SaveSelectionState.h"
 
 void GameOverState::initUiComponent() {
     const sf::Font& font =
@@ -10,7 +11,8 @@ void GameOverState::initUiComponent() {
 }
 
 void GameOverState::initButtons(const sf::Font& font) {
-    std::vector<std::reference_wrapper<const std::string>> button_ids{ load_button, quit_button };
+    std::vector<std::reference_wrapper<const std::string>> button_ids{ load_button_id,
+                                                                       quit_button_id };
     std::vector<std::string> button_names{ "Load", "Quit" };
 
     const uint32_t button_count = button_ids.size();
@@ -45,30 +47,44 @@ void GameOverState::initButtons(const sf::Font& font) {
     }
 }
 
+// TODO: dialog does not show any text.
 void GameOverState::initDialog(const sf::Font& font) {
     auto& dialogTexture = loader().getTexture(
-        stateConfig(game_over_config_file).value<std::string>({ "dialog_texture" }));
+        guiConfig(dialog_config_file).value<std::string>({ "configuration", "dialog_texture" }));
 
     auto dialog = DialogBox(static_cast<sf::Vector2f>(window().getSize()), font,
                             guiConfig(dialog_config_file));
     dialog.setTexture(dialogTexture);
     // Leveraging move constructor to set texture & put it in ui_components_.
-    ui_components_[game_over_dialog] = std::make_unique<DialogBox>(dialog);
+    ui_components_[game_over_dialog] = std::make_unique<DialogBox>(DialogBox{ std::move(dialog) });
 }
 
 GameOverState::GameOverState(const StateResources& resources, const Player& player,
-                             GameOverResult& result)
-    : State(resources), player_(player), result_(result) {}
+                             const sf::Texture& background, PauseMenuResult& result)
+    : State(resources), player_(player), result_(result),
+      background_(static_cast<sf::Vector2f>(resources.window.getSize())) {
+    initUiComponent();
+    background_.setTexture(&background);
+    background_.setFillColor(background_color);
+}
 
 void GameOverState::pause() {
-    State::pause();
+    status = StateStatus::Paused;
 }
 
 void GameOverState::resume() {
-    State::resume();
+    // Whenever SaveSelectionState ends, GameOverState just has to pass the result to the
+    // previous state on the stack.
+    status = StateStatus::Finished;
 }
 
-void GameOverState::update([[maybe_unused]] sf::Time dTime) {}
+void GameOverState::update([[maybe_unused]] sf::Time dTime) {
+    updateMousePositions(std::nullopt);
+
+    for (auto& ui_component : this->ui_components_) {
+        ui_component.second->update(mousePosView, mousePosWindow);
+    }
+}
 
 void GameOverState::render(sf::RenderTarget& target) {
     for (auto& component : ui_components_) {
@@ -78,4 +94,38 @@ void GameOverState::render(sf::RenderTarget& target) {
     player_.render(target);
 }
 
-void GameOverState::handleEvent(const sf::Event& event, sf::Time dTime) {}
+void GameOverState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
+    for (auto& component : ui_components_) {
+        component.second->handleEvent(event);
+    }
+
+    handleButtonPress();
+}
+
+void GameOverState::handleButtonPress() {
+    auto& load_button = ui_components_[load_button_id];
+    auto& quit_button = ui_components_[quit_button_id];
+
+    if (load_button->isActive()) {
+        selectSave();
+        load_button->resetState();
+    } else if (quit_button->isActive()) {
+        quitGame();
+        quit_button->resetState();
+    }
+}
+
+void GameOverState::selectSave() {
+    status = StateStatus::AddState;
+    result_.action = PauseMenuAction::Load;
+    SaveSelectionBackground background{ .texture = *background_.getTexture(),
+                                        .fill_color = background_.getFillColor() };
+
+    nextState = std::make_unique<SaveSelectionState>(resources, background, result_.target_save,
+                                                     SaveSelectionState::SelectionMode::Load);
+}
+
+void GameOverState::quitGame() {
+    status = StateStatus::Finished;
+    result_.action = PauseMenuAction::Quit;
+}

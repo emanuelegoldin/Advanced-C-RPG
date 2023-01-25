@@ -25,6 +25,7 @@ DialogBox::DialogBox(const sf::Vector2f& windowSize, const sf::Font& font,
     text_.setLetterSpacing(letter_spacing_);
     text_.setLineSpacing(line_spacing_);
     text_.setFont(font);
+    text_.setString(initialValues.valueOrDefault<std::string>({ "text" }, ""));
 
     setRelativePosition(windowSize);
 }

@@ -4,14 +4,9 @@
 
 #include "Save.h"
 
+#include "PauseMenuResult.h"
 #include "State.h"
 
-enum class PauseMenuAction : uint32_t { Continue, Save, Load, Quit };
-
-struct PauseMenuResult {
-    PauseMenuAction action;
-    std::optional<Save> target_save;
-};
 
 class PauseMenuState : public State {
   public:
