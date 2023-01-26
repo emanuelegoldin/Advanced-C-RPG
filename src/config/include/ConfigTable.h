@@ -226,6 +226,10 @@ template <> inline void config::ConfigTable::set(const ConfigPath& path, sf::Vec
     set(path, toml::array{ value.x, value.y });
 }
 
+template <> inline void config::ConfigTable::set(const ConfigPath& path, sf::IntRect&& value) {
+    set(path, toml::array{ value.left, value.top, value.width, value.height });
+}
+
 template <class InputIt>
 void config::ConfigTable::setArray(const ConfigPath& path, InputIt first, InputIt last) {
     toml::array arr{};
