@@ -62,13 +62,13 @@ void DialogBox::setPosition(const sf::Vector2f& position) {
 
 void DialogBox::scaleToText() {
     sf::FloatRect extent = text_.getLocalBounds();
-    float text_indent = 0.1f;
+    sf::Vector2f indent{ 0.05f, 0.15f };
+    sf::Vector2f scaling_factor{ 1.0f - 2 * indent.x, 1.0f - 2 * indent.y };
 
     sf::Vector2f old_background_size = background_.getSize();
 
     sf::Vector2f text_size{ (extent.width + extent.left), (extent.height + extent.top) };
-    float scaling_factor = (1.0f - 2 * text_indent);
-    background_.setSize({ text_size.x / scaling_factor, text_size.y / scaling_factor });
+    background_.setSize({ text_size.x / scaling_factor.x, text_size.y / scaling_factor.y });
 
     sf::Vector2f position{
         background_.getPosition().x + (old_background_size.x - background_.getSize().x),
