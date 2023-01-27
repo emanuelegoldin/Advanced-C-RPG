@@ -7,6 +7,9 @@
 
 class DialogBox : public UiComponent {
   private:
+    static const inline sf::Vector2f text_indent{ 0.05f, 0.1f };
+
+  private:
     sf::RectangleShape background_;
     sf::Text text_;
     bool show_on_screen_ = false;
