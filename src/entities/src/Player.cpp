@@ -13,14 +13,20 @@ Player::Player(const config::Config& initialValues, const ResourceLoader& loader
           { "entity", "exp_until_next_lvl" }) } {}
 
 void Player::update(sf::Time dTime) {
-    if (isMoving()) {
-        move(dTime);
-    } else if (isAttacking()) {
-        auto [animation_finished, sound] = updateAnimationOnce(dTime, attack_animation_);
-        if (animation_finished)
-            animation_ = Player::Animation::Idle;
-    } else {
-        updateAnimation(dTime, idle_animation_);
+    if (animate_) {
+        if (!isAlive()) {
+            auto [animation_finished, sound] = updateAnimationOnce(dTime, death_animation_);
+            if (animation_finished)
+                disableAnimation();
+        } else if (isMoving()) {
+            move(dTime);
+        } else if (isAttacking()) {
+            auto [animation_finished, sound] = updateAnimationOnce(dTime, attack_animation_);
+            if (animation_finished)
+                animation_ = Player::Animation::Idle;
+        } else {
+            updateAnimation(dTime, idle_animation_);
+        }
     }
 }
 
@@ -162,6 +168,8 @@ void Player::saveTo(config::ConfigTable& table) const {
 }
 
 void Player::loadFrom(const config::ConfigTable& table) {
+    enableAnimation();
+    setIdle();
     Entity::loadFrom(table);
     inventory.loadFrom(table);
 

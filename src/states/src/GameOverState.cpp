@@ -7,7 +7,12 @@ void GameOverState::initUiComponent() {
     const sf::Font& font =
         loader().getFont(stateConfig(game_over_config_file).value<std::string>({ "font" }));
     initButtons(font);
-    initDialog(font);
+
+    game_over_text_.setOutlineThickness(5);
+    game_over_text_.setOutlineColor(sf::Color::Black);
+    game_over_text_.setPosition(
+        { window().getSize().x * 0.5f - game_over_text_.getGlobalBounds().width * 0.5f,
+          window().getSize().y * 0.1f });
 }
 
 void GameOverState::initButtons(const sf::Font& font) {
@@ -47,25 +52,20 @@ void GameOverState::initButtons(const sf::Font& font) {
     }
 }
 
-// TODO: dialog does not show any text.
-void GameOverState::initDialog(const sf::Font& font) {
-    auto& dialogTexture = loader().getTexture(
-        guiConfig(dialog_config_file).value<std::string>({ "configuration", "dialog_texture" }));
-
-    auto dialog = DialogBox(static_cast<sf::Vector2f>(window().getSize()), font,
-                            guiConfig(dialog_config_file));
-    dialog.setTexture(dialogTexture);
-    // Leveraging move constructor to set texture & put it in ui_components_.
-    ui_components_[game_over_dialog] = std::make_unique<DialogBox>(DialogBox{ std::move(dialog) });
-}
-
-GameOverState::GameOverState(const StateResources& resources, const Player& player,
+GameOverState::GameOverState(const StateResources& resources, sf::Sprite playerSprite,
                              const sf::Texture& background, PauseMenuResult& result)
-    : State(resources), player_(player), result_(result),
-      background_(static_cast<sf::Vector2f>(resources.window.getSize())) {
+    : State(resources), player_sprite_(playerSprite), result_(result),
+      background_(static_cast<sf::Vector2f>(resources.window.getSize())), game_over_text_{
+          "Game Over",
+          loader().getFont(stateConfig(game_over_config_file).value<std::string>({ "font" })), 50
+      } {
     initUiComponent();
     background_.setTexture(&background);
     background_.setFillColor(background_color);
+
+    player_sprite_.setPosition(
+        { window().getSize().x * 0.5f - player_sprite_.getGlobalBounds().width * 0.5f,
+          window().getSize().y * 0.8f });
 }
 
 void GameOverState::pause() {
@@ -91,7 +91,8 @@ void GameOverState::render(sf::RenderTarget& target) {
         // No nested component ==> render()
         component.second->render(target);
     }
-    player_.render(target);
+    target.draw(player_sprite_);
+    target.draw(game_over_text_);
 }
 
 void GameOverState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {

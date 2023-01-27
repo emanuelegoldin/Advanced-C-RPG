@@ -168,11 +168,11 @@ void Entity::loadFrom(const config::ConfigTable& config) {
     setPosition(config.value<sf::Vector2f>({ "position" }));
 }
 
-void Entity::stopAnimation() {
+void Entity::disableAnimation() {
     animate_ = false;
 }
 
-void Entity::activeAnimation() {
+void Entity::enableAnimation() {
     animate_ = true;
 }
 

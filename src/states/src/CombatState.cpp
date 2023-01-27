@@ -142,8 +142,8 @@ void CombatState::advanceState() {
             status = StateStatus::Finished;
             if (game_over_) {
                 status = StateStatus::AddState;
-                nextState = std::make_unique<GameOverState>(resources, player_,
-                                                            renderTexture.getTexture(), result_);
+                nextState = std::make_unique<GameOverState>(
+                    resources, std::move(player_.getSprite()), renderTexture.getTexture(), result_);
                 // Add game over state.
             }
             // reset player
@@ -240,7 +240,10 @@ void CombatState::pause() {
 void CombatState::resume() {
     resources.musicService.playMusic(MusicType::Combat1);
     resources.sfxService.stopBackgroundSfx();
-    status = StateStatus::Running;
-    if (result_.action == PauseMenuAction::Load || result_.action == PauseMenuAction::Quit)
-        status = StateStatus::Finished;
+    switch (result_.action) {
+        using enum PauseMenuAction;
+        case Load:
+        case Quit: status = StateStatus::Finished; break;
+        default: status = StateStatus::Running; break;
+    }
 }
