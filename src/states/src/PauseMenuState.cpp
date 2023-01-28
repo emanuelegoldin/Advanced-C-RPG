@@ -5,7 +5,7 @@
 #include "SaveSelectionState.h"
 
 PauseMenuState::PauseMenuState(const StateResources& resources, const sf::Texture& background,
-                               PauseMenuResult& result)
+                               MenuResult& result)
     : MenuState(resources),
       background_{ static_cast<sf::Vector2f>(resources.window.getSize()) }, result_{ result } {
     background_.setTexture(&background);
@@ -59,10 +59,10 @@ void PauseMenuState::handleButtonPress() {
         continueGame();
         continue_button->resetState();
     } else if (save_button->isActive()) {
-        selectSave(PauseMenuAction::Save);
+        selectSave(MenuAction::Save);
         save_button->resetState();
     } else if (load_button->isActive()) {
-        selectSave(PauseMenuAction::Load);
+        selectSave(MenuAction::Load);
         load_button->resetState();
     } else if (quit_button->isActive()) {
         quitGame();
@@ -72,16 +72,16 @@ void PauseMenuState::handleButtonPress() {
 
 void PauseMenuState::continueGame() {
     status = StateStatus::Finished;
-    result_.action = PauseMenuAction::Continue;
+    result_.action = MenuAction::Continue;
 }
 
-void PauseMenuState::selectSave(PauseMenuAction action) {
+void PauseMenuState::selectSave(MenuAction action) {
     status = StateStatus::AddState;
-    result_.action = PauseMenuAction::Save;
+    result_.action = MenuAction::Save;
     SaveSelectionState::SelectionMode mode = SaveSelectionState::SelectionMode::Save;
 
-    if (action == PauseMenuAction::Load) {
-        result_.action = PauseMenuAction::Load;
+    if (action == MenuAction::Load) {
+        result_.action = MenuAction::Load;
         mode = SaveSelectionState::SelectionMode::Load;
     }
 
@@ -94,13 +94,13 @@ void PauseMenuState::selectSave(PauseMenuAction action) {
 
 void PauseMenuState::quitGame() {
     status = StateStatus::Finished;
-    result_.action = PauseMenuAction::Quit;
+    result_.action = MenuAction::Quit;
 }
 
 bool PauseMenuState::shouldClose() const {
     return status == StateStatus::Finished ||
-           (result_.action == PauseMenuAction::Load && result_.target_save.has_value()) ||
-           (result_.action == PauseMenuAction::Save && result_.target_save.has_value());
+           (result_.action == MenuAction::Load && result_.target_save.has_value()) ||
+           (result_.action == MenuAction::Save && result_.target_save.has_value());
 }
 
 void PauseMenuState::closeMenu() {
@@ -108,7 +108,7 @@ void PauseMenuState::closeMenu() {
 }
 
 void PauseMenuState::resetResult() {
-    result_.action = PauseMenuAction::Continue;
+    result_.action = MenuAction::Continue;
     result_.target_save.reset();
 }
 

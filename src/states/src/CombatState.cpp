@@ -52,7 +52,7 @@ void CombatState::deinitBackgroundElements() {
 }
 
 CombatState::CombatState(const StateResources& resources, Player& player, Enemy& enemy,
-                         PauseMenuResult& result)
+                         MenuResult& result)
     : State(resources), background_(),
       background_texture_(resources.loader.getTexture(
           stateConfig(state_config_file).value<std::string>({ "background", "texture" }),
@@ -76,7 +76,7 @@ CombatState::CombatState(const StateResources& resources, Player& player, Enemy&
     // By default, when we exit the battle we want to continue when we go back to
     // GameState (GameState does not consume/clean previous pause_result_).
     // Otherwise (e.g. GameOver) --> change action.
-    result_.action = PauseMenuAction::Continue;
+    result_.action = MenuAction::Continue;
 }
 
 CombatState::~CombatState() {}
@@ -241,7 +241,7 @@ void CombatState::resume() {
     resources.musicService.playMusic(MusicType::Combat1);
     resources.sfxService.stopBackgroundSfx();
     switch (result_.action) {
-        using enum PauseMenuAction;
+        using enum MenuAction;
         case Load:
         case Quit: status = StateStatus::Finished; break;
         default: status = StateStatus::Running; break;

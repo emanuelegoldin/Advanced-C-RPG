@@ -1,7 +1,7 @@
 #pragma once
 
+#include "MenuResult.h"
 #include "MenuState.h"
-#include "PauseMenuResult.h"
 #include "Save.h"
 #include "UiComponent.h"
 
@@ -20,7 +20,7 @@ class GameOverState : public MenuState {
     inline static const sf::Color hoverBtnColor = sf::Color::White;
 
     sf::Sprite player_sprite_;
-    PauseMenuResult& result_;
+    MenuResult& result_;
     sf::RectangleShape background_;
     sf::Text game_over_text_;
 
@@ -34,7 +34,7 @@ class GameOverState : public MenuState {
 
   public:
     explicit GameOverState(const StateResources& resources, sf::Sprite playerSprite,
-                           const sf::Texture& background, PauseMenuResult& result);
+                           const sf::Texture& background, MenuResult& result);
 
     virtual void resume() override;
     virtual void render(sf::RenderTarget& target) override;

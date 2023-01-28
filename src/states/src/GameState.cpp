@@ -29,7 +29,7 @@ GameState::GameState(const StateResources& resources)
                                                           { "configuration", "font" }),
                                  stateConfig("game")),
                        sf::seconds(10.0f) },
-      pause_result_{ PauseMenuAction::Continue, std::nullopt } {
+      pause_result_{ MenuAction::Continue, std::nullopt } {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -228,10 +228,10 @@ void GameState::showPauseMenu() {
 
 void GameState::handlePauseMenuResult() {
     switch (pause_result_.action) {
-        case PauseMenuAction::Save: save(pause_result_.target_save.value()); break;
-        case PauseMenuAction::Load: loadSave(pause_result_.target_save.value()); break;
-        case PauseMenuAction::Quit: status = StateStatus::Finished;
-        case PauseMenuAction::Continue:
+        case MenuAction::Save: save(pause_result_.target_save.value()); break;
+        case MenuAction::Load: loadSave(pause_result_.target_save.value()); break;
+        case MenuAction::Quit: status = StateStatus::Finished;
+        case MenuAction::Continue:
         default: break;
     }
 }

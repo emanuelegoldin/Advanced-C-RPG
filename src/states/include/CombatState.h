@@ -3,7 +3,7 @@
 #include "Animation.h"
 #include "CombatMenu.h"
 #include "DialogBox.h"
-#include "PauseMenuResult.h"
+#include "MenuResult.h"
 #include "Player.h"
 #include "State.h"
 #include "enemies/Enemy.h"
@@ -33,7 +33,7 @@ class CombatState : public State {
     bool player_starts_;
 
     bool game_over_ = false;
-    PauseMenuResult& result_;
+    MenuResult& result_;
     sf::RenderTexture renderTexture;
 
     DialogBox feedback_dialog_;
@@ -61,8 +61,7 @@ class CombatState : public State {
     void initBackgroundAnimation(const config::ConfigTable& table);
 
   public:
-    CombatState(const StateResources& resources, Player& player, Enemy& enemy,
-                PauseMenuResult& result);
+    CombatState(const StateResources& resources, Player& player, Enemy& enemy, MenuResult& result);
     virtual ~CombatState();
 
     void pause() override;

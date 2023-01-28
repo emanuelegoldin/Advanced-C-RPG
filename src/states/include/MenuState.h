@@ -18,5 +18,5 @@ class MenuState : public State {
     virtual void resume() override;
     virtual void update(sf::Time dTime) override;
     virtual void render(sf::RenderTarget& target) override;
-    virtual void handleEvent(const sf::Event& event, sf::Time dTime) override = 0;
+    virtual void handleEvent(const sf::Event& event, sf::Time dTime) override;
 };

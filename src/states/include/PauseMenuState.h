@@ -4,13 +4,14 @@
 
 #include "Save.h"
 
+#include "MenuResult.h"
 #include "MenuState.h"
-#include "PauseMenuResult.h"
+
 
 class PauseMenuState : public MenuState {
   public:
     explicit PauseMenuState(const StateResources& resources, const sf::Texture& background,
-                            PauseMenuResult& output);
+                            MenuResult& output);
 
     void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
@@ -22,7 +23,7 @@ class PauseMenuState : public MenuState {
   private:
     void handleButtonPress();
     void continueGame();
-    void selectSave(PauseMenuAction action);
+    void selectSave(MenuAction action);
     void quitGame();
 
     bool shouldClose() const;
@@ -45,5 +46,5 @@ class PauseMenuState : public MenuState {
   private:
     sf::RectangleShape background_;
 
-    PauseMenuResult& result_;
+    MenuResult& result_;
 };

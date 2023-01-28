@@ -54,7 +54,7 @@ void GameOverState::initButtons(const sf::Font& font) {
 }
 
 GameOverState::GameOverState(const StateResources& resources, sf::Sprite playerSprite,
-                             const sf::Texture& background, PauseMenuResult& result)
+                             const sf::Texture& background, MenuResult& result)
     : MenuState(resources), player_sprite_(playerSprite), result_(result),
       background_(static_cast<sf::Vector2f>(resources.window.getSize())), game_over_text_{
           "Game Over",
@@ -82,7 +82,7 @@ void GameOverState::render(sf::RenderTarget& target) {
     MenuState::render(target);
 }
 
-void GameOverState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
+void GameOverState::handleEvent(const sf::Event& event, sf::Time dTime) {
     MenuState::handleEvent(event, dTime);
     handleButtonPress();
 }
@@ -102,7 +102,7 @@ void GameOverState::handleButtonPress() {
 
 void GameOverState::selectSave() {
     status = StateStatus::AddState;
-    result_.action = PauseMenuAction::Load;
+    result_.action = MenuAction::Load;
     SaveSelectionBackground background{ .texture = *background_.getTexture(),
                                         .fill_color = background_.getFillColor() };
 
@@ -112,5 +112,5 @@ void GameOverState::selectSave() {
 
 void GameOverState::quitGame() {
     status = StateStatus::Finished;
-    result_.action = PauseMenuAction::Quit;
+    result_.action = MenuAction::Quit;
 }
