@@ -10,6 +10,6 @@ void Armor::useItem([[maybe_unused]] Player& player) {
     Item::useItem(player);
 }
 
-void Armor::unequipped(Player& player) {
+void Armor::unequip(Player& player) {
     player.decrementShieldScore(armorProtection);
 }

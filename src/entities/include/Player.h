@@ -12,17 +12,17 @@
 class Player : public CollidableEntity {
   public:
     enum class CombatAction : uint32_t { None, Fight, Run };
-    enum class Animation : uint32_t { None, Idle, Attack, Move };
+    enum class AnimationType : uint32_t { None, Idle, Attack, Move };
 
   private:
     bool orientationIsRight = true;
     bool isInZone1 = false;
     Inventory inventory;
     CombatAction combat_action_;
-    Animation animation_;
+    AnimationType animation_;
     uint32_t current_hp_;
     uint32_t level_;
-    uint32_t experience_until_nex_level_;
+    uint32_t experience_until_next_level_;
 
     sf::Vector2f calculateVelocity(sf::Time dTime);
     bool isIdle() const;
@@ -33,6 +33,8 @@ class Player : public CollidableEntity {
     static inline const std::string idle_animation_ = "idle";
     static inline const std::string move_animation_ = "move";
     static inline const std::string death_animation_ = "die";
+
+    static inline const uint32_t level_up_hp_increment = 5;
 
     void levelUp();
 

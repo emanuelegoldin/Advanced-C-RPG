@@ -1,0 +1,10 @@
+[[entities]]
+attack = 1
+hp = 5
+initiative = 70
+position = [ 286.0, 81.666702270507812 ]
+shield = 0
+
+[[items]]
+id = 1
+position = [ 243.0, 145.0 ]

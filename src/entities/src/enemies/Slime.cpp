@@ -15,9 +15,10 @@ void Slime::render(sf::RenderTarget& target) const {
 
 void Slime::update(sf::Time dtime) {
     if (isAnimationActive()) {
-        if (isDefeated())
-            updateAnimationOnce(dtime, "defeated", true);
-        else
+        if (isDefeated()) {
+            if (updateAnimation(dtime, "defeated").isAnimationTerminated)
+                disableAniamtion();
+        } else
             updateAnimation(dtime, "idle");
     }
 }

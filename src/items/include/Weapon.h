@@ -11,5 +11,5 @@ class Weapon : public Item {
 
     void useItem(Player& player) override;
     uint32_t getDamage();
-    virtual void unequipped(Player& player) override;
+    virtual void unequip(Player& player) override;
 };

@@ -42,8 +42,11 @@ class Item : public Saveable {
     sf::Sprite& getSprite();
     virtual void useItem(Player& player, Entity& targetEntity);
     virtual void useItem(Player& player);
-    virtual void unequipped(Player& player);
+    virtual void unequip(Player& player);
 
     virtual void saveTo(config::ConfigTable& target) const override;
     virtual void loadFrom(const config::ConfigTable& config) override;
+
+    [[nodiscard]] EquipmentSlot getEquipmentSlot() const;
+    bool isEquipable() const;
 };

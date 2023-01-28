@@ -9,7 +9,7 @@ Player::Player(const config::Config& initialValues, const ResourceLoader& loader
                const SfxService& sfxService)
     : CollidableEntity(initialValues, loader, sfxService),
       current_hp_(hp), level_{ initialValues.value<uint32_t>({ "entity", "level" }) },
-      experience_until_nex_level_{ initialValues.value<uint32_t>(
+      experience_until_next_level_{ initialValues.value<uint32_t>(
           { "entity", "exp_until_next_lvl" }) } {}
 
 void Player::update(sf::Time dTime) {
@@ -70,7 +70,7 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 void Player::move(sf::Time dTime) {
     lastPosition = sprite.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
-    if (updateAnimation(dTime, move_animation_).second) {
+    if (updateAnimation(dTime, move_animation_).reproduceSound) {
         int animationNumber = rand() % 3 + 1;
         std::string stepType = "human_step_stone";
         if (isInZone1) {
@@ -119,11 +119,11 @@ CombatResult Player::performCombatAction(Entity& target) {
 
 void Player::setIdle() {
     moveDown = moveUp = moveLeft = moveRight = false;
-    animation_ = Player::Animation::Idle;
+    animation_ = Player::AnimationType::Idle;
 }
 
 void Player::setAttack() {
-    animation_ = Player::Animation::Attack;
+    animation_ = Player::AnimationType::Attack;
 }
 
 void Player::setIsInZone1(bool newValue) {
@@ -142,11 +142,11 @@ std::pair<uint32_t, Player::CombatAction> Player::getCombatAction() const {
 }
 
 bool Player::isIdle() const {
-    return animation_ == Player::Animation::Idle;
+    return animation_ == Player::AnimationType::Idle;
 }
 
 bool Player::isAttacking() const {
-    return animation_ == Player::Animation::Attack;
+    return animation_ == Player::AnimationType::Attack;
 }
 
 bool Player::isMoving() const {
@@ -161,9 +161,9 @@ void Player::saveTo(config::ConfigTable& table) const {
     Entity::saveTo(table);
     table.set({ "orientation_right" }, orientationIsRight);
     table.set({ "experience" }, experience);
-    table.set({ "exp_until_next_lvl" }, experience_until_nex_level_);
+    table.set({ "exp_until_next_lvl" }, experience_until_next_level_);
     table.set({ "level" }, level_);
-    table.set({ "current_hp" }, level_);
+    table.set({ "current_hp" }, current_hp_);
     inventory.saveTo(table);
 }
 
@@ -184,7 +184,7 @@ void Player::loadFrom(const config::ConfigTable& table) {
 
     level_ = table.value<uint32_t>({ "level" });
     experience = table.value<uint32_t>({ "experience" });
-    experience_until_nex_level_ = table.value<uint32_t>({ "exp_until_next_lvl" });
+    experience_until_next_level_ = table.value<uint32_t>({ "exp_until_next_lvl" });
     current_hp_ = table.value<uint32_t>({ "current_hp" });
 }
 
@@ -193,7 +193,7 @@ void Player::incrementHp(uint32_t increment) {
 }
 
 void Player::decrementHp(uint32_t decrement) {
-    hp -= decrement;
+    hp = decrement < hp ? hp - decrement : 0;
 }
 
 void Player::incrementShieldScore(uint32_t increment) {
@@ -201,7 +201,7 @@ void Player::incrementShieldScore(uint32_t increment) {
 }
 
 void Player::decrementShieldScore(uint32_t decrement) {
-    shield_score -= decrement;
+    shield_score = decrement < shield_score ? shield_score - decrement : 0;
 }
 
 void Player::incrementBaseAttackValue(uint32_t increment) {
@@ -209,7 +209,7 @@ void Player::incrementBaseAttackValue(uint32_t increment) {
 }
 
 void Player::decrementBaseAttackValue(uint32_t decrement) {
-    base_attack_value -= decrement;
+    base_attack_value = decrement < base_attack_value ? base_attack_value - decrement : 0;
 }
 
 void Player::heal(uint32_t healing_factor) {
@@ -239,18 +239,25 @@ uint32_t Player::getCurrentHp() const {
 
 void Player::gainExpPoints(uint32_t exp_points) {
     experience += exp_points;
-    if (experience >= experience_until_nex_level_)
+    if (experience >= experience_until_next_level_)
         levelUp();
 };
 
 void Player::levelUp() {
     level_++;
-    experience_until_nex_level_ = std::floor(std::pow(2, 1 + level_ / 3));
-    experience = 0;
-    hp += 5;
+
+    // If you gain exactly the experience you need to level up --> experience = 0
+    // If you gain more experience --> experience = experience - experience_until_next_level
+    experience =
+        experience_until_next_level_ < experience ? experience - experience_until_next_level_ : 0;
+
+    experience_until_next_level_ = std::floor(std::pow(2, 1 + level_ / 3));
+
+    incrementHp(level_up_hp_increment);
+    base_initiative--;
+
     // Heal when leveling up
     current_hp_ = hp;
-    base_initiative--;
 }
 
 uint32_t Player::getLevel() const {
@@ -258,5 +265,5 @@ uint32_t Player::getLevel() const {
 }
 
 uint32_t Player::getExpUntilNextLevel() const {
-    return experience_until_nex_level_;
+    return experience_until_next_level_;
 }
