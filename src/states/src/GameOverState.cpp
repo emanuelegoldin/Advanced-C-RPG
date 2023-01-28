@@ -73,9 +73,11 @@ void GameOverState::pause() {
 }
 
 void GameOverState::resume() {
+    status = StateStatus::Running;
     // Whenever SaveSelectionState ends, GameOverState just has to pass the result to the
     // previous state on the stack.
-    status = StateStatus::Finished;
+    if (result_.target_save.has_value())
+        status = StateStatus::Finished;
 }
 
 void GameOverState::update([[maybe_unused]] sf::Time dTime) {
