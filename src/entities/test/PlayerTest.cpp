@@ -9,7 +9,6 @@
 #include "MusicService.h"
 #include "ResourcePath.h"
 #include <Player.h>
-#include <iostream>
 
 TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     const ResourcePath sample_config_path{ "config/config.toml" };
