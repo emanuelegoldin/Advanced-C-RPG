@@ -69,7 +69,7 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 }
 
 void Player::move(sf::Time dTime) {
-    lastPosition = sprite.getGlobalBounds();
+    lastPosition = hitbox.getGlobalBounds();
     CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
     if (updateAnimation(dTime, move_animation_).reproduceSound) {
         int animationNumber = rand() % 3 + 1;

@@ -40,7 +40,10 @@ GameState::GameState(const StateResources& resources)
                  entityConfig("slime"), loader(), view.getSize());
     initInventoryDialog();
     initStatsDialog();
-    player.setPosition(gameMap.getPlayerSpawn());
+
+    sf::Vector2f playerSpawn = gameMap.getPlayerSpawn();
+    player.setPosition(playerSpawn);
+    player.setLastPosition(playerSpawn);
 
     gameMap.updateAudio(player.getPosition());
 }
@@ -162,6 +165,11 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             showPauseMenu();
         } else if (event.key.code == sf::Keyboard::F1) {
             debugEnabled = !debugEnabled;
+            if (debugEnabled) {
+                gameMap.openGate();
+            } else {
+                gameMap.closeGate();
+            }
         } else if (event.key.code == sf::Keyboard::A) {
             player.moveLeft = true;
         } else if (event.key.code == sf::Keyboard::D) {

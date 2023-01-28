@@ -1,3 +1,3 @@
-map="assets/maps/TestMap.json"
+map="assets/maps/GameMap.json"
 tileset_path="assets/tilesets/"
-zone_split_top=28
+zone_split_top=97

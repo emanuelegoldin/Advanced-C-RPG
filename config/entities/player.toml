@@ -13,8 +13,8 @@ exp_until_next_lvl=2
 level=1
 
 [collidable_entity]
-hitbox_offset=[0, 0]
-hitbox_size=[16, 20]
+hitbox_offset=[0, 15]
+hitbox_size=[16, 10]
 
 
 # nested structure for animations - the '.' is the nesting symbol in toml

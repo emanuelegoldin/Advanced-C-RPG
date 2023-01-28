@@ -17,6 +17,8 @@ TileMap::TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize) {
 
 bool TileMap::load(const TileSet& tileSet, const Layer& layer,
                    const std::filesystem::path& tileset_path) {
+    openGateLayer = layer.getName() == "OpenGate" || layer.getName() == "OpenGateTop";
+
     auto tileSetSourcePath = tileset_path / tileSet.getImage();
     texture.loadFromFile(tileSetSourcePath.string());
 
@@ -64,6 +66,10 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
         }
     }
     return true;
+}
+
+bool TileMap::isOpenGateLayer() const {
+    return openGateLayer;
 }
 
 void TileMap::render(sf::RenderTarget& target, sf::Vector2i viewGridPosition) const {

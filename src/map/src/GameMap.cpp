@@ -113,6 +113,14 @@ const TileSet& GameMap::findTileSet(Layer& layer) const {
     throw std::invalid_argument("The given layer does not have a corresponding tile set");
 }
 
+void GameMap::openGate() {
+    gateOpen = true;
+}
+
+void GameMap::closeGate() {
+    gateOpen = false;
+}
+
 unsigned GameMap::calculateVectorIndex(unsigned x, unsigned y, int width) {
     return x + y * width;
 }
@@ -294,7 +302,9 @@ bool GameMap::isInZone1(sf::Vector2f position) {
 
 void GameMap::render(sf::RenderTarget& target) const {
     for (size_t i = tileMapRender.size(); i > 0; i--) {
-        tileMapRender[i - 1].render(target, viewGridPosition);
+        if (!tileMapRender[i - 1].isOpenGateLayer() || gateOpen) {
+            tileMapRender[i - 1].render(target, viewGridPosition);
+        }
     }
     for (const auto& item : items) {
         target.draw(item->getSprite());
@@ -344,6 +354,8 @@ bool GameMap::isInsideWorldGrid(sf::Vector2i gridPosition) const {
 void GameMap::saveTo(config::ConfigTable& target) const {
     saveAll(slimes, target, "entities");
     saveAll(items, target, "items");
+
+    target.set({ "gateOpen" }, gateOpen);
 }
 
 template <class T>
@@ -362,6 +374,8 @@ static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
 void GameMap::loadFrom(const config::ConfigTable& config) {
     loadEntities(config);
     loadItems(config);
+
+    gateOpen = config.value<decltype(gateOpen)>({ "gateOpen" });
 }
 
 void GameMap::loadEntities(const config::ConfigTable& config) {

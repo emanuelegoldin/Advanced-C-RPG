@@ -27,6 +27,8 @@
 
 class GameMap : public Saveable {
   private:
+    bool gateOpen = false;
+
     int gridSize;
     float zoneSplitTop;
     unsigned maxTileIndex;
@@ -89,6 +91,8 @@ class GameMap : public Saveable {
               const config::Config& slime_config, const ResourceLoader& loader,
               sf::Vector2f viewSize);
 
+    void openGate();
+    void closeGate();
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
