@@ -20,9 +20,16 @@ GameState::GameState(const StateResources& resources)
       gameMap(itemLoader, resources.musicService, resources.sfxService),
       player(entityConfig("player"), loader(), resources.sfxService),
       itemLoader(itemConfig("items"), loader()),
-      stats_dialog_(guiConfig("stats_dialog")), message_dialog_{ DialogBox(stateConfig("game")),
-                                                                 sf::seconds(10.0f) },
-      pause_result_{ PauseMenuAction::Continue, std::nullopt } {
+      stats_dialog_(
+          static_cast<sf::Vector2f>(window().getSize()),
+          resources.loader.getFont(guiConfig("stats_dialog"), { "configuration", "font" }),
+          guiConfig("stats_dialog")),
+      message_dialog_{ DialogBox(static_cast<sf::Vector2f>(window().getSize()),
+                                 resources.loader.getFont(guiConfig("stats_dialog"),
+                                                          { "configuration", "font" }),
+                                 stateConfig("game")),
+                       sf::seconds(10.0f) },
+      pause_result_{ MenuAction::Continue, std::nullopt } {
 
     window().setKeyRepeatEnabled(false);
     debugEnabled = false;
@@ -31,7 +38,6 @@ GameState::GameState(const StateResources& resources)
     gameMap.init(resources.config.rootPath(),
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
                  entityConfig("slime"), loader(), view.getSize());
-    initMessageDialog();
     initInventoryDialog();
     initStatsDialog();
 
@@ -57,13 +63,6 @@ void GameState::initView() {
     view.zoom(0.5f);
 }
 
-void GameState::initMessageDialog() {
-    auto& dialog = message_dialog_.content();
-    dialog.setFont(
-        loader().getFont(stateConfig("game").value<std::string>({ "configuration", "font" })));
-    dialog.setPosition({ windowSize.x * 0.975f, windowSize.y * 0.075f });
-}
-
 void GameState::initInventoryDialog() {
     this->ui_components[inventory_dialog] = std::make_unique<InventoryDialog>(
         sf::Vector2f(0, 0),
@@ -72,15 +71,8 @@ void GameState::initInventoryDialog() {
 }
 
 void GameState::initStatsDialog() {
-    sf::Vector2f window_size = static_cast<sf::Vector2f>(resources.window.getSize());
-    stats_dialog_.setSize(window_size);
     stats_dialog_.setTexture(resources.loader.getTexture(
         guiConfig("stats_dialog").value<std::string>({ "configuration", "texture" })));
-    stats_dialog_.setFont(
-        resources.loader.getFont(guiConfig("stats_dialog"), { "configuration", "font" }));
-    stats_dialog_.scaleByVector(sf::Vector2f{ 0.88f, 0.25f },
-                                sf::Vector2f{ window_size.x * 0.06f, window_size.y * 0.70f });
-    stats_dialog_.moveText({ stats_dialog_.getWidth() * 0.1f, stats_dialog_.getHeight() * 0.1f });
 }
 
 void GameState::pause() {
@@ -130,7 +122,7 @@ void GameState::checkForEnemyCollision() {
 
     for (auto& slime : gameMap.getSlimes()) {
         if (slime->isOnMap() && slime->getGlobalBounds().intersects(player.getGlobalBounds())) {
-            nextState = std::make_unique<CombatState>(resources, player, *slime);
+            nextState = std::make_unique<CombatState>(resources, player, *slime, pause_result_);
             status = StateStatus::AddState;
             activateCombatCooldown();
         }
@@ -244,10 +236,10 @@ void GameState::showPauseMenu() {
 
 void GameState::handlePauseMenuResult() {
     switch (pause_result_.action) {
-        case PauseMenuAction::Save: save(pause_result_.target_save.value()); break;
-        case PauseMenuAction::Load: loadSave(pause_result_.target_save.value()); break;
-        case PauseMenuAction::Quit: status = StateStatus::Finished;
-        case PauseMenuAction::Continue:
+        case MenuAction::Save: save(pause_result_.target_save.value()); break;
+        case MenuAction::Load: loadSave(pause_result_.target_save.value()); break;
+        case MenuAction::Quit: status = StateStatus::Finished;
+        case MenuAction::Continue:
         default: break;
     }
 }
@@ -313,10 +305,10 @@ void GameState::showStatsDialog(sf::RenderTarget& target) {
                                          "Exp:{:d}/{:d}  Attack: {:d}\n"
                                          "               Initiative: {:d}\n"
                                          "               Shield: {:d}",
-                                         player.getLevel(), player.getCurrentHp(), player.getHp(),
-                                         player.getExperience(), player.getExpUntilNextLevel(),
-                                         player.getBaseAttackValue(), player.getInitiative(),
-                                         player.getShieldScore()));
+                                         player.getLevel(), player.getHp(),
+                                         player.getCurrentMaxHp(), player.getExperience(),
+                                         player.getExpUntilNextLevel(), player.getBaseAttackValue(),
+                                         player.getInitiative(), player.getShieldScore()));
     stats_dialog_.render(target);
 }
 

@@ -161,6 +161,7 @@ void Entity::saveTo(config::ConfigTable& target) const {
 }
 
 void Entity::loadFrom(const config::ConfigTable& config) {
+    enableAnimation();
     hp = config.value<decltype(hp)>({ "hp" });
     base_attack_value = config.value<decltype(base_attack_value)>({ "attack" });
     shield_score = config.value<decltype(shield_score)>({ "shield" });
@@ -169,11 +170,11 @@ void Entity::loadFrom(const config::ConfigTable& config) {
     sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
 }
 
-void Entity::disableAniamtion() {
+void Entity::disableAnimation() {
     animate_ = false;
 }
 
-void Entity::activeAnimation() {
+void Entity::enableAnimation() {
     animate_ = true;
 }
 

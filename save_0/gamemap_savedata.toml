@@ -1,9 +1,10 @@
 [[entities]]
 attack = 1
-hp = 5
+hp = 3
 initiative = 70
 position = [ 286.0, 81.666702270507812 ]
 shield = 0
+texture_rect = [ 8, 0, 16, 15 ]
 
 [[items]]
 id = 1

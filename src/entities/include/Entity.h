@@ -64,8 +64,8 @@ class Entity : public Saveable {
     virtual uint32_t getInitiative();
     virtual uint32_t getExperience() const;
     virtual uint32_t receiveDamage(uint32_t damage_value);
-    void disableAniamtion();
-    void activeAnimation();
+    void disableAnimation();
+    void enableAnimation();
     bool isAnimationActive() const;
 
     virtual void saveTo(config::ConfigTable& target) const override;

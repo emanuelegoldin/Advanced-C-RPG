@@ -1,13 +1,14 @@
 attack = 2
-current_hp = 1
 exp_until_next_lvl = 2
 experience = 0
 hp = 10
 initiative = 50
 level = 1
-orientation_right = true
-position = [ 91.666702270507812, 112.0 ]
+max_hp = 10
+orientation_right = false
+position = [ 213.91983032226562, 73.809402465820312 ]
 shield = 0
+texture_rect = [ 111, 20, 16, 22 ]
 
 [equipment]
 item_ids = []
@@ -15,4 +16,4 @@ slot_ids = []
 
 [inventory]
 item_ids = [ 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 ]
-quantities = [ 1, 1, 1, 1, 1, 1, 3, 2, 99, 1, 1, 1 ]
+quantities = [ 1, 1, 1, 1, 1, 1, 3, 2, 98, 1, 1, 1 ]
