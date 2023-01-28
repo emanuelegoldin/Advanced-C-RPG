@@ -34,7 +34,10 @@ GameState::GameState(const StateResources& resources)
     initMessageDialog();
     initInventoryDialog();
     initStatsDialog();
-    player.setPosition(gameMap.getPlayerSpawn());
+
+    sf::Vector2f playerSpawn = gameMap.getPlayerSpawn();
+    player.setPosition(playerSpawn);
+    player.setLastPosition(playerSpawn);
 
     gameMap.updateAudio(player.getPosition());
 }

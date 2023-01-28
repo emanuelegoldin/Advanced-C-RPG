@@ -37,6 +37,8 @@ class Entity : public Saveable {
     virtual sf::Vector2f getPosition() const;
     virtual void setPosition(float x, float y);
     virtual void setPosition(sf::Vector2f position);
+    void setLastPosition(float x, float y);
+    void setLastPosition(sf::Vector2f position);
     virtual sf::FloatRect getGlobalBounds() const;
     sf::Vector2i getGridPosition(int gridSize) const;
     const sf::FloatRect& getLastPosition() const;

@@ -29,6 +29,15 @@ void Entity::setPosition(sf::Vector2f position) {
     sprite.setPosition(position);
 }
 
+void Entity::setLastPosition(float x, float y) {
+    lastPosition = { x, y, sprite.getGlobalBounds().width, sprite.getGlobalBounds().height };
+}
+
+void Entity::setLastPosition(sf::Vector2f position) {
+    sf::Vector2f size = { sprite.getGlobalBounds().width, sprite.getGlobalBounds().height };
+    lastPosition = { position, size };
+}
+
 sf::FloatRect Entity::getGlobalBounds() const {
     return sprite.getGlobalBounds();
 }
