@@ -107,12 +107,6 @@ void DialogBox::setRelativePosition(const sf::Vector2f& renderWindowSize) {
                       background_.getSize().y * scale_padding_.y + background_.getPosition().y });
 }
 
-/* void DialogBox::scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) {
-    background_.setScale(scaleVector);
-    background_.move(newPosition);
-    text_.move(newPosition);
-} */
-
 float DialogBox::getWidth() const {
     return background_.getGlobalBounds().width;
 }

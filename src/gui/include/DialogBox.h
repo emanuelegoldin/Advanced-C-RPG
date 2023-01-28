@@ -45,5 +45,4 @@ class DialogBox : public UiComponent {
     virtual bool isActive() const override;
     virtual void resetState() override;
     virtual void handleEvent(const sf::Event& event) override;
-    /* virtual void scaleByVector(sf::Vector2f scaleVector, sf::Vector2f newPosition) override; */
 };
