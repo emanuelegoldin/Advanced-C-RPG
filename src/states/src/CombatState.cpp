@@ -41,7 +41,7 @@ void CombatState::initBackgroundElements() {
     enemy_.setPosition(
         { resources.window.getSize().x * 0.85f, resources.window.getSize().y * 0.55f });
 
-    player_starting_position_ = { player_.getGlobalBounds().left, player_.getGlobalBounds().top };
+    player_starting_position_ = player_.getPosition();
     player_.scaleSprite({ 3.5f, 3.5f });
     player_.setPosition(
         { resources.window.getSize().x * 0.1f, resources.window.getSize().y * 0.55f });

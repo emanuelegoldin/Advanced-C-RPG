@@ -9,6 +9,7 @@
 #include "MusicService.h"
 #include "ResourcePath.h"
 #include <Player.h>
+#include <iostream>
 
 TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     const ResourcePath sample_config_path{ "config/config.toml" };
@@ -16,6 +17,7 @@ TEST_CASE("Player: Initialization uses valid defaults", "[Player]") {
     ResourceLoader loader{ config.rootPath() };
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
     Player player(config.entityConfig("player"), loader, sfxService);
+    player.setPosition(0.f, 0.f);
 
     REQUIRE_FALSE(player.moveDown);
     REQUIRE_FALSE(player.moveUp);
@@ -33,6 +35,7 @@ TEST_CASE("Player: Move changes getPosition", "[Player]") {
     ResourceLoader loader{ config.rootPath() };
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
     Player player(config.entityConfig("player"), loader, sfxService);
+    player.setPosition(0.f, 0.f);
 
     const sf::Vector2f start_position(0.0f, 0.0f);
     const float expected_movement_speed = 100.0f;
@@ -58,6 +61,7 @@ TEST_CASE("Player: update changes the velocity", "[Player]") {
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
     Player player(config.entityConfig("player"), loader, sfxService);
     player.setMovementSpeed(1.0f);
+    player.setPosition(0.f, 0.f);
 
     REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
 
@@ -93,6 +97,7 @@ TEST_CASE("Player: Velocity stays 0 when moving in opposite directions", "[Playe
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
     Player player(config.entityConfig("player"), loader, sfxService);
     player.setMovementSpeed(1.0f);
+    player.setPosition(0.f, 0.f);
 
     REQUIRE(player.getPosition() == sf::Vector2f{ 0.0f, 0.0f });
 
@@ -117,6 +122,7 @@ TEST_CASE("Player: updateVelocity changes the velocity correctly for diagonal mo
     SfxService sfxService(config.rootPath(), config.audioConfig("sfx"));
     Player player(config.entityConfig("player"), loader, sfxService);
     player.setMovementSpeed(10.0f);
+    player.setPosition(0.f, 0.f);
 
     player.moveUp = player.moveRight = true;
     player.update(sf::seconds(1.0f));
