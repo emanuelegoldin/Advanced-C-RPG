@@ -171,6 +171,11 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             showPauseMenu();
         } else if (event.key.code == sf::Keyboard::F1) {
             debugEnabled = !debugEnabled;
+            if (debugEnabled) {
+                gameMap.openGate();
+            } else {
+                gameMap.closeGate();
+            }
         } else if (event.key.code == sf::Keyboard::A) {
             player.moveLeft = true;
         } else if (event.key.code == sf::Keyboard::D) {
