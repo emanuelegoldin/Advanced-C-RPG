@@ -15,15 +15,15 @@ Player::Player(const config::Config& initialValues, const ResourceLoader& loader
 void Player::update(sf::Time dTime) {
     if (animate_) {
         if (!isAlive()) {
-            auto [animation_finished, sound] = updateAnimationOnce(dTime, death_animation_);
+            auto [animation_finished, sound] = updateAnimation(dTime, death_animation_);
             if (animation_finished)
                 disableAnimation();
         } else if (isMoving()) {
             move(dTime);
         } else if (isAttacking()) {
-            auto [animation_finished, sound] = updateAnimationOnce(dTime, attack_animation_);
+            auto [animation_finished, sound] = updateAnimation(dTime, attack_animation_);
             if (animation_finished)
-                animation_ = Player::Animation::Idle;
+                animation_ = Player::AnimationType::Idle;
         } else {
             updateAnimation(dTime, idle_animation_);
         }

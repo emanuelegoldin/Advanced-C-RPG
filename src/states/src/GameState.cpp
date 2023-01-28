@@ -60,13 +60,6 @@ void GameState::initView() {
     view.zoom(0.5f);
 }
 
-void GameState::initMessageDialog() {
-    auto& dialog = message_dialog_.content();
-    dialog.setFont(
-        loader().getFont(stateConfig("game").value<std::string>({ "configuration", "font" })));
-    dialog.setPosition({ windowSize.x * 0.975f, windowSize.y * 0.075f });
-}
-
 void GameState::initInventoryDialog() {
     this->ui_components[inventory_dialog] = std::make_unique<InventoryDialog>(
         sf::Vector2f(0, 0),

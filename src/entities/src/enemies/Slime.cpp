@@ -17,7 +17,7 @@ void Slime::update(sf::Time dtime) {
     if (isAnimationActive()) {
         if (isDefeated()) {
             if (updateAnimation(dtime, "defeated").isAnimationTerminated)
-                disableAniamtion();
+                disableAnimation();
         } else
             updateAnimation(dtime, "idle");
     }

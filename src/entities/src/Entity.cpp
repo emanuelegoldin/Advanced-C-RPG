@@ -152,6 +152,7 @@ void Entity::saveTo(config::ConfigTable& target) const {
 }
 
 void Entity::loadFrom(const config::ConfigTable& config) {
+    enableAnimation();
     hp = config.value<decltype(hp)>({ "hp" });
     base_attack_value = config.value<decltype(base_attack_value)>({ "attack" });
     shield_score = config.value<decltype(shield_score)>({ "shield" });
