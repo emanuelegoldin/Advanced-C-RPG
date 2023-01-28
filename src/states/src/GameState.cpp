@@ -58,8 +58,7 @@ void GameState::initMessageDialog() {
     auto& dialog = message_dialog_.content();
     dialog.setFont(
         loader().getFont(stateConfig("game").value<std::string>({ "configuration", "font" })));
-    dialog.setSize({ windowSize.x * 0.2f, windowSize.y * 0.15f });
-    dialog.setPosition({ windowSize.x * 0.8f, windowSize.y * 0.025f });
+    dialog.setPosition({ windowSize.x * 0.975f, windowSize.y * 0.075f });
 }
 
 void GameState::initInventoryDialog() {
