@@ -174,7 +174,12 @@ void Player::loadFrom(const config::ConfigTable& table) {
     inventory.loadFrom(table);
 
     orientationIsRight = table.value<bool>({ "orientation_right" });
+
+    // set sprite to a "neutral" state
+    updateAnimation(sf::microseconds(0), "idle");
     sprite.setScale({ 1, 1 });
+
+    // rotate sprite to match the orientation
     if (!orientationIsRight) {
         sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
         sprite.scale({ -1, 1 });
