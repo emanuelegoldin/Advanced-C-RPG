@@ -4,11 +4,10 @@
 
 #include "Save.h"
 
+#include "MenuState.h"
 #include "PauseMenuResult.h"
-#include "State.h"
 
-
-class PauseMenuState : public State {
+class PauseMenuState : public MenuState {
   public:
     explicit PauseMenuState(const StateResources& resources, const sf::Texture& background,
                             PauseMenuResult& output);
@@ -39,10 +38,12 @@ class PauseMenuState : public State {
     inline static const std::string save_button_id = "SAVE_BUTTON";
 
     inline static const sf::Color background_color{ 255, 255, 255, 125 };
+    inline static const sf::Color activeBtnColor = sf::Color::White;
+    inline static const sf::Color baseBtnColor = sf::Color::White;
+    inline static const sf::Color hoverBtnColor = sf::Color::White;
 
   private:
     sf::RectangleShape background_;
-    std::map<std::string, std::unique_ptr<UiComponent>> ui_components_;
 
     PauseMenuResult& result_;
 };

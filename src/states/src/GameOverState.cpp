@@ -4,10 +4,13 @@
 #include "SaveSelectionState.h"
 
 void GameOverState::initUiComponent() {
+    initGameOverLabel();
     const sf::Font& font =
         loader().getFont(stateConfig(game_over_config_file).value<std::string>({ "font" }));
     initButtons(font);
+}
 
+void GameOverState::initGameOverLabel() {
     game_over_text_.setOutlineThickness(5);
     game_over_text_.setOutlineColor(sf::Color::Black);
     game_over_text_.setPosition(
@@ -20,11 +23,7 @@ void GameOverState::initButtons(const sf::Font& font) {
                                                                        quit_button_id };
     std::vector<std::string> button_names{ "Load", "Quit" };
 
-    const uint32_t button_count = button_ids.size();
-
-    auto baseBtnColor = sf::Color::White;
-    auto hoverBtnColor = sf::Color::White;
-    auto activeBtnColor = sf::Color::White;
+    const auto button_count = button_ids.size();
 
     auto& activeBtnTexture = loader().getTexture(
         stateConfig(game_over_config_file).value<std::string>({ "button_pressed" }));
@@ -35,26 +34,28 @@ void GameOverState::initButtons(const sf::Font& font) {
 
     sf::Vector2f button_size =
         stateConfig(game_over_config_file).value<sf::Vector2f>({ "button_size" });
+    float vertical_offset =
+        game_over_text_.getPosition().y + game_over_text_.getGlobalBounds().height;
     float vertical_spacing =
-        (window().getSize().y - button_count * button_size.y) / (button_count + 1);
+        (window().getSize().y - vertical_offset - button_count * button_size.y) /
+        (button_count + 1);
     float horizontal_indent = window().getSize().x / 2.0f - button_size.x / 2.0f;
 
     for (size_t i = 0; i < button_ids.size(); ++i) {
         const std::string& id = button_ids[i];
         const std::string& name = button_names[i];
 
-        sf::Vector2f pos{ horizontal_indent,
-                          vertical_spacing + i * (button_size.y + vertical_spacing) };
+        sf::Vector2f pos{ horizontal_indent, vertical_offset + vertical_spacing +
+                                                 i * (button_size.y + vertical_spacing) };
 
-        ui_components_[id] = std::make_unique<Button>(pos, button_size, name, font, baseBtnColor,
-                                                      hoverBtnColor, activeBtnColor, baseBtnTexture,
-                                                      hoverBtnTexture, activeBtnTexture);
+        initComponent<Button>(id, pos, button_size, name, font, baseBtnColor, hoverBtnColor,
+                              activeBtnColor, baseBtnTexture, hoverBtnTexture, activeBtnTexture);
     }
 }
 
 GameOverState::GameOverState(const StateResources& resources, sf::Sprite playerSprite,
                              const sf::Texture& background, PauseMenuResult& result)
-    : State(resources), player_sprite_(playerSprite), result_(result),
+    : MenuState(resources), player_sprite_(playerSprite), result_(result),
       background_(static_cast<sf::Vector2f>(resources.window.getSize())), game_over_text_{
           "Game Over",
           loader().getFont(stateConfig(game_over_config_file).value<std::string>({ "font" })), 50
@@ -68,40 +69,21 @@ GameOverState::GameOverState(const StateResources& resources, sf::Sprite playerS
           window().getSize().y * 0.8f });
 }
 
-void GameOverState::pause() {
-    status = StateStatus::Paused;
-}
-
 void GameOverState::resume() {
     status = StateStatus::Running;
-    // Whenever SaveSelectionState ends, GameOverState just has to pass the result to the
-    // previous state on the stack.
+    // If a saved slot was selected --> terminate GameOverState.
     if (result_.target_save.has_value())
         status = StateStatus::Finished;
 }
 
-void GameOverState::update([[maybe_unused]] sf::Time dTime) {
-    updateMousePositions(std::nullopt);
-
-    for (auto& ui_component : this->ui_components_) {
-        ui_component.second->update(mousePosView, mousePosWindow);
-    }
-}
-
 void GameOverState::render(sf::RenderTarget& target) {
-    for (auto& component : ui_components_) {
-        // No nested component ==> render()
-        component.second->render(target);
-    }
     target.draw(player_sprite_);
     target.draw(game_over_text_);
+    MenuState::render(target);
 }
 
 void GameOverState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
-    for (auto& component : ui_components_) {
-        component.second->handleEvent(event);
-    }
-
+    MenuState::handleEvent(event, dTime);
     handleButtonPress();
 }
 

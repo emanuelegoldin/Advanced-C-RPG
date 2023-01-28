@@ -6,7 +6,10 @@
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/build/_deps/fmt-src/include",
                 "${workspaceFolder}/src/states/include",
-                "${workspaceFolder}/src/gui/include"
+                "${workspaceFolder}/src/gui/include",
+                "${workspaceFolder}/src/config/include",
+                "${workspaceFolder}/build/_deps/tomlplusplus-src/include",
+                "${workspaceFolder}/src/items/include"
             ],
             "intelliSenseMode": "linux-gcc-x64",
             "compilerPath": "/usr/bin/gcc",

@@ -6,9 +6,8 @@
 
 PauseMenuState::PauseMenuState(const StateResources& resources, const sf::Texture& background,
                                PauseMenuResult& result)
-    : State(resources), background_{ static_cast<sf::Vector2f>(resources.window.getSize()) }, result_{
-          result
-      } {
+    : MenuState(resources),
+      background_{ static_cast<sf::Vector2f>(resources.window.getSize()) }, result_{ result } {
     background_.setTexture(&background);
     background_.setFillColor(background_color);
     resetResult();
@@ -20,19 +19,13 @@ void PauseMenuState::update([[maybe_unused]] sf::Time dTime) {
         closeMenu();
     }
 
-    updateMousePositions(std::nullopt);
-
-    for (auto& ui_component : this->ui_components_) {
-        ui_component.second->update(mousePosView, mousePosWindow);
-    }
+    MenuState::update(dTime);
 }
 
 void PauseMenuState::render(sf::RenderTarget& target) {
     target.draw(background_);
 
-    for (auto& component : ui_components_) {
-        component.second->renderSelfAndChildren(target);
-    }
+    MenuState::render(target);
 }
 
 void PauseMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
@@ -43,9 +36,7 @@ void PauseMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Ti
         }
     }
 
-    for (auto& component : ui_components_) {
-        component.second->handleEvent(event);
-    }
+    MenuState::handleEvent(event, dTime);
 
     handleButtonPress();
 }
@@ -129,10 +120,6 @@ void PauseMenuState::initButtons() {
 
     const uint32_t button_count = button_ids.size();
 
-    auto baseBtnColor = sf::Color::White;
-    auto hoverBtnColor = sf::Color::White;
-    auto activeBtnColor = sf::Color::White;
-
     auto& activeBtnTexture =
         loader().getTexture(stateConfig("pause_menu").value<std::string>({ "button_pressed" }));
     auto& hoverBtnTexture =
@@ -155,8 +142,7 @@ void PauseMenuState::initButtons() {
         sf::Vector2f pos{ horizontal_indent,
                           vertical_spacing + i * (button_size.y + vertical_spacing) };
 
-        ui_components_[id] = std::make_unique<Button>(pos, button_size, name, font, baseBtnColor,
-                                                      hoverBtnColor, activeBtnColor, baseBtnTexture,
-                                                      hoverBtnTexture, activeBtnTexture);
+        initComponent<Button>(id, pos, button_size, name, font, baseBtnColor, hoverBtnColor,
+                              activeBtnColor, baseBtnTexture, hoverBtnTexture, activeBtnTexture);
     }
 }
