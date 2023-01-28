@@ -155,6 +155,9 @@ void Entity::saveTo(config::ConfigTable& target) const {
     target.set({ "shield" }, shield_score);
     target.set({ "initiative" }, base_initiative);
     target.set({ "position" }, getPosition());
+
+    sf::IntRect texture_rect{ sprite.getTextureRect() };
+    target.set({ "texture_rect" }, std::move(texture_rect));
 }
 
 void Entity::loadFrom(const config::ConfigTable& config) {
@@ -163,6 +166,7 @@ void Entity::loadFrom(const config::ConfigTable& config) {
     shield_score = config.value<decltype(shield_score)>({ "shield" });
     base_initiative = config.value<decltype(base_initiative)>({ "initiative" });
     setPosition(config.value<sf::Vector2f>({ "position" }));
+    sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
 }
 
 void Entity::disableAniamtion() {

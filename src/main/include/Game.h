@@ -3,6 +3,8 @@
 #include <memory>
 #include <stack>
 
+#include <SFML/Graphics.hpp>
+
 #include "CombatState.h"
 #include "GameConfig.h"
 #include "GameState.h"
@@ -11,6 +13,8 @@
 #include "SfxService.h"
 
 class Game {
+  private:
+    static constexpr uint32_t window_style = sf::Style::Titlebar | sf::Style::Close;
 
   private:
     config::GameConfig config_;
