@@ -8,9 +8,10 @@
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
     : CollidableEntity(initialValues, loader, sfxService),
-      current_hp_(hp), level_{ initialValues.value<uint32_t>({ "entity", "level" }) },
-      experience_until_next_level_{ initialValues.value<uint32_t>(
-          { "entity", "exp_until_next_lvl" }) } {}
+      max_hp_(initialValues.value<uint32_t>({ "entity", "max_hp" })),
+      level_{ initialValues.value<uint32_t>({ "entity", "level" }) }, experience_until_next_level_{
+          initialValues.value<uint32_t>({ "entity", "exp_until_next_lvl" })
+      } {}
 
 void Player::update(sf::Time dTime) {
     if (animate_) {
@@ -163,7 +164,7 @@ void Player::saveTo(config::ConfigTable& table) const {
     table.set({ "experience" }, experience);
     table.set({ "exp_until_next_lvl" }, experience_until_next_level_);
     table.set({ "level" }, level_);
-    table.set({ "current_hp" }, current_hp_);
+    table.set({ "max_hp" }, max_hp_);
     inventory.saveTo(table);
 }
 
@@ -190,15 +191,15 @@ void Player::loadFrom(const config::ConfigTable& table) {
     level_ = table.value<uint32_t>({ "level" });
     experience = table.value<uint32_t>({ "experience" });
     experience_until_next_level_ = table.value<uint32_t>({ "exp_until_next_lvl" });
-    current_hp_ = table.value<uint32_t>({ "current_hp" });
+    max_hp_ = table.value<uint32_t>({ "max_hp" });
 }
 
 void Player::incrementHp(uint32_t increment) {
-    hp += increment;
+    max_hp_ += increment;
 }
 
 void Player::decrementHp(uint32_t decrement) {
-    hp = decrement < hp ? hp - decrement : 0;
+    max_hp_ = decrement < max_hp_ ? max_hp_ - decrement : 0;
 }
 
 void Player::incrementShieldScore(uint32_t increment) {
@@ -218,28 +219,15 @@ void Player::decrementBaseAttackValue(uint32_t decrement) {
 }
 
 void Player::heal(uint32_t healing_factor) {
-    current_hp_ = std::min(current_hp_ + healing_factor, hp);
+    hp = std::min(hp + healing_factor, max_hp_);
 }
 
 bool Player::canHeal() const {
-    return current_hp_ < hp;
+    return hp < max_hp_;
 }
 
-uint32_t Player::receiveDamage(uint32_t damage_value) {
-    if (damage_value < getShieldScore()) {
-        return 0;
-    }
-    uint32_t direct_damage = damage_value - getShieldScore();
-    current_hp_ = (current_hp_ >= direct_damage) ? current_hp_ - direct_damage : 0;
-    return direct_damage;
-}
-
-bool Player::isAlive() const {
-    return current_hp_ > 0;
-}
-
-uint32_t Player::getCurrentHp() const {
-    return current_hp_;
+uint32_t Player::getCurrentMaxHp() const {
+    return max_hp_;
 }
 
 void Player::gainExpPoints(uint32_t exp_points) {
@@ -262,7 +250,7 @@ void Player::levelUp() {
     base_initiative--;
 
     // Heal when leveling up
-    current_hp_ = hp;
+    hp = max_hp_;
 }
 
 uint32_t Player::getLevel() const {

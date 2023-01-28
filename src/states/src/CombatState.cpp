@@ -140,12 +140,15 @@ void CombatState::advanceState() {
             break;
         case CombatOrder::CombatEnd:
             status = StateStatus::Finished;
-            if (game_over_) {
+            if (!player_.isAlive()) {
                 status = StateStatus::AddState;
                 nextState = std::make_unique<GameOverState>(
                     resources, std::move(player_.getSprite()), renderTexture.getTexture(), result_);
-                // Add game over state.
             }
+
+            if (enemy_.isDefeated())
+                player_.gainExpPoints(enemy_.getExperience());
+
             // reset player
             deinitBackgroundElements();
             enemy_.finishCombat();
@@ -180,15 +183,13 @@ void CombatState::showBattleState() {
     if (enemy_.isAlive() && player_.isAlive()) {
         msg = fmt::format("The fight continues.\nYou have {} hp left.\nYour enemy the mighty "
                           "{} has {} hp left.",
-                          player_.getCurrentHp(), enemy_.getName(), enemy_.getHp());
+                          player_.getHp(), enemy_.getName(), enemy_.getHp());
     } else if (enemy_.isAlive()) {
         msg = fmt::format("Game over, you were no match for the wrath\n of the mighty {}.",
                           enemy_.getName());
-        game_over_ = true;
     } else {
         msg = fmt::format("Victory, you prevail against the {} and continue\n your quest.",
                           enemy_.getName());
-        player_.gainExpPoints(enemy_.getExperience());
     }
 
     showFeedbackDialog(msg);

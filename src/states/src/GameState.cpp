@@ -297,10 +297,10 @@ void GameState::showStatsDialog(sf::RenderTarget& target) {
                                          "Exp:{:d}/{:d}  Attack: {:d}\n"
                                          "               Initiative: {:d}\n"
                                          "               Shield: {:d}",
-                                         player.getLevel(), player.getCurrentHp(), player.getHp(),
-                                         player.getExperience(), player.getExpUntilNextLevel(),
-                                         player.getBaseAttackValue(), player.getInitiative(),
-                                         player.getShieldScore()));
+                                         player.getLevel(), player.getHp(),
+                                         player.getCurrentMaxHp(), player.getExperience(),
+                                         player.getExpUntilNextLevel(), player.getBaseAttackValue(),
+                                         player.getInitiative(), player.getShieldScore()));
     stats_dialog_.render(target);
 }
 

@@ -62,15 +62,15 @@ void DialogBox::setShow() {
 
 void DialogBox::setPosition(const sf::Vector2f& position) {
     background_.setPosition(position);
-    text_.setPosition(sf::Vector2f{
-        background_.getSize().x * DialogBox::text_indent.x + background_.getPosition().x,
-        background_.getSize().y * DialogBox::text_indent.y + background_.getPosition().y });
+    text_.setPosition(
+        sf::Vector2f{ background_.getSize().x * scale_padding_.x + background_.getPosition().x,
+                      background_.getSize().y * scale_padding_.y + background_.getPosition().y });
 }
 
 void DialogBox::scaleToText() {
     const sf::FloatRect extent = text_.getLocalBounds();
-    const sf::Vector2f scaling_factor{ 1.0f - 2 * DialogBox::text_indent.x,
-                                       1.0f - 2 * 1.5f * DialogBox::text_indent.y };
+    const sf::Vector2f scaling_factor{ 1.0f - 2 * scale_padding_.x,
+                                       1.0f - 2 * 1.5f * scale_padding_.y };
 
     const sf::Vector2f old_background_size = background_.getSize();
     const sf::Vector2f text_size{ (extent.width + extent.left), (extent.height + extent.top) };

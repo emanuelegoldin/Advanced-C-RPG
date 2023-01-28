@@ -32,7 +32,6 @@ class CombatState : public State {
     CombatOrder order_;
     bool player_starts_;
 
-    bool game_over_ = false;
     MenuResult& result_;
     sf::RenderTexture renderTexture;
 
