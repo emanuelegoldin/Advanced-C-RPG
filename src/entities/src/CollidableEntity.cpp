@@ -21,11 +21,11 @@ sf::Vector2f CollidableEntity::getPosition() const {
 }
 
 void CollidableEntity::setPosition(float x, float y) {
-    Entity::setPosition(x, y);
-    hitbox.setPosition(sprite.getPosition().x, sprite.getPosition().y);
+    setPosition({ x, y });
 }
 
 void CollidableEntity::setPosition(sf::Vector2f position) {
+    position -= hitbox.getOffset();
     Entity::setPosition(position);
     hitbox.setPosition(position);
 }

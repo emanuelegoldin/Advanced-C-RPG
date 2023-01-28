@@ -20,6 +20,7 @@ class Hitbox {
 
     const sf::Vector2f& getPosition() const;
     sf::FloatRect getGlobalBounds() const;
+    sf::Vector2f getOffset() const;
     void setPosition(const float& x, const float& y);
     void setPosition(const sf::Vector2f& position);
     void render(sf::RenderTarget& target);

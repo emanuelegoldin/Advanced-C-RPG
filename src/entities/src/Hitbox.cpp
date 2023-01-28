@@ -21,6 +21,10 @@ sf::FloatRect Hitbox::getGlobalBounds() const {
     return hitbox.getGlobalBounds();
 }
 
+sf::Vector2f Hitbox::getOffset() const {
+    return offset;
+}
+
 void Hitbox::setPosition(const float& x, const float& y) {
     hitbox.setPosition(x + offset.x, y + offset.y);
 }
