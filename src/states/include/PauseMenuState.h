@@ -4,19 +4,14 @@
 
 #include "Save.h"
 
-#include "State.h"
+#include "MenuResult.h"
+#include "MenuState.h"
 
-enum class PauseMenuAction : uint32_t { Continue, Save, Load, Quit };
 
-struct PauseMenuResult {
-    PauseMenuAction action;
-    std::optional<Save> target_save;
-};
-
-class PauseMenuState : public State {
+class PauseMenuState : public MenuState {
   public:
     explicit PauseMenuState(const StateResources& resources, const sf::Texture& background,
-                            PauseMenuResult& output);
+                            MenuResult& output);
 
     void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
@@ -28,7 +23,7 @@ class PauseMenuState : public State {
   private:
     void handleButtonPress();
     void continueGame();
-    void selectSave(PauseMenuAction action);
+    void selectSave(MenuAction action);
     void quitGame();
 
     bool shouldClose() const;
@@ -44,10 +39,12 @@ class PauseMenuState : public State {
     inline static const std::string save_button_id = "SAVE_BUTTON";
 
     inline static const sf::Color background_color{ 255, 255, 255, 125 };
+    inline static const sf::Color activeBtnColor = sf::Color::White;
+    inline static const sf::Color baseBtnColor = sf::Color::White;
+    inline static const sf::Color hoverBtnColor = sf::Color::White;
 
   private:
     sf::RectangleShape background_;
-    std::map<std::string, std::unique_ptr<UiComponent>> ui_components_;
 
-    PauseMenuResult& result_;
+    MenuResult& result_;
 };

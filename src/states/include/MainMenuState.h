@@ -2,21 +2,23 @@
 
 #include <optional>
 
-#include "State.h"
+#include "MenuState.h"
 #include "UiComponent.h"
 
 #include "Save.h"
 
-class MainMenuState : public State {
+class MainMenuState : public MenuState {
   private:
     sf::RectangleShape backgroundImage;
     sf::RectangleShape backgroundColor;
     sf::RectangleShape title;
-    std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
     inline static const std::string quit_button_id = "QUIT_BUTTON";
     inline static const std::string continue_buttion_id = "CONTINUE_BUTTON";
     inline static const std::string start_button_id = "START_BUTTON";
     inline static const sf::Color background_color = sf::Color(211, 240, 217);
+    inline static const sf::Color activeBtnColor = sf::Color::White;
+    inline static const sf::Color baseBtnColor = sf::Color::White;
+    inline static const sf::Color hoverBtnColor = sf::Color::White;
 
     std::optional<Save> continue_save_;
 
@@ -26,12 +28,10 @@ class MainMenuState : public State {
 
     void pause() override;
     void resume() override;
-    void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) override;
     void handleEvent(const sf::Event& event, sf::Time dTime) override;
 
     void initButtons();
-    void updateButtonStates();
     void handleButtonPress();
 
   private:

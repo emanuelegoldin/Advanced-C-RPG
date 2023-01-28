@@ -4,8 +4,7 @@
 #include "GameState.h"
 #include "SaveSelectionState.h"
 
-MainMenuState::MainMenuState(const StateResources& resources)
-    : State(resources) {
+MainMenuState::MainMenuState(const StateResources& resources) : MenuState(resources) {
     window().setKeyRepeatEnabled(false);
     backgroundImage.setTexture(
         &loader().getTexture(stateConfig("main_menu").value<std::string>({ "background" })));
@@ -35,7 +34,7 @@ MainMenuState::MainMenuState(const StateResources& resources)
 MainMenuState::~MainMenuState() = default;
 
 void MainMenuState::pause() {
-    status = StateStatus::Paused;
+    MenuState::pause();
     std::cout << "MainMenuState paused!" << std::endl;
 }
 
@@ -50,32 +49,26 @@ void MainMenuState::resume() {
     }
 }
 
-void MainMenuState::update([[maybe_unused]] sf::Time dTime) {
-    updateMousePositions(std::nullopt);
-    handleButtonPress();
-}
-
 void MainMenuState::render(sf::RenderTarget& target) {
     target.draw(backgroundColor);
     target.draw(backgroundImage);
     target.draw(title);
-    for (auto& ui_component : ui_components) {
-        ui_component.second->renderSelfAndChildren(target);
-    }
+    MenuState::render(target);
 }
 
 void MainMenuState::handleEvent([[maybe_unused]] const sf::Event& event,
                                 [[maybe_unused]] sf::Time dTime) {
-    updateButtonStates();
-    for (auto& child : ui_components) {
-        child.second->handleEvent(event);
-    }
+    MenuState::handleEvent(event, dTime);
+    handleButtonPress();
 }
 
 void MainMenuState::initButtons() {
-    auto baseBtnColor = sf::Color::White;
-    auto hoverBtnColor = sf::Color::White;
-    auto activeBtnColor = sf::Color::White;
+    std::vector<std::reference_wrapper<const std::string>> button_ids{ start_button_id,
+                                                                       continue_buttion_id,
+                                                                       quit_button_id };
+    std::vector<std::string> button_names{ "New Game", "Continue", "Quit" };
+    const auto button_count = button_ids.size();
+
     auto& activeBtnTexture =
         loader().getTexture(stateConfig("main_menu").value<std::string>({ "button_pressed" }));
     auto& hoverBtnTexture =
@@ -86,36 +79,29 @@ void MainMenuState::initButtons() {
     const sf::Font& font =
         loader().getFont(stateConfig("main_menu").value<std::string>({ "font" }));
 
-    auto firstButtonPosition = title.getPosition() + title.getSize() / 2.f;
-    auto buttonWidth = title.getSize().x / 2;
-    auto buttonHeight = buttonWidth / 3.f;
-    firstButtonPosition.x -= buttonWidth / 2;
-    firstButtonPosition.y += title.getSize().y + static_cast<float>(buttonHeight);
+    sf::Vector2f button_size{ title.getSize().x / 2.f, title.getSize().x / 6.f };
+    auto vertical_offset = title.getPosition().y + title.getSize().y;
+    float vertical_spacing =
+        (window().getSize().y - vertical_offset - button_count * button_size.y) /
+        (button_count + 1);
+    float horizontal_indent = window().getSize().x / 2.0f - button_size.x / 2.0f;
 
-    ui_components[start_button_id] = std::make_unique<Button>(
-        sf::Vector2f(firstButtonPosition), sf::Vector2f(floor(buttonWidth), floor(buttonHeight)),
-        "New Game", font, baseBtnColor, hoverBtnColor, activeBtnColor, baseBtnTexture,
-        hoverBtnTexture, activeBtnTexture);
-    ui_components[continue_buttion_id] = std::make_unique<Button>(
-        sf::Vector2f(firstButtonPosition.x, firstButtonPosition.y + buttonHeight + 10),
-        sf::Vector2f(floor(buttonWidth), floor(buttonHeight)), "Continue", font, baseBtnColor,
-        hoverBtnColor, activeBtnColor, baseBtnTexture, hoverBtnTexture, activeBtnTexture);
-    ui_components[quit_button_id] = std::make_unique<Button>(
-        sf::Vector2f(firstButtonPosition.x, firstButtonPosition.y + 2 * buttonHeight + 20),
-        sf::Vector2f(floor(buttonWidth), floor(buttonHeight)), "Quit", font, baseBtnColor,
-        hoverBtnColor, activeBtnColor, baseBtnTexture, hoverBtnTexture, activeBtnTexture);
-}
+    for (size_t i = 0; i < button_ids.size(); ++i) {
+        const std::string& id = button_ids[i];
+        const std::string& name = button_names[i];
 
-void MainMenuState::updateButtonStates() {
-    for (auto& ui_component : ui_components) {
-        ui_component.second->update(mousePosView, mousePosWindow);
+        sf::Vector2f pos{ horizontal_indent, vertical_offset + vertical_spacing +
+                                                 i * (button_size.y + vertical_spacing) };
+
+        initComponent<Button>(id, pos, button_size, name, font, baseBtnColor, hoverBtnColor,
+                              activeBtnColor, baseBtnTexture, hoverBtnTexture, activeBtnTexture);
     }
 }
 
 void MainMenuState::handleButtonPress() {
-    auto& start_button = ui_components[start_button_id];
-    auto& quit_button = ui_components[quit_button_id];
-    auto& continue_button = ui_components[continue_buttion_id];
+    auto& start_button = ui_components_[start_button_id];
+    auto& quit_button = ui_components_[quit_button_id];
+    auto& continue_button = ui_components_[continue_buttion_id];
 
     if (start_button != nullptr && start_button->isActive()) {
         nextState = std::make_unique<GameState>(resources);

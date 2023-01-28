@@ -41,7 +41,7 @@ class GameState : public State {
     DialogBox stats_dialog_;
     TimedUi<DialogBox> message_dialog_;
 
-    PauseMenuResult pause_result_;
+    MenuResult pause_result_;
 
     // Ui Elements
     std::map<std::string, std::unique_ptr<UiComponent>> ui_components;
@@ -56,7 +56,6 @@ class GameState : public State {
     void showStatsDialog(sf::RenderTarget& target);
     void playSfx(const std::string& sfxName);
 
-    void initMessageDialog();
     void showMessage(const std::string& message);
 
     void showPauseMenu();

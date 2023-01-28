@@ -5,10 +5,9 @@
 #include "SaveSelectionState.h"
 
 PauseMenuState::PauseMenuState(const StateResources& resources, const sf::Texture& background,
-                               PauseMenuResult& result)
-    : State(resources), background_{ static_cast<sf::Vector2f>(resources.window.getSize()) }, result_{
-          result
-      } {
+                               MenuResult& result)
+    : MenuState(resources),
+      background_{ static_cast<sf::Vector2f>(resources.window.getSize()) }, result_{ result } {
     background_.setTexture(&background);
     background_.setFillColor(background_color);
     resetResult();
@@ -20,19 +19,13 @@ void PauseMenuState::update([[maybe_unused]] sf::Time dTime) {
         closeMenu();
     }
 
-    updateMousePositions(std::nullopt);
-
-    for (auto& ui_component : this->ui_components_) {
-        ui_component.second->update(mousePosView, mousePosWindow);
-    }
+    MenuState::update(dTime);
 }
 
 void PauseMenuState::render(sf::RenderTarget& target) {
     target.draw(background_);
 
-    for (auto& component : ui_components_) {
-        component.second->renderSelfAndChildren(target);
-    }
+    MenuState::render(target);
 }
 
 void PauseMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
@@ -43,9 +36,7 @@ void PauseMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Ti
         }
     }
 
-    for (auto& component : ui_components_) {
-        component.second->handleEvent(event);
-    }
+    MenuState::handleEvent(event, dTime);
 
     handleButtonPress();
 }
@@ -68,10 +59,10 @@ void PauseMenuState::handleButtonPress() {
         continueGame();
         continue_button->resetState();
     } else if (save_button->isActive()) {
-        selectSave(PauseMenuAction::Save);
+        selectSave(MenuAction::Save);
         save_button->resetState();
     } else if (load_button->isActive()) {
-        selectSave(PauseMenuAction::Load);
+        selectSave(MenuAction::Load);
         load_button->resetState();
     } else if (quit_button->isActive()) {
         quitGame();
@@ -81,16 +72,16 @@ void PauseMenuState::handleButtonPress() {
 
 void PauseMenuState::continueGame() {
     status = StateStatus::Finished;
-    result_.action = PauseMenuAction::Continue;
+    result_.action = MenuAction::Continue;
 }
 
-void PauseMenuState::selectSave(PauseMenuAction action) {
+void PauseMenuState::selectSave(MenuAction action) {
     status = StateStatus::AddState;
-    result_.action = PauseMenuAction::Save;
+    result_.action = MenuAction::Save;
     SaveSelectionState::SelectionMode mode = SaveSelectionState::SelectionMode::Save;
 
-    if (action == PauseMenuAction::Load) {
-        result_.action = PauseMenuAction::Load;
+    if (action == MenuAction::Load) {
+        result_.action = MenuAction::Load;
         mode = SaveSelectionState::SelectionMode::Load;
     }
 
@@ -103,13 +94,13 @@ void PauseMenuState::selectSave(PauseMenuAction action) {
 
 void PauseMenuState::quitGame() {
     status = StateStatus::Finished;
-    result_.action = PauseMenuAction::Quit;
+    result_.action = MenuAction::Quit;
 }
 
 bool PauseMenuState::shouldClose() const {
     return status == StateStatus::Finished ||
-           (result_.action == PauseMenuAction::Load && result_.target_save.has_value()) ||
-           (result_.action == PauseMenuAction::Save && result_.target_save.has_value());
+           (result_.action == MenuAction::Load && result_.target_save.has_value()) ||
+           (result_.action == MenuAction::Save && result_.target_save.has_value());
 }
 
 void PauseMenuState::closeMenu() {
@@ -117,7 +108,7 @@ void PauseMenuState::closeMenu() {
 }
 
 void PauseMenuState::resetResult() {
-    result_.action = PauseMenuAction::Continue;
+    result_.action = MenuAction::Continue;
     result_.target_save.reset();
 }
 
@@ -128,10 +119,6 @@ void PauseMenuState::initButtons() {
     std::vector<std::string> button_names{ "Continue", "Save", "Load", "Quit" };
 
     const uint32_t button_count = button_ids.size();
-
-    auto baseBtnColor = sf::Color::White;
-    auto hoverBtnColor = sf::Color::White;
-    auto activeBtnColor = sf::Color::White;
 
     auto& activeBtnTexture =
         loader().getTexture(stateConfig("pause_menu").value<std::string>({ "button_pressed" }));
@@ -155,8 +142,7 @@ void PauseMenuState::initButtons() {
         sf::Vector2f pos{ horizontal_indent,
                           vertical_spacing + i * (button_size.y + vertical_spacing) };
 
-        ui_components_[id] = std::make_unique<Button>(pos, button_size, name, font, baseBtnColor,
-                                                      hoverBtnColor, activeBtnColor, baseBtnTexture,
-                                                      hoverBtnTexture, activeBtnTexture);
+        initComponent<Button>(id, pos, button_size, name, font, baseBtnColor, hoverBtnColor,
+                              activeBtnColor, baseBtnTexture, hoverBtnTexture, activeBtnTexture);
     }
 }

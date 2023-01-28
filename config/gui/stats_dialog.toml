@@ -1,4 +1,5 @@
 [configuration]
+text=""
 font="fonts/alagard.ttf"
 outline=5
 character_size=17
@@ -6,6 +7,6 @@ letter_spacing=2.0
 line_spacing=1.5
 texture="assets/inventory/dialog.png"
 [scale]
-size=[0.9, 0.25]
-padding=[0.05, 0.75]
-position=[0.1, 1.0]
+size=[0.88, 0.25]
+padding=[0.1, 0.1]
+position=[0.06, 0.70]

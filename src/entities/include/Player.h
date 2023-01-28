@@ -20,7 +20,7 @@ class Player : public CollidableEntity {
     Inventory inventory;
     CombatAction combat_action_;
     AnimationType animation_;
-    uint32_t current_hp_;
+    uint32_t max_hp_;
     uint32_t level_;
     uint32_t experience_until_next_level_;
 
@@ -32,6 +32,7 @@ class Player : public CollidableEntity {
     static inline const std::string attack_animation_ = "attack";
     static inline const std::string idle_animation_ = "idle";
     static inline const std::string move_animation_ = "move";
+    static inline const std::string death_animation_ = "die";
 
     static inline const uint32_t level_up_hp_increment = 5;
 
@@ -69,13 +70,11 @@ class Player : public CollidableEntity {
     void decrementBaseAttackValue(uint32_t decrement);
     void heal(uint32_t healing_factor);
     bool canHeal() const;
-    virtual uint32_t receiveDamage(uint32_t damage_value) override;
-    virtual bool isAlive() const override;
-    uint32_t getCurrentHp() const;
 
     void saveTo(config::ConfigTable& table) const override;
     void loadFrom(const config::ConfigTable& table) override;
     void gainExpPoints(uint32_t exp_points);
     uint32_t getLevel() const;
     uint32_t getExpUntilNextLevel() const;
+    uint32_t getCurrentMaxHp() const;
 };
