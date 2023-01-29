@@ -5,16 +5,18 @@ project(RPG DESCRIPTION "RPG assignment for advanced c++ course" VERSION "0.1.0"
 set(CMAKE_CXX_STANDARD 20)
 
 add_library(compile_flags INTERFACE)
+
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
   target_compile_options(compile_flags INTERFACE /W4 /std:c++20
     $<$<CONFIG:RELEASE>:/O1>
     $<$<CONFIG:DEBUG>:/Od>
     $<$<CONFIG:DEBUG>:/Zi>)
 
-    # workaround in order to let msvc find std::auto_ptr (used by sfml)
-    add_compile_definitions(_HAS_AUTO_PTR_ETC=1)
+  # workaround in order to let msvc find std::auto_ptr (used by sfml)
+  add_compile_definitions(_HAS_AUTO_PTR_ETC=1)
 else()
   target_compile_options(compile_flags INTERFACE -Wall -Wextra -Werror -Wpedantic -std=c++20
+    -Wno-class-memaccess # suppressed due to rapidjson using memcpy() to set class members
     $<$<CONFIG:RELEASE>:-O3>
     $<$<CONFIG:DEBUG>:-O0>
     $<$<CONFIG:DEBUG>:-g>
@@ -22,7 +24,6 @@ else()
 endif()
 
 Include(FetchContent)
-set(BUILD_SHARED_LIBS OFF)
 
 # sfml
 message(STATUS "Fetching SFML")
@@ -54,7 +55,6 @@ FetchContent_Declare(
   GIT_TAG 9.1.0
 )
 
-
 # catch2
 message(STATUS "Fetching Catch2")
 FetchContent_Declare(
@@ -64,7 +64,7 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(SFML tomlplusplus fmt Catch2)
-  
+
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 include(CTest)
 include(Catch)

@@ -10,8 +10,13 @@ Before installing make sure the following dependencies are fulfilled:
 2. [git](https://git-scm.com/) >= 2.20 (`git submodules` has to be recent enough in order to fetch dependencies)
 3. `OpenAl` support
 4. A `c++20` compliant compiler
+5. Linux only: `SFML` requires additional libraries install via your package manager - e.g.
 
-All dependencies are fetched via cmake compilation should be as easy as:
+    ```bash
+        sudo apt-get install libudev-dev libfeetype-dev libopenal-dev libvorbis-dev libflac-dev libx11-dev
+    ```
+
+Once the prerequisites steps are taken all further dependencies are fetched via cmake, therefore, compilation should be as easy as:
 
 ```bash
 cmake -S . -B build
@@ -28,3 +33,13 @@ In order to launch the application execute `./bin/rpg config/config.toml`. The a
 configuration file which it uses in order to parse the game configuration.
 
 Additionally to the application the test binaries will be compiled and stored in `build/test`.
+
+## Dependencies
+
+| Library | Version |
+| ------- | ------- |
+| [SFML](https://www.sfml-dev.org/) | v2.5.1 |
+| [RapidJSON](https://github.com/Tencent/rapidjson) | v1.1.0 |
+| [tomlplusplus](https://github.com/marzer/tomlplusplus.git) | v3.2.0 |
+| [fmt](https://github.com/fmtlib/fmt.git) | v9.1.0 |
+| [Catch2](https://github.com/catchorg/Catch2.git) | v3.1.0 |
