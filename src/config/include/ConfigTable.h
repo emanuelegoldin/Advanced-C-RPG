@@ -57,10 +57,10 @@ class ConfigTable {
   public:
     explicit ConfigTable(toml::table& source);
     ConfigTable(const ConfigTable& other);
-    ConfigTable(ConfigTable&& other);
+    ConfigTable(ConfigTable&& other) noexcept;
 
     ConfigTable& operator=(const ConfigTable& other);
-    ConfigTable& operator=(ConfigTable&& other);
+    ConfigTable& operator=(ConfigTable&& other) noexcept;
 
     template <typename T> T value(const ConfigPath& path) const;
     template <typename T> T valueOrDefault(const ConfigPath& path, const T& default_value) const;
@@ -100,14 +100,14 @@ inline config::ConfigTable::ConfigTable(toml::table& source) : source_(source) {
 
 inline config::ConfigTable::ConfigTable(const ConfigTable& other) : source_(other.source_) {}
 
-inline config::ConfigTable::ConfigTable(ConfigTable&& other) : source_(other.source_) {}
+inline config::ConfigTable::ConfigTable(ConfigTable&& other) noexcept : source_(other.source_) {}
 
 inline config::ConfigTable& config::ConfigTable::operator=(const ConfigTable& other) {
     source_ = other.source_;
     return *this;
 }
 
-inline config::ConfigTable& config::ConfigTable::operator=(ConfigTable&& other) {
+inline config::ConfigTable& config::ConfigTable::operator=(ConfigTable&& other) noexcept {
     source_ = other.source_;
     return *this;
 }
@@ -123,8 +123,8 @@ template <typename T> T config::ConfigTable::value(const ConfigPath& path) const
 }
 
 template <> inline sf::IntRect config::ConfigTable::value(const ConfigPath& path) const {
-    std::vector<int64_t> data{};
-    arrayValue<int64_t>(path, std::back_inserter(data));
+    std::vector<int> data{};
+    arrayValue<int>(path, std::back_inserter(data));
     return sf::IntRect(data[0], data[1], data[2], data[3]);
 }
 
@@ -143,7 +143,7 @@ template <> inline sf::Vector2i config::ConfigTable::value(const ConfigPath& pat
 template <> inline sf::Color config::ConfigTable::value(const ConfigPath& path) const {
     std::vector<uint8_t> data{};
     arrayValue<uint8_t>(path, std::back_inserter(data));
-    uint8_t alpha = (data.size() >= 4) ? data[3] : 255;
+    uint8_t alpha = (data.size() >= 4) ? data[3] : uint8_t(255);
     return sf::Color{ data[0], data[1], data[2], alpha };
 }
 
@@ -157,10 +157,10 @@ template <>
 inline sf::IntRect config::ConfigTable::valueOrDefault(const ConfigPath& path,
                                                        const sf::IntRect& default_value) const {
     auto node = resolvePath(path);
-    std::vector<int64_t> data{ default_value.left, default_value.top, default_value.width,
+    std::vector<int> data{ default_value.left, default_value.top, default_value.width,
                                default_value.height };
     if (node.is_array()) {
-        arrayValue<int64_t>(path, data.begin());
+        arrayValue<int>(path, data.begin());
     }
     return sf::IntRect(data[0], data[1], data[2], data[3]);
 }
@@ -365,23 +365,23 @@ template <class T> auto config::ConfigTable::Iterator<T>::operator*() const {
 }
 
 template <class T> bool config::ConfigTable::Iterator<T>::isTable() const {
-    auto [key, value] = *it_;
+    auto& [key, value] = *it_;
     return value.is_table();
 }
 
 template <class T> std::string_view config::ConfigTable::Iterator<T>::key() const {
-    auto [key, value] = *it_;
+    auto& [key, value] = *it_;
     return key.str();
 }
 
 template <class T>
 std::optional<config::ConfigTable> config::ConfigTable::Iterator<T>::table() const {
-    auto [key, value] = *it_;
+    auto& [key, value] = *it_;
     return isTable() ? source_.table({ key.str() }) : std::nullopt;
 }
 
 template <class T> template <class V> V config::ConfigTable::Iterator<T>::value() const {
-    auto [key, value] = *it_;
+    auto& [key, value] = *it_;
     V* converted_value = value.as<V>();
 
     if (converted_value == nullptr) {
@@ -396,7 +396,7 @@ template <class T> template <class V> V config::ConfigTable::Iterator<T>::value(
 template <class T>
 template <class V>
 V config::ConfigTable::Iterator<T>::valueOrDefault(V&& default_value) const {
-    auto [key, value] = *it_;
+    auto& [key, value] = *it_;
     V* converted_value = value.as<V>();
 
     if (converted_value == nullptr) {

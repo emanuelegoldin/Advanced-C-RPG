@@ -1,7 +1,9 @@
 #pragma once
 
 #include "UiComponent.h"
+
 #include <string>
+#include <cstdint>
 
 #include <SFML/Graphics.hpp>
 
@@ -15,7 +17,7 @@ class DialogBox : public UiComponent {
     sf::Vector2f scale_padding_;
     sf::Vector2f scale_position_;
     float outline_thickness_;
-    uint character_size_;
+    uint32_t character_size_;
     float letter_spacing_;
     float line_spacing_;
 

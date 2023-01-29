@@ -18,6 +18,7 @@ class Inventory : public Saveable {
 
   public:
     Inventory();
+    virtual ~Inventory() {}
 
     static inline const uint32_t no_item = 0;
 

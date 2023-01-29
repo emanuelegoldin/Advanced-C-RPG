@@ -4,6 +4,7 @@
 #include <functional>
 #include <string>
 #include <utility>
+#include <iterator>
 
 #include "Config.h"
 #include "ResourceLoader.h"
@@ -39,9 +40,8 @@ class SelectionDialog : public UiComponent {
     void setInfoText(const std::string& text);
 
     template <class InputIt>
-    void setSelectionElements(
-        InputIt first, InputIt last,
-        std::function<std::string(const decltype(*std::declval<InputIt>())&)> name_function);
+    void setSelectionElements(InputIt first, InputIt last,
+                              std::function<std::string(const decltype(*first)&)> name_function);
 
   private:
     void configureText();
@@ -91,7 +91,7 @@ class SelectionDialog : public UiComponent {
 template <class InputIt>
 void SelectionDialog::setSelectionElements(
     InputIt first, InputIt last,
-    std::function<std::string(const decltype(*std::declval<InputIt>())&)> name_function) {
+    std::function<std::string(const decltype(*first)&)> name_function) {
     selection_names_.clear();
     page_index_ = 0;
 

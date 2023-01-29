@@ -11,11 +11,11 @@
 namespace config {
 
 struct GameWindowConfig {
-    size_t width;
-    size_t height;
-    size_t frame_rate_limit;
-    bool v_sync_enabled;
-    std::string title;
+    size_t width{ 800 };
+    size_t height{ 600 };
+    size_t frame_rate_limit{ 60 };
+    bool v_sync_enabled{ false };
+    std::string title{ "RPG" };
 };
 
 class GameConfig {

@@ -8,7 +8,7 @@
 
 void Game::initWindow() {
     const config::GameWindowConfig& config = config_.windowConfig();
-    window->setFramerateLimit(config.frame_rate_limit);
+    window->setFramerateLimit(uint32_t(config.frame_rate_limit));
     window->setVerticalSyncEnabled(config.v_sync_enabled);
 }
 

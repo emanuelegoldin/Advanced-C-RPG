@@ -22,7 +22,7 @@ class Button : public UiComponent {
            const sf::Texture& baseTexture, const sf::Texture& hoverTexture,
            const sf::Texture& activeTexture);
     Button(const Button& other) = default;
-    Button(Button&& other) = default;
+    Button(Button&& other) noexcept = default;
     virtual ~Button();
 
     void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;

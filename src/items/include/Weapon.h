@@ -9,6 +9,7 @@ class Weapon : public Item {
   public:
     Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader, uint32_t damage);
 
+    void useItem(Player& player, Entity& targetEntity) override;
     void useItem(Player& player) override;
     uint32_t getDamage();
     virtual void unequip(Player& player) override;

@@ -6,6 +6,9 @@ HealingPotion::HealingPotion(const config::ConfigTable& itemConfig, const Resour
 
 HealingPotion::~HealingPotion() = default;
 
+void HealingPotion::useItem([[maybe_unused]] Player& player,
+                            [[maybe_unused]] Entity& targetEntity) {}
+
 void HealingPotion::useItem(Player& player) {
     if (player.canHeal()) {
         player.heal(healing);

@@ -14,7 +14,7 @@ Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string
     this->text.setFont(font);
     this->text.setString(text);
     this->text.setFillColor(sf::Color::White);
-    this->text.setCharacterSize(std::floor(shape.getSize().y * 0.3));
+    this->text.setCharacterSize(uint32_t(std::floor(shape.getSize().y * 0.3)));
 
     this->text.setOrigin(
         this->text.getGlobalBounds().width / 2.f + this->text.getLocalBounds().left,
