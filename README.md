@@ -13,7 +13,7 @@ Before installing make sure the following dependencies are fulfilled:
 5. Linux only: `SFML` requires additional libraries install via your package manager - e.g.
 
     ```bash
-        sudo apt-get install libudev-dev libfeetype-dev libopenal-dev libvorbis-dev libflac-dev libx11-dev
+        sudo apt-get install libudev-dev libfreetype-dev libopenal-dev libvorbis-dev libflac-dev libx11-dev libxrandr-dev
     ```
 
 Once the prerequisites steps are taken all further dependencies are fetched via cmake, therefore, compilation should be as easy as:
