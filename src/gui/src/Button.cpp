@@ -23,8 +23,6 @@ Button::Button(sf::Vector2f position, sf::Vector2f dimensions, const std::string
                            shape.getPosition().y + (shape.getSize().y / 2.f));
 }
 
-Button::~Button() = default;
-
 void Button::update([[maybe_unused]] const sf::Vector2f mousePosView,
                     [[maybe_unused]] const sf::Vector2i mousePosWindow) {
     if (shape.getGlobalBounds().contains(sf::Vector2f(mousePosWindow))) {
