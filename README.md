@@ -43,3 +43,13 @@ Additionally to the application the test binaries will be compiled and stored in
 | [tomlplusplus](https://github.com/marzer/tomlplusplus.git) | v3.2.0 |
 | [fmt](https://github.com/fmtlib/fmt.git) | v9.1.0 |
 | [Catch2](https://github.com/catchorg/Catch2.git) | v3.1.0 |
+
+## Controlls
+
+- `w`, `a`, `s`, `d` : Moving forward, left, right, back respectively (in combat `a` and `d` are used to switch action)
+- `Tab`, `i` : Open inventory
+- `e` : Use/equip/unequip item
+- `Escape` : Open/close the pause menu
+- `Enter` : Acknowledge dialog box
+- `q` : Quit to main menu directly
+- `F1` : Debug menu (shows hitboxes if player is near enough)
