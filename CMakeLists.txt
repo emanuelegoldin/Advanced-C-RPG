@@ -24,6 +24,7 @@ else()
 endif()
 
 Include(FetchContent)
+set(BUILD_SHARED_LIBS OFF)
 
 # sfml
 message(STATUS "Fetching SFML")
