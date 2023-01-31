@@ -22,7 +22,9 @@ void MusicService::playMusic() {
 }
 
 void MusicService::playMusic(MusicType musicType) {
-    if (musicType != currentMusic && musicPathMap.contains(musicType)) {
+    if (musicType == MusicType::NoMusic) {
+        stopMusic();
+    } else if (musicType != currentMusic && musicPathMap.contains(musicType)) {
         stopMusic();
 
         music.openFromFile(musicPathMap.at(musicType));
