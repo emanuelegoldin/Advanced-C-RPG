@@ -10,6 +10,7 @@
 class MusicService {
   private:
     sf::Music music;
+    MusicType currentMusic;
     std::unordered_map<MusicType, std::string> musicPathMap;
 
     std::unordered_map<std::string, MusicType> musicTypeStringEnumMap = {
