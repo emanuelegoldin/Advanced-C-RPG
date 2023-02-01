@@ -5,9 +5,7 @@
 #include <iostream>
 
 template <class T>
-concept Renderable = requires(T a) {
-    std::same_as<sf::Drawable, T>;
-};
+concept Renderable = std::is_base_of_v<sf::Drawable, T>;
 
 template <class T>
 concept Movable = requires(T a) {

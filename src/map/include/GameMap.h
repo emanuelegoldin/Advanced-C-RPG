@@ -19,11 +19,11 @@
 #include "enemies/Slime.h"
 #include "MusicService.h"
 #include "SfxService.h"
-
 #include "Config.h"
 #include "ItemLoader.h"
-
 #include "Saveable.h"
+#include "npcs/NPC.h"
+#include "npcs/Boney.h"
 
 class GameMap : public Saveable {
   private:
@@ -50,11 +50,13 @@ class GameMap : public Saveable {
     const ItemLoader& itemLoader;
     std::vector<std::unique_ptr<Slime>> slimes;
     std::vector<std::unique_ptr<Item>> items;
+    std::vector<std::unique_ptr<NPC>> npcs;
 
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
     void parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                         const config::Config& slime_config, const ResourceLoader& loader);
+                         const config::Config& slime_config, const config::Config& boney_config,
+                         const ResourceLoader& loader);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
                                                             sf::Vector2f currentPosition) const;
@@ -88,8 +90,8 @@ class GameMap : public Saveable {
     GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
-              const config::Config& slime_config, const ResourceLoader& loader,
-              sf::Vector2f viewSize);
+              const config::Config& slime_config, const config::Config& boney_config,
+              const ResourceLoader& loader, sf::Vector2f viewSize);
 
     void openGate();
     void closeGate();
@@ -98,6 +100,7 @@ class GameMap : public Saveable {
     sf::Vector2f getPlayerSpawn() const;
     std::vector<std::unique_ptr<Slime>>& getSlimes();
     std::vector<std::unique_ptr<Item>>& getItems();
+    std::vector<std::unique_ptr<NPC>>& getNPCs();
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void updateAudio(sf::Vector2f position);

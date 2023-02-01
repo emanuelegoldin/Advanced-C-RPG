@@ -12,6 +12,9 @@ add_library(libentities OBJECT
     src/enemies/behaviors/combat/RestBehavior.cpp
     src/enemies/behaviors/entity/SlimeBehavior.cpp
     src/Inventory.cpp
+    src/npcs/Quest.cpp
+    src/npcs/NPC.cpp
+    src/npcs/Boney.cpp
 )
 target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt libaudio libbt libpersistence PRIVATE libconfig)
 target_include_directories(libentities PUBLIC include/)

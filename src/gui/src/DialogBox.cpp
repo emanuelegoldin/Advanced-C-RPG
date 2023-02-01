@@ -27,6 +27,9 @@ DialogBox::DialogBox(const sf::Vector2f& windowSize, const sf::Font& font,
     text_.setFont(font);
     text_.setString(initialValues.valueOrDefault<std::string>({ "text" }, ""));
 
+    heading_ = sf::Text(text_);
+    heading_.setOutlineColor(sf::Color::Red);
+
     setRelativePosition(windowSize);
 }
 
@@ -38,16 +41,19 @@ void DialogBox::update([[maybe_unused]] sf::Vector2f mousePosView,
 void DialogBox::render(sf::RenderTarget& target) {
     target.draw(background_);
     target.draw(text_);
+    target.draw(heading_);
 }
 
 bool DialogBox::isActive() const {
     return show_on_screen_;
 };
 
-void DialogBox::resetState() {}
+void DialogBox::resetState() {
+    show_on_screen_ = false;
+}
 
 void DialogBox::handleEvent(const sf::Event& event) {
-    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Enter) {
+    if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::E) {
         show_on_screen_ = false;
     }
 };
@@ -105,6 +111,13 @@ void DialogBox::setRelativePosition(const sf::Vector2f& renderWindowSize) {
     text_.setPosition(
         sf::Vector2f{ background_.getSize().x * scale_padding_.x + background_.getPosition().x,
                       background_.getSize().y * scale_padding_.y + background_.getPosition().y });
+    heading_.setPosition(
+            sf::Vector2f{ background_.getPosition().x + 20,
+                          background_.getPosition().y - heading_.getCharacterSize() });
+}
+
+void DialogBox::setHeadingText(const std::string& heading) {
+    heading_.setString(heading);
 }
 
 float DialogBox::getWidth() const {

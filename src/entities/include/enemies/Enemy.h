@@ -17,8 +17,9 @@ class Enemy : public CollidableEntity {
 
   protected:
     void setInCombat(bool in_combat);
+    uint32_t quest_id_ = 0;
 
-  public:
+public:
     Enemy(const config::Config& initialValues, const ResourceLoader& loader,
           const SfxService& sfxService);
 
@@ -35,4 +36,6 @@ class Enemy : public CollidableEntity {
 
     virtual void chooseWorldAction();
     virtual void performWorldAction();
+    virtual void setQuestId(uint32_t questId);
+    virtual uint32_t getQuestId();
 };

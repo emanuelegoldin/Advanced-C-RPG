@@ -14,8 +14,8 @@ GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxSe
     : musicService(musicService), sfxService(sfxService), itemLoader(itemLoader) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
-                   const config::Config& slime_config, const ResourceLoader& loader,
-                   sf::Vector2f viewSize) {
+                   const config::Config& slime_config, const config::Config& boney_config,
+                   const ResourceLoader& loader, sf::Vector2f viewSize) {
     // Set standard player spawn. Will be overridden by spawn object defined in the map.
     playerSpawn = { 32.f, 64.f };
 
@@ -54,7 +54,7 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         } else if (layer.getType() == "objectgroup") {
-            parseMapObjects(layer.getLayerObjects(), slime_config, loader);
+            parseMapObjects(layer.getLayerObjects(), slime_config, boney_config, loader);
         }
     }
 
@@ -77,19 +77,27 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
 }
 
 void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                              const config::Config& slime_config, const ResourceLoader& loader) {
+                              const config::Config& slime_config, const config::Config& boney_config,
+                              const ResourceLoader& loader) {
     for (const LayerObject& layerObject : layerObjects) {
         const auto& objectClass = layerObject.getObjectClass();
         if (objectClass == "spawn") {
             playerSpawn = { layerObject.getX(), layerObject.getY() };
         } else if (objectClass == "item") {
-            Item item = itemLoader.loadItemFromId(layerObject.getItemId());
+            Item item = itemLoader.loadItemFromId(layerObject.getSpecifierId());
             item.getSprite().setPosition(layerObject.getX(), layerObject.getY());
             items.emplace_back(std::make_unique<Item>(item));
         } else if (objectClass == "enemy") {
             auto slime = std::make_unique<Slime>(slime_config, loader, sfxService);
             slime->setPosition(layerObject.getX(), layerObject.getY());
+            slime->setQuestId(layerObject.getQuestId().value_or(0));
             slimes.emplace_back(std::move(slime));
+        } else if (objectClass == "npc") {
+            if (layerObject.getSpecifierId() == boney_config.value<int>({ "npc", "id" })) {
+                auto npc = std::make_unique<Boney>(boney_config, loader, sfxService);
+                npc->setPosition(layerObject.getX(), layerObject.getY());
+                npcs.emplace_back(std::move(npc));
+            }
         }
     }
 }
@@ -264,6 +272,10 @@ std::vector<std::unique_ptr<Slime>>& GameMap::getSlimes() {
     return slimes;
 }
 
+std::vector<std::unique_ptr<NPC>>& GameMap::getNPCs() {
+    return npcs;
+}
+
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);
@@ -311,6 +323,9 @@ void GameMap::render(sf::RenderTarget& target) const {
     }
     for (const auto& slime : slimes) {
         slime->render(target);
+    }
+    for (const auto& npc : npcs) {
+        npc->render(target);
     }
 }
 

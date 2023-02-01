@@ -33,3 +33,11 @@ void CollidableEntity::setPosition(sf::Vector2f position) {
 sf::FloatRect CollidableEntity::getGlobalBounds() const {
     return hitbox.getGlobalBounds();
 }
+
+void CollidableEntity::saveTo(config::ConfigTable &target) const {
+    Entity::saveTo(target);
+}
+
+void CollidableEntity::loadFrom(const config::ConfigTable &config) {
+    Entity::loadFrom(config);
+}

@@ -7,8 +7,15 @@ LayerObject::LayerObject(const rapidjson::Value& value)
       visible{ value["visible"].GetBool() }, width{ value["width"].GetInt() },
       x{ value["x"].GetFloat() }, y{ value["y"].GetFloat() } {
 
-    if (objectClass == "item") {
-        itemId = value["properties"].GetArray()[0]["value"].GetInt();
+    if (objectClass == "item" || objectClass == "npc") {
+        specifier = value["properties"].GetArray()[0]["value"].GetInt();
+    }
+    if (objectClass == "enemy") {
+        if (!value.HasMember("properties") || value["properties"].GetArray().Empty()) {
+            quest_id_ = std::nullopt;
+        } else {
+            quest_id_ = value["properties"].GetArray()[0]["value"].GetInt();
+        }
     }
 }
 

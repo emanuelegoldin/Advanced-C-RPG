@@ -1,0 +1,16 @@
+[configuration]
+text=""
+font="fonts/alagard.ttf"
+texture="assets/menu/keyboard_buttons.png"
+texture_area=[ 65, 34, 13, 12 ]
+outline=3
+character_size=24
+letter_spacing=2.0
+line_spacing=1.5
+button_size=[ 30, 30 ]
+margin=[ 10, 10 ]
+
+[descriptions]
+default="Interact"
+talk="Talk"
+pickup="Pickup"

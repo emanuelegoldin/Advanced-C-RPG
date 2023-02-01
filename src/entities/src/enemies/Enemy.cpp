@@ -47,3 +47,11 @@ CombatResult Enemy::performCombatAction(Entity& target) {
 void Enemy::chooseWorldAction() {}
 
 void Enemy::performWorldAction() {}
+
+void Enemy::setQuestId(uint32_t questId) {
+    quest_id_ = questId;
+}
+
+uint32_t Enemy::getQuestId() {
+    return quest_id_;
+}

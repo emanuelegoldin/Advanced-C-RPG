@@ -1,0 +1,44 @@
+#pragma once
+
+#include "CollidableEntity.h"
+#include "QuestStateEnum.h"
+#include "Quest.h"
+#include "enemies/Slime.h"
+#include "DialogStage.h"
+
+class NPC : public CollidableEntity{
+private:
+    uint32_t id;
+    DialogStage dialog_stage_;
+    uint32_t dialog_progression_;
+    std::unordered_map<DialogStage, std::unordered_map<uint32_t, std::string>> dialog_map_;
+
+protected:
+    // reward is an optional pair of item id and number of items
+    std::unique_ptr<Quest> quest;
+
+public:
+    NPC(const config::Config& initialValues, const ResourceLoader& loader,
+        const SfxService& sfxService);
+    ~NPC() override;
+
+    inline static const std::string dialog_terminator = "[[end_of_dialog]]";
+
+    void update(sf::Time dTime) override;
+    void render(sf::RenderTarget& target) const override;
+    void move(sf::Time dTime) override;
+
+    const uint32_t& getId() const;
+    const std::unordered_map<DialogStage, std::unordered_map<uint32_t, std::string>>& getDialogMap();
+    void setDialogStage(DialogStage newStage);
+    const std::string& getNextDialogText();
+    void initDialog(const config::Config& config);
+    void resetDialogStage();
+    Quest& getQuest();
+    bool isDialogStageFinished();
+
+    virtual bool isQuestConditionFulfilled(std::vector<std::unique_ptr<Slime>>& slimes);
+
+    void saveTo(config::ConfigTable &target) const override;
+    void loadFrom(const config::ConfigTable &config) override;
+};
