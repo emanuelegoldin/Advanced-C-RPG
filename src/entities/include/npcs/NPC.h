@@ -13,8 +13,9 @@ private:
     uint32_t dialog_progression_;
     std::unordered_map<DialogStage, std::unordered_map<uint32_t, std::string>> dialog_map_;
 
+    void initDialogStage(const config::Config& config, DialogStage stage, const std::string& configString);
+
 protected:
-    // reward is an optional pair of item id and number of items
     std::unique_ptr<Quest> quest;
 
 public:

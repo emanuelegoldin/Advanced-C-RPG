@@ -85,6 +85,7 @@ class GameMap : public Saveable {
 
     void loadEntities(const config::ConfigTable& config);
     void loadItems(const config::ConfigTable& config);
+    void loadNPCs(const config::ConfigTable& config);
 
   public:
     GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService);

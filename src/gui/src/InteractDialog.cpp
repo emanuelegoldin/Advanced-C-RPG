@@ -55,7 +55,8 @@ void InteractDialog::setDescription(const std::string& newDescription) {
 }
 
 void InteractDialog::alignAtBottomRight() {
-    description.setPosition(window_size.x - (description.getLocalBounds().width + margin.x), window_size.y - (description.getLocalBounds().height * 2 + margin.y));
+    description.setPosition(window_size.x - (description.getLocalBounds().width + margin.x), window_size.y - (description.getLocalBounds().height + margin.y));
+    description.setOrigin(description.getGlobalBounds().width / 2, description.getGlobalBounds().height);
     keyboard_button.setPosition(description.getGlobalBounds().left - (keyboard_button.getSize().x + margin.x),
                                 description.getGlobalBounds().top + description.getLocalBounds().height / 2 - keyboard_button.getLocalBounds().height / 2);
 }

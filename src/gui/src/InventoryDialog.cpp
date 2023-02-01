@@ -11,7 +11,9 @@ InventoryDialog::InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions,
       font(loader.getFont(initialValues.value<std::string>({ "font" }))) {
     mainFrame.setPosition(position);
     mainFrame.setSize(dimensions);
-    mainFrame.setFillColor(sf::Color(10, 10, 10, 100));
+    mainFrame.setFillColor(
+            initialValues.value<sf::Color>({ "background_color" })
+            );
 
     inventoryGrid.setTexture(&loader.getTexture(configValues.value<std::string>({ "texture" })));
     inventoryGrid.setPosition({ 50, 50 });

@@ -25,19 +25,17 @@ const uint32_t& NPC::getId() const {
 }
 
 void NPC::initDialog(const config::Config& config) {
-    const std::vector<config::ConfigTable> init_dialog_entries = config.arrayOfTables({ "dialog" });
+    initDialogStage(config, DialogStage::Init, "init");
+    initDialogStage(config, DialogStage::QuestFinished, "quest_finished");
+    initDialogStage(config, DialogStage::AfterQuest, "after_quest");
+}
 
-    for (const auto& table : init_dialog_entries) {
+void NPC::initDialogStage(const config::Config& config, DialogStage stage, const std::string& configString) {
+    const std::vector<config::ConfigTable> dialog_entries = config.table({ configString })->arrayOfTables({ "dialog" });
+    for (const auto& table : dialog_entries) {
         auto dialog_id = table.value<uint32_t>({ "order_id" });
         auto dialog_text = table.value<std::string>({ "text" });
-        auto dialog_stage = table.value<std::string>({ "stage" });
-        if (dialog_stage == "init") {
-            dialog_map_[DialogStage::Init][dialog_id] = dialog_text;
-        } else if (dialog_stage == "quest_finished") {
-            dialog_map_[DialogStage::QuestFinished][dialog_id] = dialog_text;
-        } else if (dialog_stage == "after_quest") {
-            dialog_map_[DialogStage::AfterQuest][dialog_id] = dialog_text;
-        }
+        dialog_map_[stage][dialog_id] = dialog_text;
     }
 }
 
@@ -82,6 +80,7 @@ void NPC::saveTo(config::ConfigTable &target) const {
 
     sf::IntRect texture_rect{ sprite.getTextureRect() };
     target.set({ "texture_rect" }, std::move(texture_rect));
+    quest->saveTo(target);
 }
 
 void NPC::loadFrom(const config::ConfigTable &config) {
@@ -89,4 +88,5 @@ void NPC::loadFrom(const config::ConfigTable &config) {
     setPosition(config.value<sf::Vector2f>({ "position" }));
     setDialogStage(static_cast<DialogStage>(config.value<int>({ "dialog_stage" })));
     sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
+    quest->loadFrom(config);
 }

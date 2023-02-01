@@ -62,6 +62,10 @@ CombatState::CombatState(const StateResources& resources, Player& player, Enemy&
           static_cast<sf::Vector2f>(window().getSize()),
           resources.loader.getFont(guiConfig(dialog_config_file), { "configuration", "font" }),
           guiConfig(dialog_config_file)),
+      interaction_dialog_(
+          static_cast<sf::Vector2f>(window().getSize()),
+          guiConfig(interact_dialog_config_file),
+          loader()),
       combat_menu_(static_cast<sf::Vector2f>(window().getSize()), guiConfig(menu_config_file)),
       background_animation_(background_, stateConfig(state_config_file).table({ "animation" })) {
     initBackgroundElements();
@@ -77,6 +81,9 @@ CombatState::CombatState(const StateResources& resources, Player& player, Enemy&
     // GameState (GameState does not consume/clean previous pause_result_).
     // Otherwise (e.g. GameOver) --> change action.
     result_.action = MenuAction::Continue;
+    interaction_dialog_.setDescription(
+            guiConfig(interact_dialog_config_file).value<std::string>({ "descriptions", "select" })
+            );
 }
 
 CombatState::~CombatState() {}
@@ -99,6 +106,7 @@ void CombatState::render(sf::RenderTarget& target) {
         combat_menu_.render(target);
     } else if (feedback_dialog_.isActive())
         feedback_dialog_.render(target);
+    interaction_dialog_.render(target);
 }
 void CombatState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
     if (combat_menu_.isActive()) {

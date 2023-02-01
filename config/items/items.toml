@@ -21,7 +21,7 @@ type="WEAPON"
 [[items]]
 id=3
 name="Axe"
-description="This axe holds the power of fire and ice. Whatever that means..."
+description="This axe holds the power of fire and ice.\nWhatever that means..."
 effect_description="+18 Damage"
 texture="assets/items/weapons.png"
 texture_area=[64, 1312, 32, 32]

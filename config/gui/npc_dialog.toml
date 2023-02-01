@@ -5,7 +5,11 @@ outline=3
 character_size=17
 letter_spacing=2.0
 line_spacing=1.5
-texture="assets/inventory/dialog.png"
+heading_character_size=20
+heading_color=[ 102, 0, 102, 255 ]
+heading_margin=[ 20, 20 ]
+background_color=[ 0, 0, 0, 100 ]
+
 [scale]
 size=[0.88, 0.25]
 padding=[0.1, 0.1]

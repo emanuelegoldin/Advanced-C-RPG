@@ -21,7 +21,4 @@ class CollidableEntity : public Entity {
     void setPosition(float x, float y) override;
     void setPosition(sf::Vector2f position) override;
     sf::FloatRect getGlobalBounds() const override;
-
-    void saveTo(config::ConfigTable &target) const override;
-    void loadFrom(const config::ConfigTable &config) override;
 };

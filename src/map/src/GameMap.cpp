@@ -369,6 +369,7 @@ bool GameMap::isInsideWorldGrid(sf::Vector2i gridPosition) const {
 void GameMap::saveTo(config::ConfigTable& target) const {
     saveAll(slimes, target, "entities");
     saveAll(items, target, "items");
+    saveAll(npcs, target, "npcs");
 
     target.set({ "gateOpen" }, gateOpen);
 }
@@ -389,6 +390,7 @@ static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
 void GameMap::loadFrom(const config::ConfigTable& config) {
     loadEntities(config);
     loadItems(config);
+    loadNPCs(config);
 
     gateOpen = config.value<decltype(gateOpen)>({ "gateOpen" });
 }
@@ -413,5 +415,14 @@ void GameMap::loadItems(const config::ConfigTable& config) {
         std::unique_ptr<Item> item = std::make_unique<Item>(itemLoader.loadItemFromId(item_id));
         item->loadFrom(item_config);
         items.emplace_back(std::move(item));
+    }
+}
+
+void GameMap::loadNPCs(const config::ConfigTable& config) {
+    auto npc_entries = config.arrayOfTables({ "npcs" });
+    size_t npc_load_count = std::min(npc_entries.size(), npcs.size());
+
+    for (size_t i = 0; i < npc_load_count; ++i) {
+        npcs[i]->loadFrom(npc_entries[i]);
     }
 }

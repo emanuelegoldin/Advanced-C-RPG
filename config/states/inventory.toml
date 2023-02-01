@@ -2,3 +2,12 @@ font="fonts/alagard.ttf"
 texture="assets/inventory/Inventory_style_custom.png"
 item_select_texture="assets/inventory/Inventory_select.png"
 item_info_texture="assets/inventory/Inventory_item_info.png"
+background_color=[ 10, 10, 10, 100 ]
+
+[item_info_box.configuration]
+item_sprite_position=[ 19, 19 ]
+item_sprite_size=[ 36, 36 ]
+item_description_position=[ 76, 15 ]
+font_size=18
+font_outline_thickness=3
+font_letter_spacing=1.3

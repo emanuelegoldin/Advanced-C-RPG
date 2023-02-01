@@ -1,7 +1,7 @@
 [configuration]
 text=""
 font="fonts/alagard.ttf"
-outline=5
+outline=3
 character_size=17
 letter_spacing=2.0
 line_spacing=1.5

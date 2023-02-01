@@ -46,27 +46,25 @@ id=1
 reward_item_id=3
 reward_item_quantity=1
 
-[[dialog]]
+[init]
+[[init.dialog]]
 order_id=1
-stage="init"
 text="Hey pal!"
 
-[[dialog]]
+[[init.dialog]]
 order_id=2
-stage="init"
 text="Do me a solid and get rid of these slimes over there for me.\nThey are so annoying."
 
-[[dialog]]
+[quest_finished]
+[[quest_finished.dialog]]
 order_id=1
-stage="quest_finished"
 text="Oh thank god they are gone, I almost lost my mind just\nlooking at them."
 
-[[dialog]]
+[[quest_finished.dialog]]
 order_id=2
-stage="quest_finished"
 text="Here take this..."
 
-[[dialog]]
+[after_quest]
+[[after_quest.dialog]]
 order_id=1
-stage="after_quest"
 text="I already gave you all I have. Now scram!!"

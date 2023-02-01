@@ -11,8 +11,8 @@ DialogBox::DialogBox(const sf::Vector2f& windowSize, const sf::Font& font,
       line_spacing_{ initialValues.value<float>({ "configuration", "line_spacing" }) } {
     int background_outline = initialValues.valueOrDefault<uint32_t>(
         { "configuration", "background_outline" }, outline_thickness_);
-    background_.setFillColor(sf::Color::White);
-    background_.setOutlineColor(sf::Color::Black);
+    background_.setFillColor(initialValues.valueOrDefault<sf::Color>({ "configuration", "background_color" }, sf::Color::White));
+    background_.setOutlineColor(initialValues.valueOrDefault<sf::Color>({ "configuration", "outline_color" }, sf::Color::Black));
     background_.setOutlineThickness(background_outline);
     setSize(windowSize);
 
@@ -28,7 +28,12 @@ DialogBox::DialogBox(const sf::Vector2f& windowSize, const sf::Font& font,
     text_.setString(initialValues.valueOrDefault<std::string>({ "text" }, ""));
 
     heading_ = sf::Text(text_);
-    heading_.setOutlineColor(sf::Color::Red);
+    heading_.setCharacterSize(
+            initialValues.valueOrDefault<uint>({ "configuration", "heading_character_size" }, text_.getCharacterSize())
+            );
+    heading_.setOutlineColor(
+            initialValues.valueOrDefault<sf::Color>({ "configuration", "heading_color" }, sf::Color::Black)
+            );
 
     setRelativePosition(windowSize);
 }
@@ -112,7 +117,7 @@ void DialogBox::setRelativePosition(const sf::Vector2f& renderWindowSize) {
         sf::Vector2f{ background_.getSize().x * scale_padding_.x + background_.getPosition().x,
                       background_.getSize().y * scale_padding_.y + background_.getPosition().y });
     heading_.setPosition(
-            sf::Vector2f{ background_.getPosition().x + 20,
+            sf::Vector2f{ background_.getPosition().x + background_.getSize().x / 15,
                           background_.getPosition().y - heading_.getCharacterSize() });
 }
 

@@ -276,6 +276,7 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
                     playSfx("chest_open_1");
                 } else {
                     playSfx("chest_close_1");
+                    interaction_dialog_.resetState();
                 }
             }
         } else if (event.key.code == sf::Keyboard::Q) {
@@ -387,6 +388,10 @@ const Player& GameState::getPlayer() const {
 
 void GameState::showInventoryDialog(sf::RenderTarget& target) {
     this->ui_components[inventory_dialog]->renderSelfAndChildren(target);
+    interaction_dialog_.setDescription(
+            guiConfig("interact_dialog").value<std::string>({ "descriptions", "use_equip" })
+            );
+    interaction_dialog_.show();
 }
 
 void GameState::showStatsDialog(sf::RenderTarget& target) {
