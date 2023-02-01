@@ -12,6 +12,7 @@ MusicService::MusicService(const std::filesystem::path& root_path,
 
     music.setLoop(true);
     music.setVolume(10.0f);
+    currentMusic = MusicType::NoMusic;
 }
 
 void MusicService::playMusic() {
@@ -21,11 +22,14 @@ void MusicService::playMusic() {
 }
 
 void MusicService::playMusic(MusicType musicType) {
-    stopMusic();
+    if (musicType == MusicType::NoMusic) {
+        stopMusic();
+    } else if (musicType != currentMusic && musicPathMap.contains(musicType)) {
+        stopMusic();
 
-    if (musicPathMap.contains(musicType)) {
         music.openFromFile(musicPathMap.at(musicType));
         music.play();
+        currentMusic = musicType;
     }
 }
 
