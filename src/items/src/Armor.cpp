@@ -1,7 +1,8 @@
 #include "../include/Armor.h"
 
-Armor::Armor(const config::ConfigTable& itemConfig, const ResourceLoader& loader)
-    : Item(itemConfig, loader),
+Armor::Armor(const config::ConfigTable& itemConfig, const ResourceLoader& loader,
+             const SfxService& sfxService)
+    : Item(itemConfig, loader, sfxService),
       armorProtection(itemConfig.value<uint32_t>({ "armor_protection" })) {}
 
 void Armor::useItem([[maybe_unused]] Player& player) {

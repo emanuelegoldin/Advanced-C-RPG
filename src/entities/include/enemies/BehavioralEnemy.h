@@ -21,11 +21,11 @@ class BehavioralEnemy : public Enemy {
 
     void finishCombat() override;
 
-    void chooseCombatAction(const Entity& target) override;
+    void chooseCombatAction(const CollidableEntity& target) override;
     uint32_t getInitiative() override;
 
     const std::string& getCombatActionName() const override;
-    CombatResult performCombatAction(Entity& target) override;
+    CombatResult performCombatAction(CollidableEntity& target) override;
 
     void chooseWorldAction() override;
     void performWorldAction() override;

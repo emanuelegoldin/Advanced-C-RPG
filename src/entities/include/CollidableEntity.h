@@ -7,10 +7,16 @@
 #include "ResourceLoader.h"
 
 class CollidableEntity : public Entity {
-  protected:
+protected:
+    uint32_t hp;
+    uint32_t base_attack_value;
+    uint32_t shield_score;
+    uint32_t base_initiative;
+    uint32_t experience;
+    float movementSpeed;
     Hitbox hitbox;
 
-  public:
+public:
     CollidableEntity([[maybe_unused]] const config::Config& initialValues,
                      [[maybe_unused]] const ResourceLoader& loader, const SfxService& sfxService);
 
@@ -21,4 +27,22 @@ class CollidableEntity : public Entity {
     void setPosition(float x, float y) override;
     void setPosition(sf::Vector2f position) override;
     sf::FloatRect getGlobalBounds() const override;
+
+    uint32_t getHp() const;
+    uint32_t getBaseAttackValue() const;
+    uint32_t getShieldScore() const;
+    virtual bool isAlive() const;
+
+    float getMovementSpeed() const;
+    void setMovementSpeed(float speed);
+
+    void setHp(uint32_t new_amount);
+    void setShieldScore(uint32_t new_amount);
+
+    virtual uint32_t getInitiative();
+    virtual uint32_t getExperience() const;
+    virtual uint32_t receiveDamage(uint32_t damage_value);
+
+    void saveTo(config::ConfigTable& target) const override;
+    void loadFrom(const config::ConfigTable& config) override;
 };

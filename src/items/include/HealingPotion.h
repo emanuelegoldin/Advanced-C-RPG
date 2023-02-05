@@ -6,7 +6,8 @@ class HealingPotion : public Item {
   private:
     uint32_t healing;
   public:
-    HealingPotion(const config::ConfigTable& itemConfig, const ResourceLoader& loader, uint32_t healing);
+    HealingPotion(const config::ConfigTable& itemConfig, const ResourceLoader& loader,
+                  const SfxService& sfxService, uint32_t healing);
     ~HealingPotion() override;
 
     void useItem(Player& player) override;

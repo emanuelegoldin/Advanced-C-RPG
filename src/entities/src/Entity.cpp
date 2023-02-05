@@ -1,20 +1,36 @@
 #include "Entity.h"
 #include <fmt/core.h>
 #include <iostream>
+#include <utility>
 
 Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
-    : movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
-      sprite(loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
-                               initialValues.value<sf::IntRect>({ "entity", "texture_area" }))),
-      sfxService(sfxService), name{ initialValues.value<std::string>({ "entity", "name" }) },
-      hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
-      base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
-      shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) },
-      base_initiative{ initialValues.value<uint32_t>({ "entity", "initiative" }) }, experience{
-          initialValues.value<uint32_t>({ "entity", "exp" })
-      } {
-    loadAnimations(initialValues.table({ "animation" }));
+        : Entity(
+                initialValues.value<std::string>({ "entity", "name" }),
+                sfxService,
+                initialValues.table({ "animation" }),
+                loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
+                                  initialValues.value<sf::IntRect>({ "entity", "texture_area" })
+                                  )) {
+}
+
+Entity::Entity(const config::ConfigTable& initialValuesTable, const ResourceLoader& loader,
+               const SfxService& sfxService)
+        : Entity(
+                initialValuesTable.value<std::string>({ "entity", "name" }),
+                sfxService,
+                initialValuesTable.table({ "entity", "animation" }),
+                loader.getTexture(initialValuesTable.value<std::string>({ "entity", "texture" })),
+                initialValuesTable.value<sf::IntRect>({ "entity", "texture_area" })) {
+}
+
+Entity::Entity(std::string name, const SfxService& sfxService,
+               const std::optional<const config::ConfigTable>& animations,
+               const sf::Texture& texture, sf::IntRect textureRect)
+        :   name( std::move( name ) ),
+            sprite( texture, textureRect ),
+            sfxService( sfxService ) {
+    loadAnimations(animations);
 }
 
 sf::Vector2f Entity::getPosition() const {
@@ -53,14 +69,6 @@ const sf::FloatRect& Entity::getLastPosition() const {
     return lastPosition;
 }
 
-float Entity::getMovementSpeed() const {
-    return movementSpeed;
-}
-
-void Entity::setMovementSpeed(float speed) {
-    movementSpeed = speed;
-}
-
 const sf::Sprite& Entity::getSprite() const {
     return sprite;
 }
@@ -86,8 +94,8 @@ void Entity::loadAnimations(const std::optional<const config::ConfigTable>& anim
         const config::ConfigTable& t = animation_config.value();
         for (auto it = t.begin(); it != t.end(); ++it) {
             if (it.isTable()) {
-                std::string name{ it.key() };
-                animations.insert({ name, Animation(sprite, it.table().value()) });
+                std::string anim_name{ it.key() };
+                animations.insert({ anim_name, Animation(sprite, it.table().value()) });
             }
         }
     }
@@ -107,53 +115,7 @@ const std::string& Entity::getName() const {
     return name;
 }
 
-uint32_t Entity::getHp() const {
-    return hp;
-}
-
-uint32_t Entity::getBaseAttackValue() const {
-    return base_attack_value;
-}
-
-uint32_t Entity::getShieldScore() const {
-    return shield_score;
-}
-
-bool Entity::isAlive() const {
-    return hp > 0;
-}
-
-void Entity::setHp(uint32_t new_amount) {
-    hp = new_amount;
-}
-
-void Entity::setShieldScore(uint32_t new_amount) {
-    shield_score = new_amount;
-}
-
-uint32_t Entity::getInitiative() {
-    return base_initiative;
-}
-
-uint32_t Entity::getExperience() const {
-    return experience;
-}
-
-uint32_t Entity::receiveDamage(uint32_t damage_value) {
-    if (damage_value < getShieldScore()) {
-        return 0;
-    }
-
-    uint32_t direct_damage = damage_value - getShieldScore();
-    hp = (hp >= direct_damage) ? hp - direct_damage : 0;
-    return direct_damage;
-}
-
 void Entity::saveTo(config::ConfigTable& target) const {
-    target.set({ "hp" }, hp);
-    target.set({ "attack" }, base_attack_value);
-    target.set({ "shield" }, shield_score);
-    target.set({ "initiative" }, base_initiative);
     target.set({ "position" }, getPosition());
 
     sf::IntRect texture_rect{ sprite.getTextureRect() };
@@ -162,10 +124,6 @@ void Entity::saveTo(config::ConfigTable& target) const {
 
 void Entity::loadFrom(const config::ConfigTable& config) {
     enableAnimation();
-    hp = config.value<decltype(hp)>({ "hp" });
-    base_attack_value = config.value<decltype(base_attack_value)>({ "attack" });
-    shield_score = config.value<decltype(shield_score)>({ "shield" });
-    base_initiative = config.value<decltype(base_initiative)>({ "initiative" });
     setPosition(config.value<sf::Vector2f>({ "position" }));
     sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
 }

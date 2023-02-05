@@ -1,15 +1,16 @@
 #include "Item.h"
 
-#include <fmt/core.h>
-
-Item::Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader)
-    : itemId(itemConfig.value<uint32_t>({ "id" })),
+Item::Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader,
+           const SfxService& sfxService)
+    : Entity(itemConfig, loader, sfxService),
+      itemId(itemConfig.value<uint32_t>({ "id" })),
       description(itemConfig.value<std::string>({ "description" })),
       effectDescription(itemConfig.value<std::string>({ "effect_description" })),
-      texture(loader.getTexture(itemConfig.value<std::string>({ "texture" }))),
-      textureArea(itemConfig.value<sf::IntRect>({ "texture_area" })), sprite(sf::Sprite(texture)),
+//      texture(loader.getTexture(itemConfig.value<std::string>({ "entity", "texture" }))),
+//      textureArea(itemConfig.value<sf::IntRect>({ "entity", "texture_area" })),
       equipmentSlot(EquipmentSlot::None) {
-    sprite.setTextureRect(textureArea);
+//    sprite.setTexture(texture);
+//    sprite.setTextureRect(textureArea);
 }
 
 Item::~Item() = default;
@@ -63,4 +64,16 @@ EquipmentSlot Item::getEquipmentSlot() const {
 
 bool Item::isEquipable() const {
     return equipmentSlot != EquipmentSlot::None;
+}
+
+void Item::update([[maybe_unused]] sf::Time dTime) {
+
+}
+
+void Item::render([[maybe_unused]] sf::RenderTarget& target) const {
+
+}
+
+void Item::move([[maybe_unused]] sf::Time dTime) {
+
 }

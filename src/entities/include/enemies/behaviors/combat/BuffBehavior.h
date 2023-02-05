@@ -6,9 +6,9 @@ class BuffBehavior : public CombatBehavior {
   private:
     uint32_t count = 0;
 
-    std::string buildHealMessage(const Entity& source) const;
-    std::string buildShieldMessage(const Entity& source) const;
-    std::string buildActionMessage(const Entity& source) const;
+    std::string buildHealMessage(const CollidableEntity& source) const;
+    std::string buildShieldMessage(const CollidableEntity& source) const;
+    std::string buildActionMessage(const CollidableEntity& source) const;
 
   public:
     uint32_t heal_amount;
@@ -17,8 +17,8 @@ class BuffBehavior : public CombatBehavior {
 
     BuffBehavior(const std::string& name, uint32_t initiative);
 
-    CombatResult execute(Entity& source, Entity& target) override;
-    void onCombatEnd(Entity& source) override;
+    CombatResult execute(CollidableEntity& source, CollidableEntity& target) override;
+    void onCombatEnd(CollidableEntity& source) override;
     bool isFinished(uint32_t execution_count) override;
     void reset() override;
 };

@@ -203,6 +203,8 @@ sf::Vector2f InventoryDialog::getScaleVector(const sf::RenderTarget& target) {
 }
 
 void InventoryDialog::handleEvent(const sf::Event& event) {
+    updateItemCells();
+    updateArmorCells();
     // ignore events if inventory is not shown
     if (state == InventoryDialogState::Hidden) {
         return;
@@ -253,8 +255,6 @@ void InventoryDialog::handleEvent(const sf::Event& event) {
             }
         }
     }
-    updateItemCells();
-    updateArmorCells();
     isScaled = false;
 }
 

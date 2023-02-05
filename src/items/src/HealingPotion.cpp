@@ -1,8 +1,8 @@
 #include "HealingPotion.h"
 
 HealingPotion::HealingPotion(const config::ConfigTable& itemConfig, const ResourceLoader& loader,
-                             uint32_t healing)
-    : Item(itemConfig, loader), healing(healing) {}
+                             const SfxService& sfxService, uint32_t healing)
+    : Item(itemConfig, loader, sfxService), healing(healing) {}
 
 HealingPotion::~HealingPotion() = default;
 

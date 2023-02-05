@@ -2,9 +2,9 @@
 #include <iostream>
 
 Inventory::Inventory() {
-    addItemsToInventory(1, 1);
+//    addItemsToInventory(1, 1);
     addItemsToInventory(2, 1);
-    //addItemsToInventory(3, 1);
+//    addItemsToInventory(3, 1);
     addItemsToInventory(4, 102);
     addItemsToInventory(5, 2);
     addItemsToInventory(6, 3);

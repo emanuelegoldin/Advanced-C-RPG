@@ -9,7 +9,7 @@ bool AttackBehavior::didEventOccur(float chance) {
     return dist_(gen_) < chance;
 }
 
-CombatResult AttackBehavior::execute(Entity& source, Entity& target) {
+CombatResult AttackBehavior::execute(CollidableEntity& source, CollidableEntity& target) {
     bool missed = didEventOccur(1.0 - accuracy);
     if (missed) {
         return { .action_name = getActionName(),

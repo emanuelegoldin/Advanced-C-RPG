@@ -30,9 +30,9 @@ public:
     virtual void startCombat();
     virtual void finishCombat();
 
-    virtual void chooseCombatAction(const Entity& player);
+    virtual void chooseCombatAction(const CollidableEntity& player);
     virtual const std::string& getCombatActionName() const;
-    virtual CombatResult performCombatAction(Entity& target);
+    virtual CombatResult performCombatAction(CollidableEntity& target);
 
     virtual void chooseWorldAction();
     virtual void performWorldAction();

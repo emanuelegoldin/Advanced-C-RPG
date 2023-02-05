@@ -30,13 +30,13 @@ void Enemy::finishCombat() {
     setInCombat(false);
 }
 
-void Enemy::chooseCombatAction([[maybe_unused]] const Entity& player) {}
+void Enemy::chooseCombatAction([[maybe_unused]] const CollidableEntity& player) {}
 
 const std::string& Enemy::getCombatActionName() const {
     return Enemy::deafult_combat_action;
 }
 
-CombatResult Enemy::performCombatAction(Entity& target) {
+CombatResult Enemy::performCombatAction(CollidableEntity& target) {
     uint32_t attack_value = getBaseAttackValue();
     uint32_t dealt_damage = target.receiveDamage(attack_value);
     return { .action_name = getCombatActionName(),

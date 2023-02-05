@@ -6,6 +6,7 @@
 #include <optional>
 #include <sstream>
 #include <stack>
+#include <fmt/core.h>
 
 // SFML includes
 #include <SFML/Audio.hpp>
@@ -20,21 +21,20 @@
 
 #include "Saveable.h"
 
-class Item : public Saveable {
+class Item : public Entity {
   private:
     const uint32_t itemId;
     const std::string description;
     const std::string effectDescription;
-    const sf::Texture texture;
-    const sf::IntRect textureArea;
-    sf::Sprite sprite;
+//    const sf::Texture texture;
+//    const sf::IntRect textureArea;
 
   protected:
     EquipmentSlot equipmentSlot;
 
   public:
-    Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
-    virtual ~Item();
+    Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader, const SfxService& sfxService);
+    ~Item() override;
 
     uint32_t getItemId() const;
     const std::string& getItemDescription() const;
@@ -43,6 +43,10 @@ class Item : public Saveable {
     virtual void useItem(Player& player, Entity& targetEntity);
     virtual void useItem(Player& player);
     virtual void unequip(Player& player);
+
+    void update(sf::Time dTime) override;
+    void render(sf::RenderTarget& target) const override;
+    void move(sf::Time dTime) override;
 
     virtual void saveTo(config::ConfigTable& target) const override;
     virtual void loadFrom(const config::ConfigTable& config) override;

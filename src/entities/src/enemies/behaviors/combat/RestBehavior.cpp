@@ -2,7 +2,7 @@
 
 #include <fmt/core.h>
 
-CombatResult RestBehavior::execute(Entity& source, [[maybe_unused]] Entity& target) {
+CombatResult RestBehavior::execute(CollidableEntity& source, [[maybe_unused]] CollidableEntity& target) {
     return { .action_name = getActionName(),
              .action_result = fmt::format("The {} rests.", source.getName()) };
 }

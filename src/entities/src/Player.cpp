@@ -86,7 +86,7 @@ void Player::move(sf::Time dTime) {
     }
 }
 
-CombatResult Player::performCombatAction(Entity& target) {
+CombatResult Player::performCombatAction(CollidableEntity& target) {
     auto [initiative, action] = getCombatAction();
     switch (action) {
         case CombatAction::None: {
@@ -159,7 +159,7 @@ Inventory& Player::getInventory() {
 }
 
 void Player::saveTo(config::ConfigTable& table) const {
-    Entity::saveTo(table);
+    CollidableEntity::saveTo(table);
     table.set({ "orientation_right" }, orientationIsRight);
     table.set({ "experience" }, experience);
     table.set({ "exp_until_next_lvl" }, experience_until_next_level_);
@@ -171,7 +171,7 @@ void Player::saveTo(config::ConfigTable& table) const {
 void Player::loadFrom(const config::ConfigTable& table) {
     enableAnimation();
     setIdle();
-    Entity::loadFrom(table);
+    CollidableEntity::loadFrom(table);
     inventory.loadFrom(table);
 
     orientationIsRight = table.value<bool>({ "orientation_right" });

@@ -23,7 +23,6 @@ InteractDialog::InteractDialog(const sf::Vector2f& windowSize, const config::Con
     description.setOutlineThickness(
             initialValues.value<float>({ "configuration", "outline" })
             );
-    std::cout << default_description << std::endl;
     description.setString(default_description);
     alignAtBottomRight();
 }

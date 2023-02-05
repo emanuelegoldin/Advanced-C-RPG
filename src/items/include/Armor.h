@@ -9,7 +9,7 @@ class Armor : public Item {
     uint32_t armorProtection;
 
   public:
-    Armor(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
+    Armor(const config::ConfigTable& itemConfig, const ResourceLoader& loader, const SfxService& sfxService);
 
     void useItem(Player& player) override;
     virtual void unequip(Player& player) override;

@@ -9,8 +9,8 @@
 
 class Entity : public Saveable {
   protected:
+    const std::string name;
     bool animate_ = true;
-    float movementSpeed;
     sf::FloatRect lastPosition;
     sf::Sprite sprite;
     std::unordered_map<std::string, Animation> animations;
@@ -21,17 +21,14 @@ class Entity : public Saveable {
     AnimationResult updateAnimation(sf::Time dTime, const std::string& animation);
     void playSfx(const std::string& sfxName);
 
-  protected:
-    const std::string name;
-    uint32_t hp;
-    uint32_t base_attack_value;
-    uint32_t shield_score;
-    uint32_t base_initiative;
-    uint32_t experience;
-
   public:
     Entity([[maybe_unused]] const config::Config& initialValues,
            [[maybe_unused]] const ResourceLoader& loader, const SfxService& sfxService);
+    Entity([[maybe_unused]] const config::ConfigTable& initialValues,
+           [[maybe_unused]] const ResourceLoader& loader, const SfxService& sfxService);
+    Entity(std::string name, const SfxService& sfxService,
+           const std::optional<const config::ConfigTable>& animations,
+           const sf::Texture& texture, sf::IntRect textureRect = sf::IntRect());
     virtual ~Entity() = default;
 
     virtual sf::Vector2f getPosition() const;
@@ -42,8 +39,6 @@ class Entity : public Saveable {
     virtual sf::FloatRect getGlobalBounds() const;
     sf::Vector2i getGridPosition(int gridSize) const;
     const sf::FloatRect& getLastPosition() const;
-    float getMovementSpeed() const;
-    void setMovementSpeed(float speed);
     const sf::Sprite& getSprite() const;
     float rotation() const;
     void scaleSprite(sf::Vector2f scale);
@@ -53,17 +48,6 @@ class Entity : public Saveable {
     virtual void move(sf::Time dTime) = 0;
 
     const std::string& getName() const;
-    uint32_t getHp() const;
-    uint32_t getBaseAttackValue() const;
-    uint32_t getShieldScore() const;
-    virtual bool isAlive() const;
-
-    void setHp(uint32_t new_amount);
-    void setShieldScore(uint32_t new_amount);
-
-    virtual uint32_t getInitiative();
-    virtual uint32_t getExperience() const;
-    virtual uint32_t receiveDamage(uint32_t damage_value);
     void disableAnimation();
     void enableAnimation();
     bool isAnimationActive() const;

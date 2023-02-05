@@ -5,5 +5,5 @@
 
 class LegArmor : public Armor {
 public:
-    LegArmor(const config::ConfigTable &itemConfig, const ResourceLoader &loader);
+    LegArmor(const config::ConfigTable &itemConfig, const ResourceLoader &loader, const SfxService& sfxService);
 };

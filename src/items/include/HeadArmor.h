@@ -5,5 +5,5 @@
 
 class HeadArmor : public Armor {
 public:
-    HeadArmor(const config::ConfigTable &itemConfig, const ResourceLoader &loader);
+    HeadArmor(const config::ConfigTable &itemConfig, const ResourceLoader &loader, const SfxService& sfxService);
 };

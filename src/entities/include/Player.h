@@ -60,7 +60,7 @@ class Player : public CollidableEntity {
     void setCombatAction(CombatAction action);
     std::pair<uint32_t, CombatAction> getCombatAction() const;
 
-    CombatResult performCombatAction(Entity& target);
+    CombatResult performCombatAction(CollidableEntity& target);
 
     void incrementHp(uint32_t increment);
     void decrementHp(uint32_t decrement);

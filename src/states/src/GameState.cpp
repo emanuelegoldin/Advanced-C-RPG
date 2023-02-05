@@ -19,7 +19,7 @@ GameState::GameState(const StateResources& resources)
     : State(resources), windowSize(window().getSize()),
       gameMap(itemLoader, resources.musicService, resources.sfxService),
       player(entityConfig("player"), loader(), resources.sfxService),
-      itemLoader(itemConfig("items"), loader()),
+      itemLoader(itemConfig("items"), loader(), resources.sfxService),
       stats_dialog_(
           static_cast<sf::Vector2f>(window().getSize()),
           resources.loader.getFont(guiConfig("stats_dialog"), { "configuration", "font" }),
