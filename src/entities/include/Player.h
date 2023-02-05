@@ -16,7 +16,7 @@ class Player : public CollidableEntity {
 
   private:
     bool orientationIsRight = true;
-    bool isInZone1 = false;
+    bool is_in_zone_1_ = false;
     Inventory inventory;
     CombatAction combat_action_;
     AnimationType animation_;
@@ -77,4 +77,8 @@ class Player : public CollidableEntity {
     uint32_t getLevel() const;
     uint32_t getExpUntilNextLevel() const;
     uint32_t getCurrentMaxHp() const;
+
+    bool isInZone1() const;
+    void faceLeft();
+    void faceRight();
 };
