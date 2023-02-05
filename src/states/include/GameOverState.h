@@ -5,7 +5,6 @@
 #include "Save.h"
 #include "UiComponent.h"
 
-
 class GameOverState : public MenuState {
   private:
     inline static const std::string quit_button_id = "QUIT_BUTTON";
@@ -15,9 +14,9 @@ class GameOverState : public MenuState {
     inline static const std::string dialog_config_file = "game_over_dialog";
 
     inline static const sf::Color background_color{ 255, 255, 255, 125 };
-    inline static const sf::Color activeBtnColor = sf::Color::White;
-    inline static const sf::Color baseBtnColor = sf::Color::White;
-    inline static const sf::Color hoverBtnColor = sf::Color::White;
+    inline static const sf::Color activeBtnColor{ 255, 255, 255 };
+    inline static const sf::Color baseBtnColor{ 255, 255, 255 };
+    inline static const sf::Color hoverBtnColor{ 255, 255, 255 };
 
     sf::Sprite player_sprite_;
     MenuResult& result_;

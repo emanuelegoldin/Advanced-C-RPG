@@ -7,7 +7,6 @@
 #include "MenuResult.h"
 #include "MenuState.h"
 
-
 class PauseMenuState : public MenuState {
   public:
     explicit PauseMenuState(const StateResources& resources, const sf::Texture& background,
@@ -39,9 +38,9 @@ class PauseMenuState : public MenuState {
     inline static const std::string save_button_id = "SAVE_BUTTON";
 
     inline static const sf::Color background_color{ 255, 255, 255, 125 };
-    inline static const sf::Color activeBtnColor = sf::Color::White;
-    inline static const sf::Color baseBtnColor = sf::Color::White;
-    inline static const sf::Color hoverBtnColor = sf::Color::White;
+    inline static const sf::Color activeBtnColor{ 255, 255, 255 };
+    inline static const sf::Color baseBtnColor{ 255, 255, 255 };
+    inline static const sf::Color hoverBtnColor{ 255, 255, 255 };
 
   private:
     sf::RectangleShape background_;

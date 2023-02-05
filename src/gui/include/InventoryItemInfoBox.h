@@ -21,7 +21,7 @@ class InventoryItemInfoBox : public UiComponent {
     inline static const sf::Vector2f item_description_position = { 76, 15 };
     inline static const int font_size = 18;
     inline static const int font_outline_thickness = 5;
-    inline static const float font_letter_spacing = 1.3;
+    inline static const float font_letter_spacing = 1.3f;
 
   public:
     InventoryItemInfoBox(sf::Vector2f position, const config::Config& initialValues,

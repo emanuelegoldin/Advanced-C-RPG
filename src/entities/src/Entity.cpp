@@ -86,8 +86,8 @@ void Entity::loadAnimations(const std::optional<const config::ConfigTable>& anim
         const config::ConfigTable& t = animation_config.value();
         for (auto it = t.begin(); it != t.end(); ++it) {
             if (it.isTable()) {
-                std::string name{ it.key() };
-                animations.insert({ name, Animation(sprite, it.table().value()) });
+                std::string animation_name{ it.key() };
+                animations.insert({ animation_name, Animation(sprite, it.table().value()) });
             }
         }
     }

@@ -6,7 +6,7 @@ SfxService::SfxService(const std::filesystem::path& root_path, const config::Con
 
     for (const auto& table : musicTable) {
         const std::string& sfxName = table.value<std::string>({ "name" });
-        const std::string& sfxPath = root_path / table.value<std::string>({ "path" });
+        const std::string& sfxPath = (root_path / table.value<std::string>({ "path" })).string();
         sf::SoundBuffer buffer;
         if (buffer.loadFromFile(sfxPath)) {
             soundBuffers.insert({ sfxName, buffer });

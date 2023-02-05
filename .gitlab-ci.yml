@@ -9,7 +9,7 @@ buildAndTest-ubuntu:
   stage: buildAndTest
   script:
     - apt-get update -yq
-    - DEBIAN_FRONTEND=noninteractive apt-get install -y wget make cmake libsfml-dev rapidjson-dev software-properties-common git xvfb
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y wget make cmake libudev-dev libfreetype-dev libopenal-dev libvorbis-dev libflac-dev libx11-dev libxrandr-dev libopengl-dev libglx-dev mesa-common-dev software-properties-common git xvfb
     - add-apt-repository --update -y ppa:ubuntu-toolchain-r/test
     - apt-get update -y
     - DEBIAN_FRONTEND=noninteractive apt-get install -y --fix-broken gcc-11 g++-11

@@ -31,7 +31,7 @@ void PauseMenuState::render(sf::RenderTarget& target) {
 void PauseMenuState::handleEvent(const sf::Event& event, [[maybe_unused]] sf::Time dTime) {
     if (event.type == sf::Event::EventType::KeyPressed) {
         if (event.key.code == sf::Keyboard::Key::Escape) {
-            closeMenu();
+            continueGame();
             return;
         }
     }
@@ -118,7 +118,7 @@ void PauseMenuState::initButtons() {
     };
     std::vector<std::string> button_names{ "Continue", "Save", "Load", "Quit" };
 
-    const uint32_t button_count = button_ids.size();
+    const uint32_t button_count = uint32_t(button_ids.size());
 
     auto& activeBtnTexture =
         loader().getTexture(stateConfig("pause_menu").value<std::string>({ "button_pressed" }));

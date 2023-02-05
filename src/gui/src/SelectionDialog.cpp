@@ -77,7 +77,7 @@ void SelectionDialog::handleEvent(const sf::Event& event) {
         auto& element = selections_[i];
         element.handleEvent(event);
         if (element.isActive()) {
-            selection_index_.emplace(i + page_size_ * page_index_);
+            selection_index_.emplace(i + size_t(page_size_) * page_index_);
         }
     }
 
@@ -157,13 +157,13 @@ void SelectionDialog::updatePaginationText() {
 
 void SelectionDialog::calculatePageLayout() {
     float vertical_used_space = 2 * (offset_y + button_size.y);
-    uint32_t layout_offset_y = selection_button_offset.y + vertical_used_space;
+    float layout_offset_y = selection_button_offset.y + vertical_used_space;
 
     // calculate page size
-    page_size_x_ = (window_size_.x - selection_button_offset.x) /
-                   (selection_button_size.x + selection_button_offset.x);
-    page_size_y_ =
-        (window_size_.y - layout_offset_y) / (selection_button_size.y + selection_button_offset.y);
+    page_size_x_ = uint32_t((window_size_.x - selection_button_offset.x) /
+                            (selection_button_size.x + selection_button_offset.x));
+    page_size_y_ = uint32_t((window_size_.y - layout_offset_y) / (selection_button_size.y +
+                            selection_button_offset.y));
     page_size_ = page_size_x_ * page_size_y_;
 
     // calculate indent in order to center selection content
@@ -177,7 +177,7 @@ void SelectionDialog::calculatePageLayout() {
 }
 
 void SelectionDialog::calculatePageCount() {
-    page_count_ = (selection_names_.size() + page_size_ - 1) / page_size_;
+    page_count_ = uint32_t((selection_names_.size() + page_size_ - 1) / page_size_);
     page_count_ = (page_count_ == 0) ? 1 : page_count_;
 }
 
@@ -185,9 +185,9 @@ void SelectionDialog::createSelectionElements() {
     selections_.clear();
     selections_.reserve(page_size_);
 
-    for (size_t row = 0; row < page_size_y_; ++row) {
-        for (size_t col = 0; col < page_size_x_; ++col) {
-            size_t index = row * page_size_x_ + col + page_index_ * page_size_;
+    for (uint32_t row = 0; row < page_size_y_; ++row) {
+        for (uint32_t col = 0; col < page_size_x_; ++col) {
+            uint32_t index = row * page_size_x_ + col + page_index_ * page_size_;
             if (index >= selection_names_.size()) {
                 return;
             }

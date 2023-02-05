@@ -17,5 +17,5 @@ TileSet::TileSet(int firstGid, const std::string& tileSetJson) {
     tileHeight = tileSetDoc["tileheight"].GetInt();
     tileWidth = tileSetDoc["tilewidth"].GetInt();
     type = tileSetDoc["type"].GetString();
-    version = atof(tileSetDoc["version"].GetString());
+    version = float(atof(tileSetDoc["version"].GetString()));
 }

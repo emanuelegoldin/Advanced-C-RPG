@@ -8,6 +8,7 @@
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
     : CollidableEntity(initialValues, loader, sfxService),
+      combat_action_ {CombatAction::None}, animation_{ AnimationType::Idle },
       max_hp_(initialValues.value<uint32_t>({ "entity", "max_hp" })),
       level_{ initialValues.value<uint32_t>({ "entity", "level" }) }, experience_until_next_level_{
           initialValues.value<uint32_t>({ "entity", "exp_until_next_lvl" })
@@ -244,7 +245,7 @@ void Player::levelUp() {
     experience =
         experience_until_next_level_ < experience ? experience - experience_until_next_level_ : 0;
 
-    experience_until_next_level_ = std::floor(std::pow(2, 1 + level_ / 3));
+    experience_until_next_level_ = uint32_t(std::floor(std::pow(2, 1 + level_ / 3)));
 
     incrementHp(level_up_hp_increment);
     base_initiative--;

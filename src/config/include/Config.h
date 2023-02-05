@@ -23,10 +23,10 @@ class Config {
     explicit Config(const std::filesystem::path& config_file_path);
     explicit Config(const std::string_view& content);
     Config(const Config& other);
-    Config(Config&& other);
+    Config(Config&& other) noexcept;
 
     Config& operator=(const Config& other);
-    Config& operator=(Config&& other);
+    Config& operator=(Config&& other) noexcept;
 
     template <typename T> T value(const ConfigPath& path) const;
     template <typename T> T valueOrDefault(const ConfigPath& path, const T& default_value) const;
@@ -62,7 +62,7 @@ inline config::Config::Config(const std::string_view& content)
 
 inline config::Config::Config(const Config& other) : table_(other.table_), root_(table_) {}
 
-inline config::Config::Config(Config&& other) : table_(std::move(other.table_)), root_(table_) {}
+inline config::Config::Config(Config&& other) noexcept : table_(std::move(other.table_)), root_(table_) {}
 
 inline config::Config& config::Config::operator=(const Config& other) {
     table_ = other.table_;
@@ -70,7 +70,7 @@ inline config::Config& config::Config::operator=(const Config& other) {
     return *this;
 }
 
-inline config::Config& config::Config::operator=(Config&& other) {
+inline config::Config& config::Config::operator=(Config&& other) noexcept {
     table_ = std::move(other.table_);
     root_ = ConfigTable(table_);
     return *this;

@@ -1,8 +1,11 @@
 #pragma once
 
-#include "UiComponent.h"
-#include <SFML/Graphics.hpp>
 #include <iostream>
+#include <cstdint>
+
+#include <SFML/Graphics.hpp>
+
+#include "UiComponent.h"
 
 template <class T>
 concept Renderable = requires(T a) {
@@ -34,7 +37,7 @@ class CombatMenu : public UiComponent {
     float CELL_HEIGHT = 0.0;
     float rotation_;
     float cursor_radius_scale_;
-    uint point_count_;
+    uint32_t point_count_;
     sf::Vector2f background_scale_;
     sf::Vector2f cursor_scale_;
     bool show_on_screen_ = false;
@@ -85,7 +88,7 @@ class CombatMenu : public UiComponent {
           } {
         background_.setOutlineColor(sf::Color::Black);
         background_.setOutlineThickness(
-            initialValues.value<int>({ "configuration", "outline_thickness" }));
+            initialValues.value<float>({ "configuration", "outline_thickness" }));
         background_.move(size.x * 0.05f, size.y * 0.73f);
 
         cursor_.setPointCount(3);
