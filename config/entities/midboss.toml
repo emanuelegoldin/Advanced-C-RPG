@@ -1,0 +1,40 @@
+[entity]
+movement_speed=100.0
+texture="assets/characters/slime.png"
+texture_area=[ 0, 10, 145, 150 ]
+name="Big ol slime"
+hp=50
+attack=3
+shield=0
+initiative=85
+exp=10
+
+[collidable_entity]
+hitbox_offset=[0, 0]
+hitbox_size=[45, 63]
+
+[animation]
+[animation.idle]
+sprite_width=16
+sprite_height=15
+offset_x=8
+offset_y=0
+between_sprite=16
+number_of_sprites=4
+frame_duration_seconds=0.15
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0
+
+[animation.defeated]
+sprite_width=16
+sprite_height=20
+offset_x=5
+offset_y=120
+between_sprite=16
+number_of_sprites=5
+frame_duration_seconds=0.15
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0
+

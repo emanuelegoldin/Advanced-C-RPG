@@ -26,5 +26,5 @@ void Slime::update(sf::Time dtime) {
 void Slime::move([[maybe_unused]] sf::Time dTime) {}
 
 void Slime::initBehavior() {
-    combat_behaviors.setRoot(std::move(generateCombatBehavior()));
+    combat_behaviors.setRoot(std::move(SlimeBehavior::generateCombatBehavior()));
 }
