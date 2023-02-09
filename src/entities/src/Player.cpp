@@ -39,19 +39,11 @@ void Player::render(sf::RenderTarget& target) const {
 sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
     sf::Vector2f velocity = { 0, 0 };
     if (moveLeft) {
-        if (orientationIsRight) {
-            sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
-            sprite.scale({ -1, 1 });
-            orientationIsRight = false;
-        }
+        faceLeft();
         velocity.x -= 1;
     }
     if (moveRight) {
-        if (!orientationIsRight) {
-            sprite.setOrigin({ 0, 0 });
-            sprite.scale({ -1, 1 });
-            orientationIsRight = true;
-        }
+        faceRight();
         velocity.x += 1;
     }
     if (moveUp) {
@@ -75,7 +67,7 @@ void Player::move(sf::Time dTime) {
     if (updateAnimation(dTime, move_animation_).reproduceSound) {
         int animationNumber = rand() % 3 + 1;
         std::string stepType = "human_step_stone";
-        if (isInZone1) {
+        if (isInZone1()) {
             stepType = "human_step_grass";
         }
         const auto& soundBuffer =
@@ -129,7 +121,7 @@ void Player::setAttack() {
 }
 
 void Player::setIsInZone1(bool newValue) {
-    isInZone1 = newValue;
+    is_in_zone_1_ = newValue;
 }
 
 void Player::setCombatAction(CombatAction action) {
@@ -260,4 +252,23 @@ uint32_t Player::getLevel() const {
 
 uint32_t Player::getExpUntilNextLevel() const {
     return experience_until_next_level_;
+}
+
+bool Player::isInZone1() const {
+    return is_in_zone_1_;
+}
+
+void Player::faceLeft() {
+    if (orientationIsRight) {
+        sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
+        sprite.scale({ -1, 1 });
+    }
+    orientationIsRight = false;
+}
+void Player::faceRight() {
+    if (!orientationIsRight) {
+        sprite.setOrigin({ 0, 0 });
+        sprite.scale({ -1, 1 });
+    }
+    orientationIsRight = true;
 }

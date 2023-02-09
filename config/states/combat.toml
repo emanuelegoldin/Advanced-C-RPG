@@ -1,11 +1,15 @@
 font="fonts/alagard.ttf"
 
-[background]
+[forest_background]
+texture="assets/combat/background/forest_background.png"
+texture_area=[0, 0, 800, 600]
+
+[castle_background]
 texture="assets/combat/background/castle_background_01.png"
 texture_area=[0, 0, 9600, 600]
 
 [animation]
-[animation.background]
+[animation.castle_background]
 sprite_width=800
 sprite_height=600
 offset_x=0

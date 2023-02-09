@@ -1,38 +1,5 @@
 #include "enemies/behaviors/entity/SlimeBehavior.h"
 
-#include <array>
-#include <random>
-#include <unordered_map>
-#include <utility>
-
-#include <fmt/core.h>
-
-#include "enemies/behaviors/combat/AttackBehavior.h"
-#include "enemies/behaviors/combat/BuffBehavior.h"
-#include "enemies/behaviors/combat/RestBehavior.h"
-
-/*---- Helper functions -----*/
-template <class BehaviorType>
-static std::unique_ptr<Node<CombatBehavior, CombatContext>>
-toCombatNode(const BehaviorType& behavior) {
-    std::unique_ptr<CombatBehavior> action = std::make_unique<BehaviorType>(behavior);
-    return std::make_unique<Node<CombatBehavior, CombatContext>>(std::move(action));
-}
-
-template <typename T, size_t num_choices>
-static T chooseRandom(std::array<std::pair<float, T>, num_choices> choices, float random_value) {
-    float offset = 0.0;
-
-    for (const auto& [probability, value] : choices) {
-        if ((offset) <= random_value && (offset + probability) >= random_value) {
-            return value;
-        }
-        offset += probability;
-    }
-
-    return choices.back().second;
-}
-
 /*----- Custom slime behaviors ------*/
 
 struct HealthHit : CombatBehavior {
@@ -108,13 +75,13 @@ struct SlimeCombatAi : CombatBehavior {
         }
 
         float random = dist_(gen_);
-        Route route = chooseRandom(behavior_probability_, random);
+        Route route = behavior::chooseRandom(behavior_probability_, random);
         return behavior_choices_[uint32_t(route)];
     }
 };
 
 /*----- Behavior generators ------*/
-std::unique_ptr<Node<CombatBehavior, CombatContext>> generateCombatBehavior() {
+std::unique_ptr<Node<CombatBehavior, CombatContext>> SlimeBehavior::generateCombatBehavior() {
     // set up sub behaviors
     AttackBehavior strong_attack{ "strong attack", 90 };
     strong_attack.accuracy = 0.8f;
@@ -153,35 +120,35 @@ std::unique_ptr<Node<CombatBehavior, CombatContext>> generateCombatBehavior() {
         5  // munch index
     };
     SlimeCombatAi root_behavior{ behavior_indices };
-    auto root = toCombatNode(root_behavior);
+    auto root = behavior::toCombatNode(root_behavior);
 
     // struggle route
-    root->addChild(toCombatNode(struggle));
+    root->addChild(behavior::toCombatNode(struggle));
 
     // absorb and destroy route
-    auto absorb_0 = toCombatNode(absorb);
-    auto absorb_1 = toCombatNode(absorb);
-    auto destroy = toCombatNode(health_hit);
+    auto absorb_0 = behavior::toCombatNode(absorb);
+    auto absorb_1 = behavior::toCombatNode(absorb);
+    auto destroy = behavior::toCombatNode(health_hit);
 
     absorb_1->addChild(std::move(destroy));
     absorb_0->addChild(std::move(absorb_1));
     root->addChild(std::move(absorb_0));
 
     // rest route
-    root->addChild(toCombatNode(rest));
+    root->addChild(behavior::toCombatNode(rest));
 
     // strong attack route
-    root->addChild(toCombatNode(strong_attack));
+    root->addChild(behavior::toCombatNode(strong_attack));
 
     // normal attack route
-    root->addChild(toCombatNode(normal_attack));
+    root->addChild(behavior::toCombatNode(normal_attack));
 
     // munch route
-    root->addChild(toCombatNode(munch));
+    root->addChild(behavior::toCombatNode(munch));
 
     return root;
 }
 
-std::unique_ptr<Node<WorldBehavior, WorldContext>> generateWorldBehavior() {
+std::unique_ptr<Node<WorldBehavior, WorldContext>> SlimeBehavior::generateWorldBehavior() {
     return std::unique_ptr<Node<WorldBehavior, WorldContext>>();
 }

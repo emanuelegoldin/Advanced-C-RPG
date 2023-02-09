@@ -3,7 +3,8 @@
 #include <fmt/core.h>
 
 BuffBehavior::BuffBehavior(const std::string& name, uint32_t initiative)
-    : CombatBehavior(name, initiative) {}
+    : CombatBehavior(name, initiative), heal_amount(0), shield_amount(0),
+      is_permanent_shield(false) {}
 
 CombatResult BuffBehavior::execute(Entity& source, [[maybe_unused]] Entity& target) {
     count++;
