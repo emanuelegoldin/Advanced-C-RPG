@@ -8,11 +8,13 @@ add_library(libentities OBJECT
     src/enemies/BehavioralEnemy.cpp
     src/enemies/Slime.cpp
     src/enemies/MidBoss.cpp
+    src/enemies/FinalBoss.cpp
     src/enemies/behaviors/combat/AttackBehavior.cpp
     src/enemies/behaviors/combat/BuffBehavior.cpp
     src/enemies/behaviors/combat/RestBehavior.cpp
     src/enemies/behaviors/entity/SlimeBehavior.cpp
     src/enemies/behaviors/entity/MidBossBehavior.cpp
+    src/enemies/behaviors/entity/FinalBossBehavior.cpp
     src/Inventory.cpp
 )
 target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt libaudio libbt libpersistence PRIVATE libconfig)

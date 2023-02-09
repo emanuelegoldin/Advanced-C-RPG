@@ -172,10 +172,6 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             }
         } else if (event.key.code == sf::Keyboard::A) {
             player.moveLeft = true;
-        } else if (event.key.code == sf::Keyboard::C) {
-            status = StateStatus::AddState;
-            nextState = std::make_unique<CombatState>(resources, player,
-                                                      *gameMap.getSlimes().back(), pause_result_);
         } else if (event.key.code == sf::Keyboard::D) {
             player.moveRight = true;
         } else if (event.key.code == sf::Keyboard::W) {

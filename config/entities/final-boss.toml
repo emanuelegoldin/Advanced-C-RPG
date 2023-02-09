@@ -1,0 +1,27 @@
+[entity]
+movement_speed=100.0
+texture="assets/characters/merchant.png"
+texture_area=[ 0, 0, 245, 50 ]
+name="Trevor"
+hp=120
+attack=10
+shield=3
+initiative=50
+exp=1
+
+[collidable_entity]
+hitbox_offset=[0, 0]
+hitbox_size=[25, 17]
+
+[animation]
+[animation.idle]
+sprite_width=39
+sprite_height=25
+offset_x=14
+offset_y=23
+between_sprite=25
+number_of_sprites=4
+frame_duration_seconds=0.15
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0

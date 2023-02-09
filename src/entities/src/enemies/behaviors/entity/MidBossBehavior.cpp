@@ -30,14 +30,10 @@ struct Charge : CombatBehavior {
 };
 
 struct Compact : BuffBehavior {
-    Compact(const std::string& name, uint32_t initiative) : BuffBehavior(name, initiative) {
-        is_permanent_shield = true;
-    }
+    Compact(const std::string& name, uint32_t initiative) : BuffBehavior(name, initiative) {}
 
     CombatResult execute(Entity& source, [[maybe_unused]] Entity& target) {
-        // What does permanent_shield actually means?
-        if (is_permanent_shield)
-            source.setShieldScore(source.getShieldScore() + (++shield_amount));
+        source.setShieldScore(++shield_amount);
         return { .action_name = getActionName(),
                  .action_result = fmt::format("The {} is getting denser. Shield increased by {}",
                                               source.getName(), shield_amount) };
