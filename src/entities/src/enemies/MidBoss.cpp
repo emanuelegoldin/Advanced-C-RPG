@@ -29,3 +29,13 @@ void MidBoss::move([[maybe_unused]] sf::Time dTime) {}
 void MidBoss::initBehavior() {
     combat_behaviors.setRoot(std::move(MidBossBehavior::generateCombatBehavior()));
 }
+
+void MidBoss::startCombat() {
+    plain_shield_ = getShieldScore();
+    Enemy::startCombat();
+}
+
+void MidBoss::finishCombat() {
+    setShieldScore(plain_shield_);
+    Enemy::finishCombat();
+}

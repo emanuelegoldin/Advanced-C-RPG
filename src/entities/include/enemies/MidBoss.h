@@ -13,6 +13,10 @@ class MidBoss : public BehavioralEnemy {
     void render(sf::RenderTarget& target) const override;
     void move(sf::Time dTime) override;
 
+    virtual void startCombat() override;
+    virtual void finishCombat() override;
+
   private:
     void initBehavior();
+    uint32_t plain_shield_ = 0;
 };

@@ -13,7 +13,7 @@ struct Impact : CombatBehavior {
                  .action_result =
                      fmt::format("The {} carelessly rushes toward you and inflicts\n{} damage.\nIt "
                                  "also takes {} damage.",
-                                 source.getName(), damage, direct_damage, direct_damage) };
+                                 source.getName(), damage, direct_damage, damage) };
     }
 };
 
@@ -29,14 +29,14 @@ struct Charge : CombatBehavior {
     }
 };
 
-struct Compact : BuffBehavior {
-    Compact(const std::string& name, uint32_t initiative) : BuffBehavior(name, initiative) {}
+struct Compact : CombatBehavior {
+    Compact(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
     CombatResult execute(Entity& source, [[maybe_unused]] Entity& target) {
-        source.setShieldScore(++shield_amount);
+        source.setShieldScore(source.getShieldScore() + 1);
         return { .action_name = getActionName(),
-                 .action_result = fmt::format("The {} is getting denser. Shield increased by {}",
-                                              source.getName(), shield_amount) };
+                 .action_result = fmt::format("The {} is getting denser.\nIt is now at +{} shield",
+                                              source.getName(), source.getShieldScore()) };
     }
 };
 
