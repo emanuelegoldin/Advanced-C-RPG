@@ -38,19 +38,11 @@ void Player::render(sf::RenderTarget& target) const {
 sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
     sf::Vector2f velocity = { 0, 0 };
     if (moveLeft) {
-        if (orientationIsRight) {
-            sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
-            sprite.scale({ -1, 1 });
-            orientationIsRight = false;
-        }
+        faceLeft();
         velocity.x -= 1;
     }
     if (moveRight) {
-        if (!orientationIsRight) {
-            sprite.setOrigin({ 0, 0 });
-            sprite.scale({ -1, 1 });
-            orientationIsRight = true;
-        }
+        faceRight();
         velocity.x += 1;
     }
     if (moveUp) {
@@ -266,8 +258,16 @@ bool Player::isInZone1() const {
 }
 
 void Player::faceLeft() {
+    if (orientationIsRight) {
+        sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
+        sprite.scale({ -1, 1 });
+    }
     orientationIsRight = false;
 }
 void Player::faceRight() {
+    if (!orientationIsRight) {
+        sprite.setOrigin({ 0, 0 });
+        sprite.scale({ -1, 1 });
+    }
     orientationIsRight = true;
 }
