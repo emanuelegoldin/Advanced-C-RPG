@@ -6,10 +6,10 @@ DialogBox::DialogBox(const sf::Vector2f& windowSize, const sf::Font& font,
       scale_padding_{ initialValues.value<sf::Vector2f>({ "scale", "padding" }) },
       scale_position_{ initialValues.value<sf::Vector2f>({ "scale", "position" }) },
       outline_thickness_{ initialValues.value<float>({ "configuration", "outline" }) },
-      character_size_{ initialValues.value<uint>({ "configuration", "character_size" }) },
+      character_size_{ initialValues.value<uint32_t>({ "configuration", "character_size" }) },
       letter_spacing_{ initialValues.value<float>({ "configuration", "letter_spacing" }) },
       line_spacing_{ initialValues.value<float>({ "configuration", "line_spacing" }) } {
-    int background_outline = initialValues.valueOrDefault<uint32_t>(
+    float background_outline = initialValues.valueOrDefault<float>(
         { "configuration", "background_outline" }, outline_thickness_);
     background_.setFillColor(initialValues.valueOrDefault<sf::Color>({ "configuration", "background_color" }, sf::Color::White));
     background_.setOutlineColor(initialValues.valueOrDefault<sf::Color>({ "configuration", "outline_color" }, sf::Color::Black));

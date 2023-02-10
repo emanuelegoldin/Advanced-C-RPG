@@ -1,21 +1,42 @@
-cmake_minimum_required(VERSION 3.13)
-project(RPG DESCRIPTION "RPG assignment for advanced c++ course" VERSION "0.0.1")
+cmake_minimum_required(VERSION 3.19)
+project(RPG DESCRIPTION "RPG assignment for advanced c++ course" VERSION "0.1.0")
 
 # compile flags
+set(CMAKE_CXX_STANDARD 20)
+
 add_library(compile_flags INTERFACE)
-target_compile_options(compile_flags INTERFACE -Wall -Wextra -Werror -Wpedantic -std=c++20
-  $<$<CONFIG:RELEASE>:-O3>
-  $<$<CONFIG:DEBUG>:-O0>
-  $<$<CONFIG:DEBUG>:-g>
-)
+
+if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+  target_compile_options(compile_flags INTERFACE /W4 /std:c++20
+    $<$<CONFIG:RELEASE>:/O1>
+    $<$<CONFIG:DEBUG>:/Od>
+    $<$<CONFIG:DEBUG>:/Zi>)
+
+  # workaround in order to let msvc find std::auto_ptr (used by sfml)
+  add_compile_definitions(_HAS_AUTO_PTR_ETC=1)
+else()
+  target_compile_options(compile_flags INTERFACE -Wall -Wextra -Werror -Wpedantic -std=c++20
+    -Wno-class-memaccess # suppressed due to rapidjson using memcpy() to set class members
+    $<$<CONFIG:RELEASE>:-O3>
+    $<$<CONFIG:DEBUG>:-O0>
+    $<$<CONFIG:DEBUG>:-g>
+  )
+endif()
 
 Include(FetchContent)
+set(BUILD_SHARED_LIBS OFF)
 
 # sfml
-find_package(SFML 2.5 COMPONENTS graphics audio window system REQUIRED)
+message(STATUS "Fetching SFML")
+FetchContent_Declare(
+  SFML
+  GIT_REPOSITORY https://github.com/SFML/SFML.git
+  GIT_TAG 2.5.1
+)
 
 # RapidJSON
-find_package(RapidJSON REQUIRED)
+message(STATUS "Configuring RapidJSON")
+include("${CMAKE_SOURCE_DIR}/vendor/rapidjson.cmake")
 
 # tomlplusplus
 message(STATUS "Fetching tomlplusplus")
@@ -25,7 +46,6 @@ FetchContent_Declare(
   GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
   GIT_TAG v3.2.0
 )
-FetchContent_MakeAvailable(tomlplusplus)
 
 # fmt
 message(STATUS "Fetching fmt")
@@ -35,7 +55,6 @@ FetchContent_Declare(
   GIT_REPOSITORY https://github.com/fmtlib/fmt.git
   GIT_TAG 9.1.0
 )
-FetchContent_MakeAvailable(fmt)
 
 # catch2
 message(STATUS "Fetching Catch2")
@@ -44,7 +63,8 @@ FetchContent_Declare(
   GIT_REPOSITORY https://github.com/catchorg/Catch2.git
   GIT_TAG v3.1.0
 )
-FetchContent_MakeAvailable(Catch2)
+
+FetchContent_MakeAvailable(SFML tomlplusplus fmt Catch2)
 
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 include(CTest)

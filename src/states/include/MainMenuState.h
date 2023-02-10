@@ -16,9 +16,9 @@ class MainMenuState : public MenuState {
     inline static const std::string continue_buttion_id = "CONTINUE_BUTTON";
     inline static const std::string start_button_id = "START_BUTTON";
     inline static const sf::Color background_color = sf::Color(211, 240, 217);
-    inline static const sf::Color activeBtnColor = sf::Color::White;
-    inline static const sf::Color baseBtnColor = sf::Color::White;
-    inline static const sf::Color hoverBtnColor = sf::Color::White;
+    inline static const sf::Color activeBtnColor{ 255, 255, 255 };
+    inline static const sf::Color baseBtnColor{ 255, 255, 255 };
+    inline static const sf::Color hoverBtnColor{ 255, 255, 255 };
 
     std::optional<Save> continue_save_;
 

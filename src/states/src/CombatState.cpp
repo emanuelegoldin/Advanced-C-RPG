@@ -30,6 +30,18 @@ void CombatState::initFeedbackDialog() {
 
 void CombatState::initBackgroundElements() {
 
+    background_texture_ =
+        player_.isInZone1() ? resources.loader.getTexture(
+                                  stateConfig(state_config_file)
+                                      .value<std::string>({ "forest_background", "texture" }),
+                                  stateConfig(state_config_file)
+                                      .value<sf::IntRect>({ "forest_background", "texture_area" }))
+                            : resources.loader.getTexture(
+                                  stateConfig(state_config_file)
+                                      .value<std::string>({ "castle_background", "texture" }),
+                                  stateConfig(state_config_file)
+                                      .value<sf::IntRect>({ "castle_background", "texture_area" }));
+
     background_.setTexture(background_texture_);
 
     enemy_starting_position_ = enemy_.getPosition();
@@ -41,6 +53,7 @@ void CombatState::initBackgroundElements() {
     player_.scaleSprite({ 3.5f, 3.5f });
     player_.setPosition(
         { resources.window.getSize().x * 0.1f, resources.window.getSize().y * 0.55f });
+    player_.faceRight();
 }
 
 void CombatState::deinitBackgroundElements() {
@@ -53,11 +66,8 @@ void CombatState::deinitBackgroundElements() {
 
 CombatState::CombatState(const StateResources& resources, Player& player, Enemy& enemy,
                          MenuResult& result)
-    : State(resources), background_(),
-      background_texture_(resources.loader.getTexture(
-          stateConfig(state_config_file).value<std::string>({ "background", "texture" }),
-          stateConfig(state_config_file).value<sf::IntRect>({ "background", "texture_area" }))),
-      player_(player), enemy_(enemy), order_{ CombatOrder::CombatStart }, result_(result),
+    : State(resources), background_(), background_texture_(), player_(player),
+      enemy_(enemy), order_{ CombatOrder::CombatStart }, result_(result),
       feedback_dialog_(
           static_cast<sf::Vector2f>(window().getSize()),
           resources.loader.getFont(guiConfig(dialog_config_file), { "configuration", "font" }),
@@ -96,7 +106,9 @@ void CombatState::update(sf::Time dTime) {
 
     player_.update(dTime);
     enemy_.update(dTime);
-    background_animation_.update(dTime);
+    // Only castle background has an animation.
+    if (player_.isInZone1())
+        background_animation_.update(dTime);
 }
 
 void CombatState::render(sf::RenderTarget& target) {

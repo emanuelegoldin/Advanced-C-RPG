@@ -33,7 +33,7 @@ Map::Map(const std::string& map) {
 
     tilewidth = mapDoc["tilewidth"].GetInt();
     type = mapDoc["type"].GetString();
-    version = atof(mapDoc["version"].GetString());
+    version = float(atof(mapDoc["version"].GetString()));
     width = mapDoc["width"].GetInt();
 }
 

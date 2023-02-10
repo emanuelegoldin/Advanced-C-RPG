@@ -27,7 +27,7 @@ class UiComponent {
 
   public:
     UiComponent();
-    UiComponent(UiComponent&& other) = default;
+    UiComponent(UiComponent&& other) noexcept = default;
     virtual ~UiComponent();
 
     virtual void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) = 0;

@@ -164,7 +164,7 @@ void GameConfig::loadAdditionalConfig(const std::string& key) {
     for (const auto& entry : std::filesystem::directory_iterator{ config_path }) {
         if (entry.is_regular_file()) {
             const std::filesystem::path entry_path = entry.path();
-            std::string filename = entry_path.filename();
+            std::string filename = entry_path.filename().string();
 
             if (filename.rfind(toml_file_suffix) == filename.length() - toml_file_suffix.length()) {
                 size_t suffix_size = toml_file_suffix.length();

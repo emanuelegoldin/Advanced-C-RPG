@@ -11,8 +11,8 @@ TileMap::TileMap(sf::Vector2u worldGridSize, sf::Vector2u viewGridSize) {
         static_cast<unsigned>(std::ceil(worldGridSizeF.x / static_cast<float>(mapTileGridSize.x))),
         static_cast<unsigned>(std::ceil(worldGridSizeF.y / static_cast<float>(mapTileGridSize.y)))
     };
-    mapTilesVertices.resize(mapTilesDimensions.x * mapTilesDimensions.y,
-                            sf::VertexArray(sf::Quads, mapTileGridSize.x * mapTileGridSize.y * 4));
+    mapTilesVertices.resize(size_t(mapTilesDimensions.x) * mapTilesDimensions.y,
+                            sf::VertexArray(sf::Quads, size_t(mapTileGridSize.x) * mapTileGridSize.y * 4));
 }
 
 bool TileMap::load(const TileSet& tileSet, const Layer& layer,
@@ -27,7 +27,7 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
     for (size_t i = 0; i < data.size(); i++) {
         if (data[i] != 0) {
             size_t columns = tileSet.getColumns();
-            size_t val = data[i] - tileSet.getFirstGid();
+            size_t val = size_t(data[i]) - tileSet.getFirstGid();
 
             sf::Vector2<size_t> texCoords = { val % columns,
                                               static_cast<unsigned long>(floor(val / columns)) };
@@ -35,10 +35,10 @@ bool TileMap::load(const TileSet& tileSet, const Layer& layer,
                 i % layer.getWidth(), static_cast<unsigned long>(floor(i / layer.getWidth()))
             };
 
-            unsigned mapTileIndex = tilePosition.x / mapTileGridSize.x +
-                                    tilePosition.y / mapTileGridSize.y * mapTilesDimensions.x;
-            unsigned mapTileTileIndex = tilePosition.x % mapTileGridSize.x +
-                                        tilePosition.y % mapTileGridSize.y * mapTileGridSize.x;
+            size_t mapTileIndex = tilePosition.x / mapTileGridSize.x +
+                                  tilePosition.y / mapTileGridSize.y * mapTilesDimensions.x;
+            size_t mapTileTileIndex = tilePosition.x % mapTileGridSize.x +
+                                      tilePosition.y % mapTileGridSize.y * mapTileGridSize.x;
 
             sf::Vertex* quad = &mapTilesVertices[mapTileIndex][mapTileTileIndex * 4];
 

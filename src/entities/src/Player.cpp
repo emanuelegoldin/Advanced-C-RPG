@@ -8,6 +8,7 @@
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
     : CollidableEntity(initialValues, loader, sfxService),
+      combat_action_ {CombatAction::None}, animation_{ AnimationType::Idle },
       max_hp_(initialValues.value<uint32_t>({ "entity", "max_hp" })),
       level_{ initialValues.value<uint32_t>({ "entity", "level" }) }, experience_until_next_level_{
           initialValues.value<uint32_t>({ "entity", "exp_until_next_lvl" })
@@ -38,19 +39,11 @@ void Player::render(sf::RenderTarget& target) const {
 sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
     sf::Vector2f velocity = { 0, 0 };
     if (moveLeft) {
-        if (orientationIsRight) {
-            sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
-            sprite.scale({ -1, 1 });
-            orientationIsRight = false;
-        }
+        faceLeft();
         velocity.x -= 1;
     }
     if (moveRight) {
-        if (!orientationIsRight) {
-            sprite.setOrigin({ 0, 0 });
-            sprite.scale({ -1, 1 });
-            orientationIsRight = true;
-        }
+        faceRight();
         velocity.x += 1;
     }
     if (moveUp) {
@@ -74,7 +67,7 @@ void Player::move(sf::Time dTime) {
     if (updateAnimation(dTime, move_animation_).reproduceSound) {
         int animationNumber = rand() % 3 + 1;
         std::string stepType = "human_step_stone";
-        if (isInZone1) {
+        if (isInZone1()) {
             stepType = "human_step_grass";
         }
         const auto& soundBuffer =
@@ -128,7 +121,7 @@ void Player::setAttack() {
 }
 
 void Player::setIsInZone1(bool newValue) {
-    isInZone1 = newValue;
+    is_in_zone_1_ = newValue;
 }
 
 void Player::setCombatAction(CombatAction action) {
@@ -244,7 +237,7 @@ void Player::levelUp() {
     experience =
         experience_until_next_level_ < experience ? experience - experience_until_next_level_ : 0;
 
-    experience_until_next_level_ = std::floor(std::pow(2, 1 + level_ / 3));
+    experience_until_next_level_ = uint32_t(std::floor(std::pow(2, 1 + level_ / 3)));
 
     incrementHp(level_up_hp_increment);
     base_initiative--;
@@ -259,4 +252,23 @@ uint32_t Player::getLevel() const {
 
 uint32_t Player::getExpUntilNextLevel() const {
     return experience_until_next_level_;
+}
+
+bool Player::isInZone1() const {
+    return is_in_zone_1_;
+}
+
+void Player::faceLeft() {
+    if (orientationIsRight) {
+        sprite.setOrigin({ sprite.getLocalBounds().width, 0 });
+        sprite.scale({ -1, 1 });
+    }
+    orientationIsRight = false;
+}
+void Player::faceRight() {
+    if (!orientationIsRight) {
+        sprite.setOrigin({ 0, 0 });
+        sprite.scale({ -1, 1 });
+    }
+    orientationIsRight = true;
 }

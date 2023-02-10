@@ -7,10 +7,14 @@ add_library(libentities OBJECT
     src/enemies/Enemy.cpp
     src/enemies/BehavioralEnemy.cpp
     src/enemies/Slime.cpp
+    src/enemies/MidBoss.cpp
+    src/enemies/FinalBoss.cpp
     src/enemies/behaviors/combat/AttackBehavior.cpp
     src/enemies/behaviors/combat/BuffBehavior.cpp
     src/enemies/behaviors/combat/RestBehavior.cpp
     src/enemies/behaviors/entity/SlimeBehavior.cpp
+    src/enemies/behaviors/entity/MidBossBehavior.cpp
+    src/enemies/behaviors/entity/FinalBossBehavior.cpp
     src/Inventory.cpp
     src/npcs/Quest.cpp
     src/npcs/NPC.cpp

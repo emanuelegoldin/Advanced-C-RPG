@@ -19,6 +19,7 @@ protected:
 public:
     CollidableEntity([[maybe_unused]] const config::Config& initialValues,
                      [[maybe_unused]] const ResourceLoader& loader, const SfxService& sfxService);
+    virtual ~CollidableEntity() {}
 
     void initHitbox(sf::Vector2f position, sf::Vector2f offset, sf::Vector2f size);
     void renderHitbox(sf::RenderTarget& target);
