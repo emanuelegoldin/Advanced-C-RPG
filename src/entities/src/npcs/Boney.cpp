@@ -7,11 +7,11 @@ Boney::Boney(const config::Config& initialValues, const ResourceLoader& loader,
     initDialog(initialValues);
 }
 
-bool Boney::isQuestConditionFulfilled(std::vector<std::unique_ptr<Slime>>& slimes) {
+bool Boney::isQuestConditionFulfilled(std::vector<std::reference_wrapper<Enemy>>& enemies) {
     int counter = 0;
-    for (auto& slime : slimes) {
-        if (slime->getQuestId() == getQuest().getQuestId()) {
-            if (slime->isAlive()) {
+    for (auto& entity : enemies) {
+        if (entity.get().getQuestId() == getQuest().getQuestId()) {
+            if (entity.get().isOnMap()) {
                 counter++;
             }
         }

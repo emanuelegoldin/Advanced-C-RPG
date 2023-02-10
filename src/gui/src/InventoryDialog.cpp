@@ -122,6 +122,8 @@ void InventoryDialog::updateArmorCell(EquipmentSlot target_slot,
         } else {
             cell->updateContainedItem(Inventory::no_item, sf::Sprite(), 0);
         }
+    } else {
+        children[target_cell_id]->updateContainedItem(Inventory::no_item, sf::Sprite(), 0);
     }
 }
 

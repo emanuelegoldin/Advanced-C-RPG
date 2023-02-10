@@ -26,8 +26,6 @@ class Item : public Entity {
     const uint32_t itemId;
     const std::string description;
     const std::string effectDescription;
-//    const sf::Texture texture;
-//    const sf::IntRect textureArea;
 
   protected:
     EquipmentSlot equipmentSlot;

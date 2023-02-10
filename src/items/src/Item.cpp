@@ -6,11 +6,8 @@ Item::Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader,
       itemId(itemConfig.value<uint32_t>({ "id" })),
       description(itemConfig.value<std::string>({ "description" })),
       effectDescription(itemConfig.value<std::string>({ "effect_description" })),
-//      texture(loader.getTexture(itemConfig.value<std::string>({ "entity", "texture" }))),
-//      textureArea(itemConfig.value<sf::IntRect>({ "entity", "texture_area" })),
       equipmentSlot(EquipmentSlot::None) {
-//    sprite.setTexture(texture);
-//    sprite.setTextureRect(textureArea);
+    entity_type = EntityType::EntityItem;
 }
 
 Item::~Item() = default;
@@ -32,9 +29,8 @@ const std::string& Item::getItemEffectDescription() const {
 }
 
 void Item::saveTo(config::ConfigTable& target) const {
-    sf::Vector2f position = sprite.getPosition();
-    target.set({ "id" }, itemId);
-    target.set({ "position" }, std::move(position));
+    target.set({ "specifier" }, itemId);
+    Entity::saveTo(target);
 }
 
 void Item::useItem(Player& player, [[maybe_unused]] Entity& targetEntity) {
@@ -46,13 +42,12 @@ void Item::useItem(Player& player) {
 }
 
 void Item::loadFrom(const config::ConfigTable& config) {
-    auto id = config.value<uint32_t>({ "id" });
-
+    Entity::loadFrom(config);
+    auto id = config.value<uint32_t>({ "specifier" });
     if (itemId != id) {
         throw std::invalid_argument(fmt::format(
             "Invalid load: Tried to load item with id {} using save data from id {}.", itemId, id));
     }
-
     sprite.setPosition(config.value<sf::Vector2f>({ "position" }));
 }
 
@@ -71,7 +66,7 @@ void Item::update([[maybe_unused]] sf::Time dTime) {
 }
 
 void Item::render([[maybe_unused]] sf::RenderTarget& target) const {
-
+    target.draw(sprite);
 }
 
 void Item::move([[maybe_unused]] sf::Time dTime) {

@@ -8,7 +8,6 @@
 
 class NPC : public CollidableEntity{
 private:
-    uint32_t id;
     DialogStage dialog_stage_;
     uint32_t dialog_progression_;
     std::unordered_map<DialogStage, std::unordered_map<uint32_t, std::string>> dialog_map_;
@@ -28,8 +27,8 @@ public:
     void update(sf::Time dTime) override;
     void render(sf::RenderTarget& target) const override;
     void move(sf::Time dTime) override;
+    bool isOnMap() const override;
 
-    const uint32_t& getId() const;
     const std::unordered_map<DialogStage, std::unordered_map<uint32_t, std::string>>& getDialogMap();
     void setDialogStage(DialogStage newStage);
     const std::string& getNextDialogText();
@@ -38,7 +37,7 @@ public:
     Quest& getQuest();
     bool isDialogStageFinished();
 
-    virtual bool isQuestConditionFulfilled(std::vector<std::unique_ptr<Slime>>& slimes);
+    virtual bool isQuestConditionFulfilled(std::vector<std::reference_wrapper<Enemy>>& enemies);
 
     void saveTo(config::ConfigTable &target) const override;
     void loadFrom(const config::ConfigTable &config) override;

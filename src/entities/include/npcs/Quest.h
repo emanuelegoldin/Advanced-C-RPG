@@ -10,7 +10,8 @@ private:
     std::optional<std::pair<uint32_t, uint32_t>> quest_item_reward_;
 
 public:
-    Quest(const config::Config& initialValues);
+    explicit Quest(const config::Config& initialValues);
+    virtual ~Quest() = default;
 
     uint32_t getQuestId() const;
     QuestState getQuestState() const;

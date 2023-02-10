@@ -32,6 +32,7 @@ class GameState : public State {
     GameMap gameMap;
     Player player;
     ItemLoader itemLoader;
+    EntityManager entityManager;
     sf::Music music;
     sf::Sound sfx;
 
@@ -54,8 +55,8 @@ class GameState : public State {
     void initView();
     void updateView();
     void checkForEnemyCollision();
-    std::optional<std::reference_wrapper<std::unique_ptr<NPC>>> checkForNPCCollision();
-    std::optional<std::reference_wrapper<std::unique_ptr<Item>>> checkForItemCollision();
+    std::optional<std::reference_wrapper<NPC>> checkForNPCCollision();
+    std::optional<std::reference_wrapper<Item>> checkForItemCollision();
     void interactWithItem();
     void interactWithNPC(const sf::Event& event);
     void initStatsDialog();
@@ -68,7 +69,7 @@ class GameState : public State {
     void handlePauseMenuResult();
 
     void showNPCDialog(sf::RenderTarget& target);
-    void updateNPCDialog(std::unique_ptr<NPC>& npc);
+    void updateNPCDialog(NPC& npc);
 
     void updateCombatCooldown();
     void activateCombatCooldown();

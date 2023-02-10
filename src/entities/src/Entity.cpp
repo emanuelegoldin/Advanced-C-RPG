@@ -115,19 +115,6 @@ const std::string& Entity::getName() const {
     return name;
 }
 
-void Entity::saveTo(config::ConfigTable& target) const {
-    target.set({ "position" }, getPosition());
-
-    sf::IntRect texture_rect{ sprite.getTextureRect() };
-    target.set({ "texture_rect" }, std::move(texture_rect));
-}
-
-void Entity::loadFrom(const config::ConfigTable& config) {
-    enableAnimation();
-    setPosition(config.value<sf::Vector2f>({ "position" }));
-    sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
-}
-
 void Entity::disableAnimation() {
     animate_ = false;
 }
@@ -138,4 +125,54 @@ void Entity::enableAnimation() {
 
 bool Entity::isAnimationActive() const {
     return animate_;
+}
+
+EntityType Entity::getEntityType() const {
+    return entity_type;
+}
+
+int Entity::getSpecifier() const {
+    return specifier;
+}
+
+void Entity::setSpecifier(int specifierId) {
+    specifier = specifierId;
+}
+
+int Entity::getGlobalMapId() const {
+    return global_map_id;
+}
+
+void Entity::setGlobalMapId(int globalMapId) {
+    global_map_id = globalMapId;
+}
+
+bool Entity::isOnMap() const {
+    return true;
+}
+
+void Entity::saveTo(config::ConfigTable& target) const {
+    target.set({ "position" }, getPosition());
+
+    sf::IntRect texture_rect{ sprite.getTextureRect() };
+    target.set({ "texture_rect" }, std::move(texture_rect));
+
+    target.set({ "specifier" }, getSpecifier());
+    target.set({ "global_map_id" }, getGlobalMapId());
+}
+
+void Entity::loadFrom(const config::ConfigTable& config) {
+    enableAnimation();
+    setPosition(config.value<sf::Vector2f>({ "position" }));
+    setSpecifier(config.value<int>({ "specifier" }));
+    setGlobalMapId(config.value<int>({"global_map_id"}));
+    sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
+}
+
+void Entity::setQuestId(uint32_t questId) {
+    quest_id_ = questId;
+}
+
+uint32_t Entity::getQuestId() {
+    return quest_id_;
 }

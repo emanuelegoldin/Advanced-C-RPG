@@ -4,7 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 
-
+#include <iostream>
 class LayerObject {
   private:
     std::string objectClass;
@@ -25,7 +25,7 @@ class LayerObject {
 
     [[nodiscard]] const std::string& getObjectClass() const { return objectClass; };
     [[nodiscard]] int getHeight() const { return height; };
-    [[nodiscard]] int getId() const { return id; };
+    [[nodiscard]] int getId() const { std::cout << id << std::endl; return id; };
     [[nodiscard]] int getSpecifierId() const { return specifier; };
     [[nodiscard]] std::optional<int> getQuestId() const { return quest_id_; };
     [[nodiscard]] const std::string& getName() const { return name; };

@@ -2,10 +2,10 @@
 
 NPC::NPC(const config::Config& initialValues, const ResourceLoader& loader,
          const SfxService& sfxService) : CollidableEntity(initialValues, loader, sfxService),
-         id(initialValues.value<uint32_t>({ "npc", "id" })),
          dialog_stage_(DialogStage::Init),
          dialog_progression_(0) {
     initDialog(initialValues);
+    entity_type = EntityType::EntityNPC;
 }
 
 NPC::~NPC() = default;
@@ -19,10 +19,6 @@ void NPC::render(sf::RenderTarget &target) const {
 }
 
 void NPC::move([[maybe_unused]] sf::Time dTime) {}
-
-const uint32_t& NPC::getId() const {
-    return id;
-}
 
 void NPC::initDialog(const config::Config& config) {
     initDialogStage(config, DialogStage::Init, "init");
@@ -61,7 +57,7 @@ Quest& NPC::getQuest() {
 }
 
 
-bool NPC::isQuestConditionFulfilled([[maybe_unused]] std::vector<std::unique_ptr<Slime>>& slimes) {
+bool NPC::isQuestConditionFulfilled([[maybe_unused]] std::vector<std::reference_wrapper<Enemy>>& enemies) {
     return false;
 }
 
@@ -75,18 +71,20 @@ bool NPC::isDialogStageFinished() {
 }
 
 void NPC::saveTo(config::ConfigTable &target) const {
-    target.set({ "position" }, getPosition());
     target.set({ "dialog_stage" }, static_cast<int>(dialog_stage_));
-
-    sf::IntRect texture_rect{ sprite.getTextureRect() };
-    target.set({ "texture_rect" }, std::move(texture_rect));
+    CollidableEntity::saveTo(target);
     quest->saveTo(target);
 }
 
 void NPC::loadFrom(const config::ConfigTable &config) {
+    CollidableEntity::loadFrom(config);
     enableAnimation();
     setPosition(config.value<sf::Vector2f>({ "position" }));
     setDialogStage(static_cast<DialogStage>(config.value<int>({ "dialog_stage" })));
     sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
     quest->loadFrom(config);
+}
+
+bool NPC::isOnMap() const {
+    return isAlive();
 }

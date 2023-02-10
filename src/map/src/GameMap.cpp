@@ -10,8 +10,9 @@ static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
 
 /*-- GameMap implemenation --*/
 
-GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService)
-    : musicService(musicService), sfxService(sfxService), itemLoader(itemLoader) {}
+GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService,
+                 EntityManager& entityManager)
+    : musicService(musicService), sfxService(sfxService), entityManager(entityManager), itemLoader(itemLoader) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const config::Config& slime_config, const config::Config& boney_config,
@@ -78,28 +79,30 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
 
 void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
                               const config::Config& slime_config, const config::Config& boney_config,
-                              const ResourceLoader& loader) {
-    for (const LayerObject& layerObject : layerObjects) {
-        const auto& objectClass = layerObject.getObjectClass();
-        if (objectClass == "spawn") {
-            playerSpawn = { layerObject.getX(), layerObject.getY() };
-        } else if (objectClass == "item") {
-            Item item = itemLoader.loadItemFromId(layerObject.getSpecifierId());
-            item.getSprite().setPosition(layerObject.getX(), layerObject.getY());
-            items.emplace_back(std::make_unique<Item>(item));
-        } else if (objectClass == "enemy") {
-            auto slime = std::make_unique<Slime>(slime_config, loader, sfxService);
-            slime->setPosition(layerObject.getX(), layerObject.getY());
-            slime->setQuestId(layerObject.getQuestId().value_or(0));
-            slimes.emplace_back(std::move(slime));
-        } else if (objectClass == "npc") {
-            if (layerObject.getSpecifierId() == boney_config.value<int>({ "npc", "id" })) {
-                auto npc = std::make_unique<Boney>(boney_config, loader, sfxService);
-                npc->setPosition(layerObject.getX(), layerObject.getY());
-                npcs.emplace_back(std::move(npc));
-            }
-        }
-    }
+                              [[maybe_unused]] const ResourceLoader& loader) {
+    entityManager.loadEntitiesFromLayerObjects(layerObjects, slime_config, boney_config);
+    playerSpawn = entityManager.getDefaultPlayerSpawn();
+//    for (const LayerObject& layerObject : layerObjects) {
+//        const auto& objectClass = layerObject.getObjectClass();
+//        if (objectClass == "spawn") {
+//            playerSpawn = { layerObject.getX(), layerObject.getY() };
+//        } else if (objectClass == "item") {
+//            Item item = itemLoader.loadItemFromId(layerObject.getSpecifierId());
+//            item.getSprite().setPosition(layerObject.getX(), layerObject.getY());
+//            items.emplace_back(std::make_unique<Item>(item));
+//        if (objectClass == "enemy") {
+//            auto slime = std::make_unique<Slime>(slime_config, loader, sfxService);
+//            slime->setPosition(layerObject.getX(), layerObject.getY());
+//            slime->setQuestId(layerObject.getQuestId().value_or(0));
+//            slimes.emplace_back(std::move(slime));
+//        } else if (objectClass == "npc") {
+//            if (layerObject.getSpecifierId() == boney_config.value<int>({ "npc", "id" })) {
+//                auto npc = std::make_unique<Boney>(boney_config, loader, sfxService);
+//                npc->setPosition(layerObject.getX(), layerObject.getY());
+//                npcs.emplace_back(std::move(npc));
+//            }
+//        }
+//    }
 }
 
 std::string GameMap::readFile(const std::string& filename) {
@@ -264,16 +267,16 @@ sf::Vector2f GameMap::getPlayerSpawn() const {
     return playerSpawn;
 }
 
-std::vector<std::unique_ptr<Item>>& GameMap::getItems() {
-    return items;
+std::vector<std::reference_wrapper<Item>>& GameMap::getItems() const {
+    return entityManager.getItems();
 }
 
-std::vector<std::unique_ptr<Slime>>& GameMap::getSlimes() {
-    return slimes;
+std::vector<std::reference_wrapper<Enemy>>& GameMap::getEnemies() {
+    return entityManager.getEnemies();
 }
 
-std::vector<std::unique_ptr<NPC>>& GameMap::getNPCs() {
-    return npcs;
+std::vector<std::reference_wrapper<NPC>>& GameMap::getNPCs() {
+    return entityManager.getNPCs();
 }
 
 void GameMap::updateViewGridPosition(const sf::View& view) {
@@ -318,15 +321,21 @@ void GameMap::render(sf::RenderTarget& target) const {
             tileMapRender[i - 1].render(target, viewGridPosition);
         }
     }
-    for (const auto& item : items) {
-        target.draw(item->getSprite());
+    for (auto &entity_type_map : entityManager.getAllEntitiesMap()) {
+        for (auto &entity : entity_type_map.second) {
+            entity.second->render(target);
+        }
     }
-    for (const auto& slime : slimes) {
-        slime->render(target);
-    }
-    for (const auto& npc : npcs) {
-        npc->render(target);
-    }
+//    for (const auto& item : getItems()) {
+//        std::cout << item.second->getName() << std::endl;
+//        item.second->render(target);
+//    }
+//    for (const auto& slime : slimes) {
+//        slime->render(target);
+//    }
+//    for (const auto& npc : npcs) {
+//        npc->render(target);
+//    }
 }
 
 void GameMap::renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const {
@@ -367,9 +376,9 @@ bool GameMap::isInsideWorldGrid(sf::Vector2i gridPosition) const {
 }
 
 void GameMap::saveTo(config::ConfigTable& target) const {
-    saveAll(slimes, target, "entities");
-    saveAll(items, target, "items");
-    saveAll(npcs, target, "npcs");
+//    saveAll(slimes, target, "entities");
+    saveAllEntities(target);
+//    saveAll(npcs, target, "npcs");
 
     target.set({ "gateOpen" }, gateOpen);
 }
@@ -387,42 +396,77 @@ static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
     }
 }
 
+void GameMap::saveAllEntities(config::ConfigTable& target) const {
+    auto &entities = entityManager.getAllEntitiesMap();
+    target.createArrayOfTables({ "entities" }, entityManager.getNumberOfEntities());
+
+    size_t idx = 0;
+    for (auto &entity_type_map : entities) {
+//        std::string entity_type = "";
+//        if (entity_type_map.first == EntityType::EntityItem) {
+//            entity_type = "items";
+//        } else if (entity_type_map.first == EntityType::EntityEnemy) {
+//            entity_type = "enemies";
+//        } else if (entity_type_map.first == EntityType::EntityNPC) {
+//            entity_type = "npcs";
+//        }
+        for (auto &entity : entity_type_map.second) {
+            std::vector<config::ConfigTable> tables = target.arrayOfTables({"entities"});
+            auto &table = tables[idx++];
+//            table.createArrayOfTables({entity_type}, 1);
+//            auto test = table.arrayOfTables({entity_type});
+//            entity.second->saveTo(test.at(0));
+            entity.second->saveTo(table);
+        }
+    }
+}
+
 void GameMap::loadFrom(const config::ConfigTable& config) {
     loadEntities(config);
-    loadItems(config);
-    loadNPCs(config);
+//    loadItems(config);
+//    loadNPCs(config);
 
     gateOpen = config.value<decltype(gateOpen)>({ "gateOpen" });
 }
 
 void GameMap::loadEntities(const config::ConfigTable& config) {
-    auto entitiy_entires = config.arrayOfTables({ "entities" });
-    size_t entity_load_count = std::min(entitiy_entires.size(), slimes.size());
+//    auto entity_entries = config.arrayOfTables({ "enemies" });
+//    size_t entity_load_count = std::min(entity_entries.size(), slimes.size());
+//
+//    for (size_t i = 0; i < entity_load_count; ++i) {
+//        slimes[i]->loadFrom(entity_entries[i]);
+//    }
+    auto entity_entries = config.arrayOfTables({ "entities" });
+    size_t entity_load_count = entity_entries.size();
 
     for (size_t i = 0; i < entity_load_count; ++i) {
-        slimes[i]->loadFrom(entitiy_entires[i]);
+//        slimes[i]->loadFrom(entity_entries[i]);
+        auto entity = entityManager.getEntityById(entity_entries[i].value<uint32_t>({ "global_map_id" }));
+        if (entity.has_value()) {
+            entity.value()->loadFrom(entity_entries[i]);
+            std::cout << entity.value()->getName() << std::endl;
+        }
     }
 }
 
 void GameMap::loadItems(const config::ConfigTable& config) {
-    items.clear();
+    entityManager.clearEntitiesOfType(EntityType::EntityItem);
     auto item_entries = config.arrayOfTables({ "items" });
 
-    for (size_t i = 0; i < item_entries.size(); ++i) {
-        const auto& item_config = item_entries[i];
-        uint32_t item_id = item_config.value<uint32_t>({ "id" });
+    for (const auto & item_config : item_entries) {
+        uint32_t item_id = item_config.value<uint32_t>({ "specifier" });
 
         std::unique_ptr<Item> item = std::make_unique<Item>(itemLoader.loadItemFromId(item_id));
         item->loadFrom(item_config);
-        items.emplace_back(std::move(item));
+        entityManager.addEntity(std::move(item));
     }
 }
 
-void GameMap::loadNPCs(const config::ConfigTable& config) {
-    auto npc_entries = config.arrayOfTables({ "npcs" });
-    size_t npc_load_count = std::min(npc_entries.size(), npcs.size());
-
-    for (size_t i = 0; i < npc_load_count; ++i) {
-        npcs[i]->loadFrom(npc_entries[i]);
-    }
-}
+//void GameMap::loadNPCs(const config::ConfigTable& config) {
+//    auto npc_entries = config.arrayOfTables({ "npcs" });
+//    size_t npc_load_count = std::min(npc_entries.size(), npcs.size());
+//
+//    for (size_t i = 0; i < npc_load_count; ++i) {
+//        npcs[i]->loadFrom(npc_entries[i]);
+//    }
+//}

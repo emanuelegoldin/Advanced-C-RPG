@@ -17,7 +17,6 @@ class Enemy : public CollidableEntity {
 
   protected:
     void setInCombat(bool in_combat);
-    uint32_t quest_id_ = 0;
 
 public:
     Enemy(const config::Config& initialValues, const ResourceLoader& loader,
@@ -25,7 +24,7 @@ public:
 
     bool isInCombat() const;
     bool isDefeated() const;
-    bool isOnMap() const;
+    bool isOnMap() const override;
 
     virtual void startCombat();
     virtual void finishCombat();
@@ -36,6 +35,4 @@ public:
 
     virtual void chooseWorldAction();
     virtual void performWorldAction();
-    virtual void setQuestId(uint32_t questId);
-    virtual uint32_t getQuestId();
 };

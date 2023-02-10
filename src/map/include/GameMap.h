@@ -24,6 +24,7 @@
 #include "Saveable.h"
 #include "npcs/NPC.h"
 #include "npcs/Boney.h"
+#include "EntityManager.h"
 
 class GameMap : public Saveable {
   private:
@@ -46,11 +47,12 @@ class GameMap : public Saveable {
 
     MusicService& musicService;
     SfxService& sfxService;
+    EntityManager& entityManager;
 
     const ItemLoader& itemLoader;
-    std::vector<std::unique_ptr<Slime>> slimes;
-    std::vector<std::unique_ptr<Item>> items;
-    std::vector<std::unique_ptr<NPC>> npcs;
+//    std::vector<std::unique_ptr<Slime>> slimes;
+//    std::vector<std::unique_ptr<Item>> items;
+//    std::vector<std::unique_ptr<NPC>> npcs;
 
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
@@ -88,7 +90,8 @@ class GameMap : public Saveable {
     void loadNPCs(const config::ConfigTable& config);
 
   public:
-    GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService);
+    GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService,
+            EntityManager& entityManager);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
               const config::Config& slime_config, const config::Config& boney_config,
@@ -99,9 +102,9 @@ class GameMap : public Saveable {
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
-    std::vector<std::unique_ptr<Slime>>& getSlimes();
-    std::vector<std::unique_ptr<Item>>& getItems();
-    std::vector<std::unique_ptr<NPC>>& getNPCs();
+    std::vector<std::reference_wrapper<Enemy>>&  getEnemies();
+    std::vector<std::reference_wrapper<Item>>& getItems() const;
+    std::vector<std::reference_wrapper<NPC>>& getNPCs();
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void updateAudio(sf::Vector2f position);
@@ -111,6 +114,7 @@ class GameMap : public Saveable {
     bool isInZone1(sf::Vector2f position);
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
+    void saveAllEntities(config::ConfigTable& target) const;
 
     void saveTo(config::ConfigTable& target) const override;
     void loadFrom(const config::ConfigTable& config) override;
