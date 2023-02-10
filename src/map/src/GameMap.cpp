@@ -10,9 +10,9 @@ static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
 
 /*-- GameMap implemenation --*/
 
-GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService,
+GameMap::GameMap(MusicService& musicService, SfxService& sfxService,
                  EntityManager& entityManager)
-    : musicService(musicService), sfxService(sfxService), entityManager(entityManager), itemLoader(itemLoader) {}
+    : musicService(musicService), sfxService(sfxService), entityManager(entityManager) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const std::unordered_map<std::string, config::Config>& entityConfigs,
@@ -245,18 +245,6 @@ sf::Vector2u GameMap::getWorldSize() const {
 sf::Vector2f GameMap::getPlayerSpawn() const {
     return playerSpawn;
 }
-
-//std::vector<std::reference_wrapper<ItemObject>>& GameMap::getItems() const {
-//    return entityManager.getItems();
-//}
-//
-//std::vector<std::reference_wrapper<Enemy>>& GameMap::getEnemies() {
-//    return entityManager.getEnemies();
-//}
-//
-//std::vector<std::reference_wrapper<NPC>>& GameMap::getNPCs() {
-//    return entityManager.getNPCs();
-//}
 
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,

@@ -49,11 +49,6 @@ class GameMap : public Saveable {
     SfxService& sfxService;
     EntityManager& entityManager;
 
-    const ItemLoader& itemLoader;
-//    std::vector<std::unique_ptr<Slime>> slimes;
-//    std::vector<std::unique_ptr<Item>> items;
-//    std::vector<std::unique_ptr<NPC>> npcs;
-
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
     void parseMapObjects(const std::vector<LayerObject>& layerObjects,
@@ -88,7 +83,7 @@ class GameMap : public Saveable {
     void loadEntities(const config::ConfigTable& config);
 
   public:
-    GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService,
+    GameMap(MusicService& musicService, SfxService& sfxService,
             EntityManager& entityManager);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,

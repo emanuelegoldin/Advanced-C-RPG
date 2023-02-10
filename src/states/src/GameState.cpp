@@ -13,7 +13,7 @@
 
 GameState::GameState(const StateResources& resources)
     : State(resources), windowSize(window().getSize()),
-      gameMap(itemLoader, resources.musicService, resources.sfxService, entityManager),
+      gameMap(resources.musicService, resources.sfxService, entityManager),
       player(entityConfig("player"), loader(), resources.sfxService),
       itemLoader(itemConfig("items"), loader()),
       entityManager(itemLoader, loader(), resources.sfxService),
