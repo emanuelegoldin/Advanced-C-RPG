@@ -6,7 +6,6 @@
 #include "SfxService.h"
 
 #include "Saveable.h"
-#include "EntityTypeEnum.h"
 
 class Entity : public Saveable {
   protected:
@@ -17,7 +16,6 @@ class Entity : public Saveable {
     std::unordered_map<std::string, Animation> animations;
     const SfxService& sfxService;
     sf::Sound sfx;
-    EntityType entity_type = EntityType::EntityDefault;
     int specifier = 0;
     int global_map_id = 0;
     uint32_t quest_id_ = 0;
@@ -36,6 +34,9 @@ protected:
     Entity(std::string name, const SfxService& sfxService,
            const std::optional<const config::ConfigTable>& animations,
            const sf::Texture& texture, sf::IntRect textureRect = sf::IntRect());
+    Entity(std::string name, const SfxService& sfxService,
+           const std::optional<const config::ConfigTable>& animations,
+           sf::Sprite entitySprite);
     virtual ~Entity() = default;
 
     virtual sf::Vector2f getPosition() const;
@@ -58,7 +59,6 @@ protected:
     void disableAnimation();
     void enableAnimation();
     bool isAnimationActive() const;
-    EntityType getEntityType() const;
     int getSpecifier() const;
     void setSpecifier(int specifier);
     int getGlobalMapId() const;

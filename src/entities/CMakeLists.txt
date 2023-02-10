@@ -15,6 +15,7 @@ add_library(libentities OBJECT
     src/npcs/Quest.cpp
     src/npcs/NPC.cpp
     src/npcs/Boney.cpp
+    src/ItemObject.cpp
 )
 target_link_libraries(libentities INTERFACE compile_flags PUBLIC sfml-graphics fmt::fmt libaudio libbt libpersistence PRIVATE libconfig)
 target_include_directories(libentities PUBLIC include/)

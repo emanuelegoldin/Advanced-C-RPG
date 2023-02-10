@@ -8,5 +8,5 @@ public:
     Boney(const config::Config& initialValues, const ResourceLoader& loader,
           const SfxService& sfxService);
 
-    bool isQuestConditionFulfilled(std::vector<std::reference_wrapper<Enemy>>& enemies) override;
+    bool isQuestConditionFulfilled(const std::vector<std::reference_wrapper<Enemy>>& enemies) override;
 };

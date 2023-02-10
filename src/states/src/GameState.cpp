@@ -2,15 +2,11 @@
 
 #include <cmath>
 #include <filesystem>
-#include <iostream>
-
 #include <fmt/core.h>
 
 #include "CombatState.h"
 #include "InventoryDialog.h"
 #include "PauseMenuState.h"
-#include "enemies/Slime.h"
-#include <fmt/core.h>
 
 #include "Save.h"
 #include "Saveable.h"
@@ -19,7 +15,7 @@ GameState::GameState(const StateResources& resources)
     : State(resources), windowSize(window().getSize()),
       gameMap(itemLoader, resources.musicService, resources.sfxService, entityManager),
       player(entityConfig("player"), loader(), resources.sfxService),
-      itemLoader(itemConfig("items"), loader(), resources.sfxService),
+      itemLoader(itemConfig("items"), loader()),
       entityManager(itemLoader, loader(), resources.sfxService),
       stats_dialog_(
           static_cast<sf::Vector2f>(window().getSize()),
@@ -46,7 +42,7 @@ GameState::GameState(const StateResources& resources)
     initView();
     gameMap.init(resources.config.rootPath(),
                  mapConfig(stateConfig("game").value<std::string>({ "map" })),
-                 entityConfig("slime"), entityConfig("boney"), loader(), view.getSize());
+                 gameConfig().entityConfig(), loader(), view.getSize());
     initInventoryDialog();
     initStatsDialog();
 
@@ -104,15 +100,11 @@ void GameState::update(sf::Time dTime) {
     updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{ view });
     updateView();
     player.update(dTime);
-    for (auto& entity_type_map : entityManager.getAllEntitiesMap()) {
-        for (auto& entity : entity_type_map.second) {
-            if (entity.second->isOnMap())
-                entity.second->update(dTime);
+    for (auto& entity : entityManager.getAllEntities()) {
+        if (entity->isOnMap()) {
+            entity->update(dTime);
         }
     }
-//    for (auto& npc : gameMap.getNPCs()) {
-//        npc.second->update(dTime);
-//    }
     player.setPosition(gameMap.calculatePositionAfterCollisions(player));
     checkForEnemyCollision();
     if (checkForNPCCollision() != std::nullopt) {
@@ -147,7 +139,7 @@ void GameState::checkForEnemyCollision() {
         return;
     }
 
-    for (auto& enemy : gameMap.getEnemies()) {
+    for (auto& enemy : entityManager.getEnemies()) {
         if (enemy.get().isOnMap() && enemy.get().getGlobalBounds().intersects(player.getGlobalBounds())) {
             nextState = std::make_unique<CombatState>(resources, player, enemy, pause_result_);
             status = StateStatus::AddState;
@@ -157,7 +149,7 @@ void GameState::checkForEnemyCollision() {
 }
 
 std::optional<std::reference_wrapper<NPC>> GameState::checkForNPCCollision() {
-    for (auto &npc : gameMap.getNPCs()) {
+    for (auto &npc : entityManager.getNPCs()) {
         if (npc.get().getGlobalBounds().intersects(player.getGlobalBounds())) {
             return npc;
         }
@@ -165,9 +157,9 @@ std::optional<std::reference_wrapper<NPC>> GameState::checkForNPCCollision() {
     return std::nullopt;
 }
 
-std::optional<std::reference_wrapper<Item>> GameState::checkForItemCollision() {
-    for (auto& item : gameMap.getItems()) {
-        if (item.get().getSprite().getGlobalBounds().intersects(player.getGlobalBounds())) {
+std::optional<std::reference_wrapper<ItemObject>> GameState::checkForItemCollision() {
+    for (auto& item : entityManager.getItems()) {
+        if (item.get().isOnMap() && item.get().getSprite().getGlobalBounds().intersects(player.getGlobalBounds())) {
             return item;
         }
     }
@@ -192,7 +184,7 @@ void GameState::interactWithNPC(const sf::Event& event) {
     if (npc_opt != std::nullopt && !npc_dialog_.isActive()) {
         auto& npc = npc_opt.value().get();
         auto quest_item_reward = npc.getQuest().getQuestReward();
-        if (npc.getQuest().getQuestState() != QuestState::Finished && npc.isQuestConditionFulfilled(gameMap.getEnemies())) {
+        if (npc.getQuest().getQuestState() != QuestState::Finished && npc.isQuestConditionFulfilled(entityManager.getEnemies())) {
             npc.setDialogStage(DialogStage::QuestFinished);
             if (npc.isDialogStageFinished()) {
                 npc.getQuest().setQuestState(QuestState::Reward);
@@ -220,10 +212,10 @@ void GameState::render(sf::RenderTarget& target) {
     if (debugEnabled) {
         gameMap.renderTileHitboxes(renderTexture, player.getGridPosition(gameMap.getGridSize()));
         player.renderHitbox(renderTexture);
-        for (auto& slime : gameMap.getEnemies()) {
-            slime.get().renderHitbox(renderTexture);
+        for (auto& enemy : entityManager.getEnemies()) {
+            enemy.get().renderHitbox(renderTexture);
         }
-        for (auto& npc : gameMap.getNPCs()) {
+        for (auto& npc : entityManager.getNPCs()) {
             npc.get().renderHitbox(renderTexture);
         }
     }
@@ -338,19 +330,13 @@ void GameState::handlePauseMenuResult() {
 }
 
 void GameState::interactWithItem() {
-//    std::vector<std::reference_wrapper<std::unique_ptr<Entity>>> interactedItems;
-//    std::unordered_map<uint32_t, std::unique_ptr<Entity>>& items = gameMap.getItems();
     auto collided_item_opt = checkForItemCollision();
     if (collided_item_opt != std::nullopt) {
         auto &collided_item = collided_item_opt.value().get();
         playSfx("sack_open_1");
         player.getInventory().addItemsToInventory(collided_item.getSpecifier(), 1);
-//        interactedItems.emplace_back(collided_item);
-        entityManager.removeEntityWithId(collided_item.getGlobalMapId());
+        collided_item.setIsPickedUp(true);
     }
-//    for (const auto& interactedItem : interactedItems) {
-//        items.erase(std::remove(items.begin(), items.end(), interactedItem.get()), items.end());
-//    }
 }
 
 void GameState::playSfx(const std::string& sfxName) {

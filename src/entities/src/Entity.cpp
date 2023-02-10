@@ -33,6 +33,15 @@ Entity::Entity(std::string name, const SfxService& sfxService,
     loadAnimations(animations);
 }
 
+Entity::Entity(std::string name, const SfxService& sfxService,
+               const std::optional<const config::ConfigTable>& animations,
+               sf::Sprite entitySprite)
+        :   name(std::move(name)),
+            sprite(std::move(entitySprite)),
+            sfxService( sfxService ) {
+    loadAnimations(animations);
+}
+
 sf::Vector2f Entity::getPosition() const {
     return sprite.getPosition();
 }
@@ -125,10 +134,6 @@ void Entity::enableAnimation() {
 
 bool Entity::isAnimationActive() const {
     return animate_;
-}
-
-EntityType Entity::getEntityType() const {
-    return entity_type;
 }
 
 int Entity::getSpecifier() const {

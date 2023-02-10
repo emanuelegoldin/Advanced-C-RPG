@@ -37,7 +37,7 @@ public:
     Quest& getQuest();
     bool isDialogStageFinished();
 
-    virtual bool isQuestConditionFulfilled(std::vector<std::reference_wrapper<Enemy>>& enemies);
+    virtual bool isQuestConditionFulfilled(const std::vector<std::reference_wrapper<Enemy>>& enemies);
 
     void saveTo(config::ConfigTable &target) const override;
     void loadFrom(const config::ConfigTable &config) override;

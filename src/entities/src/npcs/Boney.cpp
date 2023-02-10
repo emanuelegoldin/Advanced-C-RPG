@@ -7,11 +7,11 @@ Boney::Boney(const config::Config& initialValues, const ResourceLoader& loader,
     initDialog(initialValues);
 }
 
-bool Boney::isQuestConditionFulfilled(std::vector<std::reference_wrapper<Enemy>>& enemies) {
+bool Boney::isQuestConditionFulfilled(const std::vector<std::reference_wrapper<Enemy>>& enemies) {
     int counter = 0;
-    for (auto& entity : enemies) {
-        if (entity.get().getQuestId() == getQuest().getQuestId()) {
-            if (entity.get().isOnMap()) {
+    for (auto& enemy : enemies) {
+        if (enemy.get().getQuestId() == getQuest().getQuestId()) {
+            if (enemy.get().isOnMap()) {
                 counter++;
             }
         }

@@ -5,7 +5,6 @@ NPC::NPC(const config::Config& initialValues, const ResourceLoader& loader,
          dialog_stage_(DialogStage::Init),
          dialog_progression_(0) {
     initDialog(initialValues);
-    entity_type = EntityType::EntityNPC;
 }
 
 NPC::~NPC() = default;
@@ -57,7 +56,7 @@ Quest& NPC::getQuest() {
 }
 
 
-bool NPC::isQuestConditionFulfilled([[maybe_unused]] std::vector<std::reference_wrapper<Enemy>>& enemies) {
+bool NPC::isQuestConditionFulfilled([[maybe_unused]] const std::vector<std::reference_wrapper<Enemy>>& enemies) {
     return false;
 }
 

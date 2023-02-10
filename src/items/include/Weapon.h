@@ -7,8 +7,7 @@ class Weapon : public Item {
     uint32_t damage;
 
   public:
-    Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader,
-           const SfxService& sfxService, uint32_t damage);
+    Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader, uint32_t damage);
 
     void useItem(Player& player) override;
     uint32_t getDamage();

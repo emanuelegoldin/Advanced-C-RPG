@@ -1,12 +1,4 @@
 { "compressionlevel":-1,
- "editorsettings":
-    {
-     "export":
-        {
-         "format":"json",
-         "target":"GameMap.json"
-        }
-    },
  "height":200,
  "infinite":false,
  "layers":[
@@ -1721,6 +1713,12 @@
                  "id":2,
                  "name":"slime",
                  "point":true,
+                 "properties":[
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":1
+                        }],
                  "rotation":0,
                  "visible":true,
                  "width":0,
@@ -1774,6 +1772,11 @@
                          "name":"quest",
                          "type":"int",
                          "value":1
+                        }, 
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":1
                         }],
                  "rotation":0,
                  "visible":true,
@@ -1790,6 +1793,11 @@
                  "properties":[
                         {
                          "name":"quest",
+                         "type":"int",
+                         "value":1
+                        }, 
+                        {
+                         "name":"specifier",
                          "type":"int",
                          "value":1
                         }],
@@ -1810,6 +1818,11 @@
                          "name":"quest",
                          "type":"int",
                          "value":1
+                        }, 
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":1
                         }],
                  "rotation":0,
                  "visible":true,
@@ -1826,6 +1839,11 @@
                  "properties":[
                         {
                          "name":"quest",
+                         "type":"int",
+                         "value":1
+                        }, 
+                        {
+                         "name":"specifier",
                          "type":"int",
                          "value":1
                         }],

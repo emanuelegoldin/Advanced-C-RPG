@@ -1,8 +1,7 @@
 #include "../include/Weapon.h"
 
-Weapon::Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader,
-               const SfxService& sfxService, uint32_t damage)
-    : Item(itemConfig, loader, sfxService),
+Weapon::Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& loader, uint32_t damage)
+    : Item(itemConfig, loader),
       damage(damage) {
     equipmentSlot = EquipmentSlot::WeaponSlot;
 }

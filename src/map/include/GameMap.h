@@ -57,7 +57,7 @@ class GameMap : public Saveable {
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
     void parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                         const config::Config& slime_config, const config::Config& boney_config,
+                         const std::unordered_map<std::string, config::Config>& entityConfigs,
                          const ResourceLoader& loader);
 
     sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
@@ -86,25 +86,20 @@ class GameMap : public Saveable {
                                 const sf::FloatRect& playerBounds);
 
     void loadEntities(const config::ConfigTable& config);
-    void loadItems(const config::ConfigTable& config);
-    void loadNPCs(const config::ConfigTable& config);
 
   public:
     GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService,
             EntityManager& entityManager);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
-              const config::Config& slime_config, const config::Config& boney_config,
-              const ResourceLoader& loader, sf::Vector2f viewSize);
+              const std::unordered_map<std::string, config::Config>& entityConfigs, const ResourceLoader& loader,
+              sf::Vector2f viewSize);
 
     void openGate();
     void closeGate();
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
-    std::vector<std::reference_wrapper<Enemy>>&  getEnemies();
-    std::vector<std::reference_wrapper<Item>>& getItems() const;
-    std::vector<std::reference_wrapper<NPC>>& getNPCs();
     void updateViewGridPosition(const sf::View& view);
     sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
     void updateAudio(sf::Vector2f position);

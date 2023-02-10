@@ -5,5 +5,5 @@
 
 class BodyArmor : public Armor {
 public:
-    BodyArmor(const config::ConfigTable &itemConfig, const ResourceLoader &loader, const SfxService& sfxService);
+    BodyArmor(const config::ConfigTable &itemConfig, const ResourceLoader &loader);
 };

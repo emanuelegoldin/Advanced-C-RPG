@@ -56,7 +56,7 @@ class GameState : public State {
     void updateView();
     void checkForEnemyCollision();
     std::optional<std::reference_wrapper<NPC>> checkForNPCCollision();
-    std::optional<std::reference_wrapper<Item>> checkForItemCollision();
+    std::optional<std::reference_wrapper<ItemObject>> checkForItemCollision();
     void interactWithItem();
     void interactWithNPC(const sf::Event& event);
     void initStatsDialog();

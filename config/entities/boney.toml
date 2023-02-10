@@ -39,7 +39,7 @@ sfxOffset=0
 sfxInitialOffset=0
 
 [npc]
-id=1
+type_specifier=1
 
 [quest]
 id=1
