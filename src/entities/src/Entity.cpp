@@ -5,40 +5,28 @@
 
 Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
-        : Entity(
-                initialValues.value<std::string>({ "entity", "name" }),
-                sfxService,
-                initialValues.table({ "animation" }),
-                loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
-                                  initialValues.value<sf::IntRect>({ "entity", "texture_area" })
-                                  )) {
-}
+    : Entity(initialValues.value<std::string>({ "entity", "name" }), sfxService,
+             initialValues.table({ "animation" }),
+             loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
+                               initialValues.value<sf::IntRect>({ "entity", "texture_area" }))) {}
 
 Entity::Entity(const config::ConfigTable& initialValuesTable, const ResourceLoader& loader,
                const SfxService& sfxService)
-        : Entity(
-                initialValuesTable.value<std::string>({ "entity", "name" }),
-                sfxService,
-                initialValuesTable.table({ "entity", "animation" }),
-                loader.getTexture(initialValuesTable.value<std::string>({ "entity", "texture" })),
-                initialValuesTable.value<sf::IntRect>({ "entity", "texture_area" })) {
-}
+    : Entity(initialValuesTable.value<std::string>({ "entity", "name" }), sfxService,
+             initialValuesTable.table({ "entity", "animation" }),
+             loader.getTexture(initialValuesTable.value<std::string>({ "entity", "texture" })),
+             initialValuesTable.value<sf::IntRect>({ "entity", "texture_area" })) {}
 
 Entity::Entity(std::string name, const SfxService& sfxService,
                const std::optional<const config::ConfigTable>& animations,
                const sf::Texture& texture, sf::IntRect textureRect)
-        :   name( std::move( name ) ),
-            sprite( texture, textureRect ),
-            sfxService( sfxService ) {
+    : name(std::move(name)), sprite(texture, textureRect), sfxService(sfxService) {
     loadAnimations(animations);
 }
 
 Entity::Entity(std::string name, const SfxService& sfxService,
-               const std::optional<const config::ConfigTable>& animations,
-               sf::Sprite entitySprite)
-        :   name(std::move(name)),
-            sprite(std::move(entitySprite)),
-            sfxService( sfxService ) {
+               const std::optional<const config::ConfigTable>& animations, sf::Sprite entitySprite)
+    : name(std::move(name)), sprite(std::move(entitySprite)), sfxService(sfxService) {
     loadAnimations(animations);
 }
 
@@ -103,13 +91,8 @@ void Entity::loadAnimations(const std::optional<const config::ConfigTable>& anim
         const config::ConfigTable& t = animation_config.value();
         for (auto it = t.begin(); it != t.end(); ++it) {
             if (it.isTable()) {
-<<<<<<< src/entities/src/Entity.cpp
-                std::string anim_name{ it.key() };
-                animations.insert({ anim_name, Animation(sprite, it.table().value()) });
-=======
                 std::string animation_name{ it.key() };
                 animations.insert({ animation_name, Animation(sprite, it.table().value()) });
->>>>>>> src/entities/src/Entity.cpp
             }
         }
     }
@@ -175,7 +158,7 @@ void Entity::loadFrom(const config::ConfigTable& config) {
     enableAnimation();
     setPosition(config.value<sf::Vector2f>({ "position" }));
     setSpecifier(config.value<int>({ "specifier" }));
-    setGlobalMapId(config.value<int>({"global_map_id"}));
+    setGlobalMapId(config.value<int>({ "global_map_id" }));
     sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
 }
 

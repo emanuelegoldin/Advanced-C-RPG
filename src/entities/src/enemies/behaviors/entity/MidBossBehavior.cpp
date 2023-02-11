@@ -4,7 +4,7 @@ struct Impact : CombatBehavior {
   public:
     Impact(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
-    CombatResult execute(Entity& source, Entity& target) {
+    CombatResult execute(CollidableEntity& source, CollidableEntity& target) {
         uint32_t damage = target.getHp();
         uint32_t direct_damage = target.receiveDamage(damage);
         source.receiveDamage(damage);
@@ -21,7 +21,7 @@ struct Charge : CombatBehavior {
   public:
     Charge(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
-    CombatResult execute(Entity& source, [[maybe_unused]] Entity& target) {
+    CombatResult execute(CollidableEntity& source, [[maybe_unused]] CollidableEntity& target) {
         return { .action_name = getActionName(),
                  .action_result =
                      fmt::format("The {} looks at you menacingly.\nIt is up to something...",
@@ -32,7 +32,7 @@ struct Charge : CombatBehavior {
 struct Compact : CombatBehavior {
     Compact(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
-    CombatResult execute(Entity& source, [[maybe_unused]] Entity& target) {
+    CombatResult execute(CollidableEntity& source, [[maybe_unused]] CollidableEntity& target) {
         source.setShieldScore(source.getShieldScore() + 1);
         return { .action_name = getActionName(),
                  .action_result = fmt::format("The {} is getting denser.\nIt is now at +{} shield",
@@ -62,7 +62,8 @@ struct MidBossAi : CombatBehavior {
         : CombatBehavior(), behavior_choices_{ behavior_routes }, gen_(std::random_device()()),
           dist_(0.0, 1.0) {}
 
-    CombatResult execute([[maybe_unused]] Entity& source, [[maybe_unused]] Entity& target) {
+    CombatResult execute([[maybe_unused]] CollidableEntity& source,
+                         [[maybe_unused]] CollidableEntity& target) {
         return {};
     }
     bool isConditional() override { return true; }
