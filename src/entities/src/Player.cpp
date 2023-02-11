@@ -7,8 +7,8 @@
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
-    : CollidableEntity(initialValues, loader, sfxService),
-      combat_action_ {CombatAction::None}, animation_{ AnimationType::Idle },
+    : CollidableEntity(initialValues, loader, sfxService), combat_action_{ CombatAction::None },
+      animation_{ AnimationType::Idle },
       max_hp_(initialValues.value<uint32_t>({ "entity", "max_hp" })),
       level_{ initialValues.value<uint32_t>({ "entity", "level" }) }, experience_until_next_level_{
           initialValues.value<uint32_t>({ "entity", "exp_until_next_lvl" })
@@ -99,8 +99,8 @@ CombatResult Player::performCombatAction(Entity& target) {
             playSfx("sword_hit_2");
             return { .action_name = "basic attack",
                      .action_result =
-                         fmt::format("You swing your imaginary sword and inflict {} damage.",
-                                     direct_damage, target.getName(), target.getHp()) };
+                         fmt::format("You attack the enemy and inflict {} damage.", direct_damage,
+                                     target.getName(), target.getHp()) };
         }
         default: {
             playSfx("human_dash_2");
