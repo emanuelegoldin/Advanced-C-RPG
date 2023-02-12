@@ -45,7 +45,7 @@ type_specifier=1
 
 [quest]
 id=1
-reward_item_id=3
+reward_item_id=2
 reward_item_quantity=1
 
 [init]
