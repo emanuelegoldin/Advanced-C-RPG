@@ -1,8 +1,10 @@
-[entity]
-movement_speed=100.0
+[game_object]
 texture="assets/characters/player.png"
 texture_area=[0, 0, 288, 240]
 name="player"
+
+[entity]
+movement_speed=100.0
 max_hp=10
 hp=10
 attack=2

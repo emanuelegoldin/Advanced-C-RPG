@@ -5,17 +5,17 @@
 
 GameObject::GameObject(const config::Config& initialValues, const ResourceLoader& loader,
                        const SfxService& sfxService)
-    : GameObject(initialValues.value<std::string>({"entity", "name" }), sfxService,
+    : GameObject(initialValues.value<std::string>({"game_object", "name" }), sfxService,
                  initialValues.table({ "animation" }),
-                 loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
-                               initialValues.value<sf::IntRect>({ "entity", "texture_area" }))) {}
+                 loader.getTexture(initialValues.value<std::string>({ "game_object", "texture" }),
+                               initialValues.value<sf::IntRect>({ "game_object", "texture_area" }))) {}
 
 GameObject::GameObject(const config::ConfigTable& initialValuesTable, const ResourceLoader& loader,
                        const SfxService& sfxService)
-    : GameObject(initialValuesTable.value<std::string>({"entity", "name" }), sfxService,
-                 initialValuesTable.table({ "entity", "animation" }),
-                 loader.getTexture(initialValuesTable.value<std::string>({ "entity", "texture" })),
-                 initialValuesTable.value<sf::IntRect>({ "entity", "texture_area" })) {}
+    : GameObject(initialValuesTable.value<std::string>({"game_object", "name" }), sfxService,
+                 initialValuesTable.table({ "animation" }),
+                 loader.getTexture(initialValuesTable.value<std::string>({ "game_object", "texture" })),
+                 initialValuesTable.value<sf::IntRect>({ "game_object", "texture_area" })) {}
 
 GameObject::GameObject(std::string name, const SfxService& sfxService,
                        const std::optional<const config::ConfigTable>& animations,

@@ -1,8 +1,10 @@
-[entity]
-movement_speed=100.0
+[game_object]
 texture="assets/characters/merchant.png"
 texture_area=[ 0, 0, 245, 50 ]
 name="Trevor"
+
+[entity]
+movement_speed=100.0
 hp=120
 attack=10
 shield=3
