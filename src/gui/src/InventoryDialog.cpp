@@ -11,7 +11,9 @@ InventoryDialog::InventoryDialog(sf::Vector2f position, sf::Vector2f dimensions,
       font(loader.getFont(initialValues.value<std::string>({ "font" }))) {
     mainFrame.setPosition(position);
     mainFrame.setSize(dimensions);
-    mainFrame.setFillColor(sf::Color(10, 10, 10, 100));
+    mainFrame.setFillColor(
+            initialValues.value<sf::Color>({ "background_color" })
+            );
 
     inventoryGrid.setTexture(&loader.getTexture(configValues.value<std::string>({ "texture" })));
     inventoryGrid.setPosition({ 50, 50 });
@@ -120,6 +122,8 @@ void InventoryDialog::updateArmorCell(EquipmentSlot target_slot,
         } else {
             cell->updateContainedItem(Inventory::no_item, sf::Sprite(), 0);
         }
+    } else {
+        children[target_cell_id]->updateContainedItem(Inventory::no_item, sf::Sprite(), 0);
     }
 }
 
@@ -201,6 +205,8 @@ sf::Vector2f InventoryDialog::getScaleVector(const sf::RenderTarget& target) {
 }
 
 void InventoryDialog::handleEvent(const sf::Event& event) {
+    updateItemCells();
+    updateArmorCells();
     // ignore events if inventory is not shown
     if (state == InventoryDialogState::Hidden) {
         return;
@@ -251,8 +257,6 @@ void InventoryDialog::handleEvent(const sf::Event& event) {
             }
         }
     }
-    updateItemCells();
-    updateArmorCells();
     isScaled = false;
 }
 

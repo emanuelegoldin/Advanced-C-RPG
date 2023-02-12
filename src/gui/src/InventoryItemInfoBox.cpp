@@ -3,7 +3,27 @@
 InventoryItemInfoBox::InventoryItemInfoBox(sf::Vector2f position,
                                            const config::Config& initialValues,
                                            const ResourceLoader& loader, const sf::Font& font)
-    : UiComponent(), itemId(0), font(font) {
+                : UiComponent(),
+                itemId(0),
+                font(font),
+                item_sprite_position(
+                        initialValues.value<sf::Vector2f>({ "item_info_box", "configuration", "item_sprite_position" })
+                        ),
+                item_sprite_size(
+                        initialValues.value<sf::Vector2f>({ "item_info_box", "configuration", "item_sprite_size" })
+                        ),
+                item_description_position(
+                        initialValues.value<sf::Vector2f>({ "item_info_box", "configuration", "item_description_position" })
+                        ),
+                font_size(
+                        initialValues.value<int>({ "item_info_box", "configuration", "font_size" })
+                        ),
+                font_outline_thickness(
+                      initialValues.value<float>({ "item_info_box", "configuration", "font_outline_thickness" })
+                      ),
+                font_letter_spacing(
+                      initialValues.value<float>({ "item_info_box", "configuration", "font_letter_spacing" })
+                ) {
     itemInfoGrid.setPosition(position);
     itemInfoGrid.setTexture(
         &loader.getTexture(initialValues.value<std::string>({ "item_info_texture" })));

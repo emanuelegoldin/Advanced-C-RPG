@@ -1,62 +1,41 @@
 #pragma once
 
-#include "Animation.h"
+#include "GameObject.h"
+#include "Hitbox.h"
+
 #include "Config.h"
 #include "ResourceLoader.h"
-#include "SfxService.h"
 
-#include "Saveable.h"
-
-class Entity : public Saveable {
-  protected:
-    bool animate_ = true;
-    float movementSpeed;
-    sf::FloatRect lastPosition;
-    sf::Sprite sprite;
-    std::unordered_map<std::string, Animation> animations;
-    const SfxService& sfxService;
-    sf::Sound sfx;
-
-    void loadAnimations(const std::optional<const config::ConfigTable>& animation_config);
-    AnimationResult updateAnimation(sf::Time dTime, const std::string& animation);
-    void playSfx(const std::string& sfxName);
-
-  protected:
-    const std::string name;
+class Entity : public GameObject {
+protected:
     uint32_t hp;
     uint32_t base_attack_value;
     uint32_t shield_score;
     uint32_t base_initiative;
     uint32_t experience;
+    float movementSpeed;
+    Hitbox hitbox;
 
-  public:
+public:
     Entity([[maybe_unused]] const config::Config& initialValues,
            [[maybe_unused]] const ResourceLoader& loader, const SfxService& sfxService);
-    virtual ~Entity() = default;
+    virtual ~Entity() {}
 
-    virtual sf::Vector2f getPosition() const;
-    virtual void setPosition(float x, float y);
-    virtual void setPosition(sf::Vector2f position);
-    void setLastPosition(float x, float y);
-    void setLastPosition(sf::Vector2f position);
-    virtual sf::FloatRect getGlobalBounds() const;
-    sf::Vector2i getGridPosition(int gridSize) const;
-    const sf::FloatRect& getLastPosition() const;
-    float getMovementSpeed() const;
-    void setMovementSpeed(float speed);
-    const sf::Sprite& getSprite() const;
-    float rotation() const;
-    void scaleSprite(sf::Vector2f scale);
+    void initHitbox(sf::Vector2f position, sf::Vector2f offset, sf::Vector2f size);
+    void renderHitbox(sf::RenderTarget& target);
 
-    virtual void update(sf::Time dTime) = 0;
-    virtual void render(sf::RenderTarget& target) const = 0;
-    virtual void move(sf::Time dTime) = 0;
+    sf::Vector2f getPosition() const override;
+    void setPosition(float x, float y) override;
+    void setPosition(sf::Vector2f position) override;
+    sf::FloatRect getGlobalBounds() const override;
 
-    const std::string& getName() const;
     uint32_t getHp() const;
     uint32_t getBaseAttackValue() const;
     uint32_t getShieldScore() const;
     virtual bool isAlive() const;
+
+    float getMovementSpeed() const;
+    void setMovementSpeed(float speed);
 
     void setHp(uint32_t new_amount);
     void setShieldScore(uint32_t new_amount);
@@ -64,10 +43,7 @@ class Entity : public Saveable {
     virtual uint32_t getInitiative();
     virtual uint32_t getExperience() const;
     virtual uint32_t receiveDamage(uint32_t damage_value);
-    void disableAnimation();
-    void enableAnimation();
-    bool isAnimationActive() const;
 
-    virtual void saveTo(config::ConfigTable& target) const override;
-    virtual void loadFrom(const config::ConfigTable& config) override;
+    void saveTo(config::ConfigTable& target) const override;
+    void loadFrom(const config::ConfigTable& config) override;
 };

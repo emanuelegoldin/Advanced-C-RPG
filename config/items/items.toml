@@ -1,117 +1,117 @@
 [[items]]
 id=1
-name="Sword"
 description="A simple iron sword."
 effect_description="+10 Damage"
-texture="assets/items/weapons.png"
-texture_area=[160, 544, 32, 32]
 damage=10
 type="WEAPON"
+name="Sword"
+texture="assets/items/weapons.png"
+texture_area=[160, 544, 32, 32]
 
 [[items]]
 id=2
-name="Hammer"
 description="An iron hammer decorated with gold and diamonds."
 effect_description="+15 Damage"
-texture="assets/items/weapons.png"
-texture_area=[0, 224, 32, 32]
 damage=15
 type="WEAPON"
+name="Hammer"
+texture="assets/items/weapons.png"
+texture_area=[0, 224, 32, 32]
 
 [[items]]
 id=3
-name="Axe"
-description="This axe holds the power of fire and ice. Whatever that means..."
+description="This axe holds the power of fire and ice.\nWhatever that means..."
 effect_description="+18 Damage"
-texture="assets/items/weapons.png"
-texture_area=[64, 1312, 32, 32]
 damage=18
 type="WEAPON"
+name="Axe"
+texture="assets/items/weapons.png"
+texture_area=[64, 1312, 32, 32]
 
 [[items]]
 id=4
-name="Healing potion"
 description="Restores 10 HP."
 effect_description="+10 HP"
-texture="assets/items/potions/Crimson.png"
-texture_area=[0, 0, 32, 32]
 healing_power=10
 type="HEALING_POTION"
+name="Healing potion"
+texture="assets/items/potions/Crimson.png"
+texture_area=[0, 0, 32, 32]
 
 [[items]]
 id=5
-name="Stamina potion"
 description="Restores 10 SP."
 effect_description="+10 SP"
+type="STAMINA_POTION"
+name="Stamina potion"
 texture="assets/items/potions/Light Green.png"
 texture_area=[0, 0, 32, 32]
-type="STAMINA_POTION"
 
 [[items]]
 id=6
-name="Mana potion"
 description="Restores 15 MP."
 effect_description="+15 MP"
+type="MANA_POTION"
+name="Mana potion"
 texture="assets/items/potions/Aqua.png"
 texture_area=[0, 0, 32, 32]
-type="MANA_POTION"
 
 [[items]]
 id=7
-name="Leather Leggings"
 description="A bit thight, but comfy."
 effect_description="+1 Armor"
-texture="assets/items/equipment.png"
-texture_area=[32, 320, 32, 32]
 armor_protection=1
 type="LEG_ARMOR"
+name="Leather Leggings"
+texture="assets/items/equipment.png"
+texture_area=[32, 320, 32, 32]
 
 [[items]]
 id=8
-name="Leather Helmet"
 description="Watch your head!"
 effect_description="+1 Armor"
-texture="assets/items/equipment.png"
-texture_area=[32, 256, 32, 32]
 armor_protection=1
 type="HEAD_ARMOR"
+name="Leather Helmet"
+texture="assets/items/equipment.png"
+texture_area=[32, 256, 32, 32]
 
 [[items]]
 id=9
-name="Leather Vest"
 description="A stylish piece made of dead animals."
 effect_description="+2 Armor"
-texture="assets/items/equipment.png"
-texture_area=[32, 288, 32, 32]
 armor_protection=2
 type="BODY_ARMOR"
+name="Leather Vest"
+texture="assets/items/equipment.png"
+texture_area=[32, 288, 32, 32]
 
 [[items]]
 id=10
-name="Iron Helmet"
 description="A simple iron helmet."
 effect_description="+2 Armor"
-texture="assets/items/equipment.png"
-texture_area=[128, 256, 32, 32]
 armor_protection=2
 type="HEAD_ARMOR"
+name="Iron Helmet"
+texture="assets/items/equipment.png"
+texture_area=[128, 256, 32, 32]
 
 [[items]]
 id=11
-name="Iron Breastplate"
 description="A simple iron breastplate."
 effect_description="+4 Armor"
-texture="assets/items/equipment.png"
-texture_area=[128, 288, 32, 32]
 armor_protection=4
 type="BODY_ARMOR"
+name="Iron Breastplate"
+texture="assets/items/equipment.png"
+texture_area=[128, 288, 32, 32]
 
 [[items]]
 id=12
-name="Iron Leggings"
 description="Simple iron leggings."
 effect_description="+3 Armor"
-texture="assets/items/equipment.png"
-texture_area=[128, 320, 32, 32]
 armor_protection=3
 type="LEG_ARMOR"
+name="Iron Leggings"
+texture="assets/items/equipment.png"
+texture_area=[128, 320, 32, 32]

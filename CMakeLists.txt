@@ -17,6 +17,7 @@ if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
 else()
   target_compile_options(compile_flags INTERFACE -Wall -Wextra -Werror -Wpedantic -std=c++20
     -Wno-class-memaccess # suppressed due to rapidjson using memcpy() to set class members
+    -Wno-deprecated # suppressed due to rapidjson using deprecated iterator template inheritance
     $<$<CONFIG:RELEASE>:-O3>
     $<$<CONFIG:DEBUG>:-O0>
     $<$<CONFIG:DEBUG>:-g>

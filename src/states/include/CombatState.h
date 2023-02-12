@@ -7,12 +7,14 @@
 #include "Player.h"
 #include "State.h"
 #include "enemies/Enemy.h"
+#include "InteractDialog.h"
 
 class CombatState : public State {
   private:
     inline static const std::string state_config_file = "combat";
     inline static const std::string menu_config_file = "combat_menu";
     inline static const std::string dialog_config_file = "combat_dialog";
+    inline static const std::string interact_dialog_config_file = "interact_dialog";
 
     enum class CombatOrder {
         CombatStart,
@@ -36,6 +38,7 @@ class CombatState : public State {
     sf::RenderTexture renderTexture;
 
     DialogBox feedback_dialog_;
+    InteractDialog interaction_dialog_;
     CombatMenu<sf::Text> combat_menu_;
     std::unordered_map<int, Player::CombatAction> combat_actions_;
 

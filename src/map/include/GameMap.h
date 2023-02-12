@@ -19,11 +19,12 @@
 #include "enemies/Slime.h"
 #include "MusicService.h"
 #include "SfxService.h"
-
 #include "Config.h"
 #include "ItemLoader.h"
-
 #include "Saveable.h"
+#include "npcs/NPC.h"
+#include "npcs/Boney.h"
+#include "EntityManager.h"
 
 class GameMap : public Saveable {
   private:
@@ -46,20 +47,18 @@ class GameMap : public Saveable {
 
     MusicService& musicService;
     SfxService& sfxService;
-
-    const ItemLoader& itemLoader;
-    std::vector<std::unique_ptr<Slime>> slimes;
-    std::vector<std::unique_ptr<Item>> items;
+    EntityManager entityManager;
 
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
     void parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                         const config::Config& slime_config, const ResourceLoader& loader);
+                         const std::unordered_map<std::string, config::Config>& entityConfigs,
+                         const ResourceLoader& loader);
 
-    sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
+    sf::Vector2f calculatePositionAfterWorldBoundsCollision(const Entity& entity,
                                                             sf::Vector2f currentPosition) const;
     sf::Vector2f
-    calculatePositionAfterPlayerTileCollision(const CollidableEntity& entity,
+    calculatePositionAfterPlayerTileCollision(const Entity& entity,
                                               sf::Vector2f currentEntityPosition) const;
 
     void renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGridPosition,
@@ -82,13 +81,13 @@ class GameMap : public Saveable {
                                 const sf::FloatRect& playerBounds);
 
     void loadEntities(const config::ConfigTable& config);
-    void loadItems(const config::ConfigTable& config);
+    void saveAllEntities(config::ConfigTable& target) const;
 
-  public:
-    GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService);
+public:
+    GameMap(const ItemLoader& itemLoader, const ResourceLoader& loader, MusicService& musicService, SfxService& sfxService);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
-              const config::Config& slime_config, const ResourceLoader& loader,
+              const std::unordered_map<std::string, config::Config>& entityConfigs, const ResourceLoader& loader,
               sf::Vector2f viewSize);
 
     void openGate();
@@ -96,10 +95,8 @@ class GameMap : public Saveable {
     int getGridSize() const;
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
-    std::vector<std::unique_ptr<Slime>>& getSlimes();
-    std::vector<std::unique_ptr<Item>>& getItems();
     void updateViewGridPosition(const sf::View& view);
-    sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
+    sf::Vector2f calculatePositionAfterCollisions(const Entity& entity) const;
     void updateAudio(sf::Vector2f position);
     void updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPosition);
     void playZone1Audio();
@@ -107,6 +104,7 @@ class GameMap : public Saveable {
     bool isInZone1(sf::Vector2f position);
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
+    EntityManager &getEntityManager();
 
     void saveTo(config::ConfigTable& target) const override;
     void loadFrom(const config::ConfigTable& config) override;

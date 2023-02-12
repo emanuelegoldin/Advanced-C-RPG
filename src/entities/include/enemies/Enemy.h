@@ -6,10 +6,10 @@
 #include <string>
 #include <utility>
 
-#include "CollidableEntity.h"
+#include "Entity.h"
 #include "CombatResult.h"
 
-class Enemy : public CollidableEntity {
+class Enemy : public Entity {
   private:
     bool in_combat_;
 
@@ -18,13 +18,13 @@ class Enemy : public CollidableEntity {
   protected:
     void setInCombat(bool in_combat);
 
-  public:
+public:
     Enemy(const config::Config& initialValues, const ResourceLoader& loader,
           const SfxService& sfxService);
 
     bool isInCombat() const;
     bool isDefeated() const;
-    bool isOnMap() const;
+    bool isOnMap() const override;
 
     virtual void startCombat();
     virtual void finishCombat();

@@ -1,15 +1,14 @@
 #include "Item.h"
 
-#include <fmt/core.h>
-
 Item::Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader)
     : itemId(itemConfig.value<uint32_t>({ "id" })),
+      name(itemConfig.value<std::string>({ "name" })),
       description(itemConfig.value<std::string>({ "description" })),
       effectDescription(itemConfig.value<std::string>({ "effect_description" })),
       texture(loader.getTexture(itemConfig.value<std::string>({ "texture" }))),
-      textureArea(itemConfig.value<sf::IntRect>({ "texture_area" })), sprite(sf::Sprite(texture)),
+      textureArea(itemConfig.value<sf::IntRect>({ "texture_area" })),
+      sprite(sf::Sprite(texture, textureArea)),
       equipmentSlot(EquipmentSlot::None) {
-    sprite.setTextureRect(textureArea);
 }
 
 Item::~Item() = default;
@@ -30,29 +29,12 @@ const std::string& Item::getItemEffectDescription() const {
     return effectDescription;
 }
 
-void Item::saveTo(config::ConfigTable& target) const {
-    sf::Vector2f position = sprite.getPosition();
-    target.set({ "id" }, itemId);
-    target.set({ "position" }, std::move(position));
-}
-
-void Item::useItem(Player& player, [[maybe_unused]] Entity& targetEntity) {
+void Item::useItem(Player& player, [[maybe_unused]] GameObject& targetEntity) {
     player.getInventory().removeItemsFromInventory(getItemId(), 1);
 }
 
 void Item::useItem(Player& player) {
     player.getInventory().removeItemsFromInventory(getItemId(), 1);
-}
-
-void Item::loadFrom(const config::ConfigTable& config) {
-    auto id = config.value<uint32_t>({ "id" });
-
-    if (itemId != id) {
-        throw std::invalid_argument(fmt::format(
-            "Invalid load: Tried to load item with id {} using save data from id {}.", itemId, id));
-    }
-
-    sprite.setPosition(config.value<sf::Vector2f>({ "position" }));
 }
 
 void Item::unequip([[maybe_unused]] Player& player){};
@@ -63,4 +45,8 @@ EquipmentSlot Item::getEquipmentSlot() const {
 
 bool Item::isEquipable() const {
     return equipmentSlot != EquipmentSlot::None;
+}
+
+const std::string &Item::getItemName() const {
+    return name;
 }

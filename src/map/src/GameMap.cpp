@@ -10,12 +10,12 @@ static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
 
 /*-- GameMap implemenation --*/
 
-GameMap::GameMap(const ItemLoader& itemLoader, MusicService& musicService, SfxService& sfxService)
-    : musicService(musicService), sfxService(sfxService), itemLoader(itemLoader) {}
+GameMap::GameMap(const ItemLoader& itemLoader, const ResourceLoader& loader, MusicService& musicService, SfxService& sfxService)
+    : musicService(musicService), sfxService(sfxService), entityManager(itemLoader, loader, sfxService) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
-                   const config::Config& slime_config, const ResourceLoader& loader,
-                   sf::Vector2f viewSize) {
+                   const std::unordered_map<std::string, config::Config>& entityConfigs,
+                   const ResourceLoader& loader, sf::Vector2f viewSize) {
     // Set standard player spawn. Will be overridden by spawn object defined in the map.
     playerSpawn = { 32.f, 64.f };
 
@@ -54,7 +54,7 @@ void GameMap::init(const std::filesystem::path& root_path, const config::Config&
         } else if (layer.getType() == "imagelayer") {
             background.loadFromFile(layer.getImage());
         } else if (layer.getType() == "objectgroup") {
-            parseMapObjects(layer.getLayerObjects(), slime_config, loader);
+            parseMapObjects(layer.getLayerObjects(), entityConfigs, loader);
         }
     }
 
@@ -77,21 +77,10 @@ void GameMap::parseTileHitboxes(const std::string& tileSetJson) {
 }
 
 void GameMap::parseMapObjects(const std::vector<LayerObject>& layerObjects,
-                              const config::Config& slime_config, const ResourceLoader& loader) {
-    for (const LayerObject& layerObject : layerObjects) {
-        const auto& objectClass = layerObject.getObjectClass();
-        if (objectClass == "spawn") {
-            playerSpawn = { layerObject.getX(), layerObject.getY() };
-        } else if (objectClass == "item") {
-            Item item = itemLoader.loadItemFromId(layerObject.getItemId());
-            item.getSprite().setPosition(layerObject.getX(), layerObject.getY());
-            items.emplace_back(std::make_unique<Item>(item));
-        } else if (objectClass == "enemy") {
-            auto slime = std::make_unique<Slime>(slime_config, loader, sfxService);
-            slime->setPosition(layerObject.getX(), layerObject.getY());
-            slimes.emplace_back(std::move(slime));
-        }
-    }
+                              const std::unordered_map<std::string, config::Config>& entityConfigs,
+                              [[maybe_unused]] const ResourceLoader& loader) {
+    entityManager.loadEntitiesFromLayerObjects(layerObjects, entityConfigs);
+    playerSpawn = entityManager.getDefaultPlayerSpawn();
 }
 
 std::string GameMap::readFile(const std::string& filename) {
@@ -125,14 +114,14 @@ unsigned GameMap::calculateVectorIndex(unsigned x, unsigned y, int width) {
     return x + y * width;
 }
 
-sf::Vector2f GameMap::calculatePositionAfterCollisions(const CollidableEntity& entity) const {
+sf::Vector2f GameMap::calculatePositionAfterCollisions(const Entity& entity) const {
     sf::Vector2f currentPosition =
         calculatePositionAfterWorldBoundsCollision(entity, entity.getPosition());
     return calculatePositionAfterPlayerTileCollision(entity, currentPosition);
 }
 
 sf::Vector2f
-GameMap::calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
+GameMap::calculatePositionAfterWorldBoundsCollision(const Entity& entity,
                                                     sf::Vector2f currentPosition) const {
     sf::FloatRect entityBounds = entity.getGlobalBounds();
     sf::Vector2f worldSizeF(worldSize);
@@ -150,7 +139,7 @@ GameMap::calculatePositionAfterWorldBoundsCollision(const CollidableEntity& enti
 }
 
 sf::Vector2f
-GameMap::calculatePositionAfterPlayerTileCollision(const CollidableEntity& entity,
+GameMap::calculatePositionAfterPlayerTileCollision(const Entity& entity,
                                                    sf::Vector2f currentEntityPosition) const {
     sf::Vector2i gridPosition = entity.getGridPosition(gridSize);
     sf::FloatRect entityBounds = entity.getGlobalBounds();
@@ -256,14 +245,6 @@ sf::Vector2f GameMap::getPlayerSpawn() const {
     return playerSpawn;
 }
 
-std::vector<std::unique_ptr<Item>>& GameMap::getItems() {
-    return items;
-}
-
-std::vector<std::unique_ptr<Slime>>& GameMap::getSlimes() {
-    return slimes;
-}
-
 void GameMap::updateViewGridPosition(const sf::View& view) {
     viewGridPosition = sf::Vector2i(static_cast<int>(view.getCenter().x) / 16,
                                     static_cast<int>(view.getCenter().y) / 16);
@@ -306,11 +287,8 @@ void GameMap::render(sf::RenderTarget& target) const {
             tileMapRender[i - 1].render(target, viewGridPosition);
         }
     }
-    for (const auto& item : items) {
-        target.draw(item->getSprite());
-    }
-    for (const auto& slime : slimes) {
-        slime->render(target);
+    for (auto &entity : entityManager.getAllEntities()) {
+        entity->render(target);
     }
 }
 
@@ -352,51 +330,39 @@ bool GameMap::isInsideWorldGrid(sf::Vector2i gridPosition) const {
 }
 
 void GameMap::saveTo(config::ConfigTable& target) const {
-    saveAll(slimes, target, "entities");
-    saveAll(items, target, "items");
+    saveAllEntities(target);
 
     target.set({ "gateOpen" }, gateOpen);
 }
 
-template <class T>
-static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
-                           config::ConfigTable& target, const std::string& table_name) {
-    target.createArrayOfTables({ table_name }, saveables.size());
-    std::vector<config::ConfigTable> tables = target.arrayOfTables({ table_name });
+void GameMap::saveAllEntities(config::ConfigTable& target) const {
+    auto &entities = entityManager.getAllEntities();
+    target.createArrayOfTables({ "entities" }, entityManager.getNumberOfEntities());
 
-    for (size_t i = 0; i < saveables.size(); ++i) {
-        const auto& saveable = saveables[i];
-        auto& table = tables[i];
-        saveable->saveTo(table);
+    size_t idx = 0;
+    for (auto &entity : entities) {
+        std::vector<config::ConfigTable> tables = target.arrayOfTables({"entities"});
+        auto &table = tables[idx++];
+        entity->saveTo(table);
     }
 }
 
 void GameMap::loadFrom(const config::ConfigTable& config) {
     loadEntities(config);
-    loadItems(config);
 
     gateOpen = config.value<decltype(gateOpen)>({ "gateOpen" });
 }
 
 void GameMap::loadEntities(const config::ConfigTable& config) {
-    auto entitiy_entires = config.arrayOfTables({ "entities" });
-    size_t entity_load_count = std::min(entitiy_entires.size(), slimes.size());
-
-    for (size_t i = 0; i < entity_load_count; ++i) {
-        slimes[i]->loadFrom(entitiy_entires[i]);
+    auto &entity_entries = config.arrayOfTables({ "entities" });
+    for (auto &entity_entry : entity_entries) {
+        auto entity = entityManager.getEntityById(entity_entry.value<int>({ "global_map_id" }));
+        if (entity.has_value()) {
+            entity.value().get().loadFrom(entity_entry);
+        }
     }
 }
 
-void GameMap::loadItems(const config::ConfigTable& config) {
-    items.clear();
-    auto item_entries = config.arrayOfTables({ "items" });
-
-    for (size_t i = 0; i < item_entries.size(); ++i) {
-        const auto& item_config = item_entries[i];
-        uint32_t item_id = item_config.value<uint32_t>({ "id" });
-
-        std::unique_ptr<Item> item = std::make_unique<Item>(itemLoader.loadItemFromId(item_id));
-        item->loadFrom(item_config);
-        items.emplace_back(std::move(item));
-    }
+EntityManager& GameMap::getEntityManager() {
+    return entityManager;
 }

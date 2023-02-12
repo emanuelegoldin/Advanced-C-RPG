@@ -33,7 +33,8 @@ struct HalveLife : CombatBehavior {
 struct Aim : CombatBehavior {
     Aim(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
-    CombatResult execute([[maybe_unused]] Entity& source, [[maybe_unused]] Entity& target) {
+    CombatResult execute([[maybe_unused]] Entity& source,
+                         [[maybe_unused]] Entity& target) {
         return { .action_name = getActionName(),
                  .action_result =
                      fmt::format("{} prepares to launch a powerful attack.", source.getName()) };
@@ -60,7 +61,8 @@ struct FinalBossAi : CombatBehavior {
         : CombatBehavior(), behavior_choices_{ behavior_routes }, gen_(std::random_device()()),
           dist_(0.0, 1.0) {}
 
-    CombatResult execute([[maybe_unused]] Entity& source, [[maybe_unused]] Entity& target) {
+    CombatResult execute([[maybe_unused]] Entity& source,
+                         [[maybe_unused]] Entity& target) {
         return {};
     }
     bool isConditional() override { return true; }

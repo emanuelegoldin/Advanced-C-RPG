@@ -1,13 +1,18 @@
-[entity]
-movement_speed=100.0
+[game_object]
 texture="assets/characters/slime.png"
 texture_area=[ 0, 10, 145, 150 ]
-name="slime"
+name="Slime"
+
+[entity]
+movement_speed=100.0
 hp=5
 attack=1
 shield=0
 initiative=70
 exp=1
+
+[enemy]
+type_specifier=1
 
 [collidable_entity]
 hitbox_offset=[0, 0]

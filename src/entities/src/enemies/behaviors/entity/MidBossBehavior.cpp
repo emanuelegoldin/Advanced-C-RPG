@@ -62,7 +62,8 @@ struct MidBossAi : CombatBehavior {
         : CombatBehavior(), behavior_choices_{ behavior_routes }, gen_(std::random_device()()),
           dist_(0.0, 1.0) {}
 
-    CombatResult execute([[maybe_unused]] Entity& source, [[maybe_unused]] Entity& target) {
+    CombatResult execute([[maybe_unused]] Entity& source,
+                         [[maybe_unused]] Entity& target) {
         return {};
     }
     bool isConditional() override { return true; }

@@ -8,9 +8,7 @@
 #include "UiComponent.h"
 
 template <class T>
-concept Renderable = requires(T a) {
-    std::same_as<sf::Drawable, T>;
-};
+concept Renderable = std::is_base_of_v<sf::Drawable, T>;
 
 template <class T>
 concept Movable = requires(T a) {
@@ -172,7 +170,7 @@ class CombatMenu : public UiComponent {
                 moveCursorLeft();
             } else if (event.key.code == sf::Keyboard::D) {
                 moveCursorRight();
-            } else if (event.key.code == sf::Keyboard::Enter) {
+            } else if (event.key.code == sf::Keyboard::E) {
                 show_on_screen_ = false;
             }
             if (handleOtherKeys(event.key)) {

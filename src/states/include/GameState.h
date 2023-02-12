@@ -16,6 +16,7 @@
 #include "enemies/Slime.h"
 
 #include "Save.h"
+#include "InteractDialog.h"
 
 class GameState : public State {
   private:
@@ -39,7 +40,9 @@ class GameState : public State {
     sf::Sprite renderSprite;
 
     DialogBox stats_dialog_;
+    DialogBox npc_dialog_;
     TimedUi<DialogBox> message_dialog_;
+    InteractDialog interaction_dialog_;
 
     MenuResult pause_result_;
 
@@ -51,7 +54,10 @@ class GameState : public State {
     void initView();
     void updateView();
     void checkForEnemyCollision();
+    std::optional<std::reference_wrapper<NPC>> checkForNPCCollision();
+    std::optional<std::reference_wrapper<ItemObject>> checkForItemCollision();
     void interactWithItem();
+    void interactWithNPC();
     void initStatsDialog();
     void showStatsDialog(sf::RenderTarget& target);
     void playSfx(const std::string& sfxName);
@@ -60,6 +66,9 @@ class GameState : public State {
 
     void showPauseMenu();
     void handlePauseMenuResult();
+
+    void showNPCDialog(sf::RenderTarget& target);
+    void updateNPCDialog(NPC& npc);
 
     void updateCombatCooldown();
     void activateCombatCooldown();

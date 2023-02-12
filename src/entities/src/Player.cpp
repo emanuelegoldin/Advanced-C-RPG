@@ -7,8 +7,13 @@
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
+<<<<<<< src/entities/src/Player.cpp
+    : Entity(initialValues, loader, sfxService),
+      combat_action_ {CombatAction::None}, animation_{ AnimationType::Idle },
+=======
     : CollidableEntity(initialValues, loader, sfxService), combat_action_{ CombatAction::None },
       animation_{ AnimationType::Idle },
+>>>>>>> src/entities/src/Player.cpp
       max_hp_(initialValues.value<uint32_t>({ "entity", "max_hp" })),
       level_{ initialValues.value<uint32_t>({ "entity", "level" }) }, experience_until_next_level_{
           initialValues.value<uint32_t>({ "entity", "exp_until_next_lvl" })
@@ -63,7 +68,7 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 
 void Player::move(sf::Time dTime) {
     lastPosition = hitbox.getGlobalBounds();
-    CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
+    Entity::setPosition(Entity::getPosition() + calculateVelocity(dTime));
     if (updateAnimation(dTime, move_animation_).reproduceSound) {
         int animationNumber = rand() % 3 + 1;
         std::string stepType = "human_step_stone";

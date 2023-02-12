@@ -7,8 +7,17 @@ LayerObject::LayerObject(const rapidjson::Value& value)
       visible{ value["visible"].GetBool() }, width{ value["width"].GetInt() },
       x{ value["x"].GetFloat() }, y{ value["y"].GetFloat() } {
 
-    if (objectClass == "item") {
-        itemId = value["properties"].GetArray()[0]["value"].GetInt();
+    if (value.HasMember("properties") && !value["properties"].GetArray().Empty()) {
+        for (auto &property : value["properties"].GetArray()) {
+            auto &prop_key = property.GetObject()["name"];
+            auto &prop_value = property.GetObject()["value"];
+            if (prop_key == "specifier") {
+                specifier = prop_value.GetInt();
+            }
+            if (prop_key == "quest") {
+                quest_id = prop_value.GetInt();
+            }
+        }
     }
 }
 

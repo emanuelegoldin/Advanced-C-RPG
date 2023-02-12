@@ -12,6 +12,7 @@ class DialogBox : public UiComponent {
   private:
     sf::RectangleShape background_;
     sf::Text text_;
+    sf::Text heading_;
     bool show_on_screen_ = false;
     sf::Vector2f scale_size_;
     sf::Vector2f scale_padding_;
@@ -39,6 +40,7 @@ class DialogBox : public UiComponent {
     float getHeight() const;
     void setPosition(const sf::Vector2f& position);
     void scaleToText();
+    void setHeadingText(const std::string& heading);
 
     virtual void update(sf::Vector2f mousePosView, sf::Vector2i mousePosWindow) override;
     virtual void render(sf::RenderTarget& target) override;

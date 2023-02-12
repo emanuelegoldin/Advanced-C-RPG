@@ -2,14 +2,15 @@
 
 #include <rapidjson/document.h>
 #include <SFML/Graphics.hpp>
-
+#include <optional>
 
 class LayerObject {
   private:
     std::string objectClass;
     int height;
     int id;
-    int itemId;
+    int specifier;
+    int quest_id = 0;
     std::string name;
     bool point;
     int rotation;
@@ -24,7 +25,8 @@ class LayerObject {
     [[nodiscard]] const std::string& getObjectClass() const { return objectClass; };
     [[nodiscard]] int getHeight() const { return height; };
     [[nodiscard]] int getId() const { return id; };
-    [[nodiscard]] int getItemId() const { return itemId; };
+    [[nodiscard]] int getSpecifierId() const { return specifier; };
+    [[nodiscard]] int getQuestId() const { return quest_id; };
     [[nodiscard]] const std::string& getName() const { return name; };
     [[nodiscard]] bool isPoint() const { return point; };
     [[nodiscard]] int getRotation() const { return rotation; };

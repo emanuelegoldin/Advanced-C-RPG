@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ConfigTable.h"
-#include "Entity.h"
+#include "GameObject.h"
 #include "EquipmentSlotEnum.h"
 #include "Saveable.h"
 

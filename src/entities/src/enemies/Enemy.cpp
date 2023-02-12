@@ -4,7 +4,7 @@
 
 Enemy::Enemy(const config::Config& initialValues, const ResourceLoader& loader,
              const SfxService& sfxService)
-    : CollidableEntity(initialValues, loader, sfxService) {}
+    : Entity(initialValues, loader, sfxService) {}
 
 bool Enemy::isInCombat() const {
     return in_combat_;

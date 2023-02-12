@@ -11,7 +11,7 @@ class Armor : public Item {
   public:
     Armor(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
 
-    void useItem(Player& player, Entity& targetEntity) override;
+    void useItem(Player& player, GameObject& targetEntity) override;
     void useItem(Player& player) override;
     virtual void unequip(Player& player) override;
 };

@@ -12,6 +12,7 @@ class CombatBehavior {
     CombatBehavior() : action_name_(""), initiative_{ 0 } {}
     CombatBehavior(const std::string& name, uint32_t initiative)
         : action_name_(name), initiative_(initiative) {}
+    virtual ~CombatBehavior() = default;
 
     /**
      * @brief Perform the combat action and return a corresponding status message.
