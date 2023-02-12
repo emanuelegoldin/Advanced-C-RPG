@@ -1,0 +1,52 @@
+[entity]
+movement_speed=0.0
+texture="assets/characters/skeleton.png"
+texture_area=[ 9, 208, 226, 33 ]
+name="Lorey McLoreface"
+hp=5
+attack=1
+shield=0
+initiative=70
+exp=1
+
+[collidable_entity]
+hitbox_offset=[-5, -10]
+hitbox_size=[49, 48]
+
+[animation]
+[animation.idle]
+sprite_width=34
+sprite_height=33
+offset_x=0
+offset_y=0
+between_sprite=30
+number_of_sprites=4
+frame_duration_seconds=0.30
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0
+
+[animation.defeated]
+sprite_width=16
+sprite_height=20
+offset_x=5
+offset_y=120
+between_sprite=16
+number_of_sprites=5
+frame_duration_seconds=0.15
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0
+
+[npc]
+type_specifier=4
+
+[init]
+[[init.dialog]]
+order_id=1
+text="I wonder what happened here ..."
+
+[[init.dialog]]
+order_id=2
+text="But maybe it’s better if I don’t know the answer ..."
+

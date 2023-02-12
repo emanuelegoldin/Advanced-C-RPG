@@ -1852,6 +1852,114 @@
                  "width":0,
                  "x":357.166666666667,
                  "y":2796.16666666667
+                }, 
+                {
+                 "class":"npc",
+                 "height":0,
+                 "id":10,
+                 "name":"ribbey",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":2
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":3065.16666666667,
+                 "y":3026.5
+                }, 
+                {
+                 "class":"npc",
+                 "height":0,
+                 "id":11,
+                 "name":"skulley",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":3
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":1570,
+                 "y":2730
+                }, 
+                {
+                 "class":"npc",
+                 "height":0,
+                 "id":12,
+                 "name":"lorey",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":4
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":166,
+                 "y":1684
+                }, 
+                {
+                 "class":"npc",
+                 "height":0,
+                 "id":13,
+                 "name":"shin",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":5
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":2603,
+                 "y":1272
+                }, 
+                {
+                 "class":"npc",
+                 "height":0,
+                 "id":14,
+                 "name":"boujee",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":6
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":1962,
+                 "y":174
+                }, 
+                {
+                 "class":"npc",
+                 "height":0,
+                 "id":15,
+                 "name":"psychey",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":7
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":717,
+                 "y":681
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1860,7 +1968,7 @@
          "y":0
         }],
  "nextlayerid":10,
- "nextobjectid":10,
+ "nextobjectid":16,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.9.2",
