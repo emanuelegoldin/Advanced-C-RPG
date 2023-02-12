@@ -4,9 +4,9 @@
 #include "ItemLoader.h"
 #include "ItemObject.h"
 #include "LayerObject.h"
-#include "enemies/Slime.h"
 #include "enemies/FinalBoss.h"
 #include "enemies/MidBoss.h"
+#include "enemies/Slime.h"
 #include "npcs/QuestNPC.h"
 
 class EntityManager {
@@ -30,12 +30,12 @@ class EntityManager {
         { "spawn", EntityType::EntitySpawn }
     };
     static inline const std::map<int, std::string> enemy_specifiers = {
-        {1, "slime"}, {2, "strongSlime"}, {3, "midBoss"}, {4, "finalBoss"}
+        { 1, "slime" }, { 2, "strongSlime" }, { 3, "midBoss" }, { 4, "finalBoss" }
     };
 
     static inline const std::map<int, std::string> npc_specifiers = {
         { 1, "boney" }, { 2, "ribbey" }, { 3, "skulley" }, { 4, "lorey" },
-        { 5, "shin" },  { 6, "boujee" }, { 7, "psychey" }
+        { 5, "shin" },  { 6, "boujee" }, { 7, "psychey" }, { 8, "twisty" }
     };
 
     static void setStandardProperties(GameObject& entity, const LayerObject& layerObject);

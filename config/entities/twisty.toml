@@ -1,0 +1,61 @@
+[game_object]
+texture="assets/characters/skeleton.png"
+texture_area=[ 9, 208, 226, 33 ]
+name="Twisty McTwistface"
+
+[entity]
+movement_speed=0.0
+hp=5
+attack=1
+shield=0
+initiative=70
+exp=1
+
+[collidable_entity]
+hitbox_offset=[-5, -10]
+hitbox_size=[49, 48]
+
+[animation]
+[animation.idle]
+sprite_width=34
+sprite_height=33
+offset_x=0
+offset_y=0
+between_sprite=30
+number_of_sprites=4
+frame_duration_seconds=0.30
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0
+
+[animation.defeated]
+sprite_width=16
+sprite_height=20
+offset_x=5
+offset_y=120
+between_sprite=16
+number_of_sprites=5
+frame_duration_seconds=0.15
+sfxVolume=0
+sfxOffset=0
+sfxInitialOffset=0
+
+[npc]
+type_specifier=8
+
+[init]
+[[init.dialog]]
+order_id=1
+text="Hahaha. I cannot believe you actually fell for that."
+
+[[init.dialog]]
+order_id=2
+text="You killed all those innocent slimes without a second thought,\njust because my buddies told you so?"
+
+[[init.dialog]]
+order_id=3
+text="Haven’t you found it strange that they never outright attacked\nyou but only defended themselves?"
+
+[[init.dialog]]
+order_id=4
+text="Man, you’re naive! Our boss will finish you himself now!"

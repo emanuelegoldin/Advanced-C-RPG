@@ -3457,8 +3457,26 @@
                  "rotation":0,
                  "visible":true,
                  "width":0,
-                 "x":298.333333333333,
-                 "y":173.333333333333
+                 "x":294,
+                 "y":191.666666666667
+                }, 
+                {
+                 "class":"npc",
+                 "height":0,
+                 "id":84,
+                 "name":"twisty",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":8
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":330,
+                 "y":286.333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -3467,7 +3485,7 @@
          "y":0
         }],
  "nextlayerid":10,
- "nextobjectid":84,
+ "nextobjectid":85,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.9.2",
