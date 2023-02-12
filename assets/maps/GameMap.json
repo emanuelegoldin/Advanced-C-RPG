@@ -1715,6 +1715,11 @@
                  "point":true,
                  "properties":[
                         {
+                         "name":"quest",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
                          "name":"specifier",
                          "type":"int",
                          "value":1
@@ -2223,7 +2228,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2246,7 +2251,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2269,7 +2274,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2292,7 +2297,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2315,7 +2320,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2338,7 +2343,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2361,7 +2366,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2384,7 +2389,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2407,7 +2412,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2430,7 +2435,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2453,7 +2458,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2476,7 +2481,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2499,7 +2504,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2522,7 +2527,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2545,7 +2550,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2568,7 +2573,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2591,7 +2596,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2614,7 +2619,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2637,7 +2642,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2660,7 +2665,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2683,7 +2688,7 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
@@ -2706,12 +2711,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2729,12 +2734,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2752,12 +2757,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2775,12 +2780,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2798,12 +2803,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2821,12 +2826,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2844,12 +2849,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2867,12 +2872,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2890,12 +2895,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2913,12 +2918,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2936,12 +2941,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2959,12 +2964,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -2982,12 +2987,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3005,12 +3010,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3028,12 +3033,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3051,12 +3056,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3074,12 +3079,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3097,12 +3102,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3120,12 +3125,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3143,12 +3148,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3166,12 +3171,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3189,12 +3194,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3212,12 +3217,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3235,12 +3240,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3258,12 +3263,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3281,12 +3286,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3304,12 +3309,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3327,12 +3332,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3350,12 +3355,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3373,12 +3378,12 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
@@ -3396,18 +3401,64 @@
                         {
                          "name":"quest",
                          "type":"int",
-                         "value":1
+                         "value":0
                         }, 
                         {
                          "name":"specifier",
                          "type":"int",
-                         "value":1
+                         "value":2
                         }],
                  "rotation":0,
                  "visible":true,
                  "width":0,
                  "x":2114.66666666667,
                  "y":1417.33333333333
+                }, 
+                {
+                 "class":"enemy",
+                 "height":0,
+                 "id":82,
+                 "name":"midBoss",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"quest",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":3
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":2379.41666666667,
+                 "y":1606.08333333333
+                }, 
+                {
+                 "class":"enemy",
+                 "height":0,
+                 "id":83,
+                 "name":"finalBoss",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"quest",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"specifier",
+                         "type":"int",
+                         "value":4
+                        }],
+                 "rotation":0,
+                 "visible":true,
+                 "width":0,
+                 "x":298.333333333333,
+                 "y":173.333333333333
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -3416,7 +3467,7 @@
          "y":0
         }],
  "nextlayerid":10,
- "nextobjectid":82,
+ "nextobjectid":84,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.9.2",

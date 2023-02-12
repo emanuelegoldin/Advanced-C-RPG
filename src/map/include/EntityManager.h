@@ -5,6 +5,8 @@
 #include "ItemObject.h"
 #include "LayerObject.h"
 #include "enemies/Slime.h"
+#include "enemies/FinalBoss.h"
+#include "enemies/MidBoss.h"
 #include "npcs/QuestNPC.h"
 
 class EntityManager {
@@ -27,8 +29,9 @@ class EntityManager {
         { "npc", EntityType::EntityNPC },
         { "spawn", EntityType::EntitySpawn }
     };
-    static inline const std::pair<int, std::string> slime_specifiers =
-        std::pair<int, std::string>(1, "slime");
+    static inline const std::map<int, std::string> enemy_specifiers = {
+        {1, "slime"}, {2, "strongSlime"}, {3, "midBoss"}, {4, "finalBoss"}
+    };
 
     static inline const std::map<int, std::string> npc_specifiers = {
         { 1, "boney" }, { 2, "ribbey" }, { 3, "skulley" }, { 4, "lorey" },

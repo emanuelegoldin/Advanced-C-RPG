@@ -41,9 +41,16 @@ void EntityManager::instantiateEnemy(
     const LayerObject& layerObject,
     const std::unordered_map<std::string, config::Config>& entityConfigs) {
     std::unique_ptr<Enemy> enemy;
-    if (layerObject.getSpecifierId() == slime_specifiers.first) {
-        auto& enemy_config = entityConfigs.at(slime_specifiers.second);
-        enemy = std::make_unique<Slime>(enemy_config, resource_loader, sfx_service);
+    if (enemy_specifiers.contains(layerObject.getSpecifierId())) {
+        auto& enemyName = enemy_specifiers.at(layerObject.getSpecifierId());
+        auto& enemy_config = entityConfigs.at(enemyName);
+        if (enemyName == "finalBoss") {
+            enemy = std::make_unique<FinalBoss>(enemy_config, resource_loader, sfx_service);
+        } else if (enemyName == "midBoss") {
+            enemy = std::make_unique<MidBoss>(enemy_config, resource_loader, sfx_service);
+        } else {
+            enemy = std::make_unique<Slime>(enemy_config, resource_loader, sfx_service);
+        }
     } else {
         throw std::logic_error("Enemy type is not specified");
     }

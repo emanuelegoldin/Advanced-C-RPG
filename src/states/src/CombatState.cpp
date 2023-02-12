@@ -259,7 +259,11 @@ void CombatState::pause() {
 }
 
 void CombatState::resume() {
-    resources.musicService.playMusic(MusicType::Combat1);
+    if (enemy_.getName() == "Big ol slime" || enemy_.getName() == "Trevor") {
+        resources.musicService.playMusic(MusicType::Combat2);
+    } else {
+        resources.musicService.playMusic(MusicType::Combat1);
+    }
     resources.sfxService.stopBackgroundSfx();
     switch (result_.action) {
         using enum MenuAction;
