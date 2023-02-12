@@ -6,7 +6,7 @@ BuffBehavior::BuffBehavior(const std::string& name, uint32_t initiative)
     : CombatBehavior(name, initiative), heal_amount(0), shield_amount(0),
       is_permanent_shield(false) {}
 
-CombatResult BuffBehavior::execute(CollidableEntity& source, [[maybe_unused]] CollidableEntity& target) {
+CombatResult BuffBehavior::execute(Entity& source, [[maybe_unused]] Entity& target) {
     count++;
     source.setHp(source.getHp() + heal_amount);
 
@@ -21,7 +21,7 @@ CombatResult BuffBehavior::execute(CollidableEntity& source, [[maybe_unused]] Co
     return { .action_name = getActionName(), .action_result = buildActionMessage(source) };
 }
 
-void BuffBehavior::onCombatEnd(CollidableEntity& source) {
+void BuffBehavior::onCombatEnd(Entity& source) {
     // reset temporary shield on combat end if the combat ended on this action
     if (!is_permanent_shield && count == 1) {
         source.setShieldScore(source.getShieldScore() - shield_amount);
@@ -37,7 +37,7 @@ void BuffBehavior::reset() {
     count = 0;
 }
 
-std::string BuffBehavior::buildActionMessage(const CollidableEntity& source) const {
+std::string BuffBehavior::buildActionMessage(const Entity& source) const {
     if (heal_amount > 0 && shield_amount > 0) {
         return fmt::format("{}\n{}", buildHealMessage(source), buildShieldMessage(source));
     } else {
@@ -46,14 +46,14 @@ std::string BuffBehavior::buildActionMessage(const CollidableEntity& source) con
     }
 }
 
-std::string BuffBehavior::buildHealMessage(const CollidableEntity& source) const {
+std::string BuffBehavior::buildHealMessage(const Entity& source) const {
     if (heal_amount > 0) {
         return fmt::format("The {} heals by {}.", source.getName(), heal_amount);
     }
     return "";
 }
 
-std::string BuffBehavior::buildShieldMessage(const CollidableEntity& source) const {
+std::string BuffBehavior::buildShieldMessage(const Entity& source) const {
     if (!is_permanent_shield) {
         if (count == 1) {
             return fmt::format("The {} temporarily gains +{} shield.", source.getName(),

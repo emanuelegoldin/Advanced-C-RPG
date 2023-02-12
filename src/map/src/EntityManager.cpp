@@ -86,13 +86,13 @@ void EntityManager::instantiateSpawnPoint(const LayerObject& layerObject) {
     player_spawn = { layerObject.getX(), layerObject.getY() };
 }
 
-void EntityManager::setStandardProperties(Entity& entity, const LayerObject& layerObject) {
+void EntityManager::setStandardProperties(GameObject& entity, const LayerObject& layerObject) {
     entity.setPosition(layerObject.getX(), layerObject.getY());
     entity.setSpecifier(layerObject.getSpecifierId());
     entity.setGlobalMapId(layerObject.getId());
 }
 
-void EntityManager::addEntity(std::unique_ptr<Entity> entity) {
+void EntityManager::addEntity(std::unique_ptr<GameObject> entity) {
     all_entities.emplace_back(std::move(entity));
 }
 
@@ -100,7 +100,7 @@ sf::Vector2f& EntityManager::getDefaultPlayerSpawn() {
     return player_spawn;
 }
 
-std::optional<std::reference_wrapper<Entity>> EntityManager::getEntityById(int globalMapId) {
+std::optional<std::reference_wrapper<GameObject>> EntityManager::getEntityById(int globalMapId) {
     for (auto &entity : all_entities) {
         if (entity->getGlobalMapId() == globalMapId) {
             return *entity;
@@ -109,7 +109,7 @@ std::optional<std::reference_wrapper<Entity>> EntityManager::getEntityById(int g
     return std::nullopt;
 }
 
-const std::vector<std::unique_ptr<Entity>>& EntityManager::getAllEntities() const {
+const std::vector<std::unique_ptr<GameObject>>& EntityManager::getAllEntities() const {
     return all_entities;
 }
 

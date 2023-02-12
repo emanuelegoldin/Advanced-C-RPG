@@ -1,9 +1,9 @@
 #include "npcs/NPC.h"
 
 NPC::NPC(const config::Config& initialValues, const ResourceLoader& loader,
-         const SfxService& sfxService) : CollidableEntity(initialValues, loader, sfxService),
-         dialog_stage_(DialogStage::Init),
-         dialog_progression_(0) {
+         const SfxService& sfxService) : Entity(initialValues, loader, sfxService),
+                                         dialog_stage_(DialogStage::Init),
+                                         dialog_progression_(0) {
     initDialog(initialValues);
 }
 
@@ -71,12 +71,12 @@ bool NPC::isDialogStageFinished() {
 
 void NPC::saveTo(config::ConfigTable &target) const {
     target.set({ "dialog_stage" }, static_cast<int>(dialog_stage_));
-    CollidableEntity::saveTo(target);
+    Entity::saveTo(target);
     quest->saveTo(target);
 }
 
 void NPC::loadFrom(const config::ConfigTable &config) {
-    CollidableEntity::loadFrom(config);
+    Entity::loadFrom(config);
     enableAnimation();
     setPosition(config.value<sf::Vector2f>({ "position" }));
     setDialogStage(static_cast<DialogStage>(config.value<int>({ "dialog_stage" })));

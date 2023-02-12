@@ -55,10 +55,10 @@ class GameMap : public Saveable {
                          const std::unordered_map<std::string, config::Config>& entityConfigs,
                          const ResourceLoader& loader);
 
-    sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
+    sf::Vector2f calculatePositionAfterWorldBoundsCollision(const Entity& entity,
                                                             sf::Vector2f currentPosition) const;
     sf::Vector2f
-    calculatePositionAfterPlayerTileCollision(const CollidableEntity& entity,
+    calculatePositionAfterPlayerTileCollision(const Entity& entity,
                                               sf::Vector2f currentEntityPosition) const;
 
     void renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGridPosition,
@@ -96,7 +96,7 @@ public:
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
     void updateViewGridPosition(const sf::View& view);
-    sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
+    sf::Vector2f calculatePositionAfterCollisions(const Entity& entity) const;
     void updateAudio(sf::Vector2f position);
     void updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPosition);
     void playZone1Audio();

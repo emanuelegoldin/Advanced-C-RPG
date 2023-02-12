@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Entity.h"
+#include "GameObject.h"
 #include "QuestStateEnum.h"
 
 class Quest : Saveable {

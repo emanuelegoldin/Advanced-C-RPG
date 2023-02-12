@@ -9,6 +9,6 @@ class HealingPotion : public Item {
     HealingPotion(const config::ConfigTable& itemConfig, const ResourceLoader& loader, uint32_t healing);
     ~HealingPotion() override;
 
-    void useItem(Player& player, Entity& targetEntity) override;
+    void useItem(Player& player, GameObject& targetEntity) override;
     void useItem(Player& player) override;
 };

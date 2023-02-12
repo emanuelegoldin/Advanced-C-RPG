@@ -1,12 +1,12 @@
 #pragma once
 
-#include "CollidableEntity.h"
+#include "Entity.h"
 #include "QuestStateEnum.h"
 #include "Quest.h"
 #include "enemies/Slime.h"
 #include "DialogStage.h"
 
-class NPC : public CollidableEntity{
+class NPC : public Entity{
 private:
     DialogStage dialog_stage_;
     uint32_t dialog_progression_;

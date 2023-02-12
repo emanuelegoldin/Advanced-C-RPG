@@ -6,7 +6,7 @@ struct HealthHit : CombatBehavior {
   public:
     HealthHit(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
-    CombatResult execute(CollidableEntity& source, CollidableEntity& target) {
+    CombatResult execute(Entity& source, Entity& target) {
         uint32_t damage = source.getHp();
         uint32_t direct_damage = target.receiveDamage(damage);
 
@@ -20,7 +20,7 @@ struct Munch : CombatBehavior {
   public:
     Munch(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
-    CombatResult execute(CollidableEntity& source, CollidableEntity& target) {
+    CombatResult execute(Entity& source, Entity& target) {
         uint32_t damage = source.getBaseAttackValue() + 1;
         uint32_t direct_damage = target.receiveDamage(damage);
 
@@ -62,7 +62,7 @@ struct SlimeCombatAi : CombatBehavior {
         : CombatBehavior(), behavior_choices_{ behavior_routes }, gen_(std::random_device()()),
           dist_(0.0, 1.0) {}
 
-    CombatResult execute([[maybe_unused]] CollidableEntity& source, [[maybe_unused]] CollidableEntity& target) {
+    CombatResult execute([[maybe_unused]] Entity& source, [[maybe_unused]] Entity& target) {
         return {};
     }
     bool isConditional() override { return true; }

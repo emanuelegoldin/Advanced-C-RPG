@@ -38,7 +38,7 @@ class Item {
     Item(const config::ConfigTable& itemConfig, const ResourceLoader& loader);
     virtual ~Item();
 
-    virtual void useItem(Player& player, Entity& targetEntity);
+    virtual void useItem(Player& player, GameObject& targetEntity);
     virtual void useItem(Player& player);
     virtual void unequip(Player& player);
 

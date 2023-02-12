@@ -11,7 +11,7 @@ class EntityManager {
 private:
     enum class EntityType { EntityItem, EntityEnemy, EntityNPC, EntitySpawn };
 
-    std::vector<std::unique_ptr<Entity>> all_entities;
+    std::vector<std::unique_ptr<GameObject>> all_entities;
     std::vector<std::reference_wrapper<Enemy>> enemies;
     std::vector<std::reference_wrapper<NPC>> npcs;
     std::vector<std::reference_wrapper<ItemObject>> items;
@@ -30,7 +30,7 @@ private:
     static inline const std::pair<int, std::string> slime_specifiers = std::pair<int, std::string>(1, "slime");
     static inline const std::pair<int, std::string> boney_specifiers = std::pair<int, std::string>(1, "boney");
 
-    static void setStandardProperties(Entity& entity, const LayerObject& layerObject);
+    static void setStandardProperties(GameObject& entity, const LayerObject& layerObject);
 
 public:
     EntityManager(const ItemLoader& itemLoader, const ResourceLoader& resourceLoader,
@@ -47,10 +47,10 @@ public:
     void instantiateNPC(const LayerObject& layerObject,
                         const std::unordered_map<std::string, config::Config>& entityConfigs);
     void instantiateSpawnPoint(const LayerObject& layerObject);
-    void addEntity(std::unique_ptr<Entity> entity);
+    void addEntity(std::unique_ptr<GameObject> entity);
     sf::Vector2f& getDefaultPlayerSpawn();
-    std::optional<std::reference_wrapper<Entity>> getEntityById(int globalMapId);
-    const std::vector<std::unique_ptr<Entity>>& getAllEntities() const;
+    std::optional<std::reference_wrapper<GameObject>> getEntityById(int globalMapId);
+    const std::vector<std::unique_ptr<GameObject>>& getAllEntities() const;
     size_t getNumberOfEntities() const;
     const std::vector<std::reference_wrapper<Enemy>>& getEnemies();
     const std::vector<std::reference_wrapper<ItemObject>>& getItems();

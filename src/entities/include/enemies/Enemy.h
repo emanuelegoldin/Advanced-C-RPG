@@ -6,10 +6,10 @@
 #include <string>
 #include <utility>
 
-#include "CollidableEntity.h"
+#include "Entity.h"
 #include "CombatResult.h"
 
-class Enemy : public CollidableEntity {
+class Enemy : public Entity {
   private:
     bool in_combat_;
 
@@ -29,9 +29,9 @@ public:
     virtual void startCombat();
     virtual void finishCombat();
 
-    virtual void chooseCombatAction(const CollidableEntity& player);
+    virtual void chooseCombatAction(const Entity& player);
     virtual const std::string& getCombatActionName() const;
-    virtual CombatResult performCombatAction(CollidableEntity& target);
+    virtual CombatResult performCombatAction(Entity& target);
 
     virtual void chooseWorldAction();
     virtual void performWorldAction();

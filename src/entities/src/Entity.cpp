@@ -1,171 +1,109 @@
 #include "Entity.h"
-#include <fmt/core.h>
-#include <iostream>
-#include <utility>
 
-Entity::Entity(const config::Config& initialValues, const ResourceLoader& loader,
+Entity::Entity([[maybe_unused]] const config::Config& initialValues,
+               [[maybe_unused]] const ResourceLoader& loader,
                const SfxService& sfxService)
-    : Entity(initialValues.value<std::string>({ "entity", "name" }), sfxService,
-             initialValues.table({ "animation" }),
-             loader.getTexture(initialValues.value<std::string>({ "entity", "texture" }),
-                               initialValues.value<sf::IntRect>({ "entity", "texture_area" }))) {}
+    : GameObject(initialValues, loader, sfxService),
+      hp{ initialValues.value<uint32_t>({ "entity", "hp" }) },
+      base_attack_value{ initialValues.value<uint32_t>({ "entity", "attack" }) },
+      shield_score{ initialValues.value<uint32_t>({ "entity", "shield" }) },
+      base_initiative{ initialValues.value<uint32_t>({ "entity", "initiative" }) },
+      experience{ initialValues.value<uint32_t>({ "entity", "exp" }) },
+      movementSpeed(initialValues.value<float>({ "entity", "movement_speed" })),
+      hitbox(getPosition(),
+             initialValues.value<sf::Vector2f>({ "collidable_entity", "hitbox_offset" }),
+             initialValues.value<sf::Vector2f>({ "collidable_entity", "hitbox_size" })) {}
 
-Entity::Entity(const config::ConfigTable& initialValuesTable, const ResourceLoader& loader,
-               const SfxService& sfxService)
-    : Entity(initialValuesTable.value<std::string>({ "entity", "name" }), sfxService,
-             initialValuesTable.table({ "entity", "animation" }),
-             loader.getTexture(initialValuesTable.value<std::string>({ "entity", "texture" })),
-             initialValuesTable.value<sf::IntRect>({ "entity", "texture_area" })) {}
-
-Entity::Entity(std::string name, const SfxService& sfxService,
-               const std::optional<const config::ConfigTable>& animations,
-               const sf::Texture& texture, sf::IntRect textureRect)
-    : name(std::move(name)), sprite(texture, textureRect), sfxService(sfxService) {
-    loadAnimations(animations);
+void Entity::initHitbox(sf::Vector2f position, sf::Vector2f offset, sf::Vector2f size) {
+    hitbox = Hitbox(position, offset, size);
 }
 
-Entity::Entity(std::string name, const SfxService& sfxService,
-               const std::optional<const config::ConfigTable>& animations, sf::Sprite entitySprite)
-    : name(std::move(name)), sprite(std::move(entitySprite)), sfxService(sfxService) {
-    loadAnimations(animations);
+void Entity::renderHitbox(sf::RenderTarget& target) {
+    hitbox.render(target);
 }
 
 sf::Vector2f Entity::getPosition() const {
-    return sprite.getPosition();
+    return hitbox.getPosition();
 }
 
 void Entity::setPosition(float x, float y) {
-    sprite.setPosition(x, y);
+    setPosition({ x, y });
 }
 
 void Entity::setPosition(sf::Vector2f position) {
-    sprite.setPosition(position);
-}
-
-void Entity::setLastPosition(float x, float y) {
-    lastPosition = { x, y, sprite.getGlobalBounds().width, sprite.getGlobalBounds().height };
-}
-
-void Entity::setLastPosition(sf::Vector2f position) {
-    sf::Vector2f size = { sprite.getGlobalBounds().width, sprite.getGlobalBounds().height };
-    lastPosition = { position, size };
+    position -= hitbox.getOffset();
+    GameObject::setPosition(position);
+    hitbox.setPosition(position);
 }
 
 sf::FloatRect Entity::getGlobalBounds() const {
-    return sprite.getGlobalBounds();
+    return hitbox.getGlobalBounds();
 }
 
-sf::Vector2i Entity::getGridPosition(int gridSize) const {
-    return { static_cast<int>((sprite.getPosition().x + sprite.getLocalBounds().width / 2) /
-                              static_cast<float>(gridSize)),
-             static_cast<int>((sprite.getPosition().y + sprite.getLocalBounds().height / 2) /
-                              static_cast<float>(gridSize)) };
+
+uint32_t Entity::getHp() const {
+    return hp;
 }
 
-const sf::FloatRect& Entity::getLastPosition() const {
-    return lastPosition;
+uint32_t Entity::getBaseAttackValue() const {
+    return base_attack_value;
 }
 
-const sf::Sprite& Entity::getSprite() const {
-    return sprite;
+uint32_t Entity::getShieldScore() const {
+    return shield_score;
 }
 
-float Entity::rotation() const {
-    return sprite.getRotation();
+bool Entity::isAlive() const {
+    return hp > 0;
 }
 
-void Entity::scaleSprite(sf::Vector2f scale) {
-    sprite.scale(scale);
+void Entity::setHp(uint32_t new_amount) {
+    hp = new_amount;
 }
 
-AnimationResult Entity::updateAnimation(sf::Time dTime, const std::string& animation) {
-    if (animations.contains(animation)) {
-        return animations.at(animation).update(dTime);
+void Entity::setShieldScore(uint32_t new_amount) {
+    shield_score = new_amount;
+}
+
+uint32_t Entity::getInitiative() {
+    return base_initiative;
+}
+
+uint32_t Entity::getExperience() const {
+    return experience;
+}
+
+uint32_t Entity::receiveDamage(uint32_t damage_value) {
+    if (damage_value < getShieldScore()) {
+        return 0;
     }
-    throw std::logic_error(
-        fmt::format("Animation {}s does not exist for entity {}.", animation, getName()));
+
+    uint32_t direct_damage = damage_value - getShieldScore();
+    hp = (hp >= direct_damage) ? hp - direct_damage : 0;
+    return direct_damage;
 }
 
-void Entity::loadAnimations(const std::optional<const config::ConfigTable>& animation_config) {
-    if (animation_config.has_value()) {
-        const config::ConfigTable& t = animation_config.value();
-        for (auto it = t.begin(); it != t.end(); ++it) {
-            if (it.isTable()) {
-                std::string animation_name{ it.key() };
-                animations.insert({ animation_name, Animation(sprite, it.table().value()) });
-            }
-        }
-    }
+float Entity::getMovementSpeed() const {
+    return movementSpeed;
 }
 
-void Entity::playSfx(const std::string& sfxName) {
-    const auto& bufferOpt = sfxService.getSfxBuffer(sfxName);
-    if (bufferOpt.has_value()) {
-        sfx.setBuffer(bufferOpt.value());
-        sfx.play();
-    } else {
-        std::cerr << "could not find sfx " << sfxName << std::endl;
-    }
+void Entity::setMovementSpeed(float speed) {
+    movementSpeed = speed;
 }
 
-const std::string& Entity::getName() const {
-    return name;
+void Entity::loadFrom(const config::ConfigTable &config) {
+    GameObject::loadFrom(config);
+    hp = config.value<decltype(hp)>({ "hp" });
+    base_attack_value = config.value<decltype(base_attack_value)>({ "attack" });
+    shield_score = config.value<decltype(shield_score)>({ "shield" });
+    base_initiative = config.value<decltype(base_initiative)>({ "initiative" });
 }
 
-void Entity::disableAnimation() {
-    animate_ = false;
-}
+void Entity::saveTo(config::ConfigTable &target) const {
+    GameObject::saveTo(target);
+    target.set({ "hp" }, hp);
+    target.set({ "attack" }, base_attack_value);
+    target.set({ "shield" }, shield_score);
+    target.set({ "initiative" }, base_initiative);
 
-void Entity::enableAnimation() {
-    animate_ = true;
-}
-
-bool Entity::isAnimationActive() const {
-    return animate_;
-}
-
-int Entity::getSpecifier() const {
-    return specifier;
-}
-
-void Entity::setSpecifier(int specifierId) {
-    specifier = specifierId;
-}
-
-int Entity::getGlobalMapId() const {
-    return global_map_id;
-}
-
-void Entity::setGlobalMapId(int globalMapId) {
-    global_map_id = globalMapId;
-}
-
-bool Entity::isOnMap() const {
-    return true;
-}
-
-void Entity::saveTo(config::ConfigTable& target) const {
-    target.set({ "position" }, getPosition());
-
-    sf::IntRect texture_rect{ sprite.getTextureRect() };
-    target.set({ "texture_rect" }, std::move(texture_rect));
-
-    target.set({ "specifier" }, getSpecifier());
-    target.set({ "global_map_id" }, getGlobalMapId());
-}
-
-void Entity::loadFrom(const config::ConfigTable& config) {
-    enableAnimation();
-    setPosition(config.value<sf::Vector2f>({ "position" }));
-    setSpecifier(config.value<int>({ "specifier" }));
-    setGlobalMapId(config.value<int>({ "global_map_id" }));
-    sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
-}
-
-void Entity::setQuestId(uint32_t questId) {
-    quest_id_ = questId;
-}
-
-uint32_t Entity::getQuestId() {
-    return quest_id_;
 }

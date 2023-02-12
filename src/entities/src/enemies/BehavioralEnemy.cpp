@@ -12,7 +12,7 @@ void BehavioralEnemy::finishCombat() {
     combat_behaviors.reset();
 }
 
-void BehavioralEnemy::chooseCombatAction(const CollidableEntity& target) {
+void BehavioralEnemy::chooseCombatAction(const Entity& target) {
     CombatContext context{ .source = *this, .target = target };
     combat_behaviors.chooseAction(context);
 }
@@ -27,7 +27,7 @@ const std::string& BehavioralEnemy::getCombatActionName() const {
     return behavior.getActionName();
 }
 
-CombatResult BehavioralEnemy::performCombatAction(CollidableEntity& target) {
+CombatResult BehavioralEnemy::performCombatAction(Entity& target) {
     CombatBehavior& behavior = combat_behaviors.currentAction().value();
     playSfx("human_jump_1");
     return behavior.execute(*this, target);

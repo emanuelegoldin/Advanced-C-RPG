@@ -114,14 +114,14 @@ unsigned GameMap::calculateVectorIndex(unsigned x, unsigned y, int width) {
     return x + y * width;
 }
 
-sf::Vector2f GameMap::calculatePositionAfterCollisions(const CollidableEntity& entity) const {
+sf::Vector2f GameMap::calculatePositionAfterCollisions(const Entity& entity) const {
     sf::Vector2f currentPosition =
         calculatePositionAfterWorldBoundsCollision(entity, entity.getPosition());
     return calculatePositionAfterPlayerTileCollision(entity, currentPosition);
 }
 
 sf::Vector2f
-GameMap::calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
+GameMap::calculatePositionAfterWorldBoundsCollision(const Entity& entity,
                                                     sf::Vector2f currentPosition) const {
     sf::FloatRect entityBounds = entity.getGlobalBounds();
     sf::Vector2f worldSizeF(worldSize);
@@ -139,7 +139,7 @@ GameMap::calculatePositionAfterWorldBoundsCollision(const CollidableEntity& enti
 }
 
 sf::Vector2f
-GameMap::calculatePositionAfterPlayerTileCollision(const CollidableEntity& entity,
+GameMap::calculatePositionAfterPlayerTileCollision(const Entity& entity,
                                                    sf::Vector2f currentEntityPosition) const {
     sf::Vector2i gridPosition = entity.getGridPosition(gridSize);
     sf::FloatRect entityBounds = entity.getGlobalBounds();
