@@ -54,6 +54,7 @@ class GameState : public State {
     void initView();
     void updateView();
     void checkForEnemyCollision();
+    void checkMidBossState();
     std::optional<std::reference_wrapper<NPC>> checkForNPCCollision();
     std::optional<std::reference_wrapper<ItemObject>> checkForItemCollision();
     void interactWithItem();

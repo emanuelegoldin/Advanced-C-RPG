@@ -88,6 +88,7 @@ void GameState::pause() {
 void GameState::resume() {
     status = StateStatus::Running;
     gameMap.updateAudio(player.getPosition());
+    checkMidBossState();
     std::cout << "GameState resumed!" << std::endl;
     handlePauseMenuResult();
 }
@@ -205,6 +206,17 @@ void GameState::interactWithNPC() {
     }
 }
 
+void GameState::checkMidBossState() {
+    const auto& enemies = gameMap.getEntityManager().getEnemies();
+    if (std::find_if(enemies.begin(), enemies.end(), [](const Enemy& enemy) {
+            return enemy.getName() == "Big ol slime" && enemy.isOnMap();
+        }) == enemies.end()) {
+        gameMap.openGate();
+    } else {
+        gameMap.closeGate();
+    }
+}
+
 void GameState::render(sf::RenderTarget& target) {
     // Draw everything to renderTexture
     renderTexture.clear();
@@ -253,11 +265,6 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
             showPauseMenu();
         } else if (event.key.code == sf::Keyboard::F1) {
             debugEnabled = !debugEnabled;
-            if (debugEnabled) {
-                gameMap.openGate();
-            } else {
-                gameMap.closeGate();
-            }
         } else if (event.key.code == sf::Keyboard::A) {
             player.moveLeft = true;
         } else if (event.key.code == sf::Keyboard::D) {
