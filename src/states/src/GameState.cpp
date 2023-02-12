@@ -13,10 +13,9 @@
 
 GameState::GameState(const StateResources& resources)
     : State(resources), windowSize(window().getSize()),
-      gameMap(resources.musicService, resources.sfxService, entityManager),
+      gameMap(itemLoader, loader(), resources.musicService, resources.sfxService),
       player(entityConfig("player"), loader(), resources.sfxService),
       itemLoader(itemConfig("items"), loader()),
-      entityManager(itemLoader, loader(), resources.sfxService),
       stats_dialog_(
           static_cast<sf::Vector2f>(window().getSize()),
           resources.loader.getFont(guiConfig("stats_dialog"), { "configuration", "font" }),
@@ -100,7 +99,7 @@ void GameState::update(sf::Time dTime) {
     updateMousePositions(std::optional<std::reference_wrapper<sf::View>>{ view });
     updateView();
     player.update(dTime);
-    for (auto& entity : entityManager.getAllEntities()) {
+    for (auto& entity : gameMap.getEntityManager().getAllEntities()) {
         if (entity->isOnMap()) {
             entity->update(dTime);
         }
@@ -139,7 +138,7 @@ void GameState::checkForEnemyCollision() {
         return;
     }
 
-    for (auto& enemy : entityManager.getEnemies()) {
+    for (auto& enemy : gameMap.getEntityManager().getEnemies()) {
         if (enemy.get().isOnMap() && enemy.get().getGlobalBounds().intersects(player.getGlobalBounds())) {
             nextState = std::make_unique<CombatState>(resources, player, enemy, pause_result_);
             status = StateStatus::AddState;
@@ -149,7 +148,7 @@ void GameState::checkForEnemyCollision() {
 }
 
 std::optional<std::reference_wrapper<NPC>> GameState::checkForNPCCollision() {
-    for (auto &npc : entityManager.getNPCs()) {
+    for (auto &npc : gameMap.getEntityManager().getNPCs()) {
         if (npc.get().getGlobalBounds().intersects(player.getGlobalBounds())) {
             return npc;
         }
@@ -158,7 +157,7 @@ std::optional<std::reference_wrapper<NPC>> GameState::checkForNPCCollision() {
 }
 
 std::optional<std::reference_wrapper<ItemObject>> GameState::checkForItemCollision() {
-    for (auto& item : entityManager.getItems()) {
+    for (auto& item : gameMap.getEntityManager().getItems()) {
         if (item.get().isOnMap() && item.get().getSprite().getGlobalBounds().intersects(player.getGlobalBounds())) {
             return item;
         }
@@ -168,23 +167,22 @@ std::optional<std::reference_wrapper<ItemObject>> GameState::checkForItemCollisi
 
 void GameState::updateNPCDialog(NPC& npc) {
     npc_dialog_.setHeadingText(fmt::format("{:s}:", npc.getName()));
-    auto& next_message = npc.getNextDialogText();
-    if (next_message == NPC::dialog_terminator) {
+    if (npc.hasFurtherDialog()) {
+        npc_dialog_.setMessage(npc.getNextDialogText());
+        npc_dialog_.setShow();
+    } else {
         npc_dialog_.resetState();
         npc.resetDialogStage();
-        return;
     }
-    npc_dialog_.setMessage(next_message);
-    npc_dialog_.setShow();
 }
 
-void GameState::interactWithNPC(const sf::Event& event) {
-    npc_dialog_.handleEvent(event);
+void GameState::interactWithNPC() {
+    npc_dialog_.resetState();
     auto npc_opt = checkForNPCCollision();
     if (npc_opt != std::nullopt && !npc_dialog_.isActive()) {
         auto& npc = npc_opt.value().get();
         auto quest_item_reward = npc.getQuest().getQuestReward();
-        if (npc.getQuest().getQuestState() != QuestState::Finished && npc.isQuestConditionFulfilled(entityManager.getEnemies())) {
+        if (npc.getQuest().getQuestState() != QuestState::Finished && npc.isQuestConditionFulfilled(gameMap.getEntityManager().getEnemies())) {
             npc.setDialogStage(DialogStage::QuestFinished);
             if (npc.isDialogStageFinished()) {
                 npc.getQuest().setQuestState(QuestState::Reward);
@@ -212,10 +210,10 @@ void GameState::render(sf::RenderTarget& target) {
     if (debugEnabled) {
         gameMap.renderTileHitboxes(renderTexture, player.getGridPosition(gameMap.getGridSize()));
         player.renderHitbox(renderTexture);
-        for (auto& enemy : entityManager.getEnemies()) {
+        for (auto& enemy : gameMap.getEntityManager().getEnemies()) {
             enemy.get().renderHitbox(renderTexture);
         }
-        for (auto& npc : entityManager.getNPCs()) {
+        for (auto& npc : gameMap.getEntityManager().getNPCs()) {
             npc.get().renderHitbox(renderTexture);
         }
     }
@@ -232,9 +230,9 @@ void GameState::render(sf::RenderTarget& target) {
         showStatsDialog(target);
     } else {
         hideInventoryDialog();
-    }
-    if (npc_dialog_.isActive()) {
-        showNPCDialog(target);
+        if (npc_dialog_.isActive()) {
+            showNPCDialog(target);
+        }
     }
     if (interaction_dialog_.isActive()) {
         interaction_dialog_.render(target);
@@ -262,8 +260,10 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
         } else if (event.key.code == sf::Keyboard::S) {
             player.moveDown = true;
         } else if (event.key.code == sf::Keyboard::E) {
-            interactWithItem();
-            interactWithNPC(event);
+            if (!showInventory) {
+                interactWithItem();
+                interactWithNPC();
+            }
         } else if (event.key.code == sf::Keyboard::I || event.key.code == sf::Keyboard::Tab) {
             if (status != StateStatus::Paused) {
                 showInventory = !showInventory;
@@ -274,8 +274,6 @@ void GameState::handleEvent(const sf::Event& event, sf::Time dTime) {
                     interaction_dialog_.resetState();
                 }
             }
-        } else if (event.key.code == sf::Keyboard::Q) {
-            status = StateStatus::Finished;
         }
     }
 

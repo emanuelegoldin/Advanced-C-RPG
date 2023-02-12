@@ -28,6 +28,8 @@ public:
     void render(sf::RenderTarget& target) const override;
     void move(sf::Time dTime) override;
     bool isOnMap() const override;
+    void saveTo(config::ConfigTable &target) const override;
+    void loadFrom(const config::ConfigTable &config) override;
 
     const std::unordered_map<DialogStage, std::unordered_map<uint32_t, std::string>>& getDialogMap();
     void setDialogStage(DialogStage newStage);
@@ -36,9 +38,7 @@ public:
     void resetDialogStage();
     Quest& getQuest();
     bool isDialogStageFinished();
+    bool hasFurtherDialog() const;
 
     virtual bool isQuestConditionFulfilled(const std::vector<std::reference_wrapper<Enemy>>& enemies);
-
-    void saveTo(config::ConfigTable &target) const override;
-    void loadFrom(const config::ConfigTable &config) override;
 };

@@ -87,3 +87,8 @@ void NPC::loadFrom(const config::ConfigTable &config) {
 bool NPC::isOnMap() const {
     return isAlive();
 }
+
+bool NPC::hasFurtherDialog() const {
+    auto& current_dialog_stage = dialog_map_.at(dialog_stage_);
+    return current_dialog_stage.find(dialog_progression_ + 1) != current_dialog_stage.end();
+}

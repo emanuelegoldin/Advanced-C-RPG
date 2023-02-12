@@ -32,7 +32,6 @@ class GameState : public State {
     GameMap gameMap;
     Player player;
     ItemLoader itemLoader;
-    EntityManager entityManager;
     sf::Music music;
     sf::Sound sfx;
 
@@ -58,7 +57,7 @@ class GameState : public State {
     std::optional<std::reference_wrapper<NPC>> checkForNPCCollision();
     std::optional<std::reference_wrapper<ItemObject>> checkForItemCollision();
     void interactWithItem();
-    void interactWithNPC(const sf::Event& event);
+    void interactWithNPC();
     void initStatsDialog();
     void showStatsDialog(sf::RenderTarget& target);
     void playSfx(const std::string& sfxName);
