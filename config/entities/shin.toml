@@ -1,8 +1,10 @@
-[entity]
-movement_speed=0.0
+[game_object]
 texture="assets/characters/skeleton.png"
 texture_area=[ 9, 208, 226, 33 ]
 name="Shin McShinface"
+
+[entity]
+movement_speed=0.0
 hp=5
 attack=1
 shield=0
@@ -44,4 +46,4 @@ type_specifier=5
 [init]
 [[init.dialog]]
 order_id=1
-text="I see you made it inside. I hope it’ll be a little quieter\nnow that that big slime is finally gone."
+text="I see you made it inside. I hope it will be a little quieter\nnow that that big slime is finally gone."

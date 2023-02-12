@@ -1,8 +1,10 @@
-[entity]
-movement_speed=0.0
+[game_object]
 texture="assets/characters/skeleton.png"
 texture_area=[ 9, 208, 226, 33 ]
 name="Ribbey McRibface"
+
+[entity]
+movement_speed=0.0
 hp=5
 attack=1
 shield=0
@@ -44,9 +46,9 @@ type_specifier=2
 [init]
 [[init.dialog]]
 order_id=1
-text="Since that giant slime appeared, I’ve had to survive out here.\nAt least I found this cave ..."
+text="Since that giant slime appeared, I have had to survive out here.\nAt least I found this cave ..."
 
 [[init.dialog]]
 order_id=2
-text="There’s some of my old equipment lying around.\nTake it! Maybe you can kill that beast."
+text="There is some of my old equipment lying around.\nTake it! Maybe you can kill that beast."
 

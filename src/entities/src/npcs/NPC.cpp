@@ -1,9 +1,9 @@
 #include "npcs/NPC.h"
 
 NPC::NPC(const config::Config& initialValues, const ResourceLoader& loader,
-         const SfxService& sfxService) : Entity(initialValues, loader, sfxService),
-                                         dialog_stage_(DialogStage::Init),
-                                         dialog_progression_(0) {
+         const SfxService& sfxService)
+    : Entity(initialValues, loader, sfxService), dialog_stage_(DialogStage::Init),
+      dialog_progression_(0) {
     initDialog(initialValues);
 }
 
@@ -13,7 +13,7 @@ void NPC::update(sf::Time dTime) {
     updateAnimation(dTime, "idle");
 }
 
-void NPC::render(sf::RenderTarget &target) const {
+void NPC::render(sf::RenderTarget& target) const {
     target.draw(this->sprite);
 }
 
@@ -25,16 +25,22 @@ void NPC::initDialog(const config::Config& config) {
     initDialogStage(config, DialogStage::AfterQuest, "after_quest");
 }
 
-void NPC::initDialogStage(const config::Config& config, DialogStage stage, const std::string& configString) {
-    const std::vector<config::ConfigTable> dialog_entries = config.table({ configString })->arrayOfTables({ "dialog" });
-    for (const auto& table : dialog_entries) {
-        auto dialog_id = table.value<uint32_t>({ "order_id" });
-        auto dialog_text = table.value<std::string>({ "text" });
-        dialog_map_[stage][dialog_id] = dialog_text;
+void NPC::initDialogStage(const config::Config& config, DialogStage stage,
+                          const std::string& configString) {
+    const auto& configTable = config.table({ configString });
+    if (configTable.has_value()) {
+        const std::vector<config::ConfigTable> dialog_entries =
+            configTable->arrayOfTables({ "dialog" });
+        for (const auto& table : dialog_entries) {
+            auto dialog_id = table.value<uint32_t>({ "order_id" });
+            auto dialog_text = table.value<std::string>({ "text" });
+            dialog_map_[stage][dialog_id] = dialog_text;
+        }
     }
 }
 
-const std::unordered_map<DialogStage, std::unordered_map<uint32_t, std::string>>& NPC::getDialogMap() {
+const std::unordered_map<DialogStage, std::unordered_map<uint32_t, std::string>>&
+NPC::getDialogMap() {
     return dialog_map_;
 }
 
@@ -51,12 +57,15 @@ void NPC::resetDialogStage() {
     dialog_progression_ = 0;
 }
 
-Quest& NPC::getQuest() {
+std::optional<std::reference_wrapper<Quest>> NPC::getQuest() {
+    if (quest == nullptr) {
+        return std::nullopt;
+    }
     return *quest;
 }
 
-
-bool NPC::isQuestConditionFulfilled([[maybe_unused]] const std::vector<std::reference_wrapper<Enemy>>& enemies) {
+bool NPC::isQuestConditionFulfilled(
+    [[maybe_unused]] const std::vector<std::reference_wrapper<Enemy>>& enemies) {
     return false;
 }
 
@@ -69,13 +78,13 @@ bool NPC::isDialogStageFinished() {
     return current_dialog_stage.find(dialog_progression_ + 1) == current_dialog_stage.end();
 }
 
-void NPC::saveTo(config::ConfigTable &target) const {
+void NPC::saveTo(config::ConfigTable& target) const {
     target.set({ "dialog_stage" }, static_cast<int>(dialog_stage_));
     Entity::saveTo(target);
     quest->saveTo(target);
 }
 
-void NPC::loadFrom(const config::ConfigTable &config) {
+void NPC::loadFrom(const config::ConfigTable& config) {
     Entity::loadFrom(config);
     enableAnimation();
     setPosition(config.value<sf::Vector2f>({ "position" }));

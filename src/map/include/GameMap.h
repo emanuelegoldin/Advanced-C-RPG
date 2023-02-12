@@ -9,22 +9,22 @@
 // SFML includes
 #include <SFML/Graphics.hpp>
 
+#include "Config.h"
+#include "EntityManager.h"
 #include "Hitbox.h"
 #include "Item.h"
+#include "ItemLoader.h"
 #include "Map.h"
+#include "MusicService.h"
 #include "Player.h"
 #include "ResourcePath.h"
+#include "Saveable.h"
+#include "SfxService.h"
 #include "TileMap.h"
 #include "TileSet.h"
 #include "enemies/Slime.h"
-#include "MusicService.h"
-#include "SfxService.h"
-#include "Config.h"
-#include "ItemLoader.h"
-#include "Saveable.h"
 #include "npcs/NPC.h"
-#include "npcs/Boney.h"
-#include "EntityManager.h"
+#include "npcs/QuestNPC.h"
 
 class GameMap : public Saveable {
   private:
@@ -83,12 +83,13 @@ class GameMap : public Saveable {
     void loadEntities(const config::ConfigTable& config);
     void saveAllEntities(config::ConfigTable& target) const;
 
-public:
-    GameMap(const ItemLoader& itemLoader, const ResourceLoader& loader, MusicService& musicService, SfxService& sfxService);
+  public:
+    GameMap(const ItemLoader& itemLoader, const ResourceLoader& loader, MusicService& musicService,
+            SfxService& sfxService);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
-              const std::unordered_map<std::string, config::Config>& entityConfigs, const ResourceLoader& loader,
-              sf::Vector2f viewSize);
+              const std::unordered_map<std::string, config::Config>& entityConfigs,
+              const ResourceLoader& loader, sf::Vector2f viewSize);
 
     void openGate();
     void closeGate();
@@ -104,7 +105,7 @@ public:
     bool isInZone1(sf::Vector2f position);
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
-    EntityManager &getEntityManager();
+    EntityManager& getEntityManager();
 
     void saveTo(config::ConfigTable& target) const override;
     void loadFrom(const config::ConfigTable& config) override;

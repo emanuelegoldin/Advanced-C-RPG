@@ -5,7 +5,7 @@
 #include "ItemObject.h"
 #include "LayerObject.h"
 #include "enemies/Slime.h"
-#include "npcs/Boney.h"
+#include "npcs/QuestNPC.h"
 
 class EntityManager {
   private:

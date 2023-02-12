@@ -1,4 +1,4 @@
-#include "../include/EntityManager.h"
+#include "EntityManager.h"
 
 EntityManager::EntityManager(const ItemLoader& itemLoader, const ResourceLoader& resourceLoader,
                              const SfxService& sfxService)
@@ -58,11 +58,10 @@ void EntityManager::instantiateNPC(
     const std::unordered_map<std::string, config::Config>& entityConfigs) {
     std::unique_ptr<NPC> npc;
     if (npc_specifiers.contains(layerObject.getSpecifierId())) {
-        std::cout << "loading " << npc_specifiers.at(layerObject.getSpecifierId()) << std::endl;
         auto& npcName = npc_specifiers.at(layerObject.getSpecifierId());
         auto& npc_config = entityConfigs.at(npcName);
         if (npcName == "boney") {
-            npc = std::make_unique<Boney>(npc_config, resource_loader, sfx_service);
+            npc = std::make_unique<QuestNPC>(npc_config, resource_loader, sfx_service);
         } else {
             npc = std::make_unique<NPC>(npc_config, resource_loader, sfx_service);
         }

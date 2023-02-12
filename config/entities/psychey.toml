@@ -1,8 +1,10 @@
-[entity]
-movement_speed=0.0
+[game_object]
 texture="assets/characters/skeleton.png"
 texture_area=[ 9, 208, 226, 33 ]
 name="Psychey McPsychface"
+
+[entity]
+movement_speed=0.0
 hp=5
 attack=1
 shield=0
