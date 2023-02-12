@@ -7,13 +7,8 @@
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
-<<<<<<< src/entities/src/Player.cpp
     : Entity(initialValues, loader, sfxService),
-      combat_action_ {CombatAction::None}, animation_{ AnimationType::Idle },
-=======
-    : CollidableEntity(initialValues, loader, sfxService), combat_action_{ CombatAction::None },
-      animation_{ AnimationType::Idle },
->>>>>>> src/entities/src/Player.cpp
+      combat_action_{CombatAction::None}, animation_{ AnimationType::Idle },
       max_hp_(initialValues.value<uint32_t>({ "entity", "max_hp" })),
       level_{ initialValues.value<uint32_t>({ "entity", "level" }) }, experience_until_next_level_{
           initialValues.value<uint32_t>({ "entity", "exp_until_next_lvl" })
