@@ -1,6 +1,7 @@
 # RPG
 
 This repository contains an RPG game based on `SFML` for the course `Advanced C++` at the university of Innsbruck.
+The assignment was to implement a `RPG` based on the [uibk cpp lab rpg_specification](https://github.com/PeterTh/uibk_cpp_lab/blob/master/assignment/rpg_specification.md).
 
 ## Installation
 
@@ -29,8 +30,8 @@ assuming a Linux environment. In Windows it is recommended to use Visual Studio 
 ## Execution
 
 After building the project the binary application will be located in the `build/bin` directory, assuming that `build` was the build directory.
-In order to launch the application execute `./bin/rpg config/config.toml`. The application requires as first argument the
-configuration file which it uses in order to parse the game configuration.
+In order to launch the application execute `./bin/rpg config/config.toml`.
+The positional argument is interpreted as the path to the game configuration. If no argument is provided a default value will be used.
 
 Additionally to the application the test binaries will be compiled and stored in `build/test`.
 
@@ -48,8 +49,6 @@ Additionally to the application the test binaries will be compiled and stored in
 
 - `w`, `a`, `s`, `d` : Moving forward, left, right, back respectively (in combat `a` and `d` are used to switch action)
 - `Tab`, `i` : Open inventory
-- `e` : Use/equip/unequip item
+- `E` : Use/equip/unequip item, Acknowledge dialog box
 - `Escape` : Open/close the pause menu
-- `Enter` : Acknowledge dialog box
-- `q` : Quit to main menu directly
 - `F1` : Debug menu (shows hitboxes if player is near enough)
