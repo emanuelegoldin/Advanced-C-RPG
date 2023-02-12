@@ -123,8 +123,10 @@ void GameState::update(sf::Time dTime) {
     updateCombatCooldown();
 
     // Updates for audio
-    gameMap.updateAudio(player.getPosition(),
-                        { player.getLastPosition().left, player.getLastPosition().top });
+    if (status == StateStatus::Running) {
+        gameMap.updateAudio(player.getPosition(),
+                            { player.getLastPosition().left, player.getLastPosition().top });
+    }
     player.setIsInZone1(gameMap.isInZone1(player.getPosition()));
 }
 
