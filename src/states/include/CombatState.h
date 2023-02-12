@@ -61,6 +61,7 @@ class CombatState : public State {
     void showFeedbackDialog(const std::string& message);
     void showCombatMenu();
     void initBackgroundAnimation(const config::ConfigTable& table);
+    void updateAudio();
 
   public:
     CombatState(const StateResources& resources, Player& player, Enemy& enemy, MenuResult& result);

@@ -36,7 +36,7 @@ public:
     const std::string& getNextDialogText();
     void initDialog(const config::Config& config);
     void resetDialogStage();
-    Quest& getQuest();
+    std::optional<std::reference_wrapper<Quest>> getQuest();
     bool isDialogStageFinished();
     bool hasFurtherDialog() const;
 

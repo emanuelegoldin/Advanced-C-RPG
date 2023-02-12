@@ -84,7 +84,7 @@ CombatState::CombatState(const StateResources& resources, Player& player, Enemy&
     player_.setIdle();
     enemy_.startCombat();
 
-    resources.musicService.playMusic(MusicType::Combat1);
+    updateAudio();
     renderTexture.create(window().getSize().x, window().getSize().y);
 
     // By default, when we exit the battle we want to continue when we go back to
@@ -259,12 +259,20 @@ void CombatState::pause() {
 }
 
 void CombatState::resume() {
-    resources.musicService.playMusic(MusicType::Combat1);
-    resources.sfxService.stopBackgroundSfx();
+    updateAudio();
     switch (result_.action) {
         using enum MenuAction;
         case Load:
         case Quit: status = StateStatus::Finished; break;
         default: status = StateStatus::Running; break;
     }
+}
+
+void CombatState::updateAudio() {
+    if (enemy_.getName() == "Big ol slime" || enemy_.getName() == "Trevor") {
+        resources.musicService.playMusic(MusicType::Combat2);
+    } else {
+        resources.musicService.playMusic(MusicType::Combat1);
+    }
+    resources.sfxService.stopBackgroundSfx();
 }
