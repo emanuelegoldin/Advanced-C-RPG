@@ -19,5 +19,5 @@ class AttackBehavior : public CombatBehavior {
 
     AttackBehavior(const std::string& name, uint32_t initiative);
 
-    CombatResult execute(CollidableEntity& source, CollidableEntity& target) override;
+    CombatResult execute(Entity& source, Entity& target) override;
 };

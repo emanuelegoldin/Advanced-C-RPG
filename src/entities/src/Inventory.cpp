@@ -1,20 +1,7 @@
 #include "Inventory.h"
 #include <iostream>
 
-Inventory::Inventory() {
-//    addItemsToInventory(1, 1);
-    addItemsToInventory(2, 1);
-//    addItemsToInventory(3, 1);
-    addItemsToInventory(4, 102);
-    addItemsToInventory(5, 2);
-    addItemsToInventory(6, 3);
-    addItemsToInventory(7, 1);
-    addItemsToInventory(8, 1);
-    addItemsToInventory(9, 1);
-    addItemsToInventory(10, 1);
-    addItemsToInventory(11, 1);
-    addItemsToInventory(12, 1);
-};
+Inventory::Inventory() = default;
 
 uint32_t Inventory::addItemsToInventory(const uint32_t itemId, const uint32_t quantity) {
     uint32_t newItemStackSize;

@@ -5,11 +5,11 @@
 #include <optional>
 #include <utility>
 
-#include "CollidableEntity.h"
+#include "Entity.h"
 #include "CombatResult.h"
 #include "Inventory.h"
 
-class Player : public CollidableEntity {
+class Player : public Entity {
   public:
     enum class CombatAction : uint32_t { None, Fight, Run };
     enum class AnimationType : uint32_t { None, Idle, Attack, Move };
@@ -61,7 +61,7 @@ class Player : public CollidableEntity {
     void setCombatAction(CombatAction action);
     std::pair<uint32_t, CombatAction> getCombatAction() const;
 
-    CombatResult performCombatAction(CollidableEntity& target);
+    CombatResult performCombatAction(Entity& target);
 
     void incrementHp(uint32_t increment);
     void decrementHp(uint32_t decrement);

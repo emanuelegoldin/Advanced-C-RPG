@@ -10,9 +10,8 @@ static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
 
 /*-- GameMap implemenation --*/
 
-GameMap::GameMap(MusicService& musicService, SfxService& sfxService,
-                 EntityManager& entityManager)
-    : musicService(musicService), sfxService(sfxService), entityManager(entityManager) {}
+GameMap::GameMap(const ItemLoader& itemLoader, const ResourceLoader& loader, MusicService& musicService, SfxService& sfxService)
+    : musicService(musicService), sfxService(sfxService), entityManager(itemLoader, loader, sfxService) {}
 
 void GameMap::init(const std::filesystem::path& root_path, const config::Config& map_config,
                    const std::unordered_map<std::string, config::Config>& entityConfigs,
@@ -115,14 +114,14 @@ unsigned GameMap::calculateVectorIndex(unsigned x, unsigned y, int width) {
     return x + y * width;
 }
 
-sf::Vector2f GameMap::calculatePositionAfterCollisions(const CollidableEntity& entity) const {
+sf::Vector2f GameMap::calculatePositionAfterCollisions(const Entity& entity) const {
     sf::Vector2f currentPosition =
         calculatePositionAfterWorldBoundsCollision(entity, entity.getPosition());
     return calculatePositionAfterPlayerTileCollision(entity, currentPosition);
 }
 
 sf::Vector2f
-GameMap::calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
+GameMap::calculatePositionAfterWorldBoundsCollision(const Entity& entity,
                                                     sf::Vector2f currentPosition) const {
     sf::FloatRect entityBounds = entity.getGlobalBounds();
     sf::Vector2f worldSizeF(worldSize);
@@ -140,7 +139,7 @@ GameMap::calculatePositionAfterWorldBoundsCollision(const CollidableEntity& enti
 }
 
 sf::Vector2f
-GameMap::calculatePositionAfterPlayerTileCollision(const CollidableEntity& entity,
+GameMap::calculatePositionAfterPlayerTileCollision(const Entity& entity,
                                                    sf::Vector2f currentEntityPosition) const {
     sf::Vector2i gridPosition = entity.getGridPosition(gridSize);
     sf::FloatRect entityBounds = entity.getGlobalBounds();
@@ -336,19 +335,6 @@ void GameMap::saveTo(config::ConfigTable& target) const {
     target.set({ "gateOpen" }, gateOpen);
 }
 
-template <class T>
-static inline void saveAll(const std::vector<std::unique_ptr<T>>& saveables,
-                           config::ConfigTable& target, const std::string& table_name) {
-    target.createArrayOfTables({ table_name }, saveables.size());
-    std::vector<config::ConfigTable> tables = target.arrayOfTables({ table_name });
-
-    for (size_t i = 0; i < saveables.size(); ++i) {
-        const auto& saveable = saveables[i];
-        auto& table = tables[i];
-        saveable->saveTo(table);
-    }
-}
-
 void GameMap::saveAllEntities(config::ConfigTable& target) const {
     auto &entities = entityManager.getAllEntities();
     target.createArrayOfTables({ "entities" }, entityManager.getNumberOfEntities());
@@ -375,4 +361,8 @@ void GameMap::loadEntities(const config::ConfigTable& config) {
             entity.value().get().loadFrom(entity_entry);
         }
     }
+}
+
+EntityManager& GameMap::getEntityManager() {
+    return entityManager;
 }

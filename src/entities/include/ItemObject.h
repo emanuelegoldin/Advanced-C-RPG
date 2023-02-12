@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Entity.h"
+#include "GameObject.h"
 
-class ItemObject : public Entity {
+class ItemObject : public GameObject {
 private:
     uint32_t item_id;
     bool is_picked_up;

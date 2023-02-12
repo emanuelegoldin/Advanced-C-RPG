@@ -1,8 +1,10 @@
-[entity]
-movement_speed=100.0
+[game_object]
 texture="assets/characters/slime.png"
 texture_area=[ 0, 10, 145, 150 ]
 name="Big ol slime"
+
+[entity]
+movement_speed=100.0
 hp=50
 attack=3
 shield=0

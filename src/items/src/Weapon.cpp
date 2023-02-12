@@ -6,7 +6,7 @@ Weapon::Weapon(const config::ConfigTable& itemConfig, const ResourceLoader& load
     equipmentSlot = EquipmentSlot::WeaponSlot;
 }
 
-void Weapon::useItem([[maybe_unused]] Player& player, [[maybe_unused]] Entity& targetEntity) {}
+void Weapon::useItem([[maybe_unused]] Player& player, [[maybe_unused]] GameObject& targetEntity) {}
 
 void Weapon::useItem(Player& player) {
     player.getInventory().equipItem(EquipmentSlot::WeaponSlot, getItemId());

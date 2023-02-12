@@ -29,7 +29,7 @@ const std::string& Item::getItemEffectDescription() const {
     return effectDescription;
 }
 
-void Item::useItem(Player& player, [[maybe_unused]] Entity& targetEntity) {
+void Item::useItem(Player& player, [[maybe_unused]] GameObject& targetEntity) {
     player.getInventory().removeItemsFromInventory(getItemId(), 1);
 }
 

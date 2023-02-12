@@ -1,8 +1,8 @@
 #pragma once
 
-#include "CollidableEntity.h"
+#include "Entity.h"
 
 struct CombatContext {
-    const CollidableEntity& source;
-    const CollidableEntity& target;
+    const Entity& source;
+    const Entity& target;
 };

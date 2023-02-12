@@ -47,7 +47,7 @@ class GameMap : public Saveable {
 
     MusicService& musicService;
     SfxService& sfxService;
-    EntityManager& entityManager;
+    EntityManager entityManager;
 
     const TileSet& findTileSet(Layer& layer) const;
     void parseTileHitboxes(const std::string& tileSetJson);
@@ -55,10 +55,10 @@ class GameMap : public Saveable {
                          const std::unordered_map<std::string, config::Config>& entityConfigs,
                          const ResourceLoader& loader);
 
-    sf::Vector2f calculatePositionAfterWorldBoundsCollision(const CollidableEntity& entity,
+    sf::Vector2f calculatePositionAfterWorldBoundsCollision(const Entity& entity,
                                                             sf::Vector2f currentPosition) const;
     sf::Vector2f
-    calculatePositionAfterPlayerTileCollision(const CollidableEntity& entity,
+    calculatePositionAfterPlayerTileCollision(const Entity& entity,
                                               sf::Vector2f currentEntityPosition) const;
 
     void renderTileHitbox(sf::RenderTarget& target, sf::Vector2i hitboxGridPosition,
@@ -81,10 +81,10 @@ class GameMap : public Saveable {
                                 const sf::FloatRect& playerBounds);
 
     void loadEntities(const config::ConfigTable& config);
+    void saveAllEntities(config::ConfigTable& target) const;
 
-  public:
-    GameMap(MusicService& musicService, SfxService& sfxService,
-            EntityManager& entityManager);
+public:
+    GameMap(const ItemLoader& itemLoader, const ResourceLoader& loader, MusicService& musicService, SfxService& sfxService);
 
     void init(const std::filesystem::path& root_path, const config::Config& map_config,
               const std::unordered_map<std::string, config::Config>& entityConfigs, const ResourceLoader& loader,
@@ -96,7 +96,7 @@ class GameMap : public Saveable {
     sf::Vector2u getWorldSize() const;
     sf::Vector2f getPlayerSpawn() const;
     void updateViewGridPosition(const sf::View& view);
-    sf::Vector2f calculatePositionAfterCollisions(const CollidableEntity& entity) const;
+    sf::Vector2f calculatePositionAfterCollisions(const Entity& entity) const;
     void updateAudio(sf::Vector2f position);
     void updateAudio(sf::Vector2f currentPosition, sf::Vector2f lastPosition);
     void playZone1Audio();
@@ -104,7 +104,7 @@ class GameMap : public Saveable {
     bool isInZone1(sf::Vector2f position);
     void render(sf::RenderTarget& target) const;
     void renderTileHitboxes(sf::RenderTarget& target, sf::Vector2i playerGridPosition) const;
-    void saveAllEntities(config::ConfigTable& target) const;
+    EntityManager &getEntityManager();
 
     void saveTo(config::ConfigTable& target) const override;
     void loadFrom(const config::ConfigTable& config) override;

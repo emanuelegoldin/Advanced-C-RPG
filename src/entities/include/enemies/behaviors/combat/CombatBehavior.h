@@ -17,14 +17,14 @@ class CombatBehavior {
     /**
      * @brief Perform the combat action and return a corresponding status message.
      */
-    virtual CombatResult execute(CollidableEntity& source, CollidableEntity& target) = 0;
+    virtual CombatResult execute(Entity& source, Entity& target) = 0;
 
     /**
      * @brief Will be called at the end of combat if the action is still active.
      *        Should be used to reset any temporary buffs if the combat ends
      *        prematurely.
      */
-    virtual void onCombatEnd([[maybe_unused]] CollidableEntity& source) {}
+    virtual void onCombatEnd([[maybe_unused]] Entity& source) {}
 
     virtual void reset() {}
     virtual uint32_t nextIndex([[maybe_unused]] const CombatContext& info) { return 0; };

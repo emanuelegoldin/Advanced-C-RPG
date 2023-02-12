@@ -1,6 +1,6 @@
 add_library(libentities OBJECT
+    src/GameObject.cpp
     src/Entity.cpp
-    src/CollidableEntity.cpp
     src/Hitbox.cpp
     src/Player.cpp
     src/Animation.cpp

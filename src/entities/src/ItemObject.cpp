@@ -3,9 +3,9 @@
 ItemObject::ItemObject(const uint32_t itemId, const std::string& itemName, const SfxService& sfxService,
                        const std::optional<std::reference_wrapper<config::ConfigTable>>& animations,
                        sf::Sprite sprite)
-                       : Entity(itemName, sfxService, animations, std::move(sprite)),
-                       item_id(itemId),
-                       is_picked_up(false) {
+                       : GameObject(itemName, sfxService, animations, std::move(sprite)),
+                         item_id(itemId),
+                         is_picked_up(false) {
 
 }
 
@@ -37,12 +37,12 @@ void ItemObject::move([[maybe_unused]] sf::Time dTime) {
 
 void ItemObject::saveTo(config::ConfigTable &target) const {
     target.set({ "is_picked_up" }, is_picked_up);
-    Entity::saveTo(target);
+    GameObject::saveTo(target);
 }
 
 void ItemObject::loadFrom(const config::ConfigTable &config) {
     setIsPickedUp(config.value<int>({ "is_picked_up" }));
-    Entity::loadFrom(config);
+    GameObject::loadFrom(config);
 }
 
 ItemObject::~ItemObject() = default;

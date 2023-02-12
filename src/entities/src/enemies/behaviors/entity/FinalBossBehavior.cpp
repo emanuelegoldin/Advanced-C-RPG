@@ -5,7 +5,7 @@ struct ArmorPiercing : CombatBehavior {
     ArmorPiercing(const std::string& name, uint32_t initiative)
         : CombatBehavior(name, initiative) {}
 
-    CombatResult execute(CollidableEntity& source, CollidableEntity& target) {
+    CombatResult execute(Entity& source, Entity& target) {
         uint32_t damage = source.getBaseAttackValue() + target.getShieldScore();
         uint32_t direct_damage = target.receiveDamage(damage);
 
@@ -19,7 +19,7 @@ struct HalveLife : CombatBehavior {
 
     HalveLife(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
-    CombatResult execute(CollidableEntity& source, CollidableEntity& target) {
+    CombatResult execute(Entity& source, Entity& target) {
         uint32_t damage = target.getHp() / 2u + target.getShieldScore();
         uint32_t direct_damage = target.receiveDamage(damage);
 
@@ -33,8 +33,8 @@ struct HalveLife : CombatBehavior {
 struct Aim : CombatBehavior {
     Aim(const std::string& name, uint32_t initiative) : CombatBehavior(name, initiative) {}
 
-    CombatResult execute([[maybe_unused]] CollidableEntity& source,
-                         [[maybe_unused]] CollidableEntity& target) {
+    CombatResult execute([[maybe_unused]] Entity& source,
+                         [[maybe_unused]] Entity& target) {
         return { .action_name = getActionName(),
                  .action_result =
                      fmt::format("{} prepares to launch a powerful attack.", source.getName()) };
@@ -61,8 +61,8 @@ struct FinalBossAi : CombatBehavior {
         : CombatBehavior(), behavior_choices_{ behavior_routes }, gen_(std::random_device()()),
           dist_(0.0, 1.0) {}
 
-    CombatResult execute([[maybe_unused]] CollidableEntity& source,
-                         [[maybe_unused]] CollidableEntity& target) {
+    CombatResult execute([[maybe_unused]] Entity& source,
+                         [[maybe_unused]] Entity& target) {
         return {};
     }
     bool isConditional() override { return true; }

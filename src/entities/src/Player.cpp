@@ -7,8 +7,8 @@
 
 Player::Player(const config::Config& initialValues, const ResourceLoader& loader,
                const SfxService& sfxService)
-    : CollidableEntity(initialValues, loader, sfxService),
-      combat_action_ {CombatAction::None}, animation_{ AnimationType::Idle },
+    : Entity(initialValues, loader, sfxService),
+      combat_action_{CombatAction::None}, animation_{ AnimationType::Idle },
       max_hp_(initialValues.value<uint32_t>({ "entity", "max_hp" })),
       level_{ initialValues.value<uint32_t>({ "entity", "level" }) }, experience_until_next_level_{
           initialValues.value<uint32_t>({ "entity", "exp_until_next_lvl" })
@@ -63,7 +63,7 @@ sf::Vector2f Player::calculateVelocity(sf::Time dTime) {
 
 void Player::move(sf::Time dTime) {
     lastPosition = hitbox.getGlobalBounds();
-    CollidableEntity::setPosition(CollidableEntity::getPosition() + calculateVelocity(dTime));
+    Entity::setPosition(Entity::getPosition() + calculateVelocity(dTime));
     if (updateAnimation(dTime, move_animation_).reproduceSound) {
         int animationNumber = rand() % 3 + 1;
         std::string stepType = "human_step_stone";
@@ -79,7 +79,7 @@ void Player::move(sf::Time dTime) {
     }
 }
 
-CombatResult Player::performCombatAction(CollidableEntity& target) {
+CombatResult Player::performCombatAction(Entity& target) {
     auto [initiative, action] = getCombatAction();
     switch (action) {
         case CombatAction::None: {
@@ -99,8 +99,8 @@ CombatResult Player::performCombatAction(CollidableEntity& target) {
             playSfx("sword_hit_2");
             return { .action_name = "basic attack",
                      .action_result =
-                         fmt::format("You swing your imaginary sword and inflict {} damage.",
-                                     direct_damage, target.getName(), target.getHp()) };
+                         fmt::format("You attack the enemy and inflict {} damage.", direct_damage,
+                                     target.getName(), target.getHp()) };
         }
         default: {
             playSfx("human_dash_2");
@@ -152,7 +152,7 @@ Inventory& Player::getInventory() {
 }
 
 void Player::saveTo(config::ConfigTable& table) const {
-    CollidableEntity::saveTo(table);
+    Entity::saveTo(table);
     table.set({ "orientation_right" }, orientationIsRight);
     table.set({ "experience" }, experience);
     table.set({ "exp_until_next_lvl" }, experience_until_next_level_);
@@ -164,7 +164,7 @@ void Player::saveTo(config::ConfigTable& table) const {
 void Player::loadFrom(const config::ConfigTable& table) {
     enableAnimation();
     setIdle();
-    CollidableEntity::loadFrom(table);
+    Entity::loadFrom(table);
     inventory.loadFrom(table);
 
     orientationIsRight = table.value<bool>({ "orientation_right" });
