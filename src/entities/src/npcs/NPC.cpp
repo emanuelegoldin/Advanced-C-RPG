@@ -81,7 +81,10 @@ bool NPC::isDialogStageFinished() {
 void NPC::saveTo(config::ConfigTable& target) const {
     target.set({ "dialog_stage" }, static_cast<int>(dialog_stage_));
     Entity::saveTo(target);
-    quest->saveTo(target);
+
+    if (quest != nullptr) {
+        quest->saveTo(target);
+    }
 }
 
 void NPC::loadFrom(const config::ConfigTable& config) {
@@ -90,7 +93,10 @@ void NPC::loadFrom(const config::ConfigTable& config) {
     setPosition(config.value<sf::Vector2f>({ "position" }));
     setDialogStage(static_cast<DialogStage>(config.value<int>({ "dialog_stage" })));
     sprite.setTextureRect(config.value<sf::IntRect>({ "texture_rect" }));
-    quest->loadFrom(config);
+
+    if (quest != nullptr) {
+        quest->loadFrom(config);
+    }
 }
 
 bool NPC::isOnMap() const {
